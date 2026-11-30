@@ -10,6 +10,11 @@
   - 끝에 예고: '진짜 하락장, 배당의 힘'(KEEP K2) → 다음 주식 주제 후보
   - 엔진: 퀴즈 셋·둘·하나 = 실제 소리 난 마지막 3박에 자막 · 화면 숫자 · 틱 맞춤(timeline.cues · hfscene BT) · 장면별 다시 녹음 `tts_take: N`
 - 블로그 자동화(tools/blog.py · BLOG.md): 사용자 결정 대기(발행 방식 · 시점 · 분량 · 지식채널)
+- **11/28 저녁~11/30 세션 멈춤 → 예약 공개 전부 지연, 11/30 16:59 한꺼번에 공개됨.** 11/30까지 남은 정리는 사용자가 직접. **12/1부터는 회차마다 새 세션이 뜨는 예약 작업(create_new_session_on_fire)** 으로 공개 (한 세션에 묶지 않음)
+- ep029 배당주 5종 비교: 업로드(비공개 · U1KiGH5BfwY) → 12/1 15:50 · 쇼츠 16:50~19:50 · 12/2 06:50~09:50 (새 배치) · 썸네일 A
+- ep028 썸네일: 11/30 사용자 요청으로 A(배당 파이어? 1억 = 월 5만 8천 원)로 교체
+- 유튜브 영상 보기: `python3 tools/yt_watch.py <유튜브 링크>` (Gemini가 링크를 직접 보고 장면별 분석)
+- 다음 할 일: 12/1 주식 · 지식 주제는 사용자가 보낼 참고 샘플 영상을 같이 보고 정하기 · 밝은 격자 배경(TEMPLATES.md) · Pexels/Pixabay 키 · Poly Haven 접속 허용
   - 데이터: `assets/data/ep027_{csco,amzn,nvda,msft}_daily.csv` (달러 종가 · 배당 제외 · 11.25까지) · 숫자 근거는 episode.yaml 머리 주석
   - 확인할 것: 시스코 2000 회계연도 매출 189억 달러(10-K 원문) · clips 시각은 렌더 후 채우기
 - 새 컨테이너 준비: `python3 tools/fetch_assets.py`(폰트) · `cd hf && npm ci`(HyperFrames) · 배경 영상 mp4 상당수 없음(market_crash_v · money_count_v · datacenter_v · clock_anxiety_v 등 → json만 있음, Pixabay 키 등록 후 다시 받기)
