@@ -63,18 +63,17 @@ def t_tickerdrop(v, th, dur):
 <path id="ar" d="{area}" fill="url(#ga)" opacity="0"/><path id="ln" d="{path}" fill="none" stroke="{RED}" stroke-width="7" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <circle id="dt" cx="{xy[-1][0]:.1f}" cy="{xy[-1][1]:.1f}" r="13" fill="{RED}" opacity="0"/></svg>
 <div id="q" class="abs">{_hl(v.get('question', ''), v.get('question_hl'), 'mq')}</div>
-<div id="tape" class="abs"><div id="tr">{tape}{tape}</div></div>"""
+<div id="was" class="abs">{_esc(v.get('was', ''))}</div><div id="chop" class="abs">{_esc(v.get('chop', ''))}</div>"""   # 11/30 사용자: 아래 흐르는 시세 띠는 어지러워서 제거(모든 영상)
     css = f"""{PLQ_CSS}
-#card{{left:130px;top:250px;}} #tkr{{margin-top:26px;font-family:Pretendard;font-size:64px;color:#fff;letter-spacing:4px}} #nm{{font-size:40px;color:{th['sub']};font-family:Pretendard}}
-#px{{left:130px;top:560px;font-family:Pretendard;font-size:190px;line-height:1;color:#fff;letter-spacing:-4px}} #cur{{font-size:.5em;color:{th['sub']};margin-right:10px}}
-#chg{{left:140px;top:770px;font-family:Pretendard;font-size:84px;color:{RED};background:rgba(255,90,78,.14);border-radius:16px;padding:4px 24px}}
+#card{{left:130px;top:170px;}} #tkr{{margin-top:26px;font-family:Pretendard;font-size:64px;color:#fff;letter-spacing:4px}} #nm{{font-size:40px;color:{th['sub']};font-family:Pretendard}}
+#px{{left:130px;top:545px;font-family:Pretendard;font-size:190px;line-height:1;color:#fff;letter-spacing:-4px}} #cur{{font-size:.5em;color:{th['sub']};margin-right:10px}}
+#chg{{left:140px;top:745px;font-family:Pretendard;font-size:84px;color:{RED};background:rgba(255,90,78,.14);border-radius:16px;padding:4px 24px}}
 #hilo{{left:830px;top:300px;font-size:36px;color:{th['sub']};font-family:Pretendard}}
 #q{{left:0;right:0;top:110px;text-align:center;font-family:Pretendard;font-size:92px;color:#fff;opacity:0}} #q span{{display:inline-block;margin:0 .12em}} #q .hlw{{color:{RED}}}
-#tape{{left:0;right:0;bottom:0;height:72px;background:#0A1024;border-top:2px solid rgba(255,255,255,.08);overflow:hidden}}
-#tr{{position:absolute;left:0;top:12px;white-space:nowrap;font-family:Pretendard;font-size:38px;color:#DDE3F2}} .tk{{margin-right:70px}} .tk em{{font-style:normal}}"""
+#was{{left:140px;top:478px;font-family:Pretendard;font-size:56px;color:{th['sub']};text-decoration:line-through;text-decoration-color:{RED};opacity:0}}
+#chop{{left:570px;top:735px;font-family:Pretendard;font-size:84px;color:#fff;background:{RED};border-radius:18px;padding:2px 30px;opacity:0;transform:rotate(-4deg)}}"""
     p0, p1, c1 = float(v["from"]), float(v["to"]), float(v["pct"])
     js = _fmt_js(2) + f"""tl.fromTo("#card",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.6,ease:"expo.out"}},0.05);
-tl.fromTo("#tr",{{x:0}},{{x:-{max(1200, 900 * len(v.get('tape', [])))},duration:{dur:.2f},ease:"none"}},0);
 const P={{v:{p0}}},Q={{v:0}}; tl.set("#pv",{{textContent:fmt({p0})}},0);
 tl.fromTo("#px",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},{A:.3f});
 tl.to(P,{{v:{p1},duration:2.2,ease:"power2.in",onUpdate:()=>{{document.getElementById('pv').textContent=fmt(P.v);}}}},{A + 0.2:.3f});
@@ -83,10 +82,12 @@ tl.fromTo("#chg",{{opacity:0}},{{opacity:1,duration:.3}},{A + 0.2:.3f});
 tl.to("#pv",{{color:"{RED}",duration:.3}},{A + 1.6:.3f});
 tl.fromTo("#chg",{{scale:1.25}},{{scale:1,duration:.4,ease:"back.out(2)",immediateRender:false}},{A + 2.4:.3f});
 tl.fromTo("#hilo",{{opacity:0}},{{opacity:1,duration:.3}},{A:.3f});
+tl.fromTo("#was",{{opacity:0,y:-10}},{{opacity:1,y:0,duration:.3}},{A + 0.2:.3f});
+tl.fromTo("#chop",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.35,ease:"power4.out"}},{A + 2.6:.3f});
 tl.to("#ln",{{strokeDashoffset:0,duration:2.4,ease:"power1.inOut"}},{A:.3f});
 tl.to("#ar",{{opacity:1,duration:.6}},{A + 1.8:.3f});
 tl.fromTo("#dt",{{opacity:0,scale:0,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.3,ease:"back.out(3)"}},{A + 2.4:.3f});
-tl.to(["#card","#px","#chg","#hilo"],{{y:60,duration:.5,ease:"power3.inOut"}},{B - 0.1:.3f});
+tl.to(["#card","#px","#chg","#hilo","#was","#chop"],{{y:60,duration:.5,ease:"power3.inOut"}},{B - 0.1:.3f});
 tl.to("svg",{{y:60,duration:.5,ease:"power3.inOut"}},{B - 0.1:.3f});
 tl.set("#q",{{opacity:1}},{B:.3f});
 tl.fromTo("#q span",{{opacity:0,filter:"blur(10px)",scale:1.3}},{{opacity:1,filter:"blur(0px)",scale:1,duration:.3,ease:"power4.out",stagger:.09}},{B:.3f});

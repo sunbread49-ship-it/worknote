@@ -39,14 +39,14 @@ def t_splitfate(v, th, dur):
     body = (f'<div id="kk" class="abs">{_esc(v.get("kicker", ""))}</div>' + panel("l", L, 110) + panel("r", R, 1000) +
             f'<div id="vs" class="abs">VS</div>'
             f'<div id="bt" class="abs">{_hl(v.get("bottom", ""), v.get("bottom_hl"), "mb")}</div>')
-    css = f"""#kk{{left:0;right:0;top:70px;text-align:center;font-family:Pretendard;font-size:52px;color:{th['sub']}}}
-.pn{{top:150px;width:810px;height:600px;background:rgba(7,11,24,.78);border:4px solid;border-radius:28px;text-align:center;font-family:Pretendard;opacity:0}}
+    css = f"""#kk{{left:0;right:0;top:140px;text-align:center;font-family:Pretendard;font-size:70px;color:#fff}}
+.pn{{top:250px;width:810px;height:600px;background:rgba(7,11,24,.78);border:4px solid;border-radius:28px;text-align:center;font-family:Pretendard;opacity:0}}
 .yr{{margin-top:34px;font-size:96px;letter-spacing:2px}} .lb{{font-size:46px;color:#fff;margin-top:6px}}
 .st{{font-size:56px;color:{th['sub']};margin-top:34px}} .ar{{font-size:56px;margin-top:2px}}
 .vv{{font-size:128px;line-height:1.05;letter-spacing:-3px}} .vv small{{font-size:52px}}
 .sb{{font-size:40px;color:#C9D2E8;margin-top:16px}}
-#vs{{left:910px;top:410px;width:100px;text-align:center;font-family:Pretendard;font-size:64px;color:{GOLD};opacity:0}}
-#bt{{left:0;right:0;top:785px;text-align:center;font-family:Pretendard;font-size:76px;color:#fff;opacity:0}} #bt span{{display:inline-block;margin:0 .12em}}"""
+#vs{{left:910px;top:510px;width:100px;text-align:center;font-family:Pretendard;font-size:64px;color:{GOLD};opacity:0}}
+#bt{{left:260px;right:260px;top:470px;padding:26px 0;text-align:center;font-family:Pretendard;font-size:92px;color:#fff;opacity:0;background:rgba(7,11,24,.72);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.6)}} #bt span{{display:inline-block;margin:0 .12em}}"""
     js = KRW_JS + f"""tl.fromTo("#kk",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},0.05);
 const VL={{x:{L['start']}}},VR={{x:{R['start']}}};
 tl.fromTo("#pl",{{opacity:0,x:-80}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{A:.3f});
@@ -56,7 +56,7 @@ tl.fromTo("#vs",{{opacity:0,scale:2}},{{opacity:1,scale:1,duration:.35,ease:"bac
 tl.fromTo("#pr",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{B:.3f});
 tl.to(VR,{{x:{R['end']},duration:2.0,ease:"power2.in",onUpdate:()=>{{document.getElementById('vr').textContent=krw(VR.x);}}}},{B + 0.5:.3f});
 tl.fromTo("#pr .vv",{{scale:1.25}},{{scale:1,duration:.4,ease:"back.out(2)",immediateRender:false}},{B + 2.5:.3f});
-tl.set("#bt",{{opacity:1}},{C:.3f});
+tl.fromTo("#bt",{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.4,ease:"expo.out"}},{C:.3f});
 tl.fromTo("#bt span",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.07}},{C:.3f});
 tl.fromTo("#mb",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{C + 0.6:.3f});
 """
@@ -275,3 +275,49 @@ SFX.update({
     "twinline": [("b", "pop", 0.5)],
     "ladder": [],
 })
+
+# ── comeback ───────────────────────────────────────────────
+def t_comeback(v, th, dur):
+    """매번 돌아왔다: 카드 3장 · 실제 주가로 고점 → 바닥 → 고점 회복 V자가 그려짐 · 바닥에서 몇 배 · 몇 년 만에 · '회복' 도장"""
+    cards = v["cols"]   # [{year, series, start, end, depth, mult, took, T}]
+    t0, c0, j0 = _ttl(v, 70, v.get("title_size", 70))
+    body, js = t0, j0
+    W_, H_ = 520, 250
+    for i, c in enumerate(cards):
+        s, w = _series_pts(c.get("series", "soxl"), c["start"], c["end"], 100)
+        pts = list(w.values)
+        lo, hi = min(pts), max(pts)
+        xy = [(20 + k * (W_ - 40) / (len(pts) - 1), 20 + (hi - p) / (hi - lo) * (H_ - 40)) for k, p in enumerate(pts)]
+        path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+        kb = pts.index(lo)
+        bx, by = xy[kb]
+        x = 90 + i * 600
+        body += (f'<div id="cb{i}" class="abs cbx" style="left:{x}px"><div class="cy">{_esc(c["year"])}</div>'
+                 f'<svg width="{W_}" height="{H_}" viewBox="0 0 {W_} {H_}"><line x1="0" y1="20" x2="{W_}" y2="20" stroke="{GREEN}" stroke-opacity=".5" stroke-width="3" stroke-dasharray="10 8"/>'
+                 f'<path id="cl{i}" d="{path}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>'
+                 f'<circle id="cd{i}" cx="{bx:.1f}" cy="{by:.1f}" r="11" fill="{RED}" opacity="0"/></svg>'
+                 f'<div class="cdp" style="color:{RED}">바닥 {c["depth"]}</div>'
+                 f'<div id="cm{i}" class="cm"><b>{_esc(c["mult"])}</b><span>{_esc(c["took"])}</span></div>'
+                 f'<div id="cs{i}" class="cs">회복</div></div>')
+        T = c["T"]
+        js += (f'tl.fromTo("#cb{i}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{T:.3f});\n'
+               f'tl.to("#cl{i}",{{strokeDashoffset:0,duration:1.8,ease:"power1.inOut"}},{T + 0.2:.3f});\n'
+               f'tl.to("#cd{i}",{{opacity:1,duration:.2}},{T + 0.9:.3f});\n'
+               f'tl.fromTo("#cm{i}",{{opacity:0,scale:.8}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{T + 1.9:.3f});\n'
+               f'tl.fromTo("#cs{i}",{{opacity:0,scale:2.4,rotation:14}},{{opacity:1,scale:1,rotation:-8,duration:.35,ease:"power4.out"}},{T + 2.1:.3f});\n')
+    if v.get("bottom"):
+        body += f'<div id="cbt" class="abs">{_hl(v["bottom"], v.get("bottom_hl"), "mcb")}</div>'
+        js += (f'tl.set("#cbt",{{opacity:1}},{v.get("c", dur - 2):.3f});\n'
+               f'tl.fromTo("#cbt span",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.07}},{v.get("c", dur - 2):.3f});\n'
+               f'tl.fromTo("#mcb",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{v.get("c", dur - 2) + 0.6:.3f});\n')
+    css = c0 + f"""
+.cbx{{top:160px;width:560px;height:630px;background:rgba(7,11,24,.8);border:3px solid rgba(255,255,255,.1);border-radius:28px;padding:20px;box-sizing:border-box;text-align:center;font-family:Pretendard;opacity:0;position:absolute}}
+.cy{{font-size:64px;color:#fff;margin-bottom:6px}} .cdp{{font-size:40px;margin-top:4px}}
+.cm{{margin-top:14px;opacity:0}} .cm b{{display:block;font-size:66px;color:{GREEN};font-weight:400;line-height:1.05}} .cm span{{font-size:36px;color:#C9D2E8}}
+.cs{{position:absolute;right:24px;top:18px;font-size:48px;color:{GREEN};border:6px solid {GREEN};border-radius:14px;padding:0 16px;opacity:0}}
+#cbt{{left:0;right:0;top:812px;text-align:center;font-family:Pretendard;font-size:66px;color:#fff;opacity:0}} #cbt span{{display:inline-block;margin:0 .12em}}"""
+    return body, css, js
+
+
+TEMPLATES.update({"comeback": t_comeback})
+SFX.update({"comeback": []})
