@@ -104,6 +104,18 @@ tl.to("#bf",{{scaleX:1,duration:{T:.2f},ease:"none"}},{B:.3f});
 const C={{v:0}};tl.to(C,{{v:{secs},duration:{T:.2f},ease:"none",onUpdate:()=>{{document.getElementById('cv').textContent=C.v.toFixed(2);}}}},{B:.3f});
 tl.fromTo("#m",{{scale:1}},{{scale:2.4,duration:.3,ease:"back.out(3)",yoyo:true,repeat:1}},{B + T:.3f});
 """ + fj
+    if v.get("c") is not None:   # 11/30: 무전 왕복(지구 → 달 → 지구) · 아래 '왕복 2.56초'
+        C_ = v["c"]
+        body += (f'<div id="rd" class="abs" style="left:{X0 - 14}px;top:{Y - 14}px"></div>'
+                 f'<div id="rtag" class="abs">{_esc(v.get("echo", "무전 왕복 2.56초"))}</div>')
+        css += (f" #rd{{width:28px;height:28px;border-radius:50%;background:{GOLD};box-shadow:0 0 24px {GOLD};opacity:0}}"
+                f" #rtag{{left:0;right:0;top:420px;text-align:center;font-family:Pretendard;font-size:78px;color:{GOLD};opacity:0}}")
+        js += (f'tl.to(["#clk","#n30"],{{opacity:.25,duration:.3}},{C_:.3f});\n'
+               f'tl.set("#rd",{{opacity:1,x:0}},{C_:.3f});\n'
+               f'tl.to("#rd",{{x:{dist},duration:1.4,ease:"none"}},{C_:.3f});\n'
+               f'tl.to("#rd",{{x:0,duration:1.4,ease:"none"}},{C_ + 1.4:.3f});\n'
+               f'tl.fromTo("#e",{{scale:1}},{{scale:1.8,duration:.3,ease:"back.out(3)",yoyo:true,repeat:1}},{C_ + 2.8:.3f});\n'
+               f'tl.fromTo("#rtag",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{C_ + 2.8:.3f});\n')
     return body, css, js
 
 
@@ -122,7 +134,7 @@ def t_sizeline(v, th, dur):
                   f'<div id="n{i}" class="pn" style="left:{x + w / 2 - 150:.0f}px;bottom:{-70}px">{_esc(it["name"])}</div>')
         it["_x"], it["_w"] = x, w
         x += w + gap * (1 + w / 1500)
-    body = _stars() + _title(v, 60, 66)[0] + f'<div id="cam" class="abs" style="left:0;top:0;width:{x:.0f}px;height:1080px"><div id="row" class="abs" style="left:0;top:0;width:{x:.0f}px;height:0">{cells}</div></div><div id="tg" class="abs"></div>'
+    body = _stars() + _title(v, 60, 66)[0] + f'<div id="cam" class="abs" style="left:0;top:0;width:{x:.0f}px;height:1080px"><div id="row" class="abs" style="left:0;width:{x:.0f}px;height:0">{cells}</div></div><div id="tg" class="abs"></div>'
     css = STAR_CSS + _title(v)[1] + f"""
 #cam{{transform-origin:0 0}} #row{{top:820px}}
 .pl{{position:absolute}} .pn{{position:absolute;width:300px;text-align:center;font-family:Pretendard;font-size:34px;color:#fff}}
@@ -133,7 +145,7 @@ def t_sizeline(v, th, dur):
         st["x0"] = sel[0]["_x"] - 40
         st["x1"] = sel[-1]["_x"] + sel[-1]["_w"] + 40
         k = min(1700 / max(1, st["x1"] - st["x0"]), 560 / max(it["_w"] for it in sel))
-        tx = 110 - st["x0"] * k
+        tx = 960 - (st["x0"] + st["x1"]) / 2 * k   # 11/30: 가운데 정렬(가운데가 비어 보이던 문제)
         ty = 820 - 820 * k
         js += (f'tl.to("#cam",{{scale:{k:.4f},x:{tx:.0f},y:{ty + st.get("dy", 0):.0f},duration:{st.get("dur", 1.4)},ease:"power2.inOut"}},{st["T"]:.3f});\n'
                f'tl.set("#tg",{{textContent:{json.dumps(st.get("label", ""))}}},{st["T"]:.3f});\n'
@@ -167,6 +179,26 @@ tl.set("#bt",{{opacity:1}},{B + 0.4:.3f});
 tl.fromTo("#bt span",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.3,ease:"expo.out",stagger:.05}},{B + 0.4:.3f});
 tl.fromTo("#mb",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{B + 1.0:.3f});
 """
+    if v.get("c") is not None:   # 11/30: 태양 중심 → 표면 '수만 년' 지그재그(빛이 부딪히며 빠져나옴)
+        import random
+        rnd = random.Random(3)
+        cx, cy, R = 1570, 570, 300
+        pts, x_, y_ = [(cx, cy)], cx, cy
+        for k in range(70):
+            r_ = (k + 1) / 70 * R
+            a_ = rnd.uniform(0, 6.283)
+            x_, y_ = cx + r_ * math.cos(a_) * rnd.uniform(.3, 1), cy + r_ * math.sin(a_) * rnd.uniform(.3, 1)
+            pts.append((x_, y_))
+        pts.append((cx - R * .98, cy + 60))
+        path = "M" + " L".join(f"{a:.0f},{b:.0f}" for a, b in pts)
+        C_ = v["c"]
+        body += (f'<svg class="abs" style="inset:0" viewBox="0 0 1920 1080"><path id="rw" d="{path}" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
+                 f'<div id="core" class="abs">{_esc(v.get("core", "중심 → 표면: 수만 년"))}</div>')
+        css += (f" #core{{left:120px;top:520px;font-family:Pretendard;font-size:72px;color:#fff;opacity:0;background:rgba(5,7,15,.75);padding:10px 26px;border-radius:18px}}")
+        js += (f'tl.to(["#clk","#bt","#ray","#earth"],{{opacity:.2,duration:.4}},{C_:.3f});\n'
+               f'tl.to("#sun",{{scale:1.12,duration:1.2,ease:"power2.inOut"}},{C_:.3f});\n'
+               f'tl.to("#rw",{{strokeDashoffset:0,duration:3.2,ease:"none"}},{C_ + 0.3:.3f});\n'
+               f'tl.fromTo("#core",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{C_ + 0.6:.3f});\n')
     return body, css, js
 
 

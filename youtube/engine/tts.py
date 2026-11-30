@@ -341,6 +341,29 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                 li = sc.spec.get("reveal_on", 2) - 1
                 gap = float(sc.spec["silent_countdown"]) + 0.4
                 cut = max(0, int(spans[li][0] * SR) - int(0.05 * SR))
+                # 11/30 sci08 퀴즈2: 문장 경계 추정이 어긋나 앞 문장 끝('~까요?')이 침묵 뒤로 밀림 → 추정 위치 앞뒤에서 가장 긴 무음 구간 한가운데를 자름
+                try:
+                    fr = int(0.02 * SR)
+                    x = pcm.astype(np.float32).reshape(-1) if pcm.ndim == 1 else pcm.astype(np.float32).mean(axis=1)
+                    lo_, hi_ = max(0, cut - int(1.6 * SR)), min(len(x), cut + int(1.2 * SR))
+                    seg = x[lo_:hi_]
+                    n_ = len(seg) // fr
+                    rms = np.sqrt((seg[:n_ * fr].reshape(n_, fr) ** 2).mean(axis=1) + 1e-12)
+                    thr = max(rms.max() * 0.04, 1e-6)
+                    best, run, b0, r0 = (0, 0), 0, 0, 0
+                    for k_, q_ in enumerate(rms):
+                        if q_ < thr:
+                            if run == 0:
+                                r0 = k_
+                            run += 1
+                            if run > best[1]:
+                                best = (r0, run)
+                        else:
+                            run = 0
+                    if best[1] >= 8:   # 0.16초 이상 쉬는 곳
+                        cut = lo_ + (best[0] + best[1] // 2) * fr
+                except Exception:
+                    pass
                 pcm = np.concatenate([pcm[:cut], np.zeros(int(gap * SR), dtype=pcm.dtype), pcm[cut:]])
                 spans = [(a_, b_) if i < li else (a_ + gap, b_ + gap) for i, (a_, b_) in enumerate(spans)]
                 sc.spec["_cd_gap"] = gap
