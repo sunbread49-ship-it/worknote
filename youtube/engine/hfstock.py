@@ -236,13 +236,13 @@ def t_journey(v, th, dur):
     ticks = "".join(f'<div class="abs yt" style="left:{X0 + (y - yrs[0]) / (yrs[-1] - yrs[0]) * (X1 - X0) - 40:.0f}px;top:{Y1 + 18}px">{y}</div>'
                     for y in range(2005, int(yrs[-1]) + 1, 5))
     body = f"""<div id="kk" class="abs">{_esc(v.get('kicker', ''))}</div>
-<div id="hud" class="abs"><div class="hl">연도</div><div id="yr">{int(yrs[0])}</div><div class="hl">내 1,000만 원</div><div id="mv">1,000</div><small>만 원</small></div>
+<div id="hud" class="abs"><div class="hl">연도</div><div id="yr">{int(yrs[0])}</div><div class="hl">{_esc(v.get("hud_label", "내 1,000만 원"))}</div><div id="mv">{v.get("base", 1000):,}</div><small>만 원</small></div>
 <svg class="abs" style="inset:0" viewBox="0 0 1920 1080">
 <line x1="{X0}" y1="{base_y:.1f}" x2="{X1}" y2="{base_y:.1f}" stroke="{GREEN}" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>
 <line x1="{X0}" y1="{Y1}" x2="{X1}" y2="{Y1}" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
 <path id="jl" d="{path}" fill="none" stroke="{v.get('color', RED)}" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <circle id="jd" r="14" fill="#fff" cx="{xs[0]:.1f}" cy="{ys[0]:.1f}" style="filter:drop-shadow(0 0 12px #fff)"/></svg>
-<div class="abs bl" style="left:{X0 + 10}px;top:{base_y - 50:.0f}px;color:{GREEN}">원금 1,000만 원</div>
+<div class="abs bl" style="left:{X0 + 10}px;top:{base_y - 50:.0f}px;color:{GREEN}">{_esc(v.get("base_label", "원금 1,000만 원"))}</div>
 {ticks}{flags}"""
     css = f"""#kk{{left:200px;top:150px;font-family:Pretendard;font-size:50px;color:#fff}}
 #hud{{left:560px;top:250px;width:380px;background:rgba(7,11,24,.85);border:2px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 28px;font-family:Pretendard}}
@@ -256,7 +256,7 @@ def t_journey(v, th, dur):
     js = _fmt_js(0) + f"""const WV={W_},XS={XS},YS={YS},YR={YR},N={n};
 const S={{p:0}};
 function upd(){{const i=Math.min(N-1,Math.max(0,Math.round(S.p)));document.getElementById('yr').textContent=Math.floor(YR[i]);
- document.getElementById('mv').textContent=fmt(WV[i]);document.getElementById('mv').style.color=WV[i]<1000?"{RED}":"{GREEN}";
+ document.getElementById('mv').textContent=fmt(WV[i]);document.getElementById('mv').style.color=WV[i]<{v.get("base", 1000)}?"{RED}":"{GREEN}";
  const d=document.getElementById('jd');d.setAttribute('cx',XS[i]);d.setAttribute('cy',YS[i]);
  document.getElementById('jl').style.strokeDashoffset=String(1-(i/(N-1)));}}
 tl.fromTo("#kk",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},0.05);

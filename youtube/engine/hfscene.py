@@ -15,6 +15,7 @@ import hashlib
 import html
 import json
 import shutil
+import os
 import subprocess
 from pathlib import Path
 
@@ -359,11 +360,13 @@ def render_frames(page, work, dur, files=None):
     """같은 내용이면 다시 렌더하지 않음(해시). 결과: work/frames/000001.jpg …"""
     work.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha1(page.encode()).hexdigest()[:12]
-    done = work / f"done_{key}"
+    fps = int(os.environ.get("HF_FPS") or S.FPS)   # 11/30: 초안은 HF_FPS=8 처럼 낮춰 빨리 (프레임은 30fps로 늘려 저장)
+    full = work / f"done_{key}"
+    done = full if fps == S.FPS else work / f"done_{key}_f{fps}"
     lock = open(work / ".lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     try:
-        if done.exists():
+        if full.exists() or done.exists():
             return work / "frames"
         for p in work.glob("done_*"):
             p.unlink()
@@ -382,12 +385,13 @@ def render_frames(page, work, dur, files=None):
             shutil.copy(fp, work / "assets" / Path(fp).name)
         (work / "index.html").write_text(page, encoding="utf-8")
         mp4 = work / "hf.mp4"
-        r = subprocess.run(["npx", "hyperframes", "render", str(work), "-q", "delivery", "-w", "3", "--fps", str(S.FPS), "-o", str(mp4), "--quiet"],
+        r = subprocess.run(["npx", "hyperframes", "render", str(work), "-q", "delivery", "-w", "3", "--fps", str(fps), "-o", str(mp4), "--quiet"],
                            cwd=HF, capture_output=True, text=True)
         if r.returncode != 0 or not mp4.exists():
             raise RuntimeError("HyperFrames 렌더 실패: " + (r.stderr or r.stdout)[-800:])
         (work / "frames").mkdir()
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), "-q:v", "2", str(work / "frames/%06d.jpg")], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4)] + (["-vf", f"fps={S.FPS}"] if fps != S.FPS else []) +
+                       ["-q:v", "2", str(work / "frames/%06d.jpg")], check=True)
         done.write_text(str(dur))
         return work / "frames"
     finally:
@@ -421,7 +425,7 @@ class HFScene(Editorial):
                               **({"TG": self.line_start(r["tag_on"]) + r.get("tag_offset", 0.2)} if r.get("tag_on") else {})) for r in sp["rows"]]
         if isinstance(sp.get("items"), list):   # 11/28 divcal 등
             v["items"] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp["items"]]
-        for k_ in ("cols", "lines", "stops"):   # 11/28 ep029 세트: 목록 항목의 on → T
+        for k_ in ("cols", "lines", "stops", "stages"):   # 11/28 ep029 세트: 목록 항목의 on → T
             if isinstance(sp.get(k_), list) and tpl != "headline" and sp[k_] and isinstance(sp[k_][0], dict) and "on" in sp[k_][0]:
                 v[k_] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp[k_]]
         for k_ in ("left", "right"):   # 11/28 tower 등: {on, offset} → T
@@ -572,3 +576,5 @@ from . import hfscene2  # noqa: E402,F401  (그림 장면 2탄)
 from . import hfstock  # noqa: E402,F401  (주식채널 세트 · 2026-11-28)
 from . import hfstock2  # noqa: E402,F401  (주식채널 세트 2 · 11/28)
 from . import hfstock3  # noqa: E402,F401  (주식채널 세트 3 · ep029)
+from . import hfsci3  # noqa: E402,F401  (지식채널 우주 세트 · sci08)
+from . import hfstock4  # noqa: E402,F401  (주식채널 세트 4 · ep030 SOXL)
