@@ -105,9 +105,9 @@ scenes:
   template: splitfate
   chapter: 인트로
   theme: navy
-  kicker: 똑같이 -70% 찍은 날, 5,000만 원을 넣었다면 · 실제 주가로 계산
-  left: {year: 2022년, label: '-70%에서 5,000만 원', start: 5000, end: 1765, sub: 5개월 뒤, color: red}
-  right: {year: 2020년, label: '-70%에서 5,000만 원', start: 5000, end: 34850, sub: 1년 뒤, color: green}
+  kicker: 같은 -70%에 5,000만 원 · 실제 주가로 계산
+  left: {year: 2022년, label: '-70% 찍은 날 매수', start: 5000, end: 1765, sub: 5개월 뒤, color: red}
+  right: {year: 2020년, label: '-70% 찍은 날 매수', start: 5000, end: 34850, sub: 1년 뒤, color: green}
   bottom: 같은 -70%, 결과는 20배 차이
   bottom_hl: 20배
   at_a: [2, 0.2]
@@ -242,7 +242,7 @@ scenes:
   template: ladder
   chapter: 왜 갈렸나
   theme: navy
-  title: 같은 2022년 · 들어간 방법만 달랐다면 (2년 뒤)
+  title: 2022년, 방법만 달랐다면 (2년 뒤)
   title_hl: 방법만
   invest: 5000
   vmax: 31000
@@ -263,8 +263,8 @@ scenes:
   template: ladder
   chapter: 지금이라면
   theme: navy
-  title: 지금 -88%에 5,000만 원 · 과거가 반복된다면
-  title_hl: 과거가 반복된다면
+  title: 지금 5,000만 원, 과거가 반복된다면
+  title_hl: 반복된다면
   invest: 5000
   vmax: 44000
   rows:

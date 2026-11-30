@@ -40,13 +40,13 @@ def t_splitfate(v, th, dur):
             f'<div id="vs" class="abs">VS</div>'
             f'<div id="bt" class="abs">{_hl(v.get("bottom", ""), v.get("bottom_hl"), "mb")}</div>')
     css = f"""#kk{{left:0;right:0;top:70px;text-align:center;font-family:Pretendard;font-size:52px;color:{th['sub']}}}
-.pn{{top:170px;width:810px;height:640px;background:rgba(7,11,24,.78);border:4px solid;border-radius:28px;text-align:center;font-family:Pretendard;opacity:0}}
+.pn{{top:150px;width:810px;height:600px;background:rgba(7,11,24,.78);border:4px solid;border-radius:28px;text-align:center;font-family:Pretendard;opacity:0}}
 .yr{{margin-top:34px;font-size:96px;letter-spacing:2px}} .lb{{font-size:46px;color:#fff;margin-top:6px}}
 .st{{font-size:56px;color:{th['sub']};margin-top:34px}} .ar{{font-size:56px;margin-top:2px}}
 .vv{{font-size:128px;line-height:1.05;letter-spacing:-3px}} .vv small{{font-size:52px}}
 .sb{{font-size:40px;color:#C9D2E8;margin-top:16px}}
-#vs{{left:910px;top:440px;width:100px;text-align:center;font-family:Pretendard;font-size:64px;color:{GOLD};opacity:0}}
-#bt{{left:0;right:0;top:880px;text-align:center;font-family:Pretendard;font-size:76px;color:#fff;opacity:0}} #bt span{{display:inline-block;margin:0 .12em}}"""
+#vs{{left:910px;top:410px;width:100px;text-align:center;font-family:Pretendard;font-size:64px;color:{GOLD};opacity:0}}
+#bt{{left:0;right:0;top:785px;text-align:center;font-family:Pretendard;font-size:76px;color:#fff;opacity:0}} #bt span{{display:inline-block;margin:0 .12em}}"""
     js = KRW_JS + f"""tl.fromTo("#kk",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},0.05);
 const VL={{x:{L['start']}}},VR={{x:{R['start']}}};
 tl.fromTo("#pl",{{opacity:0,x:-80}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{A:.3f});

@@ -363,6 +363,8 @@ def render_frames(page, work, dur, files=None):
     fps = int(os.environ.get("HF_FPS") or S.FPS)   # 11/30: 초안은 HF_FPS=8 처럼 낮춰 빨리 (프레임은 30fps로 늘려 저장)
     full = work / f"done_{key}"
     done = full if fps == S.FPS else work / f"done_{key}_f{fps}"
+    if os.environ.get("HF_SNAP"):
+        done = work / f"done_{key}_snap"
     lock = open(work / ".lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     try:
@@ -371,6 +373,7 @@ def render_frames(page, work, dur, files=None):
         for p in work.glob("done_*"):
             p.unlink()
         shutil.rmtree(work / "frames", ignore_errors=True)
+        shutil.rmtree(work / "snaps", ignore_errors=True)
         (work / "assets/fonts").mkdir(parents=True, exist_ok=True)
         for f in FONTS.values():
             dst = work / "assets/fonts" / f
@@ -384,6 +387,18 @@ def render_frames(page, work, dur, files=None):
         for fp in files or []:
             shutil.copy(fp, work / "assets" / Path(fp).name)
         (work / "index.html").write_text(page, encoding="utf-8")
+        if os.environ.get("HF_SNAP"):   # 11/30 빠른 초안: 스크린샷 몇 장 → 30fps 번호로 하드링크
+            sf = 4
+            r = subprocess.run(["node", str(HF / "snap.js"), str(work.resolve()), f"{dur:.3f}", str(sf)], cwd=HF, capture_output=True, text=True)
+            if r.returncode != 0:
+                raise RuntimeError("스냅샷 실패: " + (r.stderr or r.stdout)[-800:])
+            snaps = sorted((work / "snaps").glob("*.jpg"))
+            (work / "frames").mkdir()
+            for i in range(int(dur * S.FPS) + 1):
+                src = snaps[min(len(snaps) - 1, int(i / S.FPS * sf))]
+                os.link(src, work / "frames" / f"{i + 1:06d}.jpg")
+            (work / f"done_{key}_snap").write_text(str(dur))
+            return work / "frames"
         mp4 = work / "hf.mp4"
         r = subprocess.run(["npx", "hyperframes", "render", str(work), "-q", "delivery", "-w", "3", "--fps", str(fps), "-o", str(mp4), "--quiet"],
                            cwd=HF, capture_output=True, text=True)

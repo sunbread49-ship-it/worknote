@@ -8,6 +8,7 @@
 결과물: out/<에피소드>/ video.mp4, captions.srt, thumbnail.png, youtube.json, stills/
 """
 import argparse
+import os
 import json
 import multiprocessing as mp
 import shutil
@@ -122,8 +123,9 @@ def setup(ep_dir, only=None, log=print):
             starts = sorted({round(a - sc.start, 2) for a, b, _ in c.cues if sc.start <= a < sc.start + sc.dur} | {round(a, 2) for a, _ in sc.lines})
             sc._cuts = [x for i, x in enumerate(starts) if i == 0 or x - starts[i - 1] > 0.9]
             # 점프 컷(줌 튕김)은 '튕겼다 들어갔다' 산만하다는 피드백으로 끔 (2026-11-14) — 요소가 차례로 들어오는 방식 + 움직이는 배경만
-            if sc.spec.get("type") not in ("chart", "punch", "kinetic", "title", "outro") and not sc.spec.get("bg"):
-                sc.spec["bg"] = {"kind": "motion", "style": "navygrid"}   # 11/30 사용자: 보케 금지 · 남색 격자로 통일
+            if sc.spec.get("type") not in ("chart", "punch", "kinetic", "title", "outro") and not sc.spec.get("bg") \
+                    and ep.get("clip_theme") != "science":   # 11/30 사용자: 지식채널은 원래 밝은 종이 배경 그대로
+                sc.spec["bg"] = {"kind": "motion", "style": "navygrid"}   # 11/30 사용자: 주식채널은 보케 금지 · 남색 격자로 통일
     if only:
         a, b = only
         sel = [s for s in scenes if a <= s.idx <= b]
@@ -422,6 +424,7 @@ def main():
     global TTS_OVERRIDE
     if a.draft:   # 2026-11-21 사용자: 렌더 전에 초안 슬라이드로 먼저 검수
         TTS_OVERRIDE = {"enabled": False}
+        os.environ.setdefault("HF_SNAP", "1")   # 11/30 사용자: 초안은 영상 렌더 없이 스크린샷만 (빠른 초안)
         a.stills = True
     if a.tts or a.rate:
         TTS_OVERRIDE = {k: v for k, v in (("voice", a.tts), ("rate", a.rate)) if v}
