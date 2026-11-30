@@ -245,7 +245,7 @@ def t_journey(v, th, dur):
 <div class="abs bl" style="left:{X0 + 10}px;top:{base_y - 50:.0f}px;color:{GREEN}">{_esc(v.get("base_label", "원금 1,000만 원"))}</div>
 {ticks}{flags}"""
     css = f"""#kk{{left:200px;top:150px;font-family:Pretendard;font-size:50px;color:#fff}}
-#hud{{left:560px;top:250px;width:380px;background:rgba(7,11,24,.85);border:2px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 28px;font-family:Pretendard}}
+#hud{{left:560px;top:250px;min-width:380px;background:rgba(7,11,24,.85);border:2px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 28px;font-family:Pretendard}}
 .hl{{font-size:30px;color:{th['sub']}}} #yr{{font-size:72px;color:#fff;line-height:1.1}} #mv{{display:inline-block;font-size:90px;color:{GOLD};line-height:1.05}}
 #hud small{{font-size:34px;color:{th['sub']};margin-left:8px}}
 .yt{{width:80px;text-align:center;font-family:Pretendard;font-size:30px;color:{th['sub']}}} .bl{{font-family:Pretendard;font-size:32px}}

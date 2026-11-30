@@ -133,7 +133,7 @@ def t_account(v, th, dur):
 .tk{{font-size:64px;color:#fff;margin:14px 0 18px}} .tk small{{font-size:34px;color:{th['sub']}}}
 .row{{display:flex;justify-content:space-between;font-size:36px;color:{th['sub']};padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}} .row b{{color:#fff;font-weight:400}}
 .lbl{{margin-top:40px;font-size:36px;color:{th['sub']}}}
-#ev{{font-size:88px;line-height:1.1;color:#fff;letter-spacing:-2px}} #ev small{{font-size:40px}}
+#ev{{font-size:74px;line-height:1.1;color:#fff;letter-spacing:-2px}} #ev small{{font-size:40px}}
 #pc{{display:inline-block;margin-top:14px;font-size:60px;color:{col};background:{col}22;border-radius:14px;padding:2px 22px}}
 #kk{{left:820px;top:190px;width:1000px;font-family:Pretendard;font-size:58px;color:#fff;line-height:1.3}}
 #stp{{left:1180px;top:430px;font-family:Pretendard;font-size:72px;border:7px solid;border-radius:18px;padding:4px 28px;background:#0E1630;opacity:0}}"""
@@ -232,10 +232,10 @@ def t_ladder(v, th, dur):
     rows = v["rows"]   # [{label, value(만 원), mult, color, T}]
     inv = float(v.get("invest", 5000))
     vmax = float(v.get("vmax", max(r["value"] for r in rows)))
-    X0, X1 = 560, 1640
+    X0, X1 = 600, 1380
     n = len(rows)
-    lh = min(140, 640 / n)
-    t0, c0, j0 = _ttl(v, 70, 70)
+    lh = min(120, 600 / n)
+    t0, c0, j0 = _ttl(v, 70, v.get("title_size", 62))
     bx = X0 + inv / vmax * (X1 - X0)
     body = t0 + (f'<div class="abs" style="left:{bx:.0f}px;top:230px;width:4px;height:{n * lh + 30:.0f}px;background:#fff;opacity:.5"></div>'
                  f'<div class="abs" style="left:{bx - 120:.0f}px;width:240px;text-align:center;top:{250 + n * lh + 10:.0f}px;font-family:Pretendard;font-size:32px;color:#C9D2E8">원금 {_krw(inv)}</div>')
@@ -258,10 +258,10 @@ def t_ladder(v, th, dur):
         js += (f'tl.set("#lbt",{{opacity:1}},{v.get("c", dur - 2):.3f});\n'
                f'tl.fromTo("#lbt span",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.3,ease:"expo.out",stagger:.06}},{v.get("c", dur - 2):.3f});\n')
     css = c0 + f"""
-.llb{{left:60px;width:470px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-family:Pretendard;font-size:40px;color:#fff;line-height:1.15}}
+.llb{{left:50px;width:520px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-family:Pretendard;font-size:36px;color:#fff;line-height:1.15}}
 .lbar{{transform-origin:left;border-radius:0 14px 14px 0}}
 .lval{{font-family:Pretendard;font-size:60px;white-space:nowrap;opacity:0}} .lval small{{font-size:34px;color:#C9D2E8;margin-left:16px}}
-#lbt{{left:0;right:0;top:{min(960, 270 + n * lh + 60):.0f}px;text-align:center;font-family:Pretendard;font-size:58px;color:#fff;opacity:0}} #lbt span{{display:inline-block;margin:0 .12em}}"""
+#lbt{{left:0;right:0;top:{250 + n * lh + 80:.0f}px;text-align:center;font-family:Pretendard;font-size:58px;color:#fff;opacity:0}} #lbt span{{display:inline-block;margin:0 .12em}}"""
     return body, css, js
 
 

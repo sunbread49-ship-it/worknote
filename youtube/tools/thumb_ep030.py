@@ -155,13 +155,64 @@ def make_f():   # T2 변주: 큰 가격 + 과거 기록 배지
     return f
 
 
+def _e_base(chart_box):
+    f = base()
+    glow(f, (255, 40, 40), (300, 100, 1400, 900), 60)
+    s = D.series("soxl", "2026-04-01", "2026-11-27")
+    pts = line(f, s, chart_box, RED)
+    x, y = pts[-1]
+    d = ImageDraw.Draw(f)
+    for k in range(14):
+        xa, ya = x + k * 45, y - (k ** 1.6) * 9
+        xb, yb = xa + 26, y - ((k + 0.6) ** 1.6) * 9
+        d.line((xa, ya, xb, yb), fill=GREEN + (255,), width=12)
+    d.ellipse((x - 22, y - 22, x + 22, y + 22), fill=RED + (255,), outline=WHITE, width=5)
+    TH.shadowed(f, TH.T("여기서?", 80, WHITE), (x - 60, y - 150))
+    TH.shadowed(f, TH.T("5,000만 원이", 120, WHITE), (W // 2, 710), "mt")
+    TH.shadowed(f, TH.T("4억 될까?", 160, GREEN, hl="4억", hl_color=YEL), (W // 2, 850), "mt")
+    return f
+
+
+def make_g():   # E 개선 1 (사용자 선택 · 11/30): 흰 상자 크게 + 차트 크게 + 아래 한 줄
+    f = base()
+    glow(f, (255, 40, 40), (200, 200, 1500, 1000), 60)
+    s = D.series("soxl", "2026-04-01", "2026-11-27")
+    pts = line(f, s, (60, 400, 1360, 800), RED, width=16)
+    x, y = pts[-1]
+    d = ImageDraw.Draw(f)
+    for k in range(13):
+        xa, ya = x + k * 42, y - (k ** 1.75) * 4.2
+        xb, yb = xa + 26, y - ((k + 0.6) ** 1.75) * 4.2
+        d.line((xa, ya, xb, yb), fill=GREEN + (255,), width=14)
+    d.ellipse((x - 24, y - 24, x + 24, y + 24), fill=RED + (255,), outline=WHITE, width=6)
+    TH.shadowed(f, TH.T("여기서?", 86, WHITE), (x - 40, y - 170))
+    t1 = TH.T("SOXL -88%", 150, (10, 12, 20), stroke=0, hl="-88%", hl_color=(220, 30, 30))
+    t2 = TH.T("과거 3번 실제로 돌려봄", 62, (40, 44, 60), stroke=0)
+    bw, bh = max(t1.width, t2.width) + 70, t1.height + t2.height + 60
+    b = Image.new("RGBA", (bw, bh), WHITE + (255,))
+    b.alpha_composite(t1, (35, 20)); b.alpha_composite(t2, (35, 30 + t1.height))
+    TH.shadowed(f, b, (60, 50))
+    TH.shadowed(f, TH.T("5,000만 원이 4억 될까?", 132, WHITE, hl="4억", hl_color=YEL), (W // 2, 900), "mt")
+    return f
+
+
+def make_h():   # E 개선 2: 상자 없이 큰 글자 (SOXL 흰색 · -88% 빨강) + 빨간 띠 아래 작은 줄
+    f = _e_base((620, 210, 1300, 640))
+    TH.shadowed(f, TH.T("SOXL", 190, WHITE), (60, 40))
+    TH.shadowed(f, TH.T("-88%", 190, RED), (60, 230))
+    t = TH.T("과거 3번 실제로 돌려봄", 56, WHITE, stroke=0)
+    b = Image.new("RGBA", (t.width + 40, t.height + 16), (200, 30, 30, 255)); b.alpha_composite(t, (20, 8))
+    f.alpha_composite(b, (66, 440))
+    return f
+
+
 if __name__ == "__main__":
-    fns = dict(A=make_a, B=make_b, C=make_c, D=make_d, E=make_e, F=make_f)
+    fns = dict(A=make_a, B=make_b, C=make_c, D=make_d, E=make_e, F=make_f, G=make_g, H=make_h)
     for k, fn in fns.items():
         im = TH.finish(fn(), frame=False)
         im.convert("RGB").save(OUT / f"thumb_{k}.png")
     tw, th_ = 560, 315
-    sh = Image.new("RGB", (tw * 3 + 40, (th_ + 50) * 2 + 10), (245, 245, 245))
+    sh = Image.new("RGB", (tw * 3 + 40, (th_ + 50) * 3 + 10), (245, 245, 245))
     for i, k in enumerate(fns):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th_ + 50)
         sh.paste(Image.open(OUT / f"thumb_{k}.png").convert("RGB").resize((tw, th_)), (x, y))

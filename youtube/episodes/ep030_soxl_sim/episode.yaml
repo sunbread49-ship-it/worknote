@@ -106,8 +106,8 @@ scenes:
   chapter: 인트로
   theme: navy
   kicker: 똑같이 -70% 찍은 날, 5,000만 원을 넣었다면 · 실제 주가로 계산
-  left: {year: 2022년, label: -70%에서 5,000만 원, start: 5000, end: 1765, sub: 5개월 뒤, color: red}
-  right: {year: 2020년, label: -70%에서 5,000만 원, start: 5000, end: 34850, sub: 1년 뒤, color: green}
+  left: {year: 2022년, label: '-70%에서 5,000만 원', start: 5000, end: 1765, sub: 5개월 뒤, color: red}
+  right: {year: 2020년, label: '-70%에서 5,000만 원', start: 5000, end: 34850, sub: 1년 뒤, color: green}
   bottom: 같은 -70%, 결과는 20배 차이
   bottom_hl: 20배
   at_a: [2, 0.2]
@@ -123,7 +123,7 @@ scenes:
   chapter: 인트로
   theme: navy
   kicker: 퀴즈 · 3초 안에 맞혀 보세요
-  question: SOXL이 6월 고점으로 돌아가면, 지금 가격의 몇 배?
+  question: 300달러로 돌아가면 몇 배?
   highlight: 몇 배?
   choices: [3배, 5배, 8배]
   answer: 2
@@ -142,7 +142,7 @@ scenes:
   cols:
   - {year: '2011', depth: -72.6, sub: 회복까지 3년, 'on': 1, offset: 1.2}
   - {year: '2020', depth: -80.4, sub: 회복까지 9개월, 'on': 1, offset: 3.4}
-  - {year: '2022', depth: -90.5, sub: 회복까지 4년 3개월, 'on': 2, offset: 0.1}
+  - {year: '2022', depth: -91, sub: 회복까지 4년 3개월, 'on': 2, offset: 0.1}
   - {year: '2026', depth: -87.8, sub: 진행 중, now: true, 'on': 2, offset: 2.2}
   narration:
   - SOXL의 16년을 보면, 이런 붕괴가 네 번 있었습니다. 2011년 마이너스 73%, 2020년 코로나 때 마이너스 80%.
@@ -166,8 +166,8 @@ scenes:
   - {date: '2023-05-09', at: k2}
   - {date: '2024-05-09', at: k3}
   flags:
-  - {date: '2022-10-14', at: k1, label: 1,765만, sub: 5개월 뒤 · 또 -65%, color: red, dy: 40}
-  - {date: '2023-05-09', at: k2, label: 3,550만, sub: 1년 뒤에도, color: red, dy: -130}
+  - {date: '2022-10-14', at: k1, label: '1,765만', sub: 5개월 뒤 · 또 -65%, color: red, dx: 60, dy: -190}
+  - {date: '2023-05-09', at: k2, label: '3,550만', sub: 1년 뒤에도, color: red, dy: -130}
   - {date: '2024-05-09', at: k3, label: 1억 400만, sub: 2년 뒤 · 두 배, color: green, dx: -150, dy: -120}
   at_k1: [2, 3.0]
   at_k2: [2, 6.0]
@@ -181,7 +181,7 @@ scenes:
   template: account
   chapter: 2라운드 2020
   theme: navy
-  kicker: 2라운드 · 2020년 코로나 폭락, -70% 찍은 날 5,000만 원
+  kicker: 2라운드 · 2020년 코로나 -70%에 5,000만 원
   series: soxl
   start: '2020-03-16'
   end: '2021-03-16'
@@ -200,7 +200,7 @@ scenes:
   template: capsule
   chapter: 3라운드 2011
   theme: navy
-  kicker: 3라운드 · 2011년 8월, -70%에 5,000만 원 넣고 잊어버렸다면
+  kicker: 3라운드 · 2011년 -70%에 넣고 잊었다면
   series: soxl
   start: '2011-08-19'
   end: '2026-11-27'
@@ -284,8 +284,9 @@ scenes:
   template: headline
   chapter: 지금이라면
   theme: navy
+  size: 100
   lines:
-  - {text: ① 반도체 실적 전망이 바닥을 찍었나, hl: 실적, 'on': 2}
+  - {text: ① 반도체 실적 전망, 바닥 찍었나, hl: 실적, 'on': 2}
   - {text: ② 공포지수가 치솟았다가 꺾였나, hl: 공포지수, 'on': 2, offset: 2.4}
   - {text: ③ 12월 9일 연준 금리 결정, hl: 12월 9일, 'on': 3}
   narration:

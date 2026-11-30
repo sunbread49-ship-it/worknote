@@ -172,33 +172,33 @@ tl.fromTo("#mb",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{B + 1.0:
 
 # ── ripple ────────────────────────────────────────────────
 def t_ripple(v, th, dur):
-    rows = v["rows"]   # [{img, name, au, time, T}] · 반지름 = sqrt(au)
-    CX, CY = 960, 600
-    rmax = 470
+    rows = v["rows"]   # [{img, name, au, time, T}] · 11/30: 궤도는 로그 간격(안쪽 행성 겹침 방지) · 이름 · 시간은 오른쪽 목록에서 켜짐
+    CX, CY, R0, RMAX = 700, 620, 95, 560
     amax = max(r["au"] for r in rows)
-    body = _stars() + _title(v, 50, 64)[0] + f'<svg class="abs" style="inset:0" viewBox="0 0 1920 1080"><circle id="wave" cx="{CX}" cy="{CY}" r="10" fill="none" stroke="{GOLD}" stroke-width="5" opacity="0" style="filter:drop-shadow(0 0 14px {GOLD})"/>'
+    rad = [R0 + (RMAX - R0) * math.log(1 + r["au"]) / math.log(1 + amax) for r in rows]
+    body = _stars() + _title(v, 50, 64)[0] + f'<svg class="abs" style="inset:0" viewBox="0 0 1920 1080"><ellipse id="wave" cx="{CX}" cy="{CY}" rx="10" ry="5" fill="none" stroke="{GOLD}" stroke-width="5" opacity="0" style="filter:drop-shadow(0 0 14px {GOLD})"/>'
     tags = ""
     js = _title(v)[2]
     for i, r in enumerate(rows):
-        rr = rmax * math.sqrt(r["au"] / amax)
-        body += f'<ellipse cx="{CX}" cy="{CY}" rx="{rr:.0f}" ry="{rr * 0.5:.0f}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>'
-        ang = -0.35 + i * 0.55
-        px, py = CX + rr * math.cos(ang), CY + rr * 0.5 * math.sin(ang)
+        rr = rad[i]
+        body += f'<ellipse cx="{CX}" cy="{CY}" rx="{rr:.0f}" ry="{rr * 0.45:.0f}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>'
+        ang = 0.5 - i * 0.62
+        px, py = CX + rr * math.cos(ang), CY + rr * 0.45 * math.sin(ang)
         sz = r.get("px", 46)
         tags += (f'<img id="p{i}" class="abs" src="assets/{r["img"]}" style="left:{px - sz / 2:.0f}px;top:{py - sz / 2:.0f}px;width:{sz}px">'
-                 f'<div id="t{i}" class="abs tg" style="left:{px + sz / 2 + 8:.0f}px;top:{py - 30:.0f}px"><b>{_esc(r["name"])}</b> {_esc(r["time"])}</div>')
-        js += (f'tl.fromTo("#t{i}",{{opacity:0,x:-10}},{{opacity:1,x:0,duration:.35,ease:"expo.out"}},{r["T"]:.3f});\n'
+                 f'<div id="t{i}" class="abs tg" style="top:{165 + i * 122}px"><img src="assets/{r["img"]}"><b>{_esc(r["name"])}</b><em>{_esc(r["time"])}</em></div>')
+        js += (f'tl.fromTo("#t{i}",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.35,ease:"expo.out"}},{r["T"]:.3f});\n'
+               f'tl.fromTo("#t{i} em",{{scale:1.4}},{{scale:1,duration:.35,ease:"back.out(2)",immediateRender:false}},{r["T"]:.3f});\n'
                f'tl.fromTo("#p{i}",{{scale:1}},{{scale:1.6,duration:.25,yoyo:true,repeat:1}},{r["T"]:.3f});\n')
-    body += "</svg>" + f'<img class="abs" src="assets/pl_sun_cut.png" style="left:{CX - 45}px;top:{CY - 45}px;width:90px;filter:drop-shadow(0 0 30px rgba(255,140,40,.8))">' + tags
+    body += "</svg>" + f'<img class="abs" src="assets/pl_sun_cut.png" style="left:{CX - 55}px;top:{CY - 55}px;width:110px;filter:drop-shadow(0 0 30px rgba(255,140,40,.8))">' + tags
     T0, T1 = rows[0]["T"] - 0.6, rows[-1]["T"]
     js += (f'tl.set("#wave",{{opacity:1}},{T0:.3f});\n'
            f'const W={{t:0}};tl.to(W,{{t:1,duration:{T1 - T0:.2f},ease:"none",onUpdate:()=>{{const w=document.getElementById("wave");'
-           f'const times={json.dumps([r["T"] for r in rows])},rs={json.dumps([rmax * math.sqrt(r["au"] / amax) for r in rows])};const now={T0:.3f}+W.t*{T1 - T0:.3f};'
+           f'const times={json.dumps([r["T"] for r in rows])},rs={json.dumps(rad)};const now={T0:.3f}+W.t*{T1 - T0:.3f};'
            f'let r=10;for(let i=0;i<times.length;i++){{const a=i?times[i-1]:{T0:.3f},b=times[i],ra=i?rs[i-1]:10,rb=rs[i];if(now<=b){{r=ra+(rb-ra)*Math.max(0,(now-a)/(b-a));break;}}r=rb;}}'
-           f'w.setAttribute("r",r);w.setAttribute("ry",r*.5);}}}},{T0:.3f});\n')
-    css = STAR_CSS + _title(v)[1] + f".tg{{font-family:Pretendard;font-size:34px;color:{GOLD};white-space:nowrap;opacity:0;text-shadow:0 2px 8px #000}} .tg b{{color:#fff}}"
-    body = body.replace(f'<circle id="wave" cx="{CX}" cy="{CY}" r="10"', f'<ellipse id="wave" cx="{CX}" cy="{CY}" rx="10" ry="5"')
-    js = js.replace('w.setAttribute("r",r);w.setAttribute("ry",r*.5);', 'w.setAttribute("rx",r);w.setAttribute("ry",r*.5);')
+           f'w.setAttribute("rx",r);w.setAttribute("ry",r*.45);}}}},{T0:.3f});\n')
+    css = STAR_CSS + _title(v)[1] + f""".tg{{left:1340px;width:520px;height:104px;display:flex;align-items:center;background:rgba(17,25,51,.85);border-radius:18px;padding:0 22px;box-sizing:border-box;font-family:Pretendard;opacity:0}}
+.tg img{{width:58px;height:58px;object-fit:contain;margin-right:20px}} .tg b{{font-size:44px;color:#fff;font-weight:400;flex:1}} .tg em{{font-style:normal;font-size:46px;color:{GOLD};display:inline-block}}"""
     return body, css, js
 
 
@@ -222,3 +222,68 @@ tl.fromTo("#st",{{opacity:0,scale:2.4,rotation:14}},{{opacity:1,scale:1,rotation
 TEMPLATES.update({"orbitlaps": t_orbitlaps, "lighttrip": t_lighttrip, "sizeline": t_sizeline, "lightclock": t_lightclock, "ripple": t_ripple, "probe": t_probe})
 SFX.update({"orbitlaps": [("a", "whoosh", 0.5), ("b", "pop", 0.5)], "lighttrip": [("b", "whoosh", 0.6)], "sizeline": [], "lightclock": [("b", "boom", 0.5)],
             "ripple": [], "probe": [("c", "boom", 0.6)]})
+
+# ── lookback ──────────────────────────────────────────────
+def t_lookback(v, th, dur):
+    """빛의 나이 시간표: 위 = 우리은하 자(10만 년) · 아래 = 로그 시간축(오른쪽 '지금' → 왼쪽 '250만 년 전')
+    items: [{img?, glow?, name, ago, era, years, T}] · 축 위 점에서 줄기가 올라가 사진 카드가 열림 · 마지막 C에 '과거의 사진' 셔터"""
+    items = v["items"]
+    X0, X1, AY = 140, 1780, 900
+    lo, hi = -6.0, 6.6
+    A, C = v.get("a", 0.4), v.get("c", dur - 2.0)
+    body = _stars(220, 11) + f"""<div id="mw" class="abs"><div class="mwl">{_esc(v.get('ruler', '우리은하 끝에서 끝까지'))}</div>
+<div id="rb"><i id="rf"></i></div><div class="mwv"><span id="mwn">0</span>만 년</div></div>
+<div id="ax" class="abs"></div><div class="abs axl" style="left:{X1 - 60}px">지금</div><div class="abs axl" style="left:{X0 - 40}px">더 먼 과거 ←</div>"""
+    js = f"""tl.fromTo("#mw",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{A:.3f});
+tl.fromTo("#rf",{{scaleX:0}},{{scaleX:1,duration:2.4,ease:"power1.inOut"}},{A + 0.3:.3f});
+const MW={{v:0}};tl.to(MW,{{v:10,duration:2.4,ease:"power1.inOut",onUpdate:()=>{{document.getElementById('mwn').textContent=Math.round(MW.v);}}}},{A + 0.3:.3f});
+tl.fromTo("#ax",{{scaleX:0}},{{scaleX:1,duration:.8,ease:"expo.out"}},{items[0]['T'] - 0.6:.3f});
+tl.fromTo(".axl",{{opacity:0}},{{opacity:1,duration:.3}},{items[0]['T'] - 0.3:.3f});
+"""
+    svg_lines = []
+    for i, it in enumerate(items):
+        x = X1 - (math.log10(it["years"]) - lo) / (hi - lo) * (X1 - X0)
+        top = 330 + (i % 2) * 40
+        h = AY - top - 260
+        if it.get("img"):
+            pic = f'<img src="assets/{it["img"]}" style="width:150px;height:150px;object-fit:cover;border-radius:50%">'
+        else:
+            pic = f'<div class="gl" style="background:radial-gradient(circle,#fff 0,{it.get("glow", CYAN)} 18%,rgba(0,0,0,0) 62%)"></div>'
+        n = len(items)
+        cx = X0 + 190 + (n - 1 - i) * (X1 - X0 - 380) / max(1, n - 1)   # 카드는 고른 칸(겹침 방지) · 축 위 실제 위치와 선으로 이음
+        top = 330
+        svg_lines.append(f'<line id="sm{i}" x1="{x:.0f}" y1="{AY}" x2="{cx:.0f}" y2="{top + 330}" stroke="rgba(255,201,60,.6)" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>')
+        body += (f'<div id="dt{i}" class="abs dot" style="left:{x - 12:.0f}px;top:{AY - 12}px"></div>'
+                 f'<div id="cd{i}" class="abs cd" style="left:{cx - 165:.0f}px;top:{top}px">{pic}<b>{_esc(it["name"])}</b>'
+                 f'<em>{_esc(it["ago"])}</em><small>{_esc(it.get("era", ""))}</small></div>')
+        T = it["T"]
+        js += (f'tl.fromTo("#dt{i}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:.3,ease:"back.out(3)"}},{T:.3f});\n'
+               f'tl.to("#sm{i}",{{strokeDashoffset:0,duration:.35,ease:"expo.out"}},{T + 0.1:.3f});\n'
+               f'tl.fromTo("#cd{i}",{{opacity:0,y:30,scale:.85}},{{opacity:1,y:0,scale:1,duration:.45,ease:"back.out(1.6)"}},{T + 0.3:.3f});\n')
+    body = body.replace('<div id="ax"', '<svg class="abs" style="inset:0" viewBox="0 0 1920 1080">' + "".join(svg_lines) + '</svg><div id="ax"', 1)
+    body += f'<div id="fl" class="abs"></div><div id="cap" class="abs">{_hl(v.get("caption", "밤하늘은 전부 과거의 사진"), v.get("caption_hl"), "mc")}</div>'
+    js += (f'tl.fromTo("#fl",{{opacity:0}},{{opacity:.85,duration:.08,yoyo:true,repeat:1}},{C:.3f});\n'
+           f'tl.to([".cd","#mw","svg line"],{{opacity:.28,duration:.3}},{C + 0.1:.3f});\n'
+           f'tl.set("#cap",{{opacity:1}},{C + 0.15:.3f});\n'
+           f'tl.fromTo("#cap span",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.07}},{C + 0.15:.3f});\n'
+           f'tl.fromTo("#mc",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{C + 0.7:.3f});\n')
+    css = STAR_CSS + f"""
+#mw{{left:260px;right:260px;top:70px;text-align:center;font-family:Pretendard;opacity:0}} .mwl{{font-size:40px;color:#9FB0D8}}
+#rb{{position:relative;height:18px;margin:16px 0 6px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}}
+#rf{{position:absolute;inset:0;background:linear-gradient(90deg,{CYAN},{GOLD});transform-origin:left;box-shadow:0 0 18px {CYAN}}}
+.mwv{{font-size:70px;color:{GOLD}}}
+#ax{{left:{X0}px;width:{X1 - X0}px;top:{AY - 3}px;height:6px;background:linear-gradient(90deg,rgba(127,216,255,.2),{CYAN});transform-origin:right;border-radius:3px}}
+.axl{{top:{AY + 22}px;font-family:Pretendard;font-size:32px;color:#9FB0D8;opacity:0}}
+.dot{{width:24px;height:24px;border-radius:50%;background:{GOLD};box-shadow:0 0 16px {GOLD};opacity:0}}
+.stem{{width:4px;background:rgba(255,201,60,.6);transform-origin:bottom}}
+.cd{{width:330px;padding:16px 10px 14px;background:rgba(17,25,51,.9);border:3px solid rgba(255,255,255,.14);border-radius:22px;text-align:center;font-family:Pretendard;opacity:0}}
+.cd b{{display:block;margin-top:8px;font-size:40px;color:#fff;font-weight:400}} .cd em{{display:block;font-style:normal;font-size:46px;color:{GOLD}}}
+.cd small{{display:block;font-size:28px;color:#9FB0D8;min-height:34px}}
+.gl{{width:150px;height:150px;margin:0 auto;border-radius:50%}} .cd img{{display:block;margin:0 auto}}
+#fl{{inset:0;background:#fff;opacity:0}}
+#cap{{left:0;right:0;top:470px;text-align:center;font-family:Pretendard;font-size:112px;color:#fff;opacity:0;text-shadow:0 6px 30px #000}} #cap span{{display:inline-block;margin:0 .12em}} #cap .hlw{{color:{GOLD};position:relative}} #mc{{position:absolute;left:0;right:0;bottom:6px;height:14px;background:{GOLD};opacity:.45;transform-origin:left}}"""
+    return body, css, js
+
+
+TEMPLATES.update({"lookback": t_lookback})
+SFX.update({"lookback": [("c", "pop", 0.5)]})
