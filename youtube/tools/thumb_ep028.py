@@ -65,12 +65,34 @@ def make_f():   # S3 · 서초 실사 + 왼쪽 검은 패널
                        "bubble": "1억이면 월 5만 8천 원", "badge": None})
 
 
+def make_e2():   # 11/30 개선: 폰이 통째로 보이게 · 삼성 로고 · 오른쪽 큰 두 줄
+    from thumb_ep027 import plaque
+    f = Image.new("RGBA", (W, H), (10, 16, 36, 255))
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((-200, 100, 900, 1200), fill=(60, 110, 255, 70))
+    from PIL import ImageFilter
+    f.alpha_composite(g.filter(ImageFilter.GaussianBlur(140)))
+    fs = sorted((OUT / "hf" / "01_bankpush" / "frames").glob("*.jpg"))
+    fr = Image.open(fs[-1]).convert("RGB").resize((1920, 1080))
+    ph = fr.crop((215, 75, 770, 1075))   # 폰 전체
+    m = Image.new("L", ph.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ph.width - 1, ph.height - 1), 70, fill=255)
+    ph = ph.convert("RGBA"); ph.putalpha(m)
+    k = 0.95; ph = ph.resize((int(ph.width * k), int(ph.height * k)), Image.LANCZOS).rotate(-5, expand=True, resample=Image.BICUBIC)
+    TH.shadowed(f, ph, (90, 40))
+    TH.shadowed(f, plaque("logo_samsung", 380, 130), (760, 90))
+    TH.shadowed(f, TH.T("삼성전자 100주 · 세후", 64, (200, 210, 230)), (770, 260))
+    TH.shadowed(f, TH.T("+389,245원", 170, GREEN), (760, 350))
+    TH.shadowed(f, TH.T("1월에", 170, WHITE), (760, 600))
+    TH.shadowed(f, TH.T("또 들어올까?", 190, YEL, hl="또", hl_color=RED), (760, 790))
+    return f
+
+
 if __name__ == "__main__":
-    fns = dict(A=make_a, B=make_b, C=make_c, D=make_d, E=make_e, F=make_f)
+    fns = dict(A=make_a, B=make_b, C=make_c, D=make_d, E=make_e, F=make_f, G=make_e2)
     for k, fn in fns.items():
         im = fn(); (im if im.mode == "RGB" else im.convert("RGB")).save(OUT / f"thumb_{k}.png")
     tw, th_ = 560, 315
-    sh = Image.new("RGB", (tw * 3 + 40, (th_ + 50) * 2 + 10), (245, 245, 245))
+    sh = Image.new("RGB", (tw * 3 + 40, (th_ + 50) * 3 + 10), (245, 245, 245))
     for i, k in enumerate(fns):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th_ + 50)
         sh.paste(Image.open(OUT / f"thumb_{k}.png").convert("RGB").resize((tw, th_)), (x, y))
