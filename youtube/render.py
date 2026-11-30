@@ -123,7 +123,7 @@ def setup(ep_dir, only=None, log=print):
             sc._cuts = [x for i, x in enumerate(starts) if i == 0 or x - starts[i - 1] > 0.9]
             # 점프 컷(줌 튕김)은 '튕겼다 들어갔다' 산만하다는 피드백으로 끔 (2026-11-14) — 요소가 차례로 들어오는 방식 + 움직이는 배경만
             if sc.spec.get("type") not in ("chart", "punch", "kinetic", "title", "outro") and not sc.spec.get("bg"):
-                sc.spec["bg"] = {"kind": "motion", "style": "bokeh", "tone": "navy", "dark": 0.35}
+                sc.spec["bg"] = {"kind": "motion", "style": "navygrid"}   # 11/30 사용자: 보케 금지 · 남색 격자로 통일
     if only:
         a, b = only
         sel = [s for s in scenes if a <= s.idx <= b]

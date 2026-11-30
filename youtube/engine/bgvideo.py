@@ -70,6 +70,14 @@ def motion_at(sp, t):
     base = Image.new("RGB", (W // 2, H // 2), (8, 10, 18))
     d = ImageDraw.Draw(base, "RGBA")
     w, h = W // 2, H // 2
+    if style == "navygrid":  # 11/30 사용자 확정 기본 배경: HyperFrames 주식 테마(navy)와 같은 남색 + 옅은 격자 · 움직임 없음
+        base = Image.new("RGB", (W, H), (14, 22, 48))
+        d2 = ImageDraw.Draw(base, "RGBA")
+        for gx in range(0, W, 60):
+            d2.line((gx, 0, gx, H), fill=(255, 255, 255, 13))
+        for gy in range(0, H, 60):
+            d2.line((0, gy, W, gy), fill=(255, 255, 255, 13))
+        return _grade(base, sp.get("dark", 0.0), 0, 1.0)
     if style == "bokeh":
         for x, y, r, sp_, ph, hue in _seeds(style, 40):
             xx = (x * w + math.sin(t * 0.3 * (0.5 + sp_) + ph * 6) * 40) % w
