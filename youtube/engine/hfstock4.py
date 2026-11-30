@@ -321,3 +321,37 @@ def t_comeback(v, th, dur):
 
 TEMPLATES.update({"comeback": t_comeback})
 SFX.update({"comeback": []})
+
+
+# ── signals ────────────────────────────────────────────────
+def t_signals(v, th, dur):
+    """바닥 가늠 신호판: 카드 N장이 처음부터 어둡게 깔려 있고(빈 화면 방지) · 말할 때마다 하나씩 불이 켜짐 · 끝에 한 줄"""
+    rows = v["rows"]   # [{head, sub, T}]
+    n = len(rows)
+    t0, c0, j0 = _ttl(v, 80, v.get("title_size", 70))
+    body, js = t0, j0
+    w = (1920 - 200 - (n - 1) * 40) / n
+    for i, r in enumerate(rows):
+        x = 100 + i * (w + 40)
+        body += (f'<div id="sg{i}" class="abs sgc" style="left:{x:.0f}px;width:{w:.0f}px"><div class="lamp" id="lp{i}"></div>'
+                 f'<div class="sn">신호 {i + 1}</div><b>{_esc(r["head"])}</b><span>{_esc(r.get("sub", ""))}</span></div>')
+        js += (f'tl.fromTo("#sg{i}",{{opacity:0,y:40}},{{opacity:.45,y:0,duration:.45,ease:"expo.out"}},{0.3 + i * 0.15:.3f});\n'
+               f'tl.to("#sg{i}",{{opacity:1,borderColor:"{GOLD}",duration:.3}},{r["T"]:.3f});\n'
+               f'tl.to("#lp{i}",{{backgroundColor:"{GOLD}",boxShadow:"0 0 40px {GOLD}",duration:.3}},{r["T"]:.3f});\n'
+               f'tl.fromTo("#sg{i}",{{scale:1.06}},{{scale:1,duration:.4,ease:"back.out(2)",immediateRender:false}},{r["T"]:.3f});\n')
+    if v.get("bottom"):
+        body += f'<div id="sgb" class="abs">{_hl(v["bottom"], v.get("bottom_hl"), "msg")}</div>'
+        C = v.get("c", dur - 2)
+        js += (f'tl.set("#sgb",{{opacity:1}},{C:.3f});\n'
+               f'tl.fromTo("#sgb span",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.07}},{C:.3f});\n'
+               f'tl.fromTo("#msg",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{C + 0.6:.3f});\n')
+    css = c0 + f"""
+.sgc{{top:230px;height:500px;background:rgba(7,11,24,.85);border:4px solid rgba(255,255,255,.12);border-radius:30px;text-align:center;font-family:Pretendard;box-sizing:border-box;padding:40px 30px;opacity:0}}
+.lamp{{width:110px;height:110px;margin:0 auto 22px;border-radius:50%;background:#1B2546;border:6px solid rgba(255,255,255,.15)}}
+.sn{{font-size:36px;color:{th['sub']}}} .sgc b{{display:block;font-size:58px;color:#fff;font-weight:400;margin:14px 0 12px;line-height:1.2}} .sgc span{{font-size:36px;color:#C9D2E8;line-height:1.3}}
+#sgb{{left:0;right:0;top:790px;text-align:center;font-family:Pretendard;font-size:62px;color:#fff;opacity:0}} #sgb span{{display:inline-block;margin:0 .12em}}"""
+    return body, css, js
+
+
+TEMPLATES.update({"signals": t_signals})
+SFX.update({"signals": []})
