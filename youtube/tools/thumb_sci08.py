@@ -39,7 +39,7 @@ def planet(f, name, size, center):
     f.alpha_composite(im, (int(center[0] - im.width / 2), int(center[1] - im.height / 2)))
 
 
-def beam(f, p0, p1, width=14):
+def beam(f, p0, p1, width=14, dot=True):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     n = 60
@@ -50,6 +50,8 @@ def beam(f, p0, p1, width=14):
                fill=CY + (a,), width=width)
     f.alpha_composite(lay.filter(ImageFilter.GaussianBlur(14)))
     f.alpha_composite(lay)
+    if not dot:
+        return
     d2 = ImageDraw.Draw(f)
     d2.ellipse((p1[0] - 22, p1[1] - 22, p1[0] + 22, p1[1] + 22), fill=(255, 255, 255, 255))
     glow(f, (p1[0] - 90, p1[1] - 90, p1[0] + 90, p1[1] + 90), CY, 200, 40)
@@ -79,21 +81,36 @@ def chips(f, items, xy, size=56, gap=24):
     x, y = xy
     for s in items:
         w = d.textlength(s, font=font)
-        box = Image.new("RGBA", (int(w + 52), size + 34), (0, 0, 0, 0))
-        ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), 22, fill=(17, 25, 51, 235), outline=CY + (255,), width=4)
-        ImageDraw.Draw(box).text((26, 14), s, font=font, fill=WH)
+        px = size // 2
+        box = Image.new("RGBA", (int(w + 2 * px), int(size * 1.6)), (0, 0, 0, 0))
+        ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), size // 2.5, fill=(17, 25, 51, 235), outline=CY + (255,), width=max(4, size // 14))
+        ImageDraw.Draw(box).text((px, int(size * 0.22)), s, font=font, fill=WH)
         f.alpha_composite(box, (int(x), int(y)))
         x += box.width + gap
 
 
-def t1():   # 지구 → 빛줄기 → 달 · 큰 질문 + 작은 칩
+def ship(f, center, width=380, angle=15):
+    im = Image.open(PH / "ai_lightship.png").convert("RGB").crop((330, 290, 1120, 480))
+    a = im.convert("L").point(lambda v: min(255, int(v * 1.6)))
+    fade = Image.linear_gradient("L").rotate(90, expand=True).resize(im.size)   # 왼쪽(꼬리)으로 갈수록 투명
+    fade = fade.point(lambda v: min(255, int(v * 2.2)))
+    from PIL import ImageChops
+    a = ImageChops.multiply(a, fade)
+    im = im.convert("RGBA"); im.putalpha(a)
+    k = width / im.width
+    im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS).rotate(angle, expand=True, resample=Image.BICUBIC)
+    f.alpha_composite(im, (int(center[0] - im.width * 0.72), int(center[1] - im.height / 2)))
+
+
+def t1():   # 지구 → 빛줄기 → 우주선 → 달 · 큰 질문 + 큰 칩 (사용자 11/30 선택 · 우주선 작게 · 아래 칩 크게)
     f = space(1)
     glow(f, (-300, 300, 700, 1300), (60, 120, 255), 90)
     planet(f, "sn_earth_cut.png", 620, (260, 760))
-    beam(f, (520, 640), (1700, 330))
-    planet(f, "pl_moon_cut.png", 150, (1790, 270))
+    beam(f, (520, 640), (1262, 428), width=12, dot=False)
+    ship(f, (1420, 405), 400, 15)
+    planet(f, "pl_moon_cut.png", 150, (1790, 250))
     txt(f, "빛의 속도 우주선을 탄다면?", 128, (W // 2, 70), anchor="ma", hl="빛의 속도")
-    chips(f, ["달까지는?", "목성은?", "태양까지는?"], (760, 860))
+    chips(f, ["달까지는?", "목성은?", "태양까지는?"], (660, 840), size=74, gap=26)
     return f
 
 
