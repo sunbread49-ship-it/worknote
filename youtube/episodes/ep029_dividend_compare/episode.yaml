@@ -99,6 +99,7 @@ scenes:
   - 배당 많이 주는 게 무조건 1등일 것 같죠? 결과는, 반전이었어요.
 - type: hf
   template: quizorder
+  tts_take: 1   # 음높이 +39% → 다시 녹음
   chapter: 인트로
   theme: navy
   kicker: 퀴즈 · 3초 안에 맞혀 보세요
@@ -175,6 +176,7 @@ scenes:
 # ── ③ 배당 성장 ──
 - type: hf
   template: stairs
+  tts_take: 1   # 음높이 +48% → 다시 녹음
   chapter: ③ 배당 성장
   theme: navy
   title: ③ 1주 배당 10년 계단 (2015 → 2025)
