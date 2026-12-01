@@ -38,15 +38,15 @@ def t_flightboard(v, th, dur):
             f'<div id="df" class="abs">+2시간</div>'
             f'<div id="q" class="abs">{_hl(v.get("question", ""), v.get("question_hl"), "mq")}</div>')
     css = f"""
-.bd{{top:170px;width:760px;height:560px;background:#151821;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:34px 44px;box-sizing:border-box;font-family:Pretendard;color:#fff;opacity:0}}
+.bd{{top:250px;width:760px;height:560px;background:#151821;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:34px 44px;box-sizing:border-box;font-family:Pretendard;color:#fff;opacity:0}}
 .bh{{font-size:38px;color:#FFC93C;letter-spacing:2px}} .pl{{display:inline-block}}
 .rt{{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}} .rt b{{display:block;font-size:110px;letter-spacing:4px;line-height:1}} .rt small{{font-size:34px;color:#AEB4C6}}
 .ar{{font-size:80px;color:#FFC93C}}
 .lb{{font-size:34px;color:#AEB4C6;margin-top:24px}}
 .tm{{display:flex;align-items:baseline;gap:12px;margin-top:6px}} .tm i{{font-style:normal;font-size:44px;color:#AEB4C6;margin-right:16px}}
 .fl{{display:inline-block;min-width:150px;text-align:center;font-size:120px;background:#0B0D13;border-radius:14px;padding:0 10px;color:#FFE9A8;border-top:2px solid #2A2F3D;box-shadow:inset 0 -50% 0 rgba(255,255,255,.03)}}
-#df{{left:1460px;top:600px;font-family:Pretendard;font-size:92px;color:#fff;background:{RED};border-radius:20px;padding:4px 30px;opacity:0;transform:rotate(-6deg)}}
-#q{{left:0;right:0;top:790px;text-align:center;font-family:Pretendard;font-size:72px;color:{INK};opacity:0}} #q span{{display:inline-block;margin:0 .12em}}"""
+#df{{left:1460px;top:690px;font-family:Pretendard;font-size:92px;color:#fff;background:{RED};border-radius:20px;padding:4px 30px;opacity:0;transform:rotate(-6deg)}}
+#q{{left:240px;right:240px;top:440px;padding:28px 0;text-align:center;font-family:Pretendard;font-size:92px;color:#fff;opacity:0;background:rgba(7,11,24,.86);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.45)}} #q span{{display:inline-block;margin:0 .12em}}   /* 12/1 사용자: 질문 · 결론 한 줄은 화면 가운데 반투명 띠 */"""
     js = f"""tl.fromTo("#bdl",{{opacity:0,x:-80}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{A:.3f});
 tl.fromTo("#bdr",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{B - 0.4:.3f});
 function roll(id,to,t0){{const o={{v:0}};tl.to(o,{{v:to,duration:1.4,ease:"power2.out",onUpdate:()=>{{document.getElementById(id).textContent=String(Math.round(o.v)).padStart(2,'0');}}}},t0);
@@ -55,7 +55,7 @@ roll("hl",{L['h']},{A + 0.4:.3f});roll("ml",{L['m']},{A + 0.5:.3f});
 roll("hr",{R['h']},{B:.3f});roll("mr",{R['m']},{B + 0.1:.3f});
 tl.fromTo("#df",{{opacity:0,scale:2.6}},{{opacity:1,scale:1,duration:.35,ease:"power4.out"}},{B + 1.6:.3f});
 tl.to("#df",{{opacity:.35,duration:.35,yoyo:true,repeat:{max(1, int((dur - B - 2) / 0.7))},ease:"none"}},{B + 2.2:.3f});
-tl.set("#q",{{opacity:1}},{C:.3f});
+tl.fromTo("#q",{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.4,ease:"expo.out"}},{C:.3f});
 tl.fromTo("#q span",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.3,ease:"expo.out",stagger:.06}},{C:.3f});
 tl.fromTo("#mq",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{C + 0.6:.3f});
 """
