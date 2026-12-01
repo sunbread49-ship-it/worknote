@@ -352,7 +352,11 @@ TEMPLATES = {"quiz": t_quiz, "stat": t_stat, "headline": t_headline, "equation":
 
 def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
+    if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
+        th = dict(th, mark="#B8955A")
     body, css, js = TEMPLATES[template](v, th, dur)
+    if v.get("tone") == "muted":
+        css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
     return _page(th, dur, body, css, js)
 
 

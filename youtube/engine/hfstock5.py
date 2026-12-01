@@ -12,7 +12,8 @@ import random
 from .hfscene import TEMPLATES, _esc, _hl
 from .hfstock import GOLD, GREEN, RED, BLUE, _ttl, _fmt_js, _series_pts, SFX
 
-BLU = "#4C8CFF"
+BLU = "#7C9FE0"   # 12/1: 채도 낮춘 고급 톤
+SRD = "#E07B6A"
 CEN_CSS = ("left:{l}px;right:{l}px;top:{t}px;padding:24px 0;text-align:center;font-family:Pretendard;font-size:{s}px;color:#fff;"
            "opacity:0;background:rgba(7,11,24,.86);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.5)")
 
@@ -37,7 +38,7 @@ def t_ringcards(v, th, dur):
         return (f'<div id="cd{k}" class="abs rc" style="left:{x}px;border-color:{col}"><div class="tk" style="background:{col}">{_esc(c["ticker"])}</div>'
                 f'<div class="nk">{_esc(c["nick"])}</div><div class="hp"><i id="hp{k}" style="background:{col}"></i></div>'
                 f'<div class="dd" style="color:{col}"><span id="dv{k}">0</span>%</div><div class="pr">{_esc(c.get("price", ""))}</div></div>')
-    body = card("l", L, 150, BLU) + card("r", R, 1110, RED) + f'<div id="vs" class="abs">VS</div><div id="kk" class="abs">{_esc(v.get("kicker", ""))}</div>'
+    body = card("l", L, 150, BLU) + card("r", R, 1110, SRD) + f'<div id="vs" class="abs">VS</div><div id="kk" class="abs">{_esc(v.get("kicker", ""))}</div>'
     cb, cc, cj = _center(v)
     body += cb
     css = f"""#kk{{left:0;right:0;top:80px;text-align:center;font-family:Pretendard;font-size:64px;color:#fff;opacity:0}}
@@ -64,37 +65,61 @@ tl.fromTo("#vs",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.35,ease:"b
 
 # ── splitcharts ────────────────────────────────────────────
 def t_splitcharts(v, th, dur):
+    """12/1 사용자: 두 차트가 똑같아 보임 → 좌 · 우는 각자 눈금(로그)으로 · 합칠 땐 '고점 대비 몇 % 빠져 있었나'(물속 차트)를 겹쳐 흔들림 차이를 바로 보이게"""
     A, B, C = v.get("a", 0.4), v.get("b", 6.0), v.get("c", 10.0)
     na, nb = v["series_a"], v["series_b"]
     sa, wa = _series_pts(na, v["start"], v["end"], 100)
-    sb, wb = _series_pts(nb, v["start"], v["end"], 100)
-    wb = sb.reindex(wa.index, method="nearest")
-    la, lb = [math.log10(x) for x in wa.values], [math.log10(x) for x in wb.values]
-    lo, hi = min(la + lb), max(la + lb)
+    sb, _ = _series_pts(nb, v["start"], v["end"], 100)
+    idx = wa.index
+    wb = sb.reindex(idx, method="nearest")
+    dda = (sa / sa.cummax() - 1).reindex(idx, method="nearest") * 100
+    ddb = (sb / sb.cummax() - 1).reindex(idx, method="nearest") * 100
 
-    def path(vals, x0, y0, w, h):
-        n = len(vals)
-        return "M" + " L".join(f"{x0 + i * w / (n - 1):.1f},{y0 + h - (p - lo) / (hi - lo) * h:.1f}" for i, p in enumerate(vals))
-    # 좌 · 우 패널(각 820×520) → 합친 패널(1700×600)
+    def logpath(vals, x0, y0, w, h):
+        lv = [math.log10(x) for x in vals]
+        lo, hi = min(lv), max(lv)
+        n = len(lv)
+        return "M" + " L".join(f"{x0 + i * w / (n - 1):.1f},{y0 + h - (p - lo) / (hi - lo) * h:.1f}" for i, p in enumerate(lv))
+
     PL, PR, PY, PW, PH = 100, 1000, 230, 820, 520
-    CX, CY, CW, CH = 110, 260, 1700, 540
+    CX, CY, CW, CH = 200, 250, 1620, 520
+
+    def ddpath(vals, close=False):
+        n = len(vals)
+        pts = [(CX + i * CW / (n - 1), CY + (-p) / 100 * CH) for i, p in enumerate(vals)]
+        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        return d + (f" L{CX + CW},{CY} L{CX},{CY} Z" if close else "")
+    yrs = [d.year for d in idx]
+    ticks = ""
+    for yv in range(2012, 2027, 2):
+        k = next((i for i, y in enumerate(yrs) if y >= yv), None)
+        if k is not None:
+            ticks += f'<div class="abs ytk" style="left:{CX + k * CW / (len(yrs) - 1) - 40:.0f}px;top:{CY + CH + 12}px">{yv}</div>'
+    grid = "".join(f'<line x1="{CX}" y1="{CY + q * CH:.0f}" x2="{CX + CW}" y2="{CY + q * CH:.0f}" stroke="rgba(255,255,255,.12)" stroke-width="2"/>' for q in (0, .5, 1))
+    glab = "".join(f'<div class="abs glb" style="left:{CX - 130}px;top:{CY + q * CH - 22:.0f}px">{t}</div>' for q, t in ((0, "고점"), (.5, "-50%"), (1, "-100%")))
     body = f"""<div id="ttl2" class="abs">{_hl(v.get('title', ''), v.get('title_hl'), 'mk2')}</div>
-<div id="pa" class="abs pnl" style="left:{PL}px;top:{PY}px;width:{PW}px;height:{PH}px"><div class="pt" style="color:{BLU}">{_esc(v['name_a'])}</div></div>
-<div id="pb" class="abs pnl" style="left:{PR}px;top:{PY}px;width:{PW}px;height:{PH}px"><div class="pt" style="color:{RED}">{_esc(v['name_b'])}</div></div>
+<div id="pa" class="abs pnl" style="left:{PL}px;top:{PY}px;width:{PW}px;height:{PH}px"><div class="pt" style="color:{BLU}">{_esc(v['name_a'])}</div><div class="pv">{_esc(v.get('end_a', ''))}</div></div>
+<div id="pb" class="abs pnl" style="left:{PR}px;top:{PY}px;width:{PW}px;height:{PH}px"><div class="pt" style="color:{SRD}">{_esc(v['name_b'])}</div><div class="pv">{_esc(v.get('end_b', ''))}</div></div>
+<div id="mg" class="abs" style="opacity:0;inset:0">{glab}{ticks}<div class="abs mgt">{_esc(v.get('merge_title', '고점에서 몇 % 빠져 있었나 · 16년'))}</div></div>
 <svg class="abs" style="inset:0" viewBox="0 0 1920 1080">
-<path id="la" d="{path(la, PL + 20, PY + 80, PW - 40, PH - 110)}" fill="none" stroke="{BLU}" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-<path id="lb" d="{path(lb, PR + 20, PY + 80, PW - 40, PH - 110)}" fill="none" stroke="{RED}" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-<path id="ma" d="{path(la, CX, CY, CW, CH)}" fill="none" stroke="{BLU}" stroke-width="6" opacity="0"/>
-<path id="mb" d="{path(lb, CX, CY, CW, CH)}" fill="none" stroke="{RED}" stroke-width="6" opacity="0"/></svg>
-<div id="ea" class="abs endl" style="color:{BLU}">{_esc(v.get('end_a', ''))}</div>
-<div id="eb" class="abs endl" style="color:{RED}">{_esc(v.get('end_b', ''))}</div>
-<div id="chips" class="abs">""" + "".join(f'<div class="chip"><b>{_esc(c["k"])}</b><span style="color:{BLU}">{_esc(c["a"])}</span><i>vs</i><span style="color:{RED}">{_esc(c["b"])}</span></div>' for c in v.get("chips", [])) + "</div>"
-    css = f"""#ttl2{{left:0;right:0;top:70px;text-align:center;font-family:Pretendard;font-size:68px;color:#fff}} #ttl2 span{{display:inline-block;margin:0 .12em}}
-.pnl{{background:rgba(7,11,24,.8);border:2px solid rgba(255,255,255,.1);border-radius:24px;opacity:0}} .pt{{margin:20px 0 0 28px;font-family:Pretendard;font-size:50px}}
-.endl{{font-family:Pretendard;font-size:48px;opacity:0;white-space:nowrap;background:rgba(7,11,24,.88);border-radius:14px;padding:6px 22px}} #ea{{left:140px;top:170px}} #eb{{left:760px;top:170px}}
-#chips{{left:110px;right:110px;top:840px;display:flex;gap:30px;justify-content:center;opacity:0}}
-.chip{{background:rgba(7,11,24,.9);border:2px solid rgba(255,255,255,.15);border-radius:18px;padding:12px 28px;font-family:Pretendard;font-size:40px;color:#fff;white-space:nowrap}}
-.chip b{{font-weight:400;color:#C9D2E8;margin-right:16px}} .chip i{{font-style:normal;color:#8C96B4;margin:0 12px}}"""
+<path id="la" d="{logpath(wa.values, PL + 30, PY + 110, PW - 60, PH - 150)}" fill="none" stroke="{BLU}" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<path id="lb" d="{logpath(wb.values, PR + 30, PY + 110, PW - 60, PH - 150)}" fill="none" stroke="{SRD}" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<g id="mgs" opacity="0">{grid}
+<path d="{ddpath(ddb.values, True)}" fill="{SRD}" fill-opacity=".22"/>
+<path d="{ddpath(dda.values, True)}" fill="{BLU}" fill-opacity=".28"/>
+<path d="{ddpath(ddb.values)}" fill="none" stroke="{SRD}" stroke-width="3"/>
+<path d="{ddpath(dda.values)}" fill="none" stroke="{BLU}" stroke-width="3"/></g></svg>
+<div id="lg" class="abs"><i style="background:{BLU}"></i>{_esc(v['name_a'])}<i style="background:{SRD};margin-left:36px"></i>{_esc(v['name_b'])}</div>
+<div id="chips" class="abs">""" + "".join(f'<div class="chip"><b>{_esc(c["k"])}</b><span style="color:{BLU}">{_esc(c["a"])}</span><i>vs</i><span style="color:{SRD}">{_esc(c["b"])}</span></div>' for c in v.get("chips", [])) + "</div>"
+    css = f"""#ttl2{{left:0;right:0;top:70px;text-align:center;font-family:Pretendard;font-size:66px;color:#fff}} #ttl2 span{{display:inline-block;margin:0 .12em}}
+.pnl{{background:rgba(7,11,24,.72);border:1px solid rgba(255,255,255,.12);border-radius:22px;opacity:0}} .pt{{margin:22px 0 0 30px;font-family:Pretendard;font-size:44px}}
+.pv{{margin:4px 0 0 30px;font-family:Pretendard;font-size:34px;color:#C9D2E8}}
+.ytk{{width:80px;text-align:center;font-family:Pretendard;font-size:28px;color:#8C96B4}} .glb{{width:110px;text-align:right;font-family:Pretendard;font-size:30px;color:#8C96B4}}
+.mgt{{left:{CX}px;top:{CY - 62}px;font-family:Pretendard;font-size:38px;color:#C9D2E8}}
+#lg{{right:110px;top:{CY - 62}px;font-family:Pretendard;font-size:34px;color:#fff;opacity:0}} #lg i{{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:10px;vertical-align:-3px}}
+#chips{{left:110px;right:110px;top:{CY + CH + 70}px;display:flex;gap:26px;justify-content:center;opacity:0}}
+.chip{{background:rgba(7,11,24,.88);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 26px;font-family:Pretendard;font-size:38px;color:#fff;white-space:nowrap}}
+.chip b{{font-weight:400;color:#AEB8D0;margin-right:16px}} .chip i{{font-style:normal;color:#8C96B4;margin:0 12px}}"""
     js = f"""tl.fromTo("#ttl2 span",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.06}},0.1);
 tl.fromTo("#mk2",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},0.6);
 tl.fromTo("#pa",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{A:.3f});
@@ -103,10 +128,10 @@ tl.to("#la",{{strokeDashoffset:0,duration:2.6,ease:"none"}},{A + 0.4:.3f});
 tl.to("#lb",{{strokeDashoffset:0,duration:2.6,ease:"none"}},{A + 0.6:.3f});
 tl.to(["#pa","#la"],{{x:{(CX + CW / 2) - (PL + PW / 2):.0f},opacity:0,duration:.9,ease:"power3.inOut"}},{B:.3f});
 tl.to(["#pb","#lb"],{{x:{(CX + CW / 2) - (PR + PW / 2):.0f},opacity:0,duration:.9,ease:"power3.inOut"}},{B:.3f});
-tl.to(["#ma","#mb"],{{opacity:1,duration:.6}},{B + 0.6:.3f});
-tl.fromTo(["#ea","#eb"],{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.4,stagger:.2}},{B + 1.0:.3f});
+tl.to(["#mg","#mgs","#lg"],{{opacity:1,duration:.7}},{B + 0.6:.3f});
+tl.fromTo("#mgs",{{scaleY:0,transformOrigin:"50% {CY}px"}},{{scaleY:1,duration:1.2,ease:"power2.out",immediateRender:false}},{B + 0.6:.3f});
 tl.fromTo("#chips",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{C:.3f});
-tl.fromTo(".chip",{{scale:.8}},{{scale:1,duration:.4,ease:"back.out(2)",stagger:.15,immediateRender:false}},{C:.3f});
+tl.fromTo(".chip",{{scale:.85}},{{scale:1,duration:.4,ease:"back.out(2)",stagger:.15,immediateRender:false}},{C:.3f});
 """
     return body, css, js
 
@@ -118,7 +143,7 @@ def t_dotboard(v, th, dur):
     body, js = t0, j0
     for r_, row in enumerate(rows):
         top = 240 + r_ * 330
-        col = {"blue": BLU, "red": RED}.get(row.get("color", "blue"), BLU)
+        col = {"blue": BLU, "red": SRD}.get(row.get("color", "blue"), BLU)
         body += (f'<div id="rn{r_}" class="abs drn" style="top:{top}px;color:{col}">{_esc(row["name"])}</div>'
                  f'<div id="rs{r_}" class="abs drs" style="top:{top + 210}px">{_esc(row.get("summary", ""))}</div>')
         js += f'tl.fromTo("#rn{r_}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.35}},{row["T"]:.3f});\n'
@@ -127,7 +152,7 @@ def t_dotboard(v, th, dur):
         for i, it in enumerate(row["items"]):
             x = 440 + i * gap
             good = it["mult"] >= 1
-            c = GREEN if good else RED
+            c = GREEN if good else SRD
             body += (f'<div id="d{r_}_{i}" class="abs dot" style="left:{x:.0f}px;top:{top}px;border-color:{c};color:{c}">{it["mult"]:.1f}<small>배</small></div>'
                      f'<div id="y{r_}_{i}" class="abs dy" style="left:{x - 10:.0f}px;top:{top + 160}px">{_esc(it["year"])}</div>')
             T = row["T"] + 0.4 + i * 0.35
@@ -154,7 +179,7 @@ def t_baskets(v, th, dur):
             dots += f'<i style="left:{240 + r * math.cos(a):.0f}px;top:{230 + r * math.sin(a) * .7:.0f}px;background:{col}"></i>'
         return (f'<div id="bk{k}" class="abs bk" style="left:{x}px"><div class="bw">{dots}</div><b style="color:{col}">{_esc(label)}</b><span>{_esc(sub)}</span></div>'
                 f'<svg id="wv{k}" class="abs wv" style="left:{x}px" width="480" height="140" viewBox="0 0 480 140"><path id="wp{k}" d="" fill="none" stroke="{col}" stroke-width="6"/></svg>')
-    body = _ttl(v)[0] + basket("a", int(v.get("n_a", 100)), 230, BLU, v["label_a"], v.get("sub_a", "")) + basket("b", int(v.get("n_b", 30)), 1210, RED, v["label_b"], v.get("sub_b", ""))
+    body = _ttl(v)[0] + basket("a", int(v.get("n_a", 100)), 230, BLU, v["label_a"], v.get("sub_a", "")) + basket("b", int(v.get("n_b", 30)), 1210, SRD, v["label_b"], v.get("sub_b", ""))
     body += f'<div id="x3" class="abs">{_esc(v.get("x3", "3배 상품은 흔들림도 3배"))}</div>'
     cb, cc, cj = _center(v, top=430)
     body += cb
@@ -189,7 +214,7 @@ def t_vsbars(v, th, dur):
     lh = min(260, 640 / n)
     t0, c0, j0 = _ttl(v, 70, v.get("title_size", 64))
     body = t0 + (f'<div class="abs lg" style="left:{X0}px;top:180px"><i style="background:{BLU}"></i>{_esc(v.get("name_a", "TQQQ"))}'
-                 f'<i style="background:{RED};margin-left:40px"></i>{_esc(v.get("name_b", "SOXL"))}</div>')
+                 f'<i style="background:{SRD};margin-left:40px"></i>{_esc(v.get("name_b", "SOXL"))}</div>')
     js = j0
     for i, r in enumerate(rows):
         top = 250 + i * lh
@@ -200,8 +225,8 @@ def t_vsbars(v, th, dur):
         body += (f'<div id="vl{i}" class="abs vlb" style="top:{top}px;height:{lh - 30:.0f}px">{_esc(r["label"])}</div>'
                  f'<div id="va{i}" class="abs vb" style="left:{X0}px;top:{top + 6:.0f}px;width:{wa:.0f}px;background:{BLU}"></div>'
                  f'<div id="vat{i}" class="abs vt" style="left:{X0 + wa + 16:.0f}px;top:{top:.0f}px;color:{BLU}">{_esc(r.get("a_text", ""))}{" ◀ 승" if win == "a" else ""}</div>'
-                 f'<div id="vb{i}" class="abs vb" style="left:{X0}px;top:{top + 6 + (lh - 30) / 2:.0f}px;width:{wb:.0f}px;background:{RED}"></div>'
-                 f'<div id="vbt{i}" class="abs vt" style="left:{X0 + wb + 16:.0f}px;top:{top + (lh - 30) / 2:.0f}px;color:{RED}">{_esc(r.get("b_text", ""))}{" ◀ 승" if win == "b" else ""}</div>')
+                 f'<div id="vb{i}" class="abs vb" style="left:{X0}px;top:{top + 6 + (lh - 30) / 2:.0f}px;width:{wb:.0f}px;background:{SRD}"></div>'
+                 f'<div id="vbt{i}" class="abs vt" style="left:{X0 + wb + 16:.0f}px;top:{top + (lh - 30) / 2:.0f}px;color:{SRD}">{_esc(r.get("b_text", ""))}{" ◀ 승" if win == "b" else ""}</div>')
         T = r["T"]
         js += (f'tl.fromTo("#vl{i}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.35}},{T:.3f});\n'
                f'tl.fromTo(["#va{i}","#vb{i}"],{{scaleX:0}},{{scaleX:1,duration:1.0,ease:"power3.out",stagger:.25}},{T + 0.1:.3f});\n'
