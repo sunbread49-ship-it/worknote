@@ -70,7 +70,6 @@ scenes:
   template: ringcards
   chapter: 인트로
   theme: navy
-  tone: muted
   kicker: 지금 5,000만 원, 어디에 넣을까?
   left: {ticker: TQQQ, nick: 나스닥 3배, dd: -44, price: '고점 $86.85 → 지금 $48.85'}
   right: {ticker: SOXL, nick: 반도체 3배, dd: -88, price: '고점 $300.57 → 지금 $36.57'}
@@ -88,7 +87,6 @@ scenes:
   template: quizorder
   chapter: 인트로
   theme: navy
-  tone: muted
   kicker: 퀴즈 · 3초 안에 맞혀 보세요
   question: -44%에서 1년 뒤, 더 자주 웃은 쪽?
   highlight: 더 자주
@@ -105,7 +103,6 @@ scenes:
   template: splitcharts
   chapter: 16년 성적표
   theme: navy
-  tone: muted
   title: 상장 16년, 두 선수의 성적표
   title_hl: 16년,
   series_a: tqqq
@@ -121,18 +118,18 @@ scenes:
   - {k: '하루 ±10% 넘은 날', a: 100일, b: 346일}
   - {k: 최악의 낙폭, a: '-82%', b: '-91%'}
   at_a: [1, 0.3]
-  at_b: [3, -1.4]
-  at_c: [3, 6.5]
+  at_b: [2, 0.2]
+  at_c: [3, 0.0]
+  at_d: [3, 6.5]
   narration:
   - 먼저 두 선수의 16년을 볼게요. 왼쪽은 TQQQ, 오른쪽은 SOXL. 둘 다 2010년에 태어난 동갑내기예요.
-  - 2010년에 똑같이 100만 원씩 넣었다면, 지금 TQQQ는 1억 8,800만 원, SOXL은 6,100만 원. 16년 성적은 TQQQ가 세 배 앞섭니다. 이제 두 선수가 고점에서 얼마나 빠져 있었는지, 한 판에 겹쳐 볼게요.
+  - 이제 두 차트를 한 판에 겹쳐 볼게요. 2010년에 똑같이 100만 원씩 넣었다면, 지금 TQQQ는 1억 8,800만 원, SOXL은 6,100만 원. 16년 성적은 TQQQ가 세 배 앞섭니다. 그런데 이번엔, 두 선수가 고점에서 얼마나 빠져 있었는지 겹쳐 볼게요.
   - 붉은 물결이 훨씬 깊죠. 아래로 내려갈수록 고점에서 많이 빠진 거예요. SOXL은 16년 내내 훨씬 깊게, 훨씬 자주 빠졌어요. 하루 평균 움직임이 TQQQ는 2.7%, SOXL은 4.2%. 하루에 10% 넘게 움직인 날이, TQQQ는 100일, SOXL은 346일이에요.
 # ── 라운드 ──
 - type: hf
   template: vsbars
   chapter: 라운드
   theme: navy
-  tone: muted
   title: 1라운드 · 터지면 누가 더 크나
   title_hl: 터지면
   vmax: 9.5
@@ -151,7 +148,6 @@ scenes:
   template: dotboard
   chapter: 라운드
   theme: navy
-  tone: muted
   title: 2라운드 · -44%에서 샀다면 1년 뒤
   title_hl: 1년 뒤
   rows:
@@ -171,21 +167,19 @@ scenes:
   - 2라운드, 얼마나 자주 돌아왔을까요? 고점에서 마이너스 44%를 찍은 날 샀다면, TQQQ는 다섯 번 중 네 번, 1년 뒤 두 배 안팎. 2년 뒤에는 전부 플러스였어요.
   - SOXL은 일곱 번 중 다섯 번은 웃었지만, 두 번은 1년 뒤에도 반 토막 이하였어요. 자주 웃은 쪽은, TQQQ입니다.
 - type: hf
-  template: crashgrid
+  template: twinpits
   chapter: 라운드
   theme: navy
-  tone: muted
   title: 3라운드 · 하락장마다 최대 낙폭
   title_hl: 최대
-  vmax: 95
   cols:
-  - {label: 2018 금리, 'on': 1, offset: 1.0}
-  - {label: 2020 코로나, 'on': 1, offset: 2.6}
-  - {label: 2022 긴축, 'on': 2, offset: 0.2}
-  - {label: 2026 지금, 'on': 2, offset: 2.4}
-  rows:
-  - {name: TQQQ, vals: [-58.1, -69.9, -81.7, -52.6]}
-  - {name: SOXL, vals: [-63.9, -80.4, -90.5, -89.7], hl: [2, 3]}
+  - {label: 2018 금리, a: -58, b: -64, 'on': 1, offset: 1.0}
+  - {label: 2020 코로나, a: -70, b: -80, 'on': 1, offset: 3.0}
+  - {label: 2022 긴축, a: -82, b: -91, 'on': 2, offset: 0.2}
+  - {label: 2026 지금, a: -53, b: -90, 'on': 2, offset: 2.6}
+  bottom: 떨어질 땐, 늘 SOXL이 더 깊었다
+  bottom_hl: 더 깊었다
+  at_c: [2, 6.0]
   narration:
   - 3라운드, 최악의 순간입니다. 하락장마다 고점에서 얼마나 빠졌는지 볼게요. 2018년엔 둘 다 60% 안팎, 2020년 코로나 땐 70%와 80%.
   - 2022년엔 TQQQ 82%, SOXL은 91%. 그리고 올해, TQQQ는 53%까지 빠졌는데, SOXL은 90%예요. 떨어질 때는, 늘 SOXL이 더 깊었습니다.
@@ -194,7 +188,6 @@ scenes:
   template: baskets
   chapter: 왜 다를까
   theme: navy
-  tone: muted
   title: 왜 이렇게 다를까? 바구니의 크기
   title_hl: 바구니의
   label_a: 나스닥 100개 회사
@@ -218,7 +211,6 @@ scenes:
   template: comeback
   chapter: 희망
   theme: navy
-  tone: muted
   title: 나스닥 3배는, 매번 돌아왔다
   title_hl: 매번
   cols:
@@ -235,28 +227,24 @@ scenes:
   - 떨어진 만큼, 더 크게 돌아왔습니다. 지금 마이너스 44%는, 그 과거들보다 아직 얕은 상처예요.
 # ── 판정 ──
 - type: hf
-  template: lifemap
+  template: pies
   chapter: 판정
   theme: navy
-  tone: muted
   title: 나라면? 추천이 아니라 성향별 무게 중심
   title_hl: 성향별
-  stops:
-  - age: 잠 못 자는 나
-    title: 흔들리면 못 버팀
-    bars: [[1배 QQQ · SOXX, 3], [TQQQ, 1], [SOXL, 0.3]]
-    note: 3배 대신 1배 · 매달 나눠서
+  cards:
+  - who: 잠 못 자는 나
+    parts: [[1배 QQQ · SOXX, 80, gray], [TQQQ, 20, blue]]
+    line: 3배 대신 1배 · 매달 나눠서
     'on': 1
     offset: 2.0
-  - age: 기다릴 수 있는 나
-    title: 2년은 버틸 수 있음
-    bars: [[1배 QQQ · SOXX, 2], [TQQQ, 2], [SOXL, 0.7]]
-    note: 자주 돌아온 TQQQ 중심 · 나눠서 들어가기
+  - who: 2년은 기다리는 나
+    parts: [[1배 QQQ · SOXX, 50, gray], [TQQQ, 40, blue], [SOXL, 10, red]]
+    line: 자주 돌아온 TQQQ 중심 · 나눠서
     'on': 2
-  - age: 도파민이 필요한 나
-    title: 크게 먹고 싶음
-    bars: [[1배 QQQ · SOXX, 1.5], [TQQQ, 1.5], [SOXL, 1]]
-    note: SOXL은 잃어도 되는 돈만 · 계좌의 일부만
+  - who: 도파민이 필요한 나
+    parts: [[1배 QQQ · SOXX, 40, gray], [TQQQ, 35, blue], [SOXL, 25, red]]
+    line: SOXL은 잃어도 되는 돈만
     'on': 3
   narration:
   - 그래서 판정입니다. 추천이 아니라, 성향별 무게 중심만 말씀드릴게요. 흔들리면 잠을 못 자는 분이라면, 3배보다 1배가 먼저예요. 매달 나눠서 들어가세요.
