@@ -1,0 +1,225 @@
+# SCI09 · 생활 '왜?' — 같은 비행기인데 갈 때 11시간, 올 때 13시간? (사용자 12/1 · 훅 A)
+# 숫자: 대한항공 KE011 인천 → LA 약 11시간 10분 · KE012 LA → 인천 약 13시간 10분(시간표 · 항공편 조회)
+#   제트기류: 고도 약 10km(3만 피트) · 서 → 동 · 겨울에 더 세고 남쪽으로 내려옴(브리태니커) · 평균적으로 일본 상공이 가장 셈(NOAA)
+#   기네스: 기상관측 기구로 잰 가장 빠른 제트기류 초속 115.7m = 시속 416.5km · 2004.2.5 일본 요나고 상공
+#   BA112(보잉 747) 2020.2.9 뉴욕 → 런던 4시간 56분 · 땅 기준 시속 1,327km(825mph) · 순항 마하 0.86(약 시속 910km) → 소닉붐 없음
+# 사진: NASA Blue Marble(지도 · 지구) 퍼블릭 도메인 · 비행기 · KTX = AI 생성 이미지
+title: 같은 비행기인데 갈 때 11시간, 올 때 13시간? | 하늘의 강 '제트기류'
+series_tag: 생활 속 왜?
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.08
+  say:
+    2번: 이 번
+    3번: 삼 번
+    LA: 엘에이
+    KTX: 케이티엑스
+    10km: 십 킬로미터
+    11시간 10분: 열한 시간 십 분
+    13시간 10분: 열세 시간 십 분
+    4시간 56분: 네 시간 오십육 분
+    416.5km: 사백십육쩜오 킬로미터
+    1,327km: 천삼백이십칠 킬로미터
+    910km: 구백십 킬로미터
+    300km: 삼백 킬로미터
+    250km: 이백오십 킬로미터
+    100km: 백 킬로미터
+    0.86: 영쩜팔육
+    2004년: 이천사 년
+    2020년: 이천이십 년
+bgm:
+  volume: 0.18
+  chapters:
+    인트로: drive
+    범인 찾기: tense
+    하늘의 강: drive
+    소리보다 빨리: tense
+    한파: hope
+    엔딩: hope
+chapter_titles:
+  인트로: 갈 때 11시간 · 올 때 13시간 · 퀴즈
+  범인 찾기: 지구 자전 때문이 아니다
+  하늘의 강: 제트기류 · 겨울에 더 센 이유 · 세계 기록 시속 416km
+  소리보다 빨리: 항로는 매일 바뀐다 · 뉴욕 → 런던 4시간 56분
+  한파: 출렁이는 제트기류와 겨울 한파
+  엔딩: 다음 비행 때 확인해 보세요
+youtube:
+  title: 같은 비행기인데 갈 때 11시간, 올 때 13시간? | 하늘의 강 '제트기류'
+  description: |-
+    인천에서 LA까지 11시간, 돌아올 땐 13시간. 거리도 비행기도 같은데 2시간은 어디로 갔을까요?
+
+    ✔ 범인은 지구 자전이 아니다
+    ✔ 머리 위 10km, 시속 300km로 흐르는 하늘의 강
+    ✔ 겨울에 더 센 이유 · 세계 기록 시속 416.5km는 일본 상공
+    ✔ 비행기 항로는 매일 바람 따라 바뀐다
+    ✔ 여객기가 소리보다 빨랐던 날, 그런데 소닉붐이 없었다
+    ✔ 이번 겨울 한파도 이 바람이 정한다
+
+    자료: 대한항공 시간표 · 기네스 세계 기록 · NOAA · 브리태니커 · Flightradar24
+    사진: NASA Blue Marble(퍼블릭 도메인) · 비행기 · 기차 = AI 생성 이미지
+  tags: [제트기류, 비행시간, 비행기, 인천LA, 날씨, 한파, 과학상식, 지식, 생활과학, 악어새지식창고]
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: flightboard
+  chapter: 인트로
+  theme: paper
+  left: {label: 출발 · 미국행, frm: ICN, frm_name: 인천, to: LAX, to_name: LA, h: 11, m: 10}
+  right: {label: 출발 · 한국행, frm: LAX, frm_name: LA, to: ICN, to_name: 인천, h: 13, m: 10}
+  question: 2시간은 어디로 사라졌을까?
+  question_hl: 2시간은
+  at_a: [1, 0.2]
+  at_b: [2, 0.3]
+  at_c: [3, 0.2]
+  narration:
+  - 인천에서 LA까지, 11시간 10분.
+  - 그런데 같은 비행기로 돌아오면, 13시간 10분이 걸립니다.
+  - 거리도 같고 비행기도 같은데, 2시간은 어디로 사라졌을까요?
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: paper
+  kicker: 퀴즈
+  question: 돌아올 때 2시간 더 걸리는 범인은?
+  highlight: 범인은?
+  choices: [지구 자전, 하늘의 바람, 더 먼 길]
+  answer: 1
+  hint: 힌트 · 겨울에 차이가 더 커져요
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 범인은 셋 중 하나예요. 지구 자전, 하늘의 바람, 아니면 돌아오는 길이 더 멀어서일까요?
+  - 정답은 2번, 하늘의 바람이에요. 그것도 아주 특별한 바람이죠.
+- type: sci_title
+  chapter: 인트로
+  kicker: 악어새 지식창고 · 생활 속 왜?
+  title: "하늘에 흐르는\n보이지 않는 강"
+  highlight: 보이지 않는 강
+  subtitle: 비행시간 · 세계 기록 · 이번 겨울 한파까지
+  tone: ivory
+  narration:
+  - 오늘은 우리 머리 위 10km에 흐르는, 보이지 않는 강 이야기예요.
+# ── 범인 찾기 ──
+- type: hf
+  template: trainball
+  chapter: 범인 찾기
+  theme: paper
+  title: 지구가 도니까 그런 거 아냐?
+  title_hl: 지구가
+  train_note: 공도 기차와 같은 속도로 달린다
+  globe_note: 공기도, 비행기도 지구와 함께 돈다
+  assets: [ai_ktx.png, sn_earth_cut.png]
+  at_a: [1, 0.2]
+  at_b: [3, 0.2]
+  narration:
+  - 많은 분들이 지구가 돌아서라고 생각해요. 그런데 달리는 KTX 안에서 공을 위로 던져 보면 어떨까요?
+  - 공은 뒤로 날아가지 않고, 제자리에 떨어지죠. 공도 이미 기차와 같은 속도로 달리고 있으니까요.
+  - 지구도 마찬가지예요. 공기도, 비행기도 지구와 함께 돌고 있어서, 자전만으로는 비행시간이 달라지지 않아요.
+# ── 하늘의 강 ──
+- type: hf
+  template: jetmap
+  chapter: 하늘의 강
+  theme: space
+  steps:
+  - {mode: stream, caption: '제트기류 · 고도 10km · 서쪽 → 동쪽', 'on': 1, offset: 0.4}
+  - {mode: race, caption: 바람을 탄 비행기 vs 거스른 비행기, dur: 6.0, 'on': 3, offset: 0.2}
+  assets: [map_pacific.jpg, ai_plane_top_cut.png]
+  narration:
+  - 진짜 범인은 이거예요. 고도 10km 하늘에서, 서쪽에서 동쪽으로 흐르는 바람의 강. 제트기류예요.
+  - 강물처럼 좁은 띠를 따라 흐르는데, 빠른 곳은 시속 300km를 넘어요.
+  - 그래서 미국으로 갈 땐 이 강을 타고 내려가고, 돌아올 땐 거슬러 올라오는 셈이에요. 공항의 무빙워크를, 한 번은 같은 방향으로, 한 번은 반대로 걷는 거죠.
+- type: hf
+  template: slope
+  chapter: 하늘의 강
+  theme: paper
+  title: 왜 겨울에 더 셀까?
+  title_hl: 겨울에
+  panels:
+  - {name: 여름, dh: 70, label: 온도 차이 작음 · 바람 느림, roll: 2.6, repeat: 1, 'on': 1, offset: 2.0}
+  - {name: 겨울, dh: 230, label: 온도 차이 큼 · 바람 빠름, roll: 1.0, repeat: 3, 'on': 2, offset: 0.2}
+  narration:
+  - 그리고 이 바람은 겨울에 더 세져요. 북쪽의 찬 공기와 남쪽의 따뜻한 공기, 이 둘의 온도 차이가 바람을 만들거든요.
+  - 온도 차이는 비탈의 높이와 같아요. 겨울엔 북쪽이 꽁꽁 얼어서 비탈이 가팔라지고, 공기가 더 빨리 굴러 내려가요.
+- type: hf
+  template: gauge
+  chapter: 하늘의 강
+  theme: paper
+  title: 지구에서 가장 빠른 제트기류
+  title_hl: 가장
+  value: 416.5
+  max: 500
+  kicker: 기네스 세계 기록
+  record: 시속 416.5km
+  sub: '2004년 2월 · 일본 요나고 상공 · 기상관측 기구로 측정'
+  at_a: [1, 0.3]
+  at_b: [2, 0.2]
+  narration:
+  - 지금까지 잰 가장 빠른 제트기류는 얼마였을까요? 바늘이 올라갑니다.
+  - 시속 416.5km. 2004년 2월, 바로 옆 나라 일본 상공에서 잰 기록이에요.
+  - 실제로 겨울 제트기류가 가장 센 곳이 한국과 일본 위예요. 그래서 한국에서 미국 가는 비행기는, 세계에서 제일 빠른 무빙워크를 타고 출발하는 거예요.
+# ── 소리보다 빨리 ──
+- type: hf
+  template: jetmap
+  chapter: 소리보다 빨리
+  theme: space
+  steps:
+  - {mode: stream, 'on': 1, offset: 0.1}
+  - {mode: routes, caption: '갈 땐 바람 속으로 · 올 땐 북쪽으로 돌아서', back: 4.0, 'on': 1, offset: 2.6}
+  assets: [map_pacific.jpg, ai_plane_top_cut.png]
+  narration:
+  - 조종사들도 이 바람을 알아요. 태평양 항로는 매일 바람에 맞춰 새로 그려요. 미국으로 갈 땐, 바람이 가장 센 한가운데를 골라 타요.
+  - 반대로 한국으로 올 땐, 바람을 피해서 알래스카 쪽 북쪽으로 크게 돌아와요. 거리는 늘어도, 맞바람보다는 그게 빠르거든요.
+- type: hf
+  template: speedstack
+  chapter: 소리보다 빨리
+  theme: paper
+  title: 2020년 2월, 뉴욕 → 런던 4시간 56분
+  title_hl: 4시간
+  max: 1500
+  segs:
+  - {label: 비행기 자체 속도, val: 910, color: '#2F6BFF', text: '약 시속 910km (마하 0.86)', 'on': 2, offset: 0.2}
+  - {label: 뒷바람, val: 417, color: '#E25C40', text: '+ 시속 400km 넘게', 'on': 2, offset: 3.0}
+  total: {text: '땅 기준 시속 1,327km', 'on': 3, offset: 0.2}
+  line: {label: '소리 속도 시속 1,060km', val: 1060, 'on': 3, offset: 2.0}
+  bottom: 공기 기준으론 평소와 같은 속도 → 소닉붐 없음
+  bottom_hl: 소닉붐
+  at_c: [4, 0.4]
+  narration:
+  - 이 바람이 만든 가장 극적인 순간이 있어요. 2020년 2월, 뉴욕에서 런던까지 여객기가 4시간 56분 만에 도착했어요. 보통 7시간 가까이 걸리는 길이에요.
+  - 비행기 자체 속도는 평소처럼 마하 0.86, 시속 910km 정도. 여기에 거대한 폭풍과 제트기류가 시속 400km 넘는 뒷바람을 얹어 줬어요.
+  - 그래서 땅에서 보면 시속 1,327km. 그 높이에서의 소리 속도보다도 빨랐죠.
+  - 그런데 소닉붐은 나지 않았어요. 비행기는 공기를 기준으로 평소 속도로 날았을 뿐, 공기 자체가 통째로 달리고 있었으니까요. 무빙워크 위에서 걷는 사람처럼요.
+# ── 한파 ──
+- type: hf
+  template: jetmap
+  chapter: 한파
+  theme: space
+  steps:
+  - {mode: stream, caption: 제트기류가 출렁이면, 'on': 1, offset: 0.1}
+  - {mode: meander, caption: 북극의 찬 공기가 쏟아진다 → 한파, cold: 2.4, 'on': 2, offset: 0.1}
+  assets: [map_pacific.jpg, ai_plane_top_cut.png]
+  narration:
+  - 이 강은 비행기만 움직이는 게 아니에요. 평소엔 북극의 찬 공기를 북쪽에 가둬 두는 울타리 역할을 하거든요.
+  - 그런데 이 강이 뱀처럼 크게 출렁이면, 울타리에 틈이 생겨요. 그 틈으로 북극의 찬 공기가 쏟아져 내려오면, 그게 바로 한반도의 한파예요.
+  - 그러니까 이번 겨울 날씨도, 우리 머리 위 10km의 이 강이 정하는 셈이에요.
+# ── 엔딩 ──
+- type: sci_outro
+  chapter: 엔딩
+  heading: "다음 미국행 땐,\n갈 때 · 올 때 비교해 보세요"
+  highlight: 비교해
+  sub: 여러분이 탄 가장 긴 비행은? · 댓글로 알려 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+  narration:
+  - 다음에 미국에 갈 일이 있다면, 갈 때와 올 때 비행시간을 한번 비교해 보세요. 그 차이가, 하늘의 강이 흐른 흔적이에요.
+  - 여러분이 탄 가장 긴 비행은 몇 시간이었나요? 댓글로 알려 주세요.
+  - 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.

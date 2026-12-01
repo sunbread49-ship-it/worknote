@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => console.error('PAGEERR', e.message));
   await p.goto('file://' + work + '/index.html');
   await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));   // 12/1: 큰 사진이 늦게 떠서 빈칸으로 찍히던 문제
   await p.waitForTimeout(300);
   const n = Math.max(1, Math.ceil(dur * fps));
   for (let i = 0; i < n; i++) {
