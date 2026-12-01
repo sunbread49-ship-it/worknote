@@ -1204,10 +1204,31 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "uaNY5DggOtQ",
+  "at": "2026-12-02T15:50",
+  "note": "ep031_tqqq_vs_soxl long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "6HNXQdZD7CY",
+  "at": "2026-12-02T15:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "IQ6SYavHI-I",
   "at": "2026-12-02T16:50",
   "note": "sci09_jet_stream 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "ciiKzH8VrkU",
+  "at": "2026-12-02T16:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠2",
   "done": null
  },
  {
@@ -1218,6 +1239,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "GjzIVnPfssI",
+  "at": "2026-12-02T17:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠3",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "dbucVkIS54o",
   "at": "2026-12-02T18:50",
@@ -1225,10 +1253,52 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "VPeJOohw2_o",
+  "at": "2026-12-02T18:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠4",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "QvbkcfBVop4",
   "at": "2026-12-02T19:50",
   "note": "sci09_jet_stream 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "eHpPK0H4MOQ",
+  "at": "2026-12-02T19:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "GMRQuR9fKpg",
+  "at": "2026-12-03T06:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "w9QdPVzitg8",
+  "at": "2026-12-03T07:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠7",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "lH7tBwVGtsA",
+  "at": "2026-12-03T08:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "Qq3Yn89rQRU",
+  "at": "2026-12-03T09:50",
+  "note": "ep031_tqqq_vs_soxl 쇼츠9",
   "done": null
  },
  {

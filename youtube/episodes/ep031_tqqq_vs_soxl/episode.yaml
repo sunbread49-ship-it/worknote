@@ -64,10 +64,21 @@ youtube:
     자료: TQQQ · SOXL 일간 종가(배당 반영, 2010~2026.11.27)
     ※ 환율 제외. 과거 시뮬레이션이며 특정 상품의 매수 · 매도 추천이 아닙니다. 레버리지 ETF는 원금 손실 위험이 매우 큽니다.
   tags: [TQQQ, SOXL, 레버리지ETF, 나스닥, 반도체, 미국주식, 서학개미, 백테스트, 시뮬레이션, 주식악어새]
+clips:   # 본 렌더(12/1) 시각 기준
+- {start: 0.0, end: 44.6, hook: "TQQQ -44% vs SOXL -88%\n현금 지금이니?", hl: "지금이니?"}
+- {start: 44.8, end: 89.6, hook: "16년 겹쳐 보니\n188배 vs 61배", hl: "188배"}
+- {start: 89.8, end: 108.6, hook: "터지면\n누가 더 크나", hl: "터지면"}
+- {start: 108.8, end: 129.6, hook: "-44%에서 샀다면\n1년 뒤 성적표", hl: "1년 뒤"}
+- {start: 129.8, end: 152.6, hook: "하락장마다\n얼마나 빠졌나", hl: "얼마나"}
+- {start: 152.8, end: 187.6, hook: "같은 3배인데\n왜 이렇게 다를까", hl: "왜"}
+- {start: 187.8, end: 214.6, hook: "나스닥 3배는\n매번 돌아왔다", hl: "매번"}
+- {start: 214.8, end: 243.8, hook: "나라면?\n성향별 무게 중심", hl: "나라면?"}
+- {start: 69.5, end: 89.6, hook: "SOXL이 훨씬\n깊게 빠진 이유", hl: "깊게"}
 scenes:
 # ── 인트로 ──
 - type: hf
   template: ringcards
+  tts_take: 2   # 음높이 +35% → 다시 녹음
   chapter: 인트로
   theme: navy
   kicker: 지금 5,000만 원, 어디에 넣을까?
