@@ -1331,13 +1331,6 @@
  },
  {
   "channel": "science",
-  "id": "4z79yhNGyBo",
-  "at": "2026-12-03T15:50",
-  "note": "sci10_seongnam long",
-  "done": null
- },
- {
-  "channel": "science",
   "id": "jLaPdG_JXTY",
   "at": "2026-12-03T15:50",
   "note": "sci10_seongnam 쇼츠1",
@@ -1345,7 +1338,14 @@
  },
  {
   "channel": "science",
-  "id": "OVfBeNJBeUU",
+  "id": "3J0Nh_RYqcs",
+  "at": "2026-12-03T15:50",
+  "note": "sci10_seongnam long",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "KBtPGSB0F_U",
   "at": "2026-12-03T16:50",
   "note": "sci10_seongnam 쇼츠2",
   "done": null
@@ -1387,14 +1387,14 @@
  },
  {
   "channel": "science",
-  "id": "E7Bx4CFlTTg",
+  "id": "sI2kyC9Qsdk",
   "at": "2026-12-04T08:50",
   "note": "sci10_seongnam 쇼츠8",
   "done": null
  },
  {
   "channel": "science",
-  "id": "4t2-WckzFog",
+  "id": "XzJbNQeV1cY",
   "at": "2026-12-04T09:50",
   "note": "sci10_seongnam 쇼츠9",
   "done": null

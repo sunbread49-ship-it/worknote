@@ -297,13 +297,13 @@ def t_docu(v, th, dur):
         if i + 1 < len(shots):
             js += f'tl.to(["#dc{i}"{",\"#da" + str(i) + "\"" if s.get("ai") else ""}],{{opacity:0,duration:.3}},{shots[i + 1]["T"] - 0.3:.3f});\n'
     css = f"""
-.dv{{inset:0;overflow:hidden;opacity:0}} .dv img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}} .dv .fg{{z-index:1}}
+.dv{{inset:0;overflow:hidden;opacity:0;z-index:0}} .dv img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}} .dv .fg{{z-index:1}}
 .dv::after{{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.0) 45%,rgba(0,0,0,.55))}}
-.dcap{{left:90px;bottom:170px;max-width:1200px;font-family:Pretendard;color:#fff;opacity:0;padding-left:34px}}
+.dcap{{z-index:6;left:90px;bottom:230px;max-width:1200px;font-family:Pretendard;color:#fff;opacity:0;padding-left:34px}}
 .dcap i{{position:absolute;left:0;top:8px;bottom:8px;width:10px;background:{ACC};border-radius:5px}}
 .dcap em{{display:block;font-style:normal;font-size:40px;color:#FFD9A0}} .dcap b{{display:block;font-size:84px;font-weight:400;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.5)}}
 .dcap span{{display:block;font-size:40px;color:#EDE6D6;margin-top:6px}}
-.dai{{right:40px;top:40px;font-family:Pretendard;font-size:26px;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:4px 12px;opacity:0}}"""
+.dai{{z-index:6;right:40px;top:40px;font-family:Pretendard;font-size:26px;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:4px 12px;opacity:0}}"""
     return body, css, js
 
 
@@ -316,7 +316,7 @@ def t_unitstack(v, th, dur):
     cw = min(300, (1920 - 300) / n - 40)
     t0, c0, j0 = _ttl(v)
     body, js = t0, j0
-    BASE = 860
+    BASE = 800
     for i, r in enumerate(rows):
         x = 150 + i * (cw + 60)
         k = int(round(r["units"] / per))
@@ -337,7 +337,7 @@ def t_unitstack(v, th, dur):
                f'tl.fromTo("#uv{i}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{T + 0.2 + min(1.6, k * 0.06):.3f});\n')
     body += f'<div class="abs ug"></div><div class="abs ul">한 칸 = {int(per):,}가구</div>'
     if v.get("photo"):
-        body += (f'<div id="upc" class="abs upc"><img src="assets/{v["photo"]}"><span>{_esc(v.get("photo_cap", ""))}</span>'
+        body += (f'<div id="upc" class="abs upc"><div class="upi"><img src="assets/{v["photo"]}"></div><span>{_esc(v.get("photo_cap", ""))}</span>'
                  + ('<small>AI 그림</small>' if v.get("photo_ai") else '') + '</div>')
         js += f'tl.fromTo("#upc",{{opacity:0,x:60,rotation:6}},{{opacity:1,x:0,rotation:2,duration:.6,ease:"back.out(1.4)"}},0.4);tl.fromTo("#upc img",{{scale:1.12}},{{scale:1,duration:{max(3, dur):.2f},ease:"none"}},0.4);\n'
     cb, cc, cj = _center(v, top=300, size=70)
@@ -349,9 +349,9 @@ def t_unitstack(v, th, dur):
 .un{{text-align:center;font-family:Pretendard;font-size:40px;color:{INK};line-height:1.15}}
 .uv{{text-align:center;font-family:Pretendard;font-size:64px;opacity:0}} .uv small{{font-size:32px;color:{INK};margin-left:4px}} .uv span{{display:block;font-size:28px;color:{SUB}}}
 .upc{{left:1250px;top:200px;width:560px;background:#FFFDF8;padding:16px 16px 0;box-shadow:0 22px 50px rgba(40,30,10,.22);opacity:0}}
-.upc img{{width:100%;height:380px;object-fit:cover;display:block}} .upc span{{display:block;font-family:Pretendard;font-size:32px;color:{INK};padding:12px 4px 16px}}
+.upi{{height:380px;overflow:hidden}} .upi img{{width:100%;height:100%;object-fit:cover;display:block}} .upc span{{display:block;font-family:Pretendard;font-size:32px;color:{INK};padding:12px 4px 16px}}
 .upc small{{position:absolute;right:26px;top:26px;font-family:Pretendard;font-size:22px;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:3px 10px}}
-.ug{{left:120px;right:120px;top:{BASE + 4}px;height:6px;background:#D8CDB8;border-radius:3px}} .ul{{right:120px;top:{BASE + 70}px;font-family:Pretendard;font-size:28px;color:{SUB}}}
+.ug{{left:120px;right:120px;top:{BASE + 4}px;height:6px;background:#D8CDB8;border-radius:3px}} .ul{{right:120px;top:{BASE + 16}px;font-family:Pretendard;font-size:28px;color:{SUB}}}
 {cc}"""
     js += cj
     return body, css, js
@@ -424,7 +424,7 @@ def t_accordion(v, th, dur):
         if k > 0:
             js += f'tl.to("#ac{k - 1} .acp",{{opacity:0,duration:.3}},{s["T"]:.3f});\n'
     css = c0 + f"""
-.acc{{bottom:60px;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,10,.25);opacity:0}}
+.acc{{bottom:170px;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,10,.25);opacity:0}}
 .acc img{{width:100%;height:100%;object-fit:cover}}
 .acc::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.65))}}
 .acp{{position:absolute;left:44px;bottom:40px;width:1100px;z-index:2;font-family:Pretendard;color:#fff;opacity:0;transform:translateY(20px)}}
