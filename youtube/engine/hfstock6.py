@@ -14,7 +14,7 @@ GD2 = "#FFB020"
 def t_decadeboard(v, th, dur):
     cols = v["cols"]   # [{label, a, b, T, note?}] a = 버핏 연평균 %, b = 지수 연평균 %
     n = len(cols)
-    X0, X1, BASE, TOP = 150, 1770, 820, 300
+    X0, X1, BASE, TOP = 150, 1770, 760, 290
     vmax = float(v.get("vmax", max(max(c["a"], c["b"]) for c in cols) * 1.12))
     vmin = float(v.get("vmin", min(0, min(min(c["a"], c["b"]) for c in cols))))
     unit = (BASE - TOP) / vmax
@@ -40,7 +40,7 @@ def t_decadeboard(v, th, dur):
         wx = cx - bw / 2 - 6 if win == "a" else cx + 6 + bw / 2
         wtop = BASE - max(c[win], 0) * unit - 120
         body += (f'<div id="cr{i}" class="abs crw" style="left:{wx - 30:.0f}px;top:{wtop:.0f}px">👑</div>'
-                 f'<div id="lb{i}" class="abs dl" style="left:{cx - cw / 2:.0f}px;width:{cw:.0f}px;top:{BASE + 70}px">{_esc(c["label"])}'
+                 f'<div id="lb{i}" class="abs dl" style="left:{cx - cw / 2:.0f}px;width:{cw:.0f}px;top:{BASE + 58}px">{_esc(c["label"])}'
                  + (f'<small>{_esc(c.get("note", ""))}</small>' if c.get("note") else "") + '</div>')
         T = c["T"]
         js += (f'tl.fromTo("#lb{i}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35}},{T:.3f});\n'
@@ -155,3 +155,247 @@ def t_reversal(v, th, dur):
 
 TEMPLATES.update({"decadeboard": _lux(t_decadeboard), "stormcards": t_stormcards, "reversal": _lux(t_reversal)})
 SFX.update({"decadeboard": [], "stormcards": [], "reversal": []})
+
+
+# ── memorial ──────────────────────────────────────────────
+def t_memorial(v, th, dur):
+    """인물 + 숫자 인트로 (12/2 사용자: 609억이 처음부터 떠 있고 말이 많다 → 인물 사진 활용)
+    배경 = 인물 사진 흐리게 · 천천히 다가감 / 왼쪽 = 선명한 인물 카드 팝업(이름 · 생몰년) / 오른쪽 = A에 '100만 원 → 609억' 굴러 올라감
+    B에 비교 칩 · 배수 도장 / C에 가운데 반투명 띠"""
+    A, B = v.get("a", 0.6), v.get("b", 6.0)
+    img = v["photo"]
+    body = (f'<div id="bgp" class="abs bgp"><img src="assets/{img}"></div><div class="abs bgv"></div>'
+            f'<div id="pc" class="abs pcd"><div class="pci"><img src="assets/{img}"></div><b>{_esc(v.get("name", ""))}</b><span>{_esc(v.get("years", ""))}</span></div>'
+            f'<div id="rk" class="abs rk">{_esc(v.get("kicker", ""))}</div>'
+            f'<div id="rf" class="abs rf">{_esc(v.get("from_text", "100만 원"))}<i>↓</i></div>'
+            f'<div id="rn" class="abs rn"><b id="rnv">0</b><small>{_esc(v.get("suffix", "억 원"))}</small></div>'
+            f'<div id="rc" class="abs rc">{_hl(v.get("cmp", ""), v.get("cmp_hl"), "mrc")}</div>'
+            f'<div id="rs" class="abs rs">{_esc(v.get("stamp", ""))}</div>')
+    N = float(v["value"])
+    js = (f'tl.fromTo("#bgp",{{opacity:0}},{{opacity:1,duration:.8}},0);\n'
+          f'tl.fromTo("#bgp img",{{scale:1.18}},{{scale:1.04,duration:{max(4, dur):.2f},ease:"none"}},0);\n'
+          f'tl.fromTo("#pc",{{opacity:0,y:60,rotation:-4,scale:.9}},{{opacity:1,y:0,rotation:-2,scale:1,duration:.7,ease:"back.out(1.5)"}},0.15);\n'
+          f'tl.fromTo("#rk",{{opacity:0,x:30}},{{opacity:1,x:0,duration:.4}},{A:.3f});\n'
+          f'tl.fromTo("#rf",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.35}},{A + 0.2:.3f});\n'
+          f'tl.fromTo("#rn",{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.45,ease:"back.out(2)"}},{A + 0.5:.3f});\n'
+          f'const RV={{v:0}};tl.to(RV,{{v:{N},duration:1.6,ease:"power3.out",onUpdate:()=>{{document.getElementById("rnv").textContent=Math.round(RV.v).toLocaleString()}}}},{A + 0.5:.3f});\n'
+          f'tl.fromTo("#rn",{{scale:1.08}},{{scale:1,duration:.4,ease:"back.out(3)",immediateRender:false}},{A + 2.1:.3f});\n'
+          f'tl.fromTo("#rc",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{B:.3f});\n'
+          f'tl.fromTo("#mrc",{{scaleX:0}},{{scaleX:1,duration:.4}},{B + 0.4:.3f});\n'
+          f'tl.fromTo("#rs",{{opacity:0,scale:2.6,rotation:-22}},{{opacity:1,scale:1,rotation:-8,duration:.35,ease:"power4.in"}},{B + 1.4:.3f});\n')
+    cb, cc, cj = _center(v, top=v.get("band_top", 760), size=72)
+    body += cb
+    css = f"""
+.bgp{{inset:0;overflow:hidden;opacity:0}} .bgp img{{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.8)}}
+.bgv{{inset:0;background:linear-gradient(90deg,rgba(6,9,20,.55),rgba(6,9,20,.88) 55%,rgba(6,9,20,.94))}}
+.pcd{{left:130px;top:150px;width:560px;padding:18px 18px 22px;border-radius:30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,201,60,.65);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);backdrop-filter:blur(10px);text-align:center;font-family:Pretendard;color:#fff;opacity:0}}
+.pci{{height:560px;border-radius:20px;overflow:hidden}} .pci img{{width:100%;height:100%;object-fit:cover;object-position:50% 25%}}
+.pcd b{{display:block;margin-top:16px;font-weight:400;font-size:54px}} .pcd span{{font-size:36px;color:{GOLD}}}
+.rk{{left:780px;right:80px;top:180px;font-family:Pretendard;font-size:44px;color:#B9C3DE;opacity:0}}
+.rf{{left:780px;top:250px;font-family:Pretendard;font-size:84px;color:#fff;opacity:0}} .rf i{{font-style:normal;color:{GOLD};margin-left:24px;font-size:70px}}
+.rn{{left:760px;top:350px;font-family:Pretendard;color:{GOLD};opacity:0;transform-origin:0 50%;white-space:nowrap}}
+.rn b{{font-weight:400;font-size:250px;line-height:1;letter-spacing:-6px;background:linear-gradient(180deg,#FFE9A0,{GD2});-webkit-background-clip:text;background-clip:text;color:transparent}}
+.rn small{{font-size:110px;margin-left:10px}}
+.rc{{left:780px;right:80px;top:650px;font-family:Pretendard;font-size:58px;color:#fff;opacity:0}} .rc span{{display:inline-block;margin-right:.2em}}
+.rs{{left:1460px;top:300px;font-family:Pretendard;font-size:72px;color:{RED};border:8px solid {RED};border-radius:18px;padding:4px 26px;background:rgba(8,10,20,.7);opacity:0}}
+{cc}"""
+    return body, css, js + cj
+
+
+TEMPLATES.update({"memorial": t_memorial})
+SFX.update({"memorial": []})
+
+
+# ── dcaline ───────────────────────────────────────────────
+def t_dcaline(v, th, dur):
+    """적립 계좌 vs 넣은 돈: 계단처럼 오르는 원금(점선) · 계좌 평가액(금색) · 둘 사이가 손실이면 빨강 · 이익이면 초록 · 깃발"""
+    import csv as _csv
+    from pathlib import Path as _P
+    rows = [r for r in _csv.reader(open(_P(__file__).resolve().parents[1] / "assets/data" / v["data"]))][1:]
+    M = [(r[0], float(r[1]), float(r[2])) for r in rows]
+    n = len(M)
+    X0, X1, Y0, Y1 = 170, 1700, 210, 820
+    vmax = float(v.get("vmax", max(m[2] for m in M) * 1.05))
+    X = lambda i: X0 + i * (X1 - X0) / (n - 1)
+    Y = lambda val: Y1 - val / vmax * (Y1 - Y0)
+    inv = "M" + " L".join(f"{X(i):.1f},{Y(m[1]):.1f}" for i, m in enumerate(M))
+    val = "M" + " L".join(f"{X(i):.1f},{Y(m[2]):.1f}" for i, m in enumerate(M))
+    gap = ""   # 원금과 평가액 사이 칠하기 (구간별 색)
+    for i in range(n - 1):
+        a, b = M[i], M[i + 1]
+        col = "rgba(255,80,80,.55)" if (a[2] + b[2]) < (a[1] + b[1]) else "rgba(60,220,140,.28)"
+        gap += f'<polygon points="{X(i):.1f},{Y(a[1]):.1f} {X(i + 1):.1f},{Y(b[1]):.1f} {X(i + 1):.1f},{Y(b[2]):.1f} {X(i):.1f},{Y(a[2]):.1f}" fill="{col}"/>'
+    grid = "".join(f'<line x1="{X0}" y1="{Y(g):.0f}" x2="{X1}" y2="{Y(g):.0f}" stroke="rgba(255,255,255,.08)"/><text x="{X0 - 16}" y="{Y(g) + 10:.0f}" text-anchor="end" font-family="Pretendard" font-size="26" fill="#8A96B8">{g / 10000:g}억</text>' for g in v.get("grid", [20000, 40000, 60000, 80000, 100000]))
+    yrs = "".join(f'<text x="{X(i):.0f}" y="{Y1 + 40}" text-anchor="middle" font-family="Pretendard" font-size="26" fill="#8A96B8">{m[0][:4]}</text>' for i, m in enumerate(M) if m[0][5:] == "01" and int(m[0][:4]) % 5 == 0)
+    A, B = v.get("a", 0.5), v.get("b", 8.0)
+    flags, fjs = "", ""
+    for j, fl in enumerate(v.get("flags", [])):   # {month, label, sub, color, dx, dy, T}
+        i = next(k for k, m in enumerate(M) if m[0] >= fl["month"])
+        x, y = X(i), Y(M[i][2])
+        col = {"red": RED, "green": GREEN, "gold": GOLD}.get(fl.get("color", "gold"), GOLD)
+        flags += (f'<div id="fd{j}" class="abs fdot" style="left:{x - 12:.0f}px;top:{y - 12:.0f}px;background:{col}"></div>'
+                  f'<div id="fl{j}" class="abs flg glass" style="left:{x + fl.get("dx", 30):.0f}px;top:{y + fl.get("dy", -110):.0f}px;border-left:8px solid {col}">'
+                  f'<b>{_esc(fl["label"])}</b><span>{_esc(fl.get("sub", ""))}</span></div>')
+        fjs += (f'tl.fromTo("#fd{j}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:.3,ease:"back.out(3)"}},{fl["T"]:.3f});\n'
+                f'tl.fromTo("#fl{j}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},{fl["T"] + 0.1:.3f});\n')
+        if fl.get("out") is not None:
+            fjs += f'tl.to(["#fd{j}","#fl{j}"],{{opacity:0,duration:.3}},{fl["out"]:.3f});\n'
+    t0, c0, j0 = _ttl(v, 70, 64)
+    body = t0 + f"""<svg class="abs" style="inset:0" viewBox="0 0 1920 1080">{grid}{yrs}
+<clipPath id="rv"><rect id="rvr" x="{X0}" y="0" width="0" height="1080"/></clipPath>
+<g clip-path="url(#rv)">{gap}<path d="{inv}" fill="none" stroke="#DDE3F2" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="{val}" fill="none" stroke="{GOLD}" stroke-width="7" stroke-linejoin="round"/></g></svg>
+<div class="abs lgd"><i style="border-top:4px dashed #DDE3F2"></i>{_esc(v.get("inv_label", "넣은 돈"))}<i style="border-top:7px solid {GOLD};margin-left:30px"></i>{_esc(v.get("val_label", "계좌"))}</div>{flags}"""
+    js = j0 + (f'tl.fromTo(".lgd",{{opacity:0}},{{opacity:1,duration:.4}},0.3);\n'
+               f'tl.to("#rvr",{{attr:{{width:{X1 - X0 + 20}}},duration:{max(1.0, B - A):.2f},ease:"none"}},{A:.3f});\n') + fjs
+    cb, cc, cj = _center(v, top=v.get("band_top", 430), size=72)
+    body += cb
+    css = c0 + f"""
+.lgd{{right:120px;top:150px;font-family:Pretendard;font-size:32px;color:#DDE3F2;display:flex;align-items:center;gap:12px;opacity:0}} .lgd i{{width:50px;display:inline-block}}
+.fdot{{width:24px;height:24px;border-radius:50%;border:4px solid #fff;opacity:0}}
+.flg{{padding:12px 22px;border-radius:14px;font-family:Pretendard;color:#fff;opacity:0;white-space:nowrap}} .flg b{{display:block;font-weight:400;font-size:42px}} .flg span{{font-size:30px;color:#C9D2E8}}
+{cc}"""
+    return body, css, js + cj
+
+
+# ── buysim ────────────────────────────────────────────────
+def t_buysim(v, th, dur):
+    """적립의 수학: 달마다 같은 돈 · 값이 싸면 더 많이 산다 · 막대(가격) + 쌓이는 주식 블록 → 합계 · 평가액 vs 넣은 돈"""
+    months = v["months"]   # [{label, price, T}]
+    amt = float(v.get("amt", 50))
+    pmax = max(m["price"] for m in months)
+    t0, c0, j0 = _ttl(v, 70, 64)
+    body, js = t0, j0
+    tot = 0.0
+    for i, m in enumerate(months):
+        x = 260 + i * 420
+        h = m["price"] / pmax * 250
+        sh = amt / m["price"]
+        tot += sh
+        blocks = "".join(f'<i class="blk" style="bottom:{k * 46}px"></i>' for k in range(int(round(sh * 2))))
+        body += (f'<div id="mh{i}" class="abs mh" style="left:{x}px">{_esc(m["label"])}</div>'
+                 f'<div id="pb{i}" class="abs pbar" style="left:{x + 40}px;top:{590 - h:.0f}px;height:{h:.0f}px"><b>{m["price"]:g}만 원</b></div>'
+                 f'<div id="st{i}" class="abs stk" style="left:{x + 200}px">{blocks}</div>'
+                 f'<div id="sn{i}" class="abs sn" style="left:{x + 170}px">{sh:g}주</div>')
+        T = m["T"]
+        js += (f'tl.fromTo("#mh{i}",{{opacity:0}},{{opacity:1,duration:.3}},{T:.3f});\n'
+               f'tl.fromTo("#pb{i}",{{scaleY:0,transformOrigin:"50% 100%"}},{{scaleY:1,duration:.5,ease:"power3.out"}},{T:.3f});\n'
+               f'tl.fromTo("#st{i} .blk",{{opacity:0,y:-60}},{{opacity:1,y:0,duration:.3,stagger:.12,ease:"back.out(2)"}},{T + 0.5:.3f});\n'
+               f'tl.fromTo("#sn{i}",{{opacity:0}},{{opacity:1,duration:.3}},{T + 0.9:.3f});\n')
+    S = v.get("s", dur - 3)
+    inv = amt * len(months)
+    last = months[-1]["price"]
+    body += (f'<div id="sum" class="abs sum glass"><span>넣은 돈 <b>{inv:g}만 원</b></span><span>모은 주식 <b>{tot:g}주</b></span>'
+             f'<span>지금 가치 <b class="gv">{tot * last:g}만 원</b></span><em>{_esc(v.get("result", ""))}</em></div>')
+    js += f'tl.fromTo("#sum",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{S:.3f});\n'
+    css = c0 + f"""
+.mh{{top:170px;width:380px;text-align:center;font-family:Pretendard;font-size:44px;color:#fff;opacity:0}}
+.pbar{{width:120px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#8FB8FF,{BLUE})}} .pbar b{{position:absolute;top:-52px;left:-40px;right:-40px;text-align:center;font-family:Pretendard;font-weight:400;font-size:34px;color:#C9D2E8}}
+.stk{{top:290px;width:80px;height:300px}} .blk{{position:absolute;left:0;width:80px;height:40px;border-radius:8px;background:linear-gradient(180deg,#FFE08A,{GD2});box-shadow:0 6px 14px rgba(0,0,0,.35);opacity:0}}
+.sn{{top:605px;width:140px;text-align:center;font-family:Pretendard;font-size:42px;color:{GOLD};opacity:0}}
+.sum{{left:260px;right:260px;top:700px;padding:26px 40px;border-radius:26px;font-family:Pretendard;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px 30px;opacity:0}}
+.sum span{{font-size:38px;color:#C9D2E8}} .sum b{{font-weight:400;color:#fff;margin-left:8px}} .sum .gv{{color:{GREEN}}}
+.sum em{{flex-basis:100%;text-align:center;font-style:normal;font-size:46px;color:{GOLD}}}"""
+    return body, css, js
+
+
+TEMPLATES.update({"dcaline": _lux(t_dcaline), "buysim": _lux(t_buysim)})
+SFX.update({"dcaline": [], "buysim": []})
+
+
+# ── compound ──────────────────────────────────────────────
+def t_compound(v, th, dur):
+    """복리 막대: 해마다 막대가 자람 · 아래(회색) = 넣은 돈 · 위(금색) = 불어난 돈 · 금색이 회색을 넘는 해에 '추월' 깃발 · 오른쪽 위 숫자 굴림"""
+    rate, amt, years = float(v.get("rate", 0.08)), float(v.get("amt", 50)), int(v.get("years", 30))
+    vals, x, inv = [], 0.0, 0.0
+    for y in range(1, years + 1):
+        for _ in range(12):
+            x += amt; inv += amt; x *= 1 + rate / 12
+        vals.append((y, inv, x))
+    cross = next((y for y, i, x_ in vals if x_ - i > i), None)
+    vmax = vals[-1][2] * 1.05
+    X0, X1, Y0, Y1 = 200, 1720, 250, 830
+    bw = (X1 - X0) / years
+    A, B = v.get("a", 0.5), v.get("b", 8.0)
+    body, js = _ttl(v, 70, 64)[0], _ttl(v, 70, 64)[2]
+    step = max(0.05, (B - A) / years)
+    for k, (y, i, x_) in enumerate(vals):
+        hi, hg = i / vmax * (Y1 - Y0), (x_ - i) / vmax * (Y1 - Y0)
+        left = X0 + k * bw + bw * 0.12
+        body += (f'<div id="bi{k}" class="abs bi" style="left:{left:.1f}px;width:{bw * 0.76:.1f}px;top:{Y1 - hi:.1f}px;height:{hi:.1f}px"></div>'
+                 f'<div id="bg{k}" class="abs bgn" style="left:{left:.1f}px;width:{bw * 0.76:.1f}px;top:{Y1 - hi - hg:.1f}px;height:{hg:.1f}px"></div>')
+        js += f'tl.fromTo(["#bi{k}","#bg{k}"],{{scaleY:0,transformOrigin:"50% 100%"}},{{scaleY:1,duration:.35,ease:"power2.out"}},{A + k * step:.3f});\n'
+        if y % 5 == 0:
+            body += f'<div class="abs yl" style="left:{left - 20:.0f}px;top:{Y1 + 12}px">{y}년</div>'
+    if cross:
+        k = cross - 1
+        cx = X0 + k * bw + bw / 2
+        cy = Y1 - vals[k][2] / vmax * (Y1 - Y0)
+        body += (f'<div id="cf" class="abs cfl glass" style="left:{cx - 230:.0f}px;top:{cy - 170:.0f}px"><b>{cross}년째</b><span>{_esc(v.get("cross_text", "불어난 돈이 넣은 돈을 추월"))}</span></div>'
+                 f'<div id="cfl" class="abs" style="left:{cx - 2:.0f}px;top:{cy - 60:.0f}px;width:4px;height:50px;background:{GOLD}"></div>')
+        js += f'tl.fromTo(["#cf","#cfl"],{{opacity:0,y:20}},{{opacity:1,y:0,duration:.45,ease:"back.out(2)"}},{v.get("c", A + k * step + 0.4):.3f});\n'
+    y_, i_, x_ = vals[-1]
+    body += (f'<div id="ct" class="abs ctr glass"><em>{years}년 뒤</em><p>넣은 돈 <b>{i_ / 10000:.1f}억</b></p><p>계좌 <b class="g">{x_ / 10000:.1f}억</b></p></div>'
+             f'<div class="abs lg2"><i style="background:#5D6A8A"></i>넣은 돈<i style="background:linear-gradient(180deg,#FFE08A,{GD2});margin-left:24px"></i>불어난 돈</div>')
+    js += f'tl.fromTo("#ct",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{B:.3f});\n'
+    if v.get("rule"):
+        body += f'<div id="r72" class="abs r72">{_hl(v["rule"], v.get("rule_hl"), "mr7")}</div>'
+        js += f'tl.fromTo("#r72",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{v.get("r", B + 2):.3f});\n'
+    css = _ttl(v, 70, 64)[1] + f"""
+.bi{{background:#5D6A8A;border-radius:3px 3px 0 0}} .bgn{{background:linear-gradient(180deg,#FFE08A,{GD2});border-radius:4px 4px 0 0;box-shadow:0 0 18px rgba(255,190,60,.25)}}
+.yl{{width:{bw + 40:.0f}px;text-align:center;font-family:Pretendard;font-size:26px;color:#8A96B8}}
+.cfl{{width:460px;padding:12px 20px;border-radius:16px;text-align:center;font-family:Pretendard;color:#fff;opacity:0;border:2px solid {GOLD}}} .cfl b{{display:block;font-weight:400;font-size:48px;color:{GOLD}}} .cfl span{{font-size:30px}}
+.ctr{{left:240px;top:250px;padding:20px 32px;border-radius:20px;font-family:Pretendard;color:#fff;opacity:0}} .ctr em{{font-style:normal;font-size:32px;color:#C9D2E8}} .ctr p{{margin:6px 0 0;font-size:40px}} .ctr b{{font-weight:400}} .ctr .g{{color:{GOLD};font-size:56px}}
+.lg2{{right:120px;top:215px;font-family:Pretendard;font-size:30px;color:#DDE3F2;display:flex;align-items:center;gap:10px}} .lg2 i{{width:28px;height:28px;border-radius:6px;display:inline-block}}
+.r72{{left:0;right:0;top:150px;text-align:center;font-family:Pretendard;font-size:46px;color:#fff;opacity:0}} .r72 span{{display:inline-block;margin:0 .1em}}"""
+    return body, css, js
+
+
+# ── agerace ───────────────────────────────────────────────
+def t_agerace(v, th, dur):
+    """나이 경주: 두 사람의 계좌가 나이(가로)에 따라 자람 · 넣는 기간은 굵은 띠로 표시 · 끝에 금액"""
+    rate, amt = float(v.get("rate", 0.08)), float(v.get("amt", 50))
+    a0, a1 = int(v.get("age0", 25)), int(v.get("age1", 65))
+    people = v["people"]   # [{name, start, stop, color, T}]
+    series = []
+    for p in people:
+        x, pts = 0.0, []
+        for age in range(a0, a1 + 1):
+            pts.append((age, x))
+            if age < a1:
+                for _ in range(12):
+                    if p["start"] <= age < p["stop"]:
+                        x += amt
+                    x *= 1 + rate / 12
+        series.append(pts)
+    vmax = max(pt[1] for s in series for pt in s) * 1.1
+    X0, X1, Y0, Y1 = 220, 1640, 250, 820
+    X = lambda age: X0 + (age - a0) / (a1 - a0) * (X1 - X0)
+    Y = lambda val: Y1 - val / vmax * (Y1 - Y0)
+    svg = "".join(f'<text x="{X(a):.0f}" y="{Y1 + 42}" text-anchor="middle" font-family="Pretendard" font-size="28" fill="#8A96B8">{a}세</text>' for a in range(a0, a1 + 1, 10))
+    body, js = _ttl(v, 70, 64)[0], _ttl(v, 70, 64)[2]
+    for k, (p, s) in enumerate(zip(people, series)):
+        col = {"gold": GOLD, "blue": "#4C8CFF", "green": GREEN}.get(p.get("color", "gold"), GOLD)
+        d = "M" + " L".join(f"{X(a):.1f},{Y(val):.1f}" for a, val in s)
+        svg += (f'<rect id="pr{k}" x="{X(p["start"]):.0f}" y="{Y1 + 60 + k * 34}" width="{X(p["stop"]) - X(p["start"]):.0f}" height="22" rx="11" fill="{col}" opacity="0"/>'
+                f'<path id="pl{k}" d="{d}" fill="none" stroke="{col}" stroke-width="7" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>')
+        endv = s[-1][1]
+        body += (f'<div id="pn{k}" class="abs pnm" style="left:{X1 + 20:.0f}px;top:{Y(endv) - 40:.0f}px;color:{col}"><b>{endv / 10000:.1f}억</b><span>{_esc(p["name"])}</span></div>'
+                 f'<div id="pt{k}" class="abs ptg" style="left:{X(p["stop"]) + 14:.0f}px;top:{Y1 + 56 + k * 34}px;color:{col}">{_esc(p.get("tag", ""))}</div>')
+        T = p["T"]
+        js += (f'tl.to("#pr{k}",{{opacity:1,duration:.3}},{T:.3f});tl.fromTo("#pt{k}",{{opacity:0}},{{opacity:1,duration:.3}},{T:.3f});\n'
+               f'tl.to("#pl{k}",{{strokeDashoffset:0,duration:2.2,ease:"power1.in"}},{T + 0.3:.3f});\n'
+               f'tl.fromTo("#pn{k}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.4}},{T + 2.5:.3f});\n')
+    body = body + f'<svg class="abs" style="inset:0" viewBox="0 0 1920 1080">{svg}</svg>'
+    cb, cc, cj = _center(v, top=v.get("band_top", 430), size=70)
+    body += cb
+    css = _ttl(v, 70, 64)[1] + f"""
+.pnm{{font-family:Pretendard;opacity:0}} .pnm b{{display:block;font-weight:400;font-size:58px}} .pnm span{{font-size:28px;color:#C9D2E8}}
+.ptg{{font-family:Pretendard;font-size:26px;opacity:0;line-height:22px;white-space:nowrap}}
+{cc}"""
+    return body, css, js + cj
+
+
+TEMPLATES.update({"compound": _lux(t_compound), "agerace": _lux(t_agerace)})
+SFX.update({"compound": [], "agerace": []})

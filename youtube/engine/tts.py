@@ -301,8 +301,46 @@ def plan(scenes, cfg, work_dir: Path, log=print):
     clips, t = [], 0.0
     made, fix = {}, {}
     if cfg.get("provider") == "gemini" and cfg.get("unit", "scene") == "scene":
+        cfg.setdefault("_f0_hist", [])   # 12/2: 장면마다 cfg 복사본을 넘겨 기준 음높이가 매번 초기화되던 버그 → 같은 리스트를 공유
+        chunk = int(cfg.get("chunk", 1))
+        if chunk > 1:   # 12/2 사용자: 3~4장면씩 한 번에 녹음 → 묶음 안에서는 목소리가 같음 · 문장 시각으로 장면별로 나눔
+            groups, cur = [], []
+            for sc in scenes:
+                if not sc.narration:
+                    continue
+                if all(l.lstrip().startswith("[낮게]") for l in sc.narration):
+                    if cur:
+                        groups.append(cur); cur = []
+                    groups.append([sc]); continue
+                cur.append(sc)
+                if len(cur) >= chunk:
+                    groups.append(cur); cur = []
+            if cur:
+                if len(cur) == 1 and groups and len(groups[-1]) > 1:   # 마지막에 혼자 남은 장면은 앞 묶음에 붙임
+                    groups[-1] += cur
+                else:
+                    groups.append(cur)
+            for g in groups:
+                lines = [l for sc in g for l in sc.narration]
+                p_, spans = gemini_scene(lines, {**cfg, "_take0": max(int(sc.spec.get("tts_take", 0)) for sc in g)}, cache, log=log)
+                if len(g) == 1:
+                    made[id(g[0])] = (p_, spans); continue
+                pcm_ = _pcm(p_)
+                tot = len(pcm_) / SR
+                ns = [len(sc.narration) for sc in g]
+                idx = np.cumsum([0] + ns)
+                cuts = [0.0] + [(spans[idx[j] - 1][1] + spans[idx[j]][0]) / 2 for j in range(1, len(g))] + [tot]
+                for j, sc in enumerate(g):
+                    a_, b_ = cuts[j], cuts[j + 1]
+                    q = Path(str(p_) + f".part{j}.wav")
+                    if not q.exists():
+                        with wave.open(str(q), "wb") as w:
+                            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                            w.writeframes((np.clip(pcm_[int(a_ * SR):int(b_ * SR)], -1, 1) * 32767).astype("<i2").tobytes())
+                    made[id(sc)] = (q, [(max(0.0, x_ - a_), max(0.0, y_ - a_)) for x_, y_ in spans[idx[j]:idx[j + 1]]])
+                log(f"  묶음 녹음: 장면 {len(g)}개 · 문장 {len(lines)}개 · {tot:.0f}초")
         for sc in scenes:
-            if sc.narration:
+            if sc.narration and id(sc) not in made:
                 made[id(sc)] = gemini_scene(list(sc.narration), {**cfg, "_take0": int(sc.spec.get("tts_take", 0))}, cache, log=log)   # 11/28: 장면별 다시 녹음 (tts_take: 1 …)
         if cfg.get("unify", True):
             norm = [p_ for sc in scenes if id(sc) in made and not all(l.lstrip().startswith("[낮게]") for l in sc.narration)
@@ -433,7 +471,8 @@ _G_LAST = 0.0   # pro 모델은 긴 글에서 502가 잦음
 GEMINI_STYLE = ("다음 한국어 대본을 그대로 읽어 줘. 경제 유튜브 진행자 말투로, 친구에게 이야기하듯 자연스럽고 생생하게. "
                 "{speed} 숫자는 또렷하게, 질문은 진짜 궁금한 듯이, 반전 앞에서는 한 박자 쉬어 줘. "
                 "목소리 높낮이와 톤은 처음부터 끝까지 같은 사람이 이어서 말하듯 일정하게, 들뜨거나 갑자기 낮아지지 않게.")
-GEMINI_PRON = {"물건": "'물건'은 된소리 없이 [물건]으로 읽어 줘 (물껀 X)."}   # 2026-11-15 사용자 피드백
+GEMINI_PRON = {"물건": "'물건'은 된소리 없이 [물건]으로 읽어 줘 (물껀 X).",
+               "육백구억": "'육백구억'은 숫자 609억이야. 끊지 말고 '육백구억'으로 또박또박 한 번에 읽어 줘 (육백 아홉 억 X, 육공구 X)."}   # 2026-12-02 사용자   # 2026-11-15 사용자 피드백
 GEMINI_SPEED = {"보통": "차분하지만 지루하지 않은 보통 속도로.", "빠르게": "템포 빠르고 경쾌하게, 쇼츠처럼 몰입감 있게."}
 
 
@@ -550,9 +589,26 @@ def gemini_line(text, cfg, cache, log=print):
 
 # ── Gemini 장면 단위 (2026-11-14: 요청 수 1/4 · 블라인드 테스트 1등 방식) ──────────────────────
 def _stt_words(path):
-    """받아쓰기 + 단어별 시작 시각 [(단어, 시작초, 끝초)] — 60초 이하"""
-    import base64 as _b
+    """받아쓰기 + 단어별 시작 시각 [(단어, 시작초, 끝초)] — 55초 넘으면 조용한 곳에서 나눠 받아씀 (12/2 묶음 녹음)"""
     x = _pcm(path)
+    if len(x) <= SR * 55:
+        return _stt_pcm(x)
+    out, a = [], 0
+    win = int(SR * 0.05)
+    while a < len(x):
+        b = min(len(x), a + int(SR * 52))
+        if b < len(x):   # 45~52초 사이 가장 조용한 50ms 창에서 자름
+            lo = a + int(SR * 45)
+            seg = x[lo:b]
+            e = np.convolve(np.abs(seg), np.ones(win) / win, mode="valid") if len(seg) > win else np.abs(seg)
+            b = lo + int(np.argmin(e)) + win // 2
+        out += [(w, s_ + a / SR, e_ + a / SR) for w, s_, e_ in _stt_pcm(x[a:b])]
+        a = b
+    return out
+
+
+def _stt_pcm(x):
+    import base64 as _b
     x16 = x[::3]
     pad = np.zeros(8000, np.float32)
     raw = (np.clip(np.concatenate([pad, x16, pad]), -1, 1) * 32767).astype("<i2").tobytes()
@@ -629,7 +685,7 @@ def gemini_scene(lines, cfg, cache, log=print):
                 hist.append(m0)
             elif m0:
                 cand = [(_dev(m0, ref), ratio, p, words)]
-                for take in range(3, 4):   # 추가 take 최대 1개
+                for take in range(3, 3 + int(cfg.get("lock_takes", 1))):   # 추가 take (기본 1개 · 12/2 버핏 편: 통일 최우선 → 2개)
                     p2 = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take)
                     m2 = _med(p2)
                     if not m2:

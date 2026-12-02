@@ -488,14 +488,18 @@ def t_nextcity(v, th, dur):
     shapes = ""
     for f in feats:
         nm = f["properties"]["name"]
-        if done in nm:
+        if done in nm or any(a["name"] in nm for a in v.get("also_done", [])):
             cls, fill = "dn", ACC
-        elif any(c["name"] in nm for c in cands):
+        elif any(c["name"] in nm for c in cands) and not v.get("plain_cands"):
             cls, fill = "cd", "#F3D9A6"
         else:
             cls, fill = "", "#EAE2D2" if not f["properties"]["code"].startswith("11") else "#D9D0BE"
         shapes += f'<path class="{cls}" d="{path(f["geometry"])}" fill="{fill}" stroke="#FFFDF6" stroke-width="2"/>'
     dx, dy = P(*v.get("done_at", [127.13, 37.40]))
+    also = ""
+    for a in v.get("also_done", []):   # 지난 편 도시도 도장 (12/2 수원 편)
+        ax, ay = P(a["lon"], a["lat"])
+        also += f'<div class="abs stp stp2" style="left:{ax - 120:.0f}px;top:{ay - 70:.0f}px">{_esc(a["name"])} ✓</div>'
     pins, pjs = "", ""
     for i, c in enumerate(cands):
         x, y = P(c["lon"], c["lat"])
@@ -504,8 +508,8 @@ def t_nextcity(v, th, dur):
                 f'tl.fromTo("#qn{i}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.3}},{c["T"] + 0.1:.3f});\n'
                 f'tl.to("#q{i}",{{y:-14,duration:.45,ease:"sine.inOut",yoyo:true,repeat:{max(1, int((dur - c["T"]) / 0.45))}}},{c["T"] + 0.5:.3f});\n')
     body = f"""<div id="nm" class="abs" style="inset:0"><svg class="abs" style="inset:0" viewBox="0 0 1920 1080">{shapes}</svg></div>
-<div id="stp" class="abs stp" style="left:{dx - 120:.0f}px;top:{dy - 70:.0f}px">{_esc(done)} ✓</div>{pins}
-<img id="croc" class="abs croc" src="assets/croc_sticker.png">
+<div id="stp" class="abs stp" style="left:{dx - 120:.0f}px;top:{dy - 70:.0f}px">{_esc(done)} ✓</div>{also}{pins}
+<img id="croc" class="abs croc" src="assets/{v.get('mascot', 'sci_sticker.png')}">
 <div id="nh" class="abs nh"><h1>{"<br>".join(_hl(ln, v.get("highlight") if v.get("highlight") in ln else None, "mnh") for ln in v["heading"].split(chr(10)))}</h1><p>{_esc(v.get("sub", ""))}</p>
 <div id="sbp" class="sbp">구독 · 좋아요 · 알림 설정</div><div class="sig">{_esc(v.get("signature", ""))}</div></div>"""
     css = f"""
@@ -521,6 +525,7 @@ def t_nextcity(v, th, dur):
     js = (f'tl.fromTo("#nm",{{opacity:0,rotationX:30,scale:.9,transformPerspective:1600,transformOrigin:"50% 70%"}},{{opacity:1,rotationX:0,scale:1,duration:1.2,ease:"power3.out"}},0.1);\n'
           f'tl.fromTo("#stp",{{opacity:0,scale:2.4,rotation:-18}},{{opacity:1,scale:1,rotation:-8,duration:.4,ease:"power4.in"}},0.9);\n'
           f'tl.fromTo("#nm",{{x:0}},{{x:8,duration:.05,yoyo:true,repeat:3}},1.3);\n'
+          f'tl.fromTo(".stp2",{{opacity:0,scale:2.4,rotation:-18}},{{opacity:1,scale:1,rotation:-8,duration:.4,ease:"power4.in",stagger:.3}},1.6);\n'
           f'tl.fromTo("#nh h1 span",{{opacity:0,y:26}},{{opacity:1,y:0,duration:.35,stagger:.05,ease:"expo.out"}},0.6);\n'
           f'tl.fromTo("#mnh",{{scaleX:0}},{{scaleX:1,duration:.45}},1.4);\n'
           f'tl.fromTo(".nh p",{{opacity:0}},{{opacity:1,duration:.4}},1.6);\n'

@@ -86,3 +86,36 @@ if __name__ == "__main__":
         sh.paste(im.resize((640, 360)), (x, y)); d.text((x + 4, y + 364), k, fill=(20, 20, 20), font=TH.F(34) if hasattr(TH, "F") else None)
     sh.save(OUT / "비교표.jpg", quality=88)
     print(OUT / "비교표.jpg")
+
+
+def friend():   # 12/2 사용자: '버핏'이라는 친구에게 100만 원 빌려줬더니 609억으로 갚았다
+    A = RT.make_s2(dict(IT, bubble="친구 버핏에게 100만 원 빌려줬더니", l1="609억으로 갚았다", l2="그런데 최근 16년은?", hl="609억으로", bubble_y=50))
+    B = RT.make_s2(dict(IT, bubble="친구 '버핏'에게", l1="100만 원 빌려줬더니", l2="609억으로 갚았다", hl="609억으로", bubble_y=50))
+    A.save(OUT / "2A.png"); B.save(OUT / "2B.png")
+    sh = Image.new("RGB", (1940, 560), (245, 245, 245))
+    sh.paste(A.resize((960, 540)), (10, 10)); sh.paste(B.resize((960, 540)), (970, 10))
+    sh.save(OUT / "비교표_친구.jpg", quality=88)
+    print(OUT / "비교표_친구.jpg")
+
+
+def friend_b2():   # 12/2 사용자: 2B 말풍선을 왼쪽 중간으로
+    from PIL import ImageFilter as IF
+    it = dict(IT, bubble="친구 '버핏'에게", l1="100만 원 빌려줬더니", l2="609억으로 갚았다", hl="609억으로")
+    f = RT.photo_tint(it["photo"], None, dark=0.45, gray=False)
+    vg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(vg).rectangle((0, H // 2, W, H), fill=(0, 0, 0, 120))
+    f.alpha_composite(vg.filter(IF.GaussianBlur(80)))
+    l2 = TH.fit(it["l2"], 170, 1700, color=WHITE, hl=it["hl"], hl_color=YEL)
+    band = Image.new("RGBA", (l2.width + 120, l2.height + 50), (210, 30, 40, 255)).rotate(-2, expand=True, resample=Image.BICUBIC)
+    f.alpha_composite(band, (20, H - band.height - 40))
+    TH.shadowed(f, l2, (80, H - band.height - 40 + (band.height - l2.height) // 2))
+    l1 = TH.fit(it["l1"], 150, 1700, color=WHITE, hl=it["hl"], hl_color=YEL)
+    y1 = H - band.height - 50 - l1.height
+    TH.shadowed(f, l1, (70, y1))
+    bb = RT.bubble(it["bubble"])
+    TH.shadowed(f, bb, (60, y1 - bb.height - 10))
+    f.alpha_composite(RT.badge("결말 시리즈"), (60, 50))
+    im = f.convert("RGB")
+    im.save(OUT / "2B2.png")
+    im.resize((1280, 720), Image.LANCZOS).save(OUT.parent / "thumbnail_pick.png", optimize=True)
+    print(OUT / "2B2.png")

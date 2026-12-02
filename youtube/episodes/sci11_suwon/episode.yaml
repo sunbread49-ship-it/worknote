@@ -1,0 +1,322 @@
+# SCI11 · 도시 시리즈 2 — 수원, 왕이 만든 신도시 (사용자 12/2: 수원까지 하고 과학으로 · 하이퍼프레임 많이)
+# 사실 근거
+#   1789 정조, 사도세자 무덤을 양주 배봉산 → 수원 화산(현륭원)으로 옮기고 화산 아래 고을을 팔달산 아래로 옮김
+#   수원화성 1794.1 착공 ~ 1796.9 완공(자료마다 2년 반 ~ 2년 9개월) · 10년 예상 → 3년이 채 안 걸림 · 둘레 약 5.7km · 정약용 거중기 · 녹로
+#   1795 을묘원행: 혜경궁 홍씨 회갑 · 윤2월 9~16일(8일) · 한강 노량 배다리 · 6천여 명(서울시 자료) · 화성능행도 8폭 병풍
+#   화성성역의궤 1801 간행: 도면 · 기계 그림 · 재료 · 일꾼 · 품삯 / 일제강점기 · 6·25로 훼손 → 1975~79 의궤대로 복원 → 1997.12 유네스코 세계유산
+#   2026 = 축성 230주년 (수원시 '2026~2027 수원 방문의 해') · 수원특례시(2022) 인구 약 119만 · 삼성전자 본사(영통구)
+#   통닭거리: 통닭집 10여 곳 (경기신문)
+# 사진: 위키미디어 공용(국립중앙박물관 e뮤지엄 공공누리 · 퍼블릭 도메인) · Pixabay · 일부 장면 AI 그림(화면에 표시)
+title: "수원, 왕이 만든 신도시 | 무너진 성을 살린 200년 전 설명서"
+series_tag: 도시 시리즈
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.08
+  voice_lock: true
+  chunk: 4
+  lock_takes: 2
+  say:
+    1번: 일 번
+    2번: 이 번
+    3번: 삼 번
+    1789년: 천칠백팔십구 년
+    1794년: 천칠백구십사 년
+    1795년: 천칠백구십오 년
+    1796년: 천칠백구십육 년
+    1801년: 천팔백일 년
+    1975년: 천구백칠십오 년
+    1997년: 천구백구십칠 년
+    2026년: 이천이십육 년
+    5.7km: 오 점 칠 킬로미터
+    6·25: 육이오
+    6천여 명: 육천여 명
+    '12.5': 십이 점 오
+    230년: 이백삼십 년
+    120만: 백이십만
+    10여 곳: 열 곳 남짓
+bgm:
+  volume: 0.18
+  chapters:
+    인트로: tense
+    왜 수원: drive
+    성 쌓기: drive
+    설명서: tense
+    지금의 수원: hope
+    특별한 수원: drive
+    엔딩: hope
+chapter_titles:
+  인트로: 무너진 성을 살린 설명서 · 퀴즈
+  왜 수원: 정조의 결심 · 1795년 8일간의 나들이
+  성 쌓기: 둘레 5.7km · 거중기와 도르래
+  설명서: 화성성역의궤 · 6·25 · 복원 · 세계유산
+  지금의 수원: 120만 도시 · 삼성 디지털시티 3만 4천 명 · 230년 된 성
+  특별한 수원: 변기 모양 집 해우재 · 왕갈비 · 통닭거리 · 광교호수공원 · 성곽 야경
+  엔딩: 다음은 어느 도시?
+youtube:
+  title: "수원, 왕이 만든 신도시 | 무너진 성을 살린 200년 전 설명서"
+  description: |-
+    전쟁으로 무너진 성이, 200년 전 공사 보고서 한 권 덕분에 세계유산이 됐습니다.
+
+    ✔ 정조는 왜 수원에 새 도시를 만들었을까
+    ✔ 1795년 8일간의 나들이 · 한강 배다리
+    ✔ 10년 걸릴 공사를 3년 만에: 거중기와 도르래의 원리
+    ✔ 화성성역의궤 · 6·25 · 1975년 복원 · 1997년 세계유산
+    ✔ 지금의 수원: 120만 도시 · 삼성 디지털시티 · 230년 된 성
+    ✔ 변기 모양 집 해우재 · 왕갈비 · 통닭거리 · 광교호수공원 · 성곽 야경
+
+    자료: 국가유산청 · 수원시 · 서울시 자료 · 경기신문
+    그림 · 사진: 국립중앙박물관 e뮤지엄(공공누리 1유형 · 위키미디어 공용) · 화성능행도 병풍(퍼블릭 도메인) · Pixabay · 일부 장면은 AI 그림(화면에 표시)
+  tags: [수원, 수원화성, 정조, 화성성역의궤, 거중기, 정약용, 유네스코, 도시이야기, 지식, 악어새지식창고]
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: beforeafter
+  chapter: 인트로
+  theme: paper
+  before: {img: ai_sw_ruins.png, label: '전쟁으로 무너진 성', ai: true}
+  after: {img: sw_jangan_sunset.jpg, label: '지금 · 수원화성 장안문'}
+  split: 0
+  film: true
+  at_a: [1, 0.2]
+  at_b: [2, 0.2]
+  bottom: 설명서 한 권이 성을 살렸다
+  bottom_hl: 설명서
+  at_c: [3, 0.2]
+  assets: [ai_sw_ruins.png, sw_jangan_sunset.jpg]
+  narration:
+  - 200년 전 설명서 한 권이, 무너진 성을 되살렸습니다.
+  - 6·25 전쟁으로 부서진 수원화성은, 1801년에 만든 공사 보고서 그대로 다시 지어졌고, 세계유산이 됐어요.
+  - 왕 한 사람이 3년 만에 만든 신도시. 오늘은 수원 이야기예요.
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: paper
+  kicker: 퀴즈
+  question: 10년 잡은 공사, 실제로는?
+  highlight: 실제로는?
+  choices: [3년도 안 걸렸다, 딱 10년, 20년 넘게]
+  answer: 0
+  hint: 힌트 · 비밀 무기가 있었어요
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 퀴즈 하나. 정조는 수원화성 공사에 10년은 걸릴 거라 봤는데요, 실제로는 얼마나 걸렸을까요?
+  - 정답은 1번, 3년이 채 안 걸렸어요. 그 비밀 무기는, 잠시 뒤에 나와요.
+- type: hf
+  template: cityopen
+  chapter: 인트로
+  theme: paper
+  kicker: 악어새 지식창고 · 도시 시리즈 2
+  title: "수원,\n왕이 만든 신도시"
+  title_hl: 신도시
+  chips: [수원화성, 정조, 거중기, 왕갈비]
+  imgs: [sw_jangan_sunset.jpg, sw_uigwe_draw.jpg, sw_paldalmun.jpg, sw_night_wall.jpg, sw_jangan1910.jpg, sw_flowers.jpg, sw_galbi.jpg, sw_night2.jpg]
+  assets: [sw_jangan_sunset.jpg, sw_uigwe_draw.jpg, sw_paldalmun.jpg, sw_night_wall.jpg, sw_jangan1910.jpg, sw_flowers.jpg, sw_galbi.jpg, sw_night2.jpg]
+  credit: '사진: 국립중앙박물관 e뮤지엄(공공누리) · 위키미디어 공용 · Pixabay · 자세한 출처는 설명란'
+  narration:
+  - 도시 시리즈 두 번째. 정조가 만든 계획도시, 수원으로 가 볼게요.
+# ── 왜 수원 ──
+- type: hf
+  template: citymap
+  chapter: 왜 수원
+  theme: paper
+  title: 정조는 왜, 수원이었을까?
+  title_hl: 수원이었을까?
+  bbox: [126.75, 127.25, 37.15, 37.65]
+  highlight: [수원시]
+  spots:
+  - {lon: 126.98, lat: 37.575, label: 한양, 'on': 1, offset: 0.5}
+  - {lon: 127.00, lat: 37.215, label: '아버지 무덤 · 화산', 'on': 1, offset: 4.0}
+  - {lon: 127.01, lat: 37.285, label: '새 도시 · 팔달산 아래', 'on': 2, offset: 2.0}
+  routes:
+  - {from: [126.98, 37.575], to: [127.00, 37.225], 'on': 1, offset: 2.5}
+  circles:
+  - {lon: 127.01, lat: 37.285, rx: 160, ry: 120, 'on': 2, offset: 3.0}
+  tilt: true
+  at_a: [2, 1.5]
+  narration:
+  - 1789년, 정조는 한양 근처에 있던 아버지 사도세자의 무덤을, 수원의 화산이라는 산으로 옮겼어요.
+  - 그리고 그 산 아래 살던 사람들의 마을을, 북쪽 팔달산 아래로 통째로 옮겨 새 도시를 짓기 시작했죠. 그게 지금의 수원이에요.
+- type: hf
+  template: scrollpaint
+  chapter: 왜 수원
+  theme: paper
+  title: 1795년, 8일간의 나들이
+  title_hl: 8일간의
+  img: sw_screen.jpeg
+  iw: 1280
+  ih: 355
+  h: 640
+  top: 190
+  stops:
+  - {x: 0.06, y: 0.55, r: 170, label: 한강 배다리, sub: 배를 줄지어 묶어 만든 다리, 'on': 2, offset: 0.3}
+  - {x: 0.69, y: 0.45, r: 200, label: 행궁 환갑잔치, sub: 어머니 혜경궁 홍씨의 회갑, 'on': 3, offset: 0.3}
+  - {x: 0.44, y: 0.5, r: 210, label: 새 도시 화성, sub: 성곽에 둘러싸인 수원, 'on': 3, offset: 4.5}
+  assets: [sw_screen.jpeg]
+  narration:
+  - 1795년, 정조는 어머니 혜경궁 홍씨의 환갑잔치를 이 새 도시에서 열었어요. 8일 동안의 큰 나들이였죠.
+  - 한강에는 배를 줄지어 묶어 다리를 놓았어요. 배다리예요. 6천여 명의 행렬이 그 위를 건넜다고 해요.
+  - 그 모습을 그린 그림이 바로 이 병풍이에요. 행궁에서 열린 잔치, 성에 둘러싸인 새 도시까지, 하나하나 그려 남겼죠.
+# ── 성 쌓기 ──
+- type: hf
+  template: docu
+  chapter: 성 쌓기
+  theme: paper
+  shots:
+  - {img: sw_jangan_sunset.jpg, p25: true, kicker: '북쪽 정문', head: 장안문, sub: '둘레 5.7km 성의 얼굴', 'on': 1, offset: 0.0}
+  - {img: sw_paldalmun.jpg, p25: true, kicker: '남쪽 정문', head: 팔달문, sub: 지금은 도로 한가운데, 'on': 1, offset: 5.5}
+  - {img: sw_dongbuk.jpg, p25: true, kicker: '망을 보는 누각 · 대포를 쏘는 포루', head: 예쁘고 똑똑한 성, sub: 군사 시설이자 작품, 'on': 2, offset: 0.0}
+  assets: [sw_jangan_sunset.bg25.jpg, sw_jangan_sunset.fg25.png, sw_paldalmun.bg25.jpg, sw_paldalmun.fg25.png, sw_dongbuk.bg25.jpg, sw_dongbuk.fg25.png]
+  narration:
+  - 수원화성은 둘레 5.7km, 도시 전체를 감싸는 성이에요. 북쪽 정문 장안문, 남쪽 정문 팔달문은 지금도 도로 한가운데에 서 있죠.
+  - 성벽 위에는 망을 보는 누각과, 대포를 쏘는 포루가 곳곳에 있어요. 보기에도 예쁘지만, 아주 똑똑하게 설계된 군사 시설이었어요.
+- type: hf
+  template: pulley
+  chapter: 성 쌓기
+  theme: paper
+  title: 비밀 무기, 거중기 · 도르래의 원리
+  title_hl: 도르래의
+  load: 100
+  stages:
+  - {n: 1, label: 고정 도르래 · 방향만 바뀜, 'on': 2, offset: 0.0}
+  - {n: 2, label: 움직 도르래 · 줄 2가닥, 'on': 2, offset: 4.5}
+  - {n: 4, label: 줄 4가닥, 'on': 3, offset: 0.0}
+  - {n: 8, label: 줄 8가닥, 'on': 3, offset: 2.4}
+  bottom: 대신 줄은 여덟 배 길게 당긴다
+  band_top: 815
+  bottom_hl: 여덟 배
+  at_c: [3, 7.0]
+  narration:
+  - 그럼 어떻게 3년 만에 지었을까요? 비밀 무기는 정약용이 설계한 거중기예요. 그 원리는 도르래예요.
+  - 줄을 위쪽 바퀴에 걸면, 당기는 방향만 바뀌고 힘은 그대로예요. 그런데 돌 쪽에 바퀴를 하나 더 달면, 줄 두 가닥이 돌을 나눠 들어서 힘이 반으로 줄어요.
+  - 줄이 네 가닥이면 4분의 1, 여덟 가닥이면 8분의 1. 100의 힘이 필요한 돌을, 12.5의 힘으로 들 수 있어요. 대신 줄은 여덟 배 길게 당겨야 하죠. 거중기는 이런 바퀴를 여러 개 묶은 기계였어요.
+# ── 설명서 ──
+- type: hf
+  template: bookflip
+  chapter: 설명서
+  theme: paper
+  title: 1801년, 공사 보고서 '화성성역의궤'
+  title_hl: 화성성역의궤
+  cover: sw_uigwe_cover.jpg
+  page: sw_uigwe09.jpg
+  page_crop: sw_uigwe_draw.jpg
+  photo: sw_flowers.jpg
+  label_a: 의궤 속 그림 · 성벽 위 누각
+  label_b: 지금 · 수원화성의 누각
+  at_a: [1, 0.5]
+  at_b: [3, 0.2]
+  assets: [sw_uigwe_cover.jpg, sw_uigwe09.jpg, sw_uigwe_draw.jpg, sw_flowers.jpg]
+  narration:
+  - 공사가 끝나고 1801년, 이 모든 과정을 담은 책이 나와요. 화성성역의궤. 쉽게 말해, 공사 보고서예요.
+  - 성문 하나하나의 그림과 크기, 쓴 재료, 일한 사람들의 이름과 받은 품삯까지 꼼꼼히 적었어요.
+  - 그리고 150년쯤 뒤, 이 책이 기적을 만듭니다.
+- type: hf
+  template: yearline
+  chapter: 설명서
+  theme: paper
+  title: 무너지고, 다시 서기까지
+  title_hl: 다시
+  stops:
+  - {year: '1796', title: 수원화성 완공, sub: 3년이 채 안 걸린 공사, 'on': 1, offset: 0.0}
+  - {year: '1950', title: 6·25 전쟁, sub: 성문 · 성벽이 부서짐, img: ai_sw_ruins.png, 'on': 1, offset: 2.5}
+  - {year: '1975', title: 의궤대로 복원, sub: 그림 · 치수 그대로, img: sw_uigwe_draw.jpg, 'on': 2, offset: 0.2}
+  - {year: '1997', title: 유네스코 세계유산, sub: 기록의 힘, img: sw_night_wall.jpg, 'on': 3, offset: 0.2}
+  - {year: '2026', title: 축성 230주년, sub: 바로 올해, 'on': 3, offset: 5.0}
+  assets: [ai_sw_ruins.png, sw_uigwe_draw.jpg, sw_night_wall.jpg]
+  narration:
+  - 일제강점기와 6·25 전쟁을 거치며, 수원화성은 곳곳이 부서졌어요. 성문이 무너지고 성벽이 사라졌죠.
+  - 1975년, 복원이 시작됐어요. 그때 사람들이 펼친 게 바로 그 의궤였어요. 그림과 치수 그대로, 다시 쌓았죠.
+  - 그리고 1997년, 수원화성은 유네스코 세계유산이 됩니다. 다시 지은 성인데도, 기록이 워낙 정확해서 인정받은 거예요. 올해 2026년은, 성을 다 쌓은 지 꼭 230년이 되는 해예요.
+# ── 지금의 수원 ──
+- type: hf
+  template: bigstat
+  chapter: 지금의 수원
+  theme: paper
+  title: 지금의 수원
+  title_hl: 수원
+  photo: sw_paldalmun.jpg
+  cards:
+  - {num: 120, unit: 만 명, label: '인구 · 120만 가까이', 'on': 1, offset: 0.6}
+  - {num: 3.4, dec: 1, unit: 만 명, label: '삼성 디지털시티 직원', 'on': 1, offset: 4.5}
+  - {num: 230, unit: 년, label: 성의 나이, 'on': 2, offset: 0.4}
+  source: 자료 · 수원시 · 국가유산청 · 삼성전자 직원 수는 2020년 보도
+  bottom: 120만 도시 한가운데, 230년 된 성
+  bottom_hl: 230년
+  at_c: [3, 0.2]
+  assets: [sw_paldalmun.jpg]
+  narration:
+  - 지금 수원은 인구 120만 가까운 특례시예요. 삼성전자 본사인 삼성 디지털시티도 수원에 있는데, 이곳에서만 3만 4천 명 넘게 일해요.
+  - 그런데 이 큰 도시 한가운데, 230년 된 성이 그대로 서 있어요.
+  - 출퇴근길 자동차들이, 매일 팔달문을 빙 돌아 지나가죠.
+- type: hf
+  template: spotlight
+  chapter: 특별한 수원
+  theme: paper
+  img: sw_haewoojae.jpg
+  kicker: 알고 보면 특별한 수원
+  name: 변기 모양 집, 해우재
+  name_hl: 변기
+  n: 0
+  unit: 원
+  num_label: 입장료 · 누구나 무료
+  at_num_at: [3, 3.5]
+  lines:
+  - {text: 심재덕 전 수원시장이 살던 집, 'on': 2, offset: 0.2}
+  - {text: "이름은 절의 화장실 '해우소'에서", 'on': 2, offset: 4.0}
+  - {text: "조선 왕의 이동식 변기 '매화틀'까지", 'on': 3, offset: 0.2}
+  assets: [sw_haewoojae.jpg]
+  narration:
+  - 수원에는 아주 특이한 집도 있어요. 건물 전체가 커다란 변기 모양인 집, 해우재예요.
+  - 심재덕 전 수원시장이 30년 넘게 살던 집을 허물고 새로 지은 집이에요. 이름은 절에서 화장실을 부르는 말, 해우소에서 따왔죠. 근심을 푸는 집이라는 뜻이에요.
+  - 지금은 화장실 문화 전시관이 돼서, 조선 왕이 쓰던 이동식 변기 매화틀까지 볼 수 있어요. 입장료는 0원이에요.
+- type: hf
+  template: accordion
+  chapter: 지금의 수원
+  theme: paper
+  title: 수원에 가면 꼭
+  title_hl: 꼭
+  shots:
+  - {img: sw_galbi.jpg, tag: 맛, head: 수원 왕갈비, sub: 큼직한 갈비 한 대, 'on': 1, offset: 0.2}
+  - {img: sw_chicken.jpg, tag: 골목, head: 통닭거리, sub: 팔달문 근처 통닭집 10여 곳, 'on': 2, offset: 0.1}
+  - {img: sw_lake.jpg, tag: 신도시, head: 광교호수공원, sub: 호수 위 야경 산책길, 'on': 3, offset: 0.1}
+  - {img: sw_night2.jpg, tag: 밤, head: 성곽 야경 산책, sub: 230년 된 성벽 위를 걷기, 'on': 4, offset: 0.1}
+  assets: [sw_galbi.jpg, sw_chicken.jpg, sw_lake.jpg, sw_night2.jpg]
+  narration:
+  - 수원에 가면 꼭 먹는 게 있죠. 큼직한 수원 왕갈비.
+  - 그리고 팔달문 근처 통닭거리. 통닭집 10여 곳이 골목에 모여 있어요.
+  - 새 도시 광교에는 호수공원이 있어요. 밤이면 호수 위 산책길에 불빛이 반짝이죠.
+  - 해가 지면 성곽에 불이 켜져요. 230년 된 성벽 위를 걷는 밤 산책, 수원의 진짜 명물이에요.
+# ── 엔딩 ──
+- type: hf
+  template: nextcity
+  chapter: 엔딩
+  theme: paper
+  heading: "다음 도시는\n어디로 갈까요?"
+  highlight: 어디로
+  sub: 용인 · 평택 · 화성 · 안양 · 댓글로 알려 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  done: 수원
+  done_at: [127.03, 37.215]
+  plain_cands: true
+  bbox: [126.55, 127.60, 36.90, 37.56]
+  cands:
+  - {name: 용인, lon: 127.20, lat: 37.23, 'on': 2, offset: 0.0}
+  - {name: 평택, lon: 127.05, lat: 37.07, 'on': 2, offset: 0.6}
+  - {name: 화성, lon: 126.86, lat: 37.17, 'on': 2, offset: 1.2}
+  - {name: 안양, lon: 126.93, lat: 37.40, 'on': 2, offset: 1.8}
+  at_s: [3, 0.0]
+  assets: [sci_sticker.png]
+  credit: '지도: 통계청 시군구 경계'
+  narration:
+  - 왕이 만든 신도시에서 삼성의 도시까지, 수원 이야기였어요. 여러분이 사는 동네엔 어떤 이야기가 숨어 있나요?
+  - 다음 도시 시리즈는 어디로 갈까요? 용인, 평택, 화성, 안양. 댓글로 알려 주세요.
+  - 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.

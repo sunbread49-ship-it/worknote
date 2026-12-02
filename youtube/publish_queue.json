@@ -1344,10 +1344,31 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "CXSBRM8GRVI",
+  "at": "2026-12-03T15:50",
+  "note": "ep032_buffett_legacy long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "Wrun4BpTv_M",
+  "at": "2026-12-03T15:50",
+  "note": "ep032_buffett_legacy 쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "KBtPGSB0F_U",
   "at": "2026-12-03T16:50",
   "note": "sci10_seongnam 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "Af5EgrFd1Cw",
+  "at": "2026-12-03T16:50",
+  "note": "ep032_buffett_legacy 쇼츠2",
   "done": null
  },
  {
@@ -1358,10 +1379,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "wWgIQaCnqiI",
+  "at": "2026-12-03T17:50",
+  "note": "ep032_buffett_legacy 쇼츠3",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "_5TLB8F6uFI",
   "at": "2026-12-03T18:50",
   "note": "sci10_seongnam 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "xPKrzNoIKeU",
+  "at": "2026-12-03T18:50",
+  "note": "ep032_buffett_legacy 쇼츠4",
   "done": null
  },
  {
@@ -1372,10 +1407,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "_VcZykLMHl4",
+  "at": "2026-12-03T19:50",
+  "note": "ep032_buffett_legacy 쇼츠5",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "20xMMEaJnQ0",
   "at": "2026-12-04T06:50",
   "note": "sci10_seongnam 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "R5vRP4I9BEg",
+  "at": "2026-12-04T06:50",
+  "note": "ep032_buffett_legacy 쇼츠6",
   "done": null
  },
  {
@@ -1386,6 +1435,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "vAAF9jVIQKs",
+  "at": "2026-12-04T07:50",
+  "note": "ep032_buffett_legacy 쇼츠7",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "sI2kyC9Qsdk",
   "at": "2026-12-04T08:50",
@@ -1393,10 +1449,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "3h8vPHmHhWo",
+  "at": "2026-12-04T08:50",
+  "note": "ep032_buffett_legacy 쇼츠8",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "XzJbNQeV1cY",
   "at": "2026-12-04T09:50",
   "note": "sci10_seongnam 쇼츠9",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "nx4qtbt0kUY",
+  "at": "2026-12-04T09:50",
+  "note": "ep032_buffett_legacy 쇼츠9",
   "done": null
  }
 ]

@@ -129,7 +129,7 @@ def t_tower(v, th, dur):
     css = _ttl(v)[1] + f"""
 .tw{{top:auto;bottom:230px;width:260px}} .tw i{{position:absolute;left:0;width:260px;height:22px;border-radius:5px;background:linear-gradient(90deg,#3E8E5E,#6FCF97,#3E8E5E);box-shadow:0 2px 0 #1E4D33;opacity:0}}
 .ttx{{width:460px;text-align:center;font-family:Pretendard;font-size:84px}} .tl2{{width:560px;text-align:center;font-family:Pretendard;font-size:40px;color:#C9D2E8}}
-#mx{{left:800px;width:320px;top:420px;text-align:center;font-family:Pretendard;font-size:120px;color:{GOLD};opacity:0}}"""
+#mx{{left:760px;width:400px;top:420px;text-align:center;white-space:nowrap;font-family:Pretendard;font-size:{v.get("mult_size", 120)}px;color:{GOLD};opacity:0}}"""
     js = _ttl(v)[2]
     for k, s in ((0, L), (1, R)):
         js += (f'tl.fromTo("#w{k} i",{{opacity:0,y:-40}},{{opacity:1,y:0,duration:.18,ease:"power2.out",stagger:{min(0.06, 1.6 / max(1, int(max(40, s["value"] / mx * 430) / 26))):.3f}}},{s["T"]:.3f});\n'
