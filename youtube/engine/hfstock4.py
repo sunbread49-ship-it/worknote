@@ -156,10 +156,10 @@ def t_capsule(v, th, dur):
     G, E = v.get("go", 0.6), v.get("stop", dur - 1.0)
     chips = v.get("rows", [])
     body = f"""<div id="kk" class="abs">{_esc(v.get('kicker', ''))}</div>
-<div id="cap" class="abs"><div class="cl">연도</div><div id="cy">{int(yrs[0])}</div><div class="cl">5,000만 원이</div><div id="cv">{_krw(v.get('invest', 5000))}</div></div>"""
+<div id="cap" class="abs"><div class="cl">연도</div><div id="cy">{int(yrs[0])}</div><div class="cl">{_esc(v.get('invest_label', '5,000만 원이'))}</div><div id="cv">{_krw(v.get('invest', 5000))}</div></div>"""
     js = KRW_JS + f"""const WV={json.dumps([round(x, 1) for x in w.values])},YR={json.dumps([round(y, 3) for y in yrs])},N={len(yrs)};
 const S={{p:0}};function up(){{const i=Math.min(N-1,Math.round(S.p));document.getElementById('cy').textContent=Math.floor(YR[i]);
- const e=document.getElementById('cv');e.textContent=krw(WV[i])+" 원";e.style.color=WV[i]<{v.get('invest', 5000)}?"{RED}":"{GREEN}";}}
+ const e=document.getElementById('cv');{'e.innerHTML=(krw(WV[i])+" 원").replace("억 ","억<br>");' if v.get('two_line') else 'e.textContent=krw(WV[i])+" 원";'}e.style.color=WV[i]<{v.get('invest', 5000)}?"{RED}":"{GREEN}";}}
 tl.fromTo("#kk",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},0.05);
 tl.fromTo("#cap",{{opacity:0,scale:.9}},{{opacity:1,scale:1,duration:.5,ease:"expo.out"}},0.2);
 tl.call(up,null,0);
@@ -208,8 +208,8 @@ def t_twinline(v, th, dur):
 <path id="la" d="{pa}" fill="none" stroke="{BLUE}" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <path id="lb" d="{pb}" fill="none" stroke="{RED}" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>{mk}</svg>
 <div class="abs" style="left:{X0}px;top:{base - 48:.0f}px;font-family:Pretendard;font-size:30px;color:#C9D2E8">출발 = 100</div>
-<div id="na" class="abs nm" style="left:{X1 + 20}px;top:{ya[-1] - 30:.0f}px;color:{BLUE}">{_esc(v['name_a'])} {wa.values[-1]:.0f}</div>
-<div id="nb" class="abs nm" style="left:{X1 + 20}px;top:{yb[-1] - 30:.0f}px;color:{RED}">{_esc(v['name_b'])} {wb.values[-1]:.0f}</div>
+<div id="na" class="abs nm" style="left:{X1 + 20}px;top:{ya[-1] - 30:.0f}px;color:{BLUE}">{_esc(v['name_a'])} {wa.values[-1]:,.0f}</div>
+<div id="nb" class="abs nm" style="left:{X1 + 20}px;top:{yb[-1] - 30:.0f}px;color:{RED}">{_esc(v['name_b'])} {wb.values[-1]:,.0f}</div>
 <div class="abs" style="left:{X0}px;top:{Y1 + 16}px;font-family:Pretendard;font-size:30px;color:{th['sub']}">{_esc(v.get('start_label', v['start']))}</div>
 <div class="abs" style="left:{X1 - 200}px;width:200px;text-align:right;top:{Y1 + 16}px;font-family:Pretendard;font-size:30px;color:{th['sub']}">{_esc(v.get('end_label', v['end']))}</div>
 {mtag if m else ''}"""

@@ -250,6 +250,10 @@ tl.fromTo(".tile em",{{color:"{th['ink']}"}},{{color:"{th['acc']}",duration:.3,e
 tl.fromTo("#eq",{{opacity:0,scale:.5}},{{opacity:1,scale:1,duration:.3,ease:"expo.out"}},{A2 + 0.35 * n + 0.3:.3f});
 tl.fromTo("#res",{{opacity:0,scale:1.8,rotation:8}},{{opacity:1,scale:1,rotation:0,duration:.45,ease:"back.out(1.8)"}},{A2 + 0.35 * n + 0.5:.3f});
 tl.fromTo(".sign",{{opacity:0,y:50}},{{opacity:1,y:0,duration:.55,ease:"expo.out",stagger:.12}},{A3:.3f});"""
+    if v.get("dy"):   # 12/2 사용자: 전체를 아래로 · 키커와 질문 간격 넓힘
+        d = int(v["dy"])
+        css += (f"#kicker{{top:{150 + d}px !important}} #qq{{top:{290 + d}px !important}} #big{{top:{430 + d}px !important}}"
+                f" #row{{top:{440 + d}px !important}} #signs{{top:{680 + d}px !important}}")
     return body, css, js
 
 
@@ -444,7 +448,7 @@ class HFScene(Editorial):
                               **({"TG": self.line_start(r["tag_on"]) + r.get("tag_offset", 0.2)} if r.get("tag_on") else {})) for r in sp["rows"]]
         if isinstance(sp.get("items"), list):   # 11/28 divcal 등
             v["items"] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp["items"]]
-        for k_ in ("cols", "lines", "stops", "stages", "panels", "segs", "steps", "cards", "spots", "routes", "shots"):   # 11/28 ep029 세트: 목록 항목의 on → T
+        for k_ in ("cols", "lines", "stops", "stages", "panels", "segs", "steps", "cards", "spots", "routes", "shots", "cands", "circles", "push"):   # 11/28 ep029 세트: 목록 항목의 on → T
             if isinstance(sp.get(k_), list) and tpl != "headline" and sp[k_] and isinstance(sp[k_][0], dict) and "on" in sp[k_][0]:
                 v[k_] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp[k_]]
         for k_ in ("left", "right", "total", "line"):   # 11/28 tower 등: {on, offset} → T
@@ -599,4 +603,5 @@ from . import hfsci3  # noqa: E402,F401  (지식채널 우주 세트 · sci08)
 from . import hfstock4  # noqa: E402,F401  (주식채널 세트 4 · ep030 SOXL)
 from . import hfsci4  # noqa: E402,F401  (지식채널 세트 4 · sci09 제트기류)
 from . import hfstock5  # noqa: E402,F401  (주식채널 세트 5 · ep031 TQQQ vs SOXL)
+from . import hfstock6  # noqa: E402,F401  (주식채널 세트 6 · ep032 버핏)
 from . import hfsci5  # noqa: E402,F401  (지식채널 세트 5 · 도시 시리즈)

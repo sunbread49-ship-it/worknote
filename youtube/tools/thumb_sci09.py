@@ -136,8 +136,64 @@ def t4():   # 반반 분할: 왼쪽 미국행(바람 탐 · 초록) 오른쪽 �
     return f
 
 
+def qbubble(f, c, r=90):   # '이것' 물음표 원
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((c[0] - r - 30, c[1] - r - 30, c[0] + r + 30, c[1] + r + 30), fill=Y + (160,))
+    f.alpha_composite(g.filter(ImageFilter.GaussianBlur(30)))
+    ImageDraw.Draw(f).ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=Y + (255,), outline=WH, width=8)
+    txt(f, "?", int(r * 1.5), (c[0], c[1]), anchor="mm", col=INK, stroke=0)
+
+
+def t5():   # 같은 거리인데 '이것' 타면 2시간 빨리 온다 (정체는 숨김)
+    f = mapbg(0.55)
+    stream(f, base=40, amp=2.5, width=130)
+    plane(f, xy(168, 41.5), 300, 4)
+    qbubble(f, (1480, 470), 120)
+    txt(f, "같은 거리인데", 110, (80, 70))
+    txt(f, "'이것' 타면", 170, (70, 200), col=Y)
+    txt(f, "2시간 빨리 간다", 170, (W // 2, 830), anchor="ma")
+    return f
+
+
+def t6():   # 미국 갈 때만 2시간 빠른 진짜 이유
+    f = mapbg(0.6)
+    stream(f, base=40, amp=2.5, width=120)
+    plane(f, xy(165, 41), 280, 4)
+    badge(f, "-2시간", 130, (1350, 560), bg=(30, 170, 110))
+    txt(f, "미국 갈 때만", 130, (80, 80))
+    txt(f, "2시간 빠른 이유", 170, (70, 230), col=Y)
+    txt(f, "범인은 지구 자전이 아니다", 70, (W // 2, 900), anchor="ma")
+    return f
+
+
+def t7():   # 비행기 표에 숨은 2시간 (전광판 + 물음표)
+    f = Image.new("RGBA", (W, H), (247, 241, 228, 255))
+    board(f, 120, 400, "ICN", "LAX", 11, 10)
+    board(f, 1040, 400, "LAX", "ICN", 13, 10)
+    qbubble(f, (W // 2, 600), 95)
+    txt(f, "같은 비행기, 같은 거리", 100, (W // 2, 60), anchor="ma", col=INK, stroke=0)
+    txt(f, "2시간은 어디로?", 160, (W // 2, 190), anchor="ma", col=RD, stroke=0)
+    return f
+
+
+def t8():   # 벌어지는 일: 여객기가 소리보다 빨라진 날
+    f = mapbg(0.55)
+    stream(f, base=45, amp=1.5, width=170)
+    plane(f, (1250, 520), 560, 6)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for k in range(7):   # 속도선
+        y = 430 + k * 28
+        d.line((520 + k * 18, y, 980, y), fill=(255, 255, 255, 120 - k * 10), width=6)
+    f.alpha_composite(lay)
+    txt(f, "여객기가", 120, (80, 80))
+    txt(f, "소리보다 빨라진 날", 150, (70, 220), col=Y)
+    badge(f, "시속 1,327km", 90, (90, 820), bg=RD, rot=-4)
+    return f
+
+
 if __name__ == "__main__":
-    fns = dict(T01=t1, T02=t2, T03=t3, T04=t4)
+    fns = dict(T05=t5, T06=t6, T07=t7, T08=t8)
     for k, fn in fns.items():
         fn().convert("RGB").save(OUT / f"{k}.png")
     tw, th = 640, 360

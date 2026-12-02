@@ -5,6 +5,10 @@
 #     1971.8.10 성남출장소 뒷산 공터 궐기 5만 명 · 서울시장이 약속 시간에 나타나지 않음 → 항쟁 · 정부 '폭동' 규정 → 2021 '민권운동' · 2024.12 '8·10 성남(광주대단지) 항쟁'으로 명칭 변경
 #     1973.7.1 성남시 승격 (서울경제 · 경향 · 서울신문 · 경기신문)
 #   분당: 1989 1기 신도시 발표 · 1991 첫 입주 / 판교테크노밸리 2024 실태조사: 1,803개사 · 임직원 약 7만 9천 명 · IT 65% (경기도 · 메트로서울)
+#   1971 사진: 위키미디어 공용 'Gwangju housing complex 1971-07-05'(전민조 · 퍼블릭 도메인) · '8.10 광주대단지 사건 02'(서울역사박물관 · 공공누리 1유형)
+#   네이버 1784: 분당구 정자동 178-4 · 2022 · 로봇 약 100대 · 로봇 전용 엘리베이터 '로보포트'
+#   분당 재건축 선도지구: 2024.11 선정 · 샛별 · 양지 · 시범(우성 · 현대) · 목련 · 정부 목표 2027 착공 · 2030 입주
+#   원도심 재개발: 수진1 4,844가구(+오피스텔) · 신흥1 3,754가구 · 상대원3 약 8,790가구
 #   서울공항: 성남시 수정구 · 1973년엔 주변 12m까지만 건축 허용 → 지금 지역별 45~193m (서울신문)
 # 사진: Pixabay · 위키미디어 공용(CC) · 1971년 장면은 AI 재현 그림(표시함)
 title: "성남, 쫓겨난 사람들이 만든 도시 | 천막촌에서 판교까지 50년"
@@ -40,6 +44,17 @@ tts:
     1만 6천 원: 만 육천 원
     12m: 십이 미터
     IT: 아이티
+    '1784': 천칠백팔십사
+    4,844가구: 사천팔백사십사 가구
+    3,754가구: 삼천칠백오십사 가구
+    8,800가구: 팔천팔백 가구
+    2024년: 이천이십사 년
+    2027년: 이천이십칠 년
+    2030년: 이천삼십 년
+    30년: 삼십 년
+    100대: 백 대
+    1만 7천: 만 칠천
+    178-4번지: 백칠십팔 다시 사 번지
 bgm:
   volume: 0.18
   chapters:
@@ -48,6 +63,7 @@ bgm:
     천막촌: tense
     도시가 되다: hope
     판교: drive
+    다시 짓는 성남: drive
     숨은 성남: hope
     엔딩: hope
 chapter_titles:
@@ -56,6 +72,7 @@ chapter_titles:
   천막촌: 서울에서 옮겨 온 10만 명 · 8월 10일
   도시가 되다: 1973 성남시 · 1989 분당 신도시
   판교: 1,803개 회사 · 7만 9천 명
+  다시 짓는 성남: 분당 재건축 선도지구 · 원도심 재개발
   숨은 성남: 서울공항은 성남에 · 모란 오일장 · 율동공원
   엔딩: 다음은 어느 도시?
 youtube:
@@ -66,25 +83,43 @@ youtube:
     ✔ '성남'이라는 이름의 뜻 · 남한산성 47일
     ✔ 천막촌의 10만 명, 1971년 8월 10일
     ✔ 1973 성남시 · 1989 분당 신도시
-    ✔ 판교: 1,803개 회사 · 7만 9천 명
+    ✔ 판교: 1,803개 회사 · 7만 9천 명 · 로봇 100대가 다니는 사옥
+    ✔ 지금 다시 짓는 성남: 분당 재건축 선도지구 · 원도심 재개발
     ✔ 서울공항은 왜 성남에? · 모란 오일장 · 율동공원
 
     자료: 경기도 판교테크노밸리 실태조사(2024) · 언론 보도(서울신문 · 경향신문 · 서울경제) · 통계청 시군구 경계
-    사진: Pixabay · 위키미디어 공용(CC BY-SA) · 1971년 장면은 AI 재현 그림
+    사진 출처
+    · 1971 광주대단지: 전민조 촬영, 퍼블릭 도메인(위키미디어 공용) · 8·10 사건 기록 사진: 서울역사박물관, 공공누리 1유형
+    · 판교: Imtotallykorean, CC BY-SA 4.0 · 모란시장: Motoko C. K., CC BY 4.0 · 서울공항: Republic of Korea, CC BY-SA 2.0 · 분당 공원: Jfranklee, 퍼블릭 도메인 (이상 위키미디어 공용)
+    · 남한산성: chris_lee · HyeonmoSohn · kgh2398 / 율동공원: friscii / 거리: plan40 / 중앙공원: LongShot24 (이상 Pixabay)
+    · 로봇 사옥 · 분당 아파트 · 재건축 · 원도심 골목 장면은 AI 그림(화면에 표시)
   tags: [성남, 판교, 분당, 남한산성, 광주대단지, 성남역사, 도시이야기, 경기도, 지식, 악어새지식창고]
+clips:   # 본 렌더(12/2) 시각 기준
+- {start: 0.0, end: 29.6, hook: "천막촌이 50년 만에\n실리콘밸리로?", hl: "실리콘밸리로?"}
+- {start: 35.0, end: 53.6, hook: "'성남' 이름에\n숨은 비밀", hl: "비밀"}
+- {start: 54.0, end: 104.6, hook: "1971년 8월 10일\n5만 명이 모인 날", hl: "8월 10일"}
+- {start: 105.0, end: 130.6, hook: "광주군이\n성남시가 되기까지", hl: "성남시가"}
+- {start: 131.0, end: 148.6, hook: "판교에서 일하는\n7만 9천 명", hl: "7만 9천 명"}
+- {start: 149.0, end: 172.6, hook: "로봇 100대가\n출근하는 건물", hl: "로봇"}
+- {start: 173.0, end: 209.6, hook: "분당 재건축\n언제 입주?", hl: "재건축"}
+- {start: 210.0, end: 235.6, hook: "천막촌 자리에\n1만 7천 가구", hl: "1만 7천"}
+- {start: 236.0, end: 269.6, hook: "서울공항이\n서울에 없다?", hl: "서울에"}
 scenes:
 # ── 인트로 ──
 - type: hf
-  template: scrapbook
+  template: beforeafter
   chapter: 인트로
   theme: paper
-  shots:
-  - {img: ai_sn_1971.png, year: '1971', cap: 허허벌판 천막촌, ai: true, x: 90, y: 150, w: 860, rot: -3, 'on': 1, offset: 0.2}
-  - {img: sn_pangyo1.jpg, year: '지금', cap: 판교 테크노밸리, x: 980, y: 200, w: 860, rot: 2.5, 'on': 2, offset: 0.6}
+  before: {img: sn_gwangju1971.png, label: '1971 · 실제 사진'}
+  after: {img: sn_pangyo1.jpg, label: '지금 · 판교'}
+  split: 0
+  film: true
+  at_a: [1, 0.2]
+  at_b: [2, 0.0]
   bottom: 50년 만에 무슨 일이?
   bottom_hl: 50년
-  assets: [ai_sn_1971.png, sn_pangyo1.jpg]
   at_c: [3, 0.2]
+  assets: [sn_gwangju1971.png, sn_pangyo1.jpg]
   narration:
   - 1971년 여름, 서울에서 쫓겨난 사람들이 허허벌판에 내렸습니다. 수도도, 화장실도 없는 천막촌이었죠.
   - 50년 뒤, 바로 그 땅에는 1,800개가 넘는 회사가 들어섰습니다. 한국의 실리콘밸리, 판교예요.
@@ -104,30 +139,33 @@ scenes:
   narration:
   - 먼저 퀴즈 하나. 성남이라는 이름, 무슨 뜻일까요?
   - 정답은 1번, 성의 남쪽이에요. 그 성은 바로, 남한산성입니다.
-- type: sci_title
+- type: hf
+  template: cityopen
   chapter: 인트로
+  theme: paper
   kicker: 악어새 지식창고 · 도시 시리즈 1
   title: "성남,\n쫓겨난 사람들이 만든 도시"
-  highlight: 쫓겨난
-  subtitle: 남한산성 · 천막촌 · 분당 · 판교
-  tone: ivory
+  title_hl: 쫓겨난
+  chips: [남한산성, 천막촌, 분당, 판교]
+  imgs: [sn_namhan_autumn.jpg, sn_gwangju1971.png, sn_pangyo1.jpg, sn_yuldong.jpg, sn_moran2.jpg, sn_city_cross.jpg, sn_centralpark.jpg, sn_pangyo2.jpg]
+  assets: [sn_namhan_autumn.jpg, sn_gwangju1971.png, sn_pangyo1.jpg, sn_yuldong.jpg, sn_moran2.jpg, sn_city_cross.jpg, sn_centralpark.jpg, sn_pangyo2.jpg]
+  credit: '사진: Pixabay · 위키미디어 공용(CC BY · CC BY-SA · 퍼블릭 도메인) · 자세한 출처는 설명란'
   narration:
   - 도시 시리즈 첫 번째. 천막촌에서 판교까지, 성남의 50년을 따라가 볼게요.
 # ── 남한산성 ──
+# ── 남한산성 ──
 - type: hf
-  template: scrapbook
+  template: docu
   chapter: 남한산성
   theme: paper
-  title: 이름의 뿌리, 남한산성
-  title_hl: 남한산성
   shots:
-  - {img: sn_namhan_wall.jpg, year: '1636', cap: 병자호란 · 왕이 47일을 버틴 성, x: 140, y: 190, w: 760, rot: -2.5, 'on': 1, offset: 1.0}
-  - {img: sn_namhan_autumn.jpg, year: '2014', cap: 유네스코 세계유산, x: 1010, y: 240, w: 760, rot: 2, 'on': 2, offset: 0.2}
-  assets: [sn_namhan_wall.jpg, sn_namhan_autumn.jpg]
+  - {img: sn_namhan_wall.jpg, p25: true, kicker: '1636 · 병자호란', head: 왕이 47일을 버틴 성, sub: '이름의 뿌리, 남한산성', 'on': 1, offset: 0.0}
+  - {img: sn_namhan_hike.jpg, p25: true, kicker: '성(城)의 남(南)쪽', head: 그래서 '성남', sub: 성 아래 남쪽 땅, 'on': 1, offset: 5.2}
+  - {img: sn_namhan_autumn.jpg, p25: true, kicker: '2014', head: 유네스코 세계유산, sub: 가을 단풍 명소, 'on': 2, offset: 0.0}
+  assets: [sn_namhan_wall.bg25.jpg, sn_namhan_wall.fg25.png, sn_namhan_hike.bg25.jpg, sn_namhan_hike.fg25.png, sn_namhan_autumn.bg25.jpg, sn_namhan_autumn.fg25.png]
   narration:
   - 남한산성은 1636년 병자호란 때, 인조 임금이 청나라 군대를 피해 47일을 버틴 성이에요. 그 성의 남쪽 땅이라서, 성남이에요.
   - 지금은 2014년에 유네스코 세계유산이 된, 가을 단풍 명소죠. 그런데 이 조용한 성 아래 땅에, 1970년대 큰일이 벌어집니다.
-# ── 천막촌 ──
 - type: hf
   template: citymap
   chapter: 천막촌
@@ -141,6 +179,9 @@ scenes:
   - {lon: 127.14, lat: 37.43, label: '경기 광주군 → 지금의 성남', 'on': 1, offset: 3.5}
   routes:
   - {from: [126.99, 37.57], to: [127.13, 37.44], 'on': 2, offset: 0.3}
+  circles:
+  - {lon: 127.13, lat: 37.42, rx: 170, ry: 140, 'on': 2, offset: 1.9}
+  tilt: true
   at_a: [1, 3.0]
   narration:
   - 1960년대 서울에는, 시골에서 올라온 사람들이 사는 판자촌이 곳곳에 있었어요. 서울시는 이 판자촌을 없애기로 하고, 사람들을 서울 밖으로 옮기기로 했죠. 그곳이 당시 경기도 광주군, 지금의 성남이에요.
@@ -150,17 +191,17 @@ scenes:
   chapter: 천막촌
   theme: paper
   shots:
-  - {img: ai_sn_1971.png, year: '1971', cap: 수도도 · 화장실도 없던 천막촌, ai: true, x: 90, y: 140, w: 860, rot: -2, 'on': 1, offset: 0.3}
-  - {img: ai_sn_1971_rally.png, year: '8월 10일', cap: 5만 명이 모인 날, ai: true, x: 980, y: 190, w: 860, rot: 2.5, 'on': 3, offset: 0.2}
+  - {img: sn_gwangju1971.png, year: '1971.7', cap: 광주대단지 · 실제 사진, x: 90, y: 140, w: 860, rot: -2, 'on': 1, offset: 0.3}
+  - {img: sn_810real.jpg, year: '8월 10일', cap: 그날의 기록 사진, x: 980, y: 190, w: 860, rot: 2.5, 'on': 3, offset: 0.2}
+  film: true
   bottom: 1971년 8월 10일
   bottom_hl: 8월
   at_c: [3, 4.5]
-  assets: [ai_sn_1971.png, ai_sn_1971_rally.png]
+  assets: [sn_gwangju1971.png, sn_810real.jpg]
   narration:
   - 그런데 도착해 보니, 아무것도 없었어요. 길도, 수도도, 화장실도 없는 천막과 판잣집뿐이었죠. 일자리도 없었어요.
   - 그리고 약속도 바뀌었어요. 1평에 2천 원이라던 땅값이, 8천 원에서 1만 6천 원으로 올랐고, 한 번에 다 내라는 통지가 날아왔어요. 내지 않아도 된다던 세금 고지서까지요.
   - 1971년 8월 10일, 5만 명이 넘는 주민이 모였어요. 서울시장이 만나 주겠다던 시간이 지나도 오지 않자, 분노가 터졌습니다. 정부는 이 일을 '폭동'이라 불렀지만, 지금 성남시는 '8·10 성남 항쟁'이라고 부릅니다. 살 권리를 외친 날로요.
-# ── 도시가 되다 ──
 - type: hf
   template: yearline
   chapter: 도시가 되다
@@ -201,29 +242,120 @@ scenes:
   - 서울에서 밀려난 사람들의 천막촌이, 50년 만에 한국의 실리콘밸리가 된 거예요.
 # ── 숨은 성남 ──
 - type: hf
-  template: scrapbook
+  template: spotlight
+  chapter: 판교
+  theme: paper
+  img: ai_sn_robot.png
+  ai: true
+  kicker: 판교의 명물
+  name: 로봇이 출근하는 건물
+  name_hl: 로봇이
+  n: 100
+  unit: 대
+  num_label: 네이버 1784 안을 다니는 로봇
+  at_num_at: [1, 4.5]
+  lines:
+  - {text: 로봇만 타는 엘리베이터 '로보포트', 'on': 2, offset: 0.2}
+  - {text: 커피 · 도시락 · 택배를 자리까지, 'on': 2, offset: 3.0}
+  - {text: '주소 정자동 178-4 → 이름 1784', 'on': 3, offset: 0.2}
+  assets: [ai_sn_robot.png]
+  narration:
+  - 판교 옆 정자동에는 아주 특이한 건물이 있어요. 네이버의 두 번째 사옥, 1784인데요. 이 건물 안에는 로봇이 100대쯤 돌아다녀요.
+  - 로봇만 타는 전용 엘리베이터도 있고요, 직원이 커피나 도시락, 택배를 시키면 로봇이 자리까지 가져다줘요.
+  - 이름 1784는 건물 주소, 정자동 178-4번지에서 따왔대요. 천막촌 도시에, 이제는 로봇이 출근하는 거죠.
+# ── 다시 짓는 성남 ──
+- type: hf
+  template: citymap
+  chapter: 다시 짓는 성남
+  theme: paper
+  title: 지금 성남은, 다시 짓는 중
+  title_hl: 다시
+  bbox: [127.02, 127.22, 37.33, 37.48]
+  highlight: [성남시]
+  spots:
+  - {lon: 127.150, lat: 37.440, label: '원도심 재개발 · 수정 · 중원', 'on': 2, offset: 0.2}
+  - {lon: 127.125, lat: 37.378, label: '분당 재건축 선도지구', 'on': 2, offset: 3.4}
+  circles:
+  - {lon: 127.150, lat: 37.440, rx: 190, ry: 120, 'on': 2, offset: 0.0}
+  - {lon: 127.125, lat: 37.378, rx: 190, ry: 120, 'on': 2, offset: 3.2}
+  tilt: true
+  narration:
+  - 그리고 지금 성남은, 도시를 통째로 다시 짓는 중이에요. 크게 두 곳이에요.
+  - 북쪽은 1970년대 천막촌 자리에 생긴 원도심이고, 남쪽은 30년 넘은 분당 신도시예요.
+- type: hf
+  template: beforeafter
+  chapter: 다시 짓는 성남
+  theme: paper
+  before: {img: ai_sn_bundang_old.png, label: '지금 · 30년 넘은 아파트', ai: true}
+  after: {img: ai_sn_newcomplex.png, label: '재건축 뒤 · AI 상상 그림'}
+  split: 0
+  at_a: [1, 0.2]
+  at_b: [2, 0.2]
+  bottom: 2027 착공 · 2030 입주 목표
+  bottom_hl: '2030'
+  at_c: [3, 0.2]
+  assets: [ai_sn_bundang_old.png, ai_sn_newcomplex.png]
+  narration:
+  - 분당은 1991년에 첫 입주를 했으니까, 아파트들이 벌써 30년을 훌쩍 넘었어요. 엘리베이터도, 수도관도 낡았죠.
+  - 그래서 2024년, 정부가 1기 신도시 중 재건축을 가장 먼저 할 '선도지구'를 뽑았는데요. 분당에서는 샛별마을, 양지마을, 시범단지, 목련마을이 뽑혔어요.
+  - 정부 목표는 2027년에 공사를 시작해서, 2030년에 입주하는 거예요. 물론 실제로는 더 늦어질 수도 있고요.
+- type: hf
+  template: unitstack
+  chapter: 다시 짓는 성남
+  theme: paper
+  title: 원도심, 새 아파트가 올라간다
+  title_hl: 새 아파트가
+  per: 500
+  rows:
+  - {name: 수진1구역, units: 4844, note: 수정구, 'on': 2, offset: 0.3}
+  - {name: 신흥1구역, units: 3754, note: 수정구, color: blue, 'on': 2, offset: 2.6}
+  - {name: 상대원3구역, units: 8790, note: 중원구 · 약, color: green, 'on': 2, offset: 4.8}
+  photo: ai_sn_oldtown.png
+  photo_cap: 지금의 원도심 언덕 골목
+  photo_ai: true
+  bottom: 세 곳만 합쳐도 1만 7천 가구
+  bottom_hl: 1만 7천
+  at_c: [3, 0.2]
+  assets: [ai_sn_oldtown.png]
+  narration:
+  - 북쪽 원도심은 언덕을 따라 좁은 골목에 작은 집들이 다닥다닥 붙어 있는 곳이에요. 1970년대 천막촌 자리에, 사람들이 직접 지은 집들이죠.
+  - 이곳도 재개발 중인데요. 수진1구역은 4,844가구, 신흥1구역은 3,754가구, 그리고 상대원3구역은 8,800가구 가까운 큰 단지가 될 예정이에요.
+  - 세 곳만 합쳐도 1만 7천 가구가 넘어요. 50년 전 천막촌 자리에, 완전히 새 동네가 생기는 거예요.
+# ── 숨은 성남 ──
+- type: hf
+  template: accordion
   chapter: 숨은 성남
   theme: paper
   title: 알고 보면 재밌는 성남
   title_hl: 재밌는
   shots:
-  - {img: sn_airbase.jpg, year: 반전, cap: '서울공항은 서울이 아니라 성남에', x: 110, y: 190, w: 560, rot: -3, 'on': 1, offset: 0.4}
-  - {img: sn_yuldong.jpg, year: 자연, cap: 율동공원 · 탄천 산책길, x: 1250, y: 200, w: 560, rot: 3, 'on': 3, offset: 0.3}
-  - {img: sn_market.jpg, year: 장날, cap: '모란 오일장 · 4와 9가 든 날', x: 680, y: 280, w: 560, rot: -1, 'on': 2, offset: 0.3}
-  assets: [sn_airbase.jpg, sn_yuldong.jpg, sn_market.jpg]
+  - {img: sn_airbase.jpg, tag: 반전, head: 서울공항은 성남에 있다, sub: '1973년엔 주변에 12m 넘는 건물 금지', 'on': 1, offset: 0.2}
+  - {img: sn_moran2.jpg, tag: 장날, head: 모란 오일장, sub: '4 · 9가 든 날마다 열리는 큰 장터', 'on': 2, offset: 0.1}
+  - {img: sn_yuldong.jpg, tag: 자연, head: 율동공원 · 탄천, sub: 도시 한가운데 호수와 산책길, 'on': 3, offset: 0.1}
+  assets: [sn_airbase.jpg, sn_moran2.jpg, sn_yuldong.jpg]
   narration:
   - 성남에는 재밌는 반전도 있어요. 대통령 전용기가 뜨는 서울공항, 이름은 서울인데 사실 성남에 있어요. 그래서 1973년엔 주변에 12m 넘는 건물을 못 지었을 정도죠.
   - 4와 9가 들어간 날마다 열리는 모란 오일장은, 전국에서 손꼽히는 큰 장터예요. 서울에서 옮겨 온 사람들이 모여 장을 열면서 시작됐죠.
-  - 그리고 도시 한가운데로 탄천이 흐르고, 율동공원 호수에선 가을이면 단풍이 비쳐요. 남한산성부터 판교까지, 성남은 시간이 겹겹이 쌓인 도시예요.
-# ── 엔딩 ──
-- type: sci_outro
+  - 그리고 도시 한가운데로 탄천이 흐르고, 율동공원 호수에선 가을이면 단풍이 비쳐요. 남한산성부터 판교, 그리고 다시 짓는 원도심까지. 성남은 시간이 겹겹이 쌓인 도시예요.
+- type: hf
+  template: nextcity
   chapter: 엔딩
+  theme: paper
   heading: "다음 도시는\n어디로 갈까요?"
   highlight: 어디로
-  sub: 수원 · 용인 · 평택 · 화성 · 댓글로 알려 주세요
+  sub: 댓글로 알려 주세요
   signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
-  tone: ivory
+  done: 성남
+  done_at: [127.13, 37.42]
+  cands:
+  - {name: 수원, lon: 127.01, lat: 37.28, 'on': 2, offset: 0.0}
+  - {name: 용인, lon: 127.22, lat: 37.22, 'on': 2, offset: 0.6}
+  - {name: 평택, lon: 127.05, lat: 37.00, 'on': 2, offset: 1.2}
+  - {name: 화성, lon: 126.86, lat: 37.17, 'on': 2, offset: 1.8}
+  at_s: [3, 0.0]
+  assets: [croc_sticker.png]
+  credit: '지도: 통계청 시군구 경계'
   narration:
-  - 천막촌에서 실리콘밸리까지, 성남의 50년이었어요. 여러분이 사는 동네엔 어떤 이야기가 숨어 있나요?
+  - 천막촌에서 실리콘밸리, 그리고 다시 짓는 도시까지. 성남의 50년이었어요. 여러분이 사는 동네엔 어떤 이야기가 숨어 있나요?
   - 다음 도시 시리즈는 어디로 갈까요? 수원, 용인, 평택, 화성. 댓글로 알려 주세요.
   - 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.

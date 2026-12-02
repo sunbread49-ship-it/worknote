@@ -187,6 +187,8 @@ tl.to("#o{ans}",{{borderColor:"{GREEN}",scale:1.04,duration:.4,ease:"back.out(2)
 tl.to("#o{ans} .bt",{{backgroundColor:"{GREEN}",duration:.2}},{RV:.3f});
 tl.fromTo("#st",{{opacity:0,scale:2.4,rotation:14}},{{opacity:1,scale:1,rotation:-8,duration:.35,ease:"power4.out"}},{RV + 0.35:.3f});
 """
+    if v.get("q_line"):   # 12/2 사용자: 질문을 위로 · 한 줄로
+        css += "#q{right:100px !important;top:200px !important;white-space:nowrap;font-size:%dpx !important}" % v.get("q_size", 80)
     return body, css, js
 
 
