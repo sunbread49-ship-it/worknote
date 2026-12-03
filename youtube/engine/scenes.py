@@ -472,7 +472,7 @@ class Outro(Scene):
             s = G.text_img(sp["sub"], "SemiBold", 42, S.MUTED, max_w=1500, align="center")
             G.blit(f, s, (S.W / 2, y), G.appear(t, 0.6), "mt")
             y += s.height + 40
-        o = G.appear(t, self.line_start(sp.get("subscribe_on", len(self.narration))))
+        o = G.appear(t, 0.6)  # 12/3 사용자: 구독 버튼은 엔딩 시작부터 바로 보이게 (subscribe_on 무시)
         p = G.pill("구독  ·  좋아요  ·  알림 설정", "ExtraBold", 40, S.ON_ACCENT, S.GOLD, pad=(44, 18))
         G.blit(f, p, (S.W / 2, y + 20), o, "mt")
         if sp.get("signature"):
