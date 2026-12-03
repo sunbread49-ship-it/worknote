@@ -3,6 +3,7 @@
 에피소드 yaml 의 clips: [{start, end, hook, hl}] 사용 (초 단위 · 롱폼 video.mp4 기준)
 화면(1080x1920): 흐린 배경 · 위 후킹 문구 · 가운데 롱폼 화면 전체(자막 포함 · 2026-11-21 사용자: 잘리면 어색) · 큰 자막(captions.srt) · '풀버전은 아래 영상 버튼'
 """
+import os
 import re
 import subprocess
 import sys
@@ -62,6 +63,9 @@ def srt_cues(path):
     return out
 
 
+BIG = os.environ.get("SHORTS_SUB", "big") == "big"   # 12/3 사용자: 본편 자막 + 쇼츠 자막이 같이 보여 어지러움 → 본편 자막 줄은 흐리게, 쇼츠 자막을 크게 그 자리에
+
+
 def ass_for(cues, s, e, path):
     def ts(x):
         x = max(0, x)
@@ -69,13 +73,14 @@ def ass_for(cues, s, e, path):
     L = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "",
          "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV",
-         "Style: S,Pretendard Black,66,&H00FFFFFF,&H00000000,&H80000000,1,7,2,2,50,50,590", "",
+         ("Style: S,Pretendard Black,86,&H00FFFFFF,&H00000000,&H90000000,1,9,3,8,40,40,1045" if BIG else
+          "Style: S,Pretendard Black,66,&H00FFFFFF,&H00000000,&H80000000,1,7,2,2,50,50,590"), "",
          "[Events]", "Format: Layer, Start, End, Style, Text"]
     for a, b, t in cues:
         if b <= s or a >= e:
             continue
         t = t.replace("!!", "").replace("**", "")
-        if len(t) > 17:   # 두 줄로 (가운데 가까운 띄어쓰기)
+        if len(t) > (12 if BIG else 17):   # 두 줄로 (가운데 가까운 띄어쓰기)
             sp = [i for i, ch in enumerate(t) if ch == " "]
             if sp:
                 k = min(sp, key=lambda i: abs(i - len(t) / 2))
@@ -90,7 +95,8 @@ def make(ep, i, clip, theme, video, cues, od):
     overlay(clip["hook"], clip.get("hl", ""), theme, ov)
     ass_for(cues, s, e, ass)
     fc = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.28[bg];"
-          "[b]scale=1080:608[fg];[bg][fg]overlay=0:540[v1];[v1][1:v]overlay=0:0[v2];"
+          + ("[b]scale=1080:608,split[f0][f1];[f1]crop=1080:96:0:512,boxblur=16:3,eq=brightness=-0.35[fb];[f0][fb]overlay=0:512[fg];" if BIG else "[b]scale=1080:608[fg];")
+          + "[bg][fg]overlay=0:540[v1];[v1][1:v]overlay=0:0[v2];"
           f"[v2]subtitles={ass}:fontsdir={FONTS}[v]")
     out = od / f"c{i}.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s}", "-to", f"{e}", "-i", str(video), "-i", str(ov),

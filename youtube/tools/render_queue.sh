@@ -14,6 +14,6 @@ while [ -s "$Q" ]; do
   log=out/$ep/render_queue.log; mkdir -p out/$ep
   timeout 7000 python3 render.py episodes/$ep > "$log" 2>&1; rc=$?
   echo "EXIT $rc $(date -u +%FT%TZ)" >> "$log"
-  if [ $rc -eq 0 ]; then sed -i '1d' "$Q"; else sleep 30; fi   # 실패하면 같은 편을 다시(캐시로 이어서)
+  if [ $rc -eq 0 ]; then sed -i '1d' "$Q"; elif grep -q "하루 한도 소진" "$log"; then sleep 1800; else sleep 30; fi   # 12/3 음성 한도면 30분마다만 재시도   # 실패하면 같은 편을 다시(캐시로 이어서)
 done
 rm -f "$LOCK"
