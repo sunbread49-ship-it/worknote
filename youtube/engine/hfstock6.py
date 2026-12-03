@@ -35,7 +35,7 @@ def t_decadeboard(v, th, dur):
             neg = val < 0
             body += (f'<div id="b{side}{i}" class="abs br" style="left:{x:.0f}px;width:{bw:.0f}px;top:{top:.0f}px;height:{max(4, h):.0f}px;'
                      f'background:linear-gradient({"0deg" if neg else "180deg"},{grad if not neg else "#FF8A8A," + RED});transform-origin:50% {"0%" if neg else "100%"}"></div>'
-                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{"#FFD36B" if side == "a" else "#9CC0FF"}">{val:+.1f}%</div>')
+                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{"#FFD36B" if side == "a" else "#9CC0FF"}">{v.get("fmt", "{:+.1f}%").format(val)}</div>')
         win = "a" if c["a"] >= c["b"] else "b"
         wx = cx - bw / 2 - 6 if win == "a" else cx + 6 + bw / 2
         wtop = BASE - max(c[win], 0) * unit - 120

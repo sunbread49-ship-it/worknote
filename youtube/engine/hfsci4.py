@@ -243,7 +243,7 @@ def t_gauge(v, th, dur):
 <path id="arcv" d="M{cx - R},{cy} A{R},{R} 0 0 1 {cx + R},{cy}" fill="none" stroke="{ACC}" stroke-width="40" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 {ticks}<g id="nd" style="transform-origin:{cx}px {cy}px;transform:rotate(-90deg)"><line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - R + 50}" stroke="{INK}" stroke-width="12" stroke-linecap="round"/></g>
 <circle cx="{cx}" cy="{cy}" r="26" fill="{INK}"/></svg>
-<div id="gv" class="abs"><span id="gn">0</span><small> km/h</small></div>
+<div id="gv" class="abs"><span id="gn">0</span><small>{_esc(v.get("unit", " km/h"))}</small></div>
 <div id="rc" class="abs"><div class="rk">{_esc(v.get('kicker', '세계 기록'))}</div><b>{_esc(v.get('record', ''))}</b><span>{_esc(v.get('sub', ''))}</span></div>"""
     css = _ttl(v)[1] + f"""
 #gv{{left:{cx - 300}px;width:600px;top:{cy + 30}px;text-align:center;font-family:Pretendard;font-size:110px;color:{ACC}}} #gv small{{font-size:44px;color:{INK}}}

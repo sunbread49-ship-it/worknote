@@ -330,12 +330,12 @@ def t_unitstack(v, th, dur):
         top_y = BASE - ((k - 1) // cols_ + 1) * (cs * 0.7 + 6)
         body += (f'<div class="abs uc">{cells}</div>'
                  f'<div id="un{i}" class="abs un" style="left:{x - 20:.0f}px;width:{cw + 40:.0f}px;top:{BASE + 16}px">{_esc(r["name"])}</div>'
-                 f'<div id="uv{i}" class="abs uv" style="left:{x - 40:.0f}px;width:{cw + 80:.0f}px;top:{top_y - 120:.0f}px;color:{col}">{r["units"]:,}<small>가구</small><span>{_esc(r.get("note", ""))}</span></div>')
+                 f'<div id="uv{i}" class="abs uv" style="left:{x - 40:.0f}px;width:{cw + 80:.0f}px;top:{top_y - 120:.0f}px;color:{col}">{r["units"]:,}<small>{_esc(v.get("unit", "가구"))}</small><span>{_esc(r.get("note", ""))}</span></div>')
         T = r["T"]
         js += (f'tl.fromTo("#un{i}",{{opacity:0}},{{opacity:1,duration:.3}},{T:.3f});\n'
                f'tl.fromTo("[id^=u{i}_]",{{opacity:0,y:-40}},{{opacity:1,y:0,duration:.25,ease:"back.out(2)",stagger:{min(0.06, 1.6 / max(1, k)):.3f}}},{T + 0.1:.3f});\n'
                f'tl.fromTo("#uv{i}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{T + 0.2 + min(1.6, k * 0.06):.3f});\n')
-    body += f'<div class="abs ug"></div><div class="abs ul">한 칸 = {int(per):,}가구</div>'
+    body += f'<div class="abs ug"></div><div class="abs ul">한 칸 = {int(per):,}{_esc(v.get("unit", "가구"))}</div>'
     if v.get("photo"):
         body += (f'<div id="upc" class="abs upc"><div class="upi"><img src="assets/{v["photo"]}"></div><span>{_esc(v.get("photo_cap", ""))}</span>'
                  + ('<small>AI 그림</small>' if v.get("photo_ai") else '') + '</div>')

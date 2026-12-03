@@ -263,7 +263,7 @@ def t_sciend(v, th, dur):
            f'tl.fromTo("#mnh",{{scaleX:0}},{{scaleX:1,duration:.45}},1.2);\n'
            f'tl.fromTo(".nh p",{{opacity:0}},{{opacity:1,duration:.4}},1.4);\n'
            f'tl.fromTo("#croc",{{opacity:0,y:80,rotation:-12}},{{opacity:1,y:0,rotation:0,duration:.7,ease:"back.out(1.8)"}},0.8);\n'
-           f'tl.fromTo("#sbp",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.45,ease:"back.out(2.5)"}},{S:.3f});\n'
+           f'tl.fromTo("#sbp",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.45,ease:"back.out(2.5)"}},1.0);\n'   # 12/3 사용자: 구독 버튼 처음부터
            f'tl.to("#sbp",{{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"}},{S + 0.5:.3f});\n'
            f'tl.fromTo(".sig",{{opacity:0}},{{opacity:1,duration:.5}},{S + 0.3:.3f});\n')
     css = f"""

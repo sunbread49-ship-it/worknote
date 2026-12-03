@@ -71,7 +71,7 @@ def t_scars(v, th, dur):
     w = (X1 - X0) / n
     t0, c0, j0 = _ttl(v, 80, 74)
     body = t0 + (f'<div class="abs" style="left:{X0 - 40}px;width:{X1 - X0 + 80}px;top:{TOP - 4}px;height:6px;background:{GREEN};box-shadow:0 0 14px {GREEN}"></div>'
-                 f'<div class="abs" style="left:{X0 - 200}px;top:{TOP - 30}px;font-family:Pretendard;font-size:38px;color:{GREEN}">고점</div>')
+                 f'<div class="abs" style="left:{X0 - 200}px;top:{TOP - 30}px;font-family:Pretendard;font-size:38px;color:{GREEN}">{v.get("base_label", "고점")}</div>')
     js = j0
     for i, c in enumerate(cols):
         h = abs(c["depth"]) / 100 * H
