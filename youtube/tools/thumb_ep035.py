@@ -21,12 +21,12 @@ def bg(name, dark=0.35):
 
 if __name__ == "__main__":
     B = "산타랠리"
-    ims = {"1": T33.s2_on(bg("santa_hook"), "S&P500 76년 데이터", "산타랠리,", "진짜 올까?", "산타랠리,", "진짜"),
-           "2": T33.s2_on(bg("santa_hook"), "S&P500 76년 12월 성적표", "12월에 오른 해", "76년 중 55번", "12월에", "55번"),
-           "3": RT.make_s2(dict(photo="santa_week", bubble="연말 딱 7일", l1="평소보다", l2="5배 오른다", hl="5배", badge=B)),
+    ims = {"1": T33.s2_on(bg("santa_rally", 0.25), "S&P500 76년 데이터", "산타랠리,", "진짜 올까?", "산타랠리,", "진짜"),
+           "2": T33.s2_on(bg("santa_rally", 0.25), "3년 연속 산타 실종", "11월에 빠진 해", "12월엔 87% 올랐다", "빠진", "87%"),
+           "3": RT.make_s2(dict(photo="santa_rally", bubble="연말 딱 7일", l1="평소보다", l2="5배 오른다", hl="5배", badge=B)),
            "4": RT.make_s3(dict(photo="santa_hook", bubble="올해처럼 10월까지 올랐다면", l1="12월 상승 확률", l2="77%", hl="77%", badge=B)),
-           "5": T33.s2_on(bg("santa_week"), "월가의 속설", "산타가 안 오면", "곰이 온다?", "안 오면", "곰이"),
-           "6": RT.make_s4(dict(photo="santa_hook", bubble="76년 데이터로 확인", l1="12월엔 주식이 오른다?", l2="산타랠리의 진실", hl="진실", badge=B))}
+           "5": T33.s2_on(bg("santa_bear", 0.25), "월가의 속설", "산타가 안 오면", "곰이 온다?", "안 오면", "곰이"),
+           "6": RT.make_s4(dict(photo="santa_rally", bubble="76년 데이터로 확인", l1="12월엔 주식이 오른다?", l2="산타랠리의 진실", hl="진실", badge=B))}
     for k, im in ims.items():
         im.convert("RGB").save(OUT / f"{k}.png")
     sh = Image.new("RGB", (3 * 650 + 10, 2 * 410 + 10), (245, 245, 245))

@@ -334,7 +334,7 @@ def t_signals(v, th, dur):
     for i, r in enumerate(rows):
         x = 100 + i * (w + 40)
         body += (f'<div id="sg{i}" class="abs sgc" style="left:{x:.0f}px;width:{w:.0f}px"><div class="lamp" id="lp{i}"></div>'
-                 f'<div class="sn">신호 {i + 1}</div><b>{_esc(r["head"])}</b><span>{_esc(r.get("sub", ""))}</span></div>')
+                 f'<div class="sn">{_esc(v.get("label", "신호"))} {i + 1}</div><b>{_esc(r["head"])}</b><span>{_esc(r.get("sub", ""))}</span></div>')
         js += (f'tl.fromTo("#sg{i}",{{opacity:0,y:40}},{{opacity:.45,y:0,duration:.45,ease:"expo.out"}},{0.3 + i * 0.15:.3f});\n'
                f'tl.to("#sg{i}",{{opacity:1,borderColor:"{GOLD}",duration:.3}},{r["T"]:.3f});\n'
                f'tl.to("#lp{i}",{{backgroundColor:"{GOLD}",boxShadow:"0 0 40px {GOLD}",duration:.3}},{r["T"]:.3f});\n'
