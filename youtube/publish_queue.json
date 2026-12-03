@@ -1484,10 +1484,31 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "t2xEg-2W-6k",
+  "at": "2026-12-04T15:50",
+  "note": "ep033_monthly_dca long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "eIw2xFcnuME",
+  "at": "2026-12-04T15:50",
+  "note": "ep033_monthly_dca 쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "Rsl-SkokRxg",
   "at": "2026-12-04T16:50",
   "note": "sci11_suwon 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "c7zZZUlMkxM",
+  "at": "2026-12-04T16:50",
+  "note": "ep033_monthly_dca 쇼츠2",
   "done": null
  },
  {
@@ -1498,10 +1519,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "wa7oqDb8Cww",
+  "at": "2026-12-04T17:50",
+  "note": "ep033_monthly_dca 쇼츠3",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "n_Z3UDjhK9Y",
   "at": "2026-12-04T18:50",
   "note": "sci11_suwon 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "mQxTyg2YCcE",
+  "at": "2026-12-04T18:50",
+  "note": "ep033_monthly_dca 쇼츠4",
   "done": null
  },
  {
@@ -1512,10 +1547,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "bCQADEHNNNg",
+  "at": "2026-12-04T19:50",
+  "note": "ep033_monthly_dca 쇼츠5",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "3w70fot76Jc",
   "at": "2026-12-05T06:50",
   "note": "sci11_suwon 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "kf-sdhZaDdQ",
+  "at": "2026-12-05T06:50",
+  "note": "ep033_monthly_dca 쇼츠6",
   "done": null
  },
  {
@@ -1526,6 +1575,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "7aJ8d_fMYtM",
+  "at": "2026-12-05T07:50",
+  "note": "ep033_monthly_dca 쇼츠7",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "aVQNOV-4scQ",
   "at": "2026-12-05T08:50",
@@ -1533,10 +1589,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "AIJLAuZtj20",
+  "at": "2026-12-05T08:50",
+  "note": "ep033_monthly_dca 쇼츠8",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "yAyFW-Tt7jg",
   "at": "2026-12-05T09:50",
   "note": "sci11_suwon 쇼츠9",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "s5BoBwUYW3Q",
+  "at": "2026-12-05T09:50",
+  "note": "ep033_monthly_dca 쇼츠9",
   "done": null
  },
  {
