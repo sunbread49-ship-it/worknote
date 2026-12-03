@@ -399,3 +399,48 @@ def t_agerace(v, th, dur):
 
 TEMPLATES.update({"compound": _lux(t_compound), "agerace": _lux(t_agerace)})
 SFX.update({"compound": [], "agerace": []})
+
+
+# ── pledge ────────────────────────────────────────────────
+def t_pledge(v, th, dur):
+    """12/3 ep033 결론: 다짐 체크리스트 — 큰 번호 원 · 원칙 · 설명, 문장마다 초록 체크 도장이 쾅 · 아래 '시간' 게이지가 한 칸씩 차오름 (signals 대신)"""
+    rows = v["rows"]   # [{head, sub, icon(cal|down|coin), T}]
+    n = len(rows)
+    t0, c0, j0 = _ttl(v, 70, v.get("title_size", 66))
+    TOP, RH = 215, 190
+    ICON = {"cal": '<svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M6 26h52M20 6v12M44 6v12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="6" fill="currentColor"/></svg>',
+            "down": '<svg viewBox="0 0 64 64"><path d="M6 14l18 20 12-10 22 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 52h14V38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+            "coin": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 24l5 18 5-12 5 12 5-18M20 31h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+    body, js = t0, j0
+    for i, r in enumerate(rows):
+        top = TOP + i * RH
+        body += (f'<div id="pr{i}" class="abs prow glass" style="top:{top}px">'
+                 f'<div class="pn">{i + 1}</div><div class="pic">{ICON.get(r.get("icon", "cal"), "")}</div>'
+                 f'<div class="ptx"><b>{_esc(r["head"])}</b><small>{_esc(r.get("sub", ""))}</small></div>'
+                 f'<div id="pk{i}" class="pk"><svg viewBox="0 0 64 64"><path d="M16 34l11 11 22-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>'
+                 f'<div id="g{i}" class="abs gseg" style="left:{360 + i * 400}px"></div>')
+        T = r["T"]
+        js += (f'tl.fromTo("#pr{i}",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{T:.3f});\n'
+               f'tl.fromTo("#pr{i} .pn",{{scale:0}},{{scale:1,duration:.4,ease:"back.out(2.2)"}},{T + 0.1:.3f});\n'
+               f'tl.fromTo("#pk{i}",{{opacity:0,scale:2.4,rotation:-25}},{{opacity:1,scale:1,rotation:0,duration:.32,ease:"back.out(1.8)"}},{T + 1.2:.3f});\n'
+               f'tl.fromTo("#pr{i}",{{borderColor:"rgba(255,255,255,.14)"}},{{borderColor:"{GREEN}",duration:.3}},{T + 1.2:.3f});\n'
+               f'tl.fromTo("#g{i}",{{scaleX:0}},{{scaleX:1,duration:.6,ease:"power2.out"}},{T + 1.3:.3f});\n')
+    body += (f'<div class="abs glb">시간</div><div class="abs gtr"></div>')
+    cb, cc, cj = _center(v, top=430)
+    body += cb
+    css = c0 + f"""
+.prow{{left:230px;width:1460px;height:{RH - 25}px;border-radius:26px;border:3px solid rgba(255,255,255,.14);display:flex;align-items:center;font-family:Pretendard;opacity:0}}
+.pn{{width:104px;height:104px;margin-left:34px;border-radius:50%;background:linear-gradient(180deg,#FFE08A,{GD2});color:#1A1306;font-size:66px;line-height:104px;text-align:center;box-shadow:0 10px 30px {GD2}66}}
+.pic{{width:74px;height:74px;margin-left:34px;color:#9FB4FF}} .pic svg{{width:100%;height:100%}}
+.ptx{{margin-left:34px;flex:1}} .ptx b{{display:block;font-size:66px;color:#fff;font-weight:900;letter-spacing:-1px}} .ptx small{{display:block;font-size:38px;color:#C9D2E8;margin-top:6px}}
+.pk{{width:112px;height:112px;margin-right:40px;border-radius:50%;background:{GREEN};box-shadow:0 0 40px {GREEN}88;opacity:0}} .pk svg{{width:100%;height:100%}}
+.glb{{left:230px;top:{TOP + n * RH + 8}px;font-family:Pretendard;font-size:40px;color:{GD2}}}
+.gtr{{left:360px;top:{TOP + n * RH + 22}px;width:1200px;height:22px;border-radius:11px;background:rgba(255,255,255,.1)}}
+.gseg{{top:{TOP + n * RH + 22}px;width:396px;height:22px;border-radius:11px;background:linear-gradient(90deg,#FFE08A,{GD2});box-shadow:0 0 18px {GD2}88;transform-origin:left;z-index:2}}
+{cc}"""
+    js += cj
+    return body, css, js
+
+
+TEMPLATES.update({"pledge": _lux(t_pledge)})
+SFX.update({"pledge": []})

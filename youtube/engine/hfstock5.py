@@ -245,7 +245,8 @@ def t_vsbars(v, th, dur):
     js = j0
     for i, r in enumerate(rows):
         top = 250 + i * lh
-        wa, wb = r["a"] / vmax * (X1 - X0), r["b"] / vmax * (X1 - X0)
+        rv = float(r.get("vmax", vmax))   # 12/3: 줄마다 단위가 다를 때(% · 만 원) 줄별 최대값
+        wa, wb = r["a"] / rv * (X1 - X0), r["b"] / rv * (X1 - X0)
         win = "a" if r["a"] >= r["b"] else "b"
         if r.get("lower_wins"):
             win = "a" if r["a"] <= r["b"] else "b"
