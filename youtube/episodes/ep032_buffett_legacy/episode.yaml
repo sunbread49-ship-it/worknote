@@ -24,7 +24,7 @@ tts:
   speed: 빠르게
   voice_lock: true
   chunk: 4
-  lock_takes: 2
+  lock_takes: 4
   say:
     SOXL: 쏙쓸
     S&P500: 에스앤피 오백
@@ -87,16 +87,16 @@ youtube:
     자료: 버크셔 해서웨이 연차보고서(주주서한 'Berkshire's Performance vs. the S&P 500' · SEC 제출 2024 · 2025) · 10-K 분기 고가 · 저가 · 일간 종가(네이버 · 2026.11~12)
     ※ 2026년 수치는 연중(12/1 전후) 주가 기준. 코스피 · 나스닥100 일부 구간은 배당 제외. 환율 제외. 과거 수익률이 미래를 보장하지 않으며 특정 상품의 매수 · 매도 추천이 아닙니다.
   tags: [워런버핏, 버핏, 버크셔해서웨이, 버핏별세, S&P500, 나스닥, SOXL, 코스피, 가치투자, 복리, 주식악어새]
-clips:   # 본 렌더(12/2 v3) 시각 기준
-- {start: 0.0, end: 41.6, hook: "100만 원이 609억\n그런데 최근 16년은?", hl: "609억"}
-- {start: 64.0, end: 105.6, hook: "젊은 버핏은 괴물\n노년은 지수 수준?", hl: "괴물"}
-- {start: 106.0, end: 127.6, hook: "버핏도 반 토막\n세 번", hl: "반 토막"}
-- {start: 128.0, end: 156.6, hook: "1999년 '버핏은 끝났다'\n3년 뒤 결말", hl: "결말"}
-- {start: 157.0, end: 206.6, hook: "버핏 vs 빅테크 vs SOXL\n16년 성적표", hl: "16년"}
-- {start: 232.0, end: 261.6, hook: "폭락장에서\n혼자 웃은 버핏", hl: "혼자"}
-- {start: 262.0, end: 291.6, hook: "609억 중 93%는\n69세 이후에", hl: "93%"}
-- {start: 292.0, end: 330.6, hook: "가치투자 =\n할인 쇼핑", hl: "할인 쇼핑"}
-- {start: 353.0, end: 381.6, hook: "버핏의 유언\nS&P500 90%", hl: "유언"}
+clips:   # 본 렌더(12/2 v4) 시각 기준
+- {start: 0.0, end: 43.3, hook: "100만 원이 609억\n그런데 최근 16년은?", hl: "609억"}
+- {start: 67.0, end: 106.0, hook: "젊은 버핏은 괴물\n노년은 지수 수준?", hl: "괴물"}
+- {start: 106.2, end: 127.3, hook: "버핏도 반 토막\n세 번", hl: "반 토막"}
+- {start: 127.5, end: 155.0, hook: "1999년 '버핏은 끝났다'\n3년 뒤 결말", hl: "결말"}
+- {start: 155.0, end: 206.7, hook: "버핏 vs 빅테크 vs SOXL\n16년 성적표", hl: "16년"}
+- {start: 231.0, end: 258.5, hook: "폭락장에서\n혼자 웃은 버핏", hl: "혼자"}
+- {start: 258.5, end: 290.6, hook: "609억 중 93%는\n69세 이후에", hl: "93%"}
+- {start: 290.6, end: 331.2, hook: "가치투자 =\n할인 쇼핑", hl: "할인 쇼핑"}
+- {start: 355.8, end: 387.5, hook: "버핏의 유언\nS&P500 90%", hl: "유언"}
 scenes:
 # ── 인트로 ──
 - type: hf
@@ -287,6 +287,7 @@ scenes:
   chapter: 최근 16년
   theme: navy
   title: 그 대가 · 하락장마다 고점에서 얼마나 빠졌나
+  at_hl: [2, 0.3]
   title_hl: 대가
   vmax: 95
   cols:
@@ -297,7 +298,6 @@ scenes:
   rows:
   - name: 버핏
     vals: [-23.8, -30.4, -26.0, -8.2]
-    hl: [3]
   - name: S&P500
     vals: [-19.4, -33.9, -25.4, -11.6]
   - name: 나스닥100
@@ -378,7 +378,7 @@ scenes:
   - 좋은 물건을, 세일할 때 사는 거죠. 좋은 물건은 10년 뒤에도 사람들이 돈 내고 쓸 회사, 세일은 모두가 무서워서 팔 때예요.
   - 1988년 코카콜라, 2008년 금융위기 한가운데의 골드만삭스, 2016년 애플. 버핏은 늘, 남들이 무서워할 때 좋은 회사를 샀어요.
 - type: hf
-  tts_take: 1
+  tts_take: 2
   template: headline
   chapter: 배울 것
   theme: navy
@@ -392,7 +392,7 @@ scenes:
   - 그리고 가장 유명한 말. 남들이 욕심낼 때 겁내고, 남들이 겁낼 때 욕심내라.
 # ── 지금 뭘 사나 ──
 - type: hf
-  tts_take: 1
+  tts_take: 2
   template: comeback
   chapter: 지금 뭘 사나
   theme: navy
@@ -410,7 +410,7 @@ scenes:
   - 2020년 코로나는 6개월 만에, 2022년 긴축은 2년 만에 회복했어요.
   - 지금의 폭락도, 결국 지나갑니다. 버핏이 60년 동안 증명한 게, 바로 이거예요.
 - type: hf
-  tts_take: 1
+  tts_take: 2
   template: pies
   chapter: 지금 뭘 사나
   theme: navy
@@ -435,7 +435,7 @@ scenes:
   - 버핏처럼 종목을 고르고 싶다면, 지수를 중심에 두고, 10년 들고 갈 자신 있는 회사만 쌀 때 나눠서 담아 보세요.
   - SOXL이 끌린다면, 잃어도 되는 돈만. 열 토막을 맞아도 버틸 수 있는 만큼만이요. 추천이 아니라, 무게 중심 이야기예요.
 - type: hf
-  tts_take: 1
+  tts_take: 2
   template: teaser
   chapter: 지금 뭘 사나
   theme: navy

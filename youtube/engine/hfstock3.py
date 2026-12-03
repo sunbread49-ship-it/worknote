@@ -92,14 +92,18 @@ def t_crashgrid(v, th, dur):
                 k = min(1, abs(val) / vmax)
                 col = RED if abs(val) >= v.get("red_at", 25) else (GOLD if abs(val) >= v.get("gold_at", 12) else GREEN)
                 hl = j in r.get("hl", [])
-                body += (f'<div id="c{i}_{j}" class="abs cell" style="left:{x}px;top:{y}px;width:{CW - 20}px;{"outline:5px solid " + GOLD + ";" if hl else ""}">'
-                         f'<i style="width:{k * 100:.0f}%;background:{col}"></i><b>{val:+.0f}%</b></div>')
+                body += (f'<div id="c{i}_{j}" class="abs cell" style="left:{x}px;top:{y}px;width:{CW - 20}px">'
+                         f'<i style="width:{k * 100:.0f}%;background:{col}"></i><b>{val:+.0f}%</b>'
+                         + (f'<s id="hb{i}_{j}" class="hlb"></s>' if hl else '') + '</div>')
+                if hl:   # 12/2 사용자: 노란 박스는 숫자가 공개되고 짚어 줄 때만
+                    js += f'tl.fromTo("#hb{i}_{j}",{{opacity:0,scale:1.15}},{{opacity:1,scale:1,duration:.35,ease:"back.out(2)"}},{max(v.get("hl", 0), cols[j]["T"] + 0.6):.3f});\n'
             js += f'tl.fromTo("#c{i}_{j} i, #c{i}_{j} b",{{opacity:0,scaleX:0,transformOrigin:"left"}},{{opacity:1,scaleX:1,duration:.4,ease:"expo.out"}},{cols[j]["T"] + 0.1 + i * 0.07:.3f});\n' if val is not None else \
                   f'tl.fromTo("#c{i}_{j}",{{opacity:0}},{{opacity:1,duration:.3}},{cols[j]["T"] + 0.1 + i * 0.07:.3f});\n'
     css = _ttl(v)[1] + f"""
 .ch{{top:{Y0}px;text-align:center;font-family:Pretendard;font-size:38px;color:{GOLD}}}
 .rn2{{left:60px;width:340px;height:{RH - 18}px;display:flex;align-items:center;justify-content:flex-end;font-family:Pretendard;font-size:40px;color:#fff}}
 .cell{{height:{RH - 18}px;background:#141E3C;border-radius:12px;overflow:hidden}} .cell i{{position:absolute;left:0;top:0;bottom:0;opacity:.55}}
+.hlb{{position:absolute;inset:0;border:5px solid {GOLD};border-radius:12px;opacity:0;box-shadow:0 0 18px rgba(255,201,60,.5)}}
 .cell b{{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:Pretendard;font-size:44px;color:#fff}}
 .na{{display:flex;align-items:center;justify-content:center;font-family:Pretendard;font-size:30px;color:{th['sub']}}}"""
     return body, css, js

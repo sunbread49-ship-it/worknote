@@ -329,10 +329,77 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                 tot = len(pcm_) / SR
                 ns = [len(sc.narration) for sc in g]
                 idx = np.cumsum([0] + ns)
-                cuts = [0.0] + [(spans[idx[j] - 1][1] + spans[idx[j]][0]) / 2 for j in range(1, len(g))] + [tot]
+                def _snap(c, w=1.4):   # 12/2 사용자: 장면 경계에서 말이 잘리고 다음 장면에 남던 문제 → 추정 경계 ±1.4초 안의 가장 긴 침묵 한가운데서 자름
+                    fr = int(SR * 0.02)
+                    a_, b_ = max(0, int((c - w) * SR)), min(len(pcm_), int((c + w) * SR))
+                    seg = pcm_[a_:b_]
+                    if len(seg) < fr * 3:
+                        return c
+                    e = np.sqrt(np.convolve(seg ** 2, np.ones(fr) / fr, mode="same"))
+                    thr = max(0.006, float(np.percentile(np.abs(pcm_), 60)) * 0.35)
+                    quiet = e < thr
+                    best, run, st = (0, None), 0, 0
+                    for k_, q_ in enumerate(quiet):
+                        if q_:
+                            if run == 0:
+                                st = k_
+                            run += 1
+                            if run > best[0]:
+                                best = (run, (st + k_) // 2)
+                        else:
+                            run = 0
+                    return (a_ + best[1]) / SR if best[1] is not None and best[0] > fr * 4 else c
+                cuts = [0.0] + [_snap((spans[idx[j] - 1][1] + spans[idx[j]][0]) / 2) for j in range(1, len(g))] + [tot]
+                try:   # 12/2: 추정 경계가 1초 넘게 틀림 → 받아쓰기 단어와 대본을 글자 단위로 맞춰, 다음 장면 첫 단어 바로 앞에서 자름
+                    import difflib as _dl
+                    wds = _stt_words(p_)
+                    heard, wpos = "", []
+                    for w_, ws_, we_ in wds:
+                        h_ = _hn(w_)
+                        wpos.append((len(heard), len(heard) + len(h_), ws_, we_))
+                        heard += h_
+                    script = [_hn(" ".join(sc.narration)) for sc in g]
+                    A = "".join(script)
+                    sm = _dl.SequenceMatcher(None, A, heard, autojunk=False)
+                    blocks = sm.get_matching_blocks()
+                    def _map(i):   # 대본 글자 위치 → 들린 글자 위치
+                        for a_, b_, n_ in blocks:
+                            if a_ <= i < a_ + n_:
+                                return b_ + (i - a_)
+                            if a_ > i:
+                                return b_
+                        return len(heard)
+                    # 문장마다 시작 · 끝도 받아쓰기 단어 시각으로 다시 계산 (자막 · 장면 타이밍)
+                    lens = [len(_hn(l)) for l in lines]
+                    starts, acc2 = [], 0
+                    for li, L_ in enumerate(lens):
+                        hj = _map(acc2)
+                        k_ = next((k for k, (c0, c1, _, _) in enumerate(wpos) if c1 > hj), None)
+                        starts.append(wpos[k_][2] if k_ is not None else None)
+                        acc2 += L_
+                    if all(x is not None for x in starts) and all(starts[i] <= starts[i + 1] for i in range(len(starts) - 1)):
+                        ends = []
+                        for li in range(len(starts)):
+                            nxt = starts[li + 1] if li + 1 < len(starts) else None
+                            cand = [we_ for (c0, c1, ws_, we_) in wpos if ws_ >= starts[li] and (nxt is None or we_ <= nxt + 0.01)]
+                            ends.append(max(cand) if cand else (nxt or tot))
+                        spans = [(a, b) for a, b in zip(starts, ends)]
+                    acc = 0
+                    for j in range(1, len(g)):
+                        acc += len(script[j - 1])
+                        hj = _map(acc)
+                        k_ = next((k for k, (c0, c1, _, _) in enumerate(wpos) if c1 > hj), None)
+                        if k_ is None or k_ == 0:
+                            continue
+                        mid = (wpos[k_ - 1][3] + wpos[k_][2]) / 2
+                        if abs(mid - cuts[j]) < 6:
+                            cuts[j] = _snap(mid, 0.35)
+                    log(f"  묶음 경계(받아쓰기 맞춤): " + " · ".join(f"{c:.2f}" for c in cuts[1:-1]))
+                except Exception as e_:
+                    log(f"  묶음 경계 받아쓰기 맞춤 생략: {str(e_)[:60]}")
                 for j, sc in enumerate(g):
                     a_, b_ = cuts[j], cuts[j + 1]
-                    q = Path(str(p_) + f".part{j}.wav")
+                    q = Path(str(p_) + f".part{j}_{int(a_ * 100)}_{int(b_ * 100)}.wav")   # 경계가 바뀌면 새 파일
                     if not q.exists():
                         with wave.open(str(q), "wb") as w:
                             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
@@ -342,12 +409,12 @@ def plan(scenes, cfg, work_dir: Path, log=print):
         for sc in scenes:
             if sc.narration and id(sc) not in made:
                 made[id(sc)] = gemini_scene(list(sc.narration), {**cfg, "_take0": int(sc.spec.get("tts_take", 0))}, cache, log=log)   # 11/28: 장면별 다시 녹음 (tts_take: 1 …)
-        if cfg.get("unify", True):
+        if cfg.get("unify", True) and int(cfg.get("chunk", 1)) <= 1:   # 12/2: 묶음 녹음은 한 녹음을 자른 것이라 장면별 크기 · 속도 맞춤을 하지 않음(장면 사이 소리 크기 튐 방지)
             norm = [p_ for sc in scenes if id(sc) in made and not all(l.lstrip().startswith("[낮게]") for l in sc.narration)
                     for p_ in [made[id(sc)][0]]]
             texts = [" ".join(speakable(l, cfg.get("say")) for l in sc.narration) for sc in scenes
                      if id(sc) in made and not all(l.lstrip().startswith("[낮게]") for l in sc.narration)]
-            fix = unify_scenes(norm, log=log, texts=texts)
+            fix = unify_scenes(norm, log=log, texts=None if int(cfg.get("chunk", 1)) > 1 else texts)   # 묶음 녹음은 속도 맞춤 안 함(atempo 기계음 · 12/2)
     for sc in scenes:
         sc.start = t
         cur, lines = lead, []
