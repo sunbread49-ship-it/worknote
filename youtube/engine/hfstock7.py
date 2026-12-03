@@ -247,12 +247,12 @@ def t_twinbox(v, th, dur):
     body += '<div id="tvs" class="abs">VS</div>'
     js += f'tl.fromTo("#tvs",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{B - 0.3:.3f});\n'
     css = c0 + """
-.tb{top:200px;width:780px;height:820px;font-family:Pretendard;color:#fff;background:rgba(12,16,30,.82);border:3px solid;border-radius:34px;padding:30px 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tb{top:190px;width:780px;height:680px;font-family:Pretendard;color:#fff;background:rgba(12,16,30,.82);border:3px solid;border-radius:34px;padding:30px 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .tb .tg{display:inline-block;color:#0B1020;font-size:32px;padding:6px 20px;border-radius:30px} .tb h2{margin:12px 0 0;font-size:84px;font-weight:400}
-.tb .art{height:250px;display:flex;justify-content:center} .tb .art svg{height:250px}
+.tb .art{height:220px;display:flex;justify-content:center} .tb .art svg{height:220px}
 .tb ul{margin:10px 0 0;padding-left:34px;font-size:40px;line-height:1.55;color:#EDE6D6}
 .tv{position:absolute;right:36px;bottom:34px;font-size:52px;border:6px solid;border-radius:14px;padding:4px 20px;background:rgba(10,14,26,.6)}
-#tvs{left:910px;top:560px;width:100px;text-align:center;font:400 70px Pretendard;color:#FFD36B}"""
+#tvs{left:910px;top:490px;width:100px;text-align:center;font:400 70px Pretendard;color:#FFD36B}"""
     return body, css, js
 
 

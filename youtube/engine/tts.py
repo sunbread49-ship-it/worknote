@@ -295,6 +295,32 @@ def _frame_rms(x, fr):
     return np.sqrt((x[:n * fr].reshape(n, fr) ** 2).mean(axis=1) + 1e-12)
 
 
+def _debreath(seg, ref, pre=0.06, post=0.2):
+    """장면 조각의 첫 말 앞(들숨)과 마지막 말 뒤(날숨)를 조용히 만든다. 시각은 그대로(지우기만 · 자르지 않음).
+    말 = 20ms 크기가 전체 녹음 상위 10% 크기의 15%를 넘는 곳. 첫 말 60ms 앞까지만 남김(ㅅ·ㅎ 첫소리 보호) · 마지막 말 200ms 뒤부터 지움."""
+    fr = int(SR * 0.02)
+    if len(seg) < fr * 10:
+        return seg
+    e = np.sqrt(np.convolve(seg ** 2, np.ones(fr) / fr, mode="same"))
+    er = np.sqrt(np.convolve(ref[::4] ** 2, np.ones(fr // 4) / (fr // 4), mode="same"))
+    thr = float(np.percentile(er, 90)) * 0.15
+    sp = np.where(e > thr)[0]
+    if len(sp) == 0:
+        return seg
+    out = seg.copy()
+    fd = int(SR * 0.03)
+    h = max(0, sp[0] - int(SR * pre))
+    if h > 0:
+        out[:h] = 0
+        out[h:h + fd] *= np.linspace(0, 1, min(fd, len(out) - h))
+    t = min(len(out), sp[-1] + int(SR * post))
+    if t < len(out):
+        k = min(fd * 2, t)
+        out[t - k:t] *= np.linspace(1, 0, k)
+        out[t:] = 0
+    return out
+
+
 def _pause_cut(x, guess, win=2.0):
     """12/3: guess ±win초 안에서 쉼(조용한 10ms 칸이 이어진 곳)을 찾아, 길이 − 거리×0.15 점수가 가장 높은 쉼의 한가운데 시각"""
     fr = int(SR * 0.01)
@@ -344,7 +370,7 @@ def plan(scenes, cfg, work_dir: Path, log=print):
     clips, t = [], 0.0
     made, fix = {}, {}
     if cfg.get("provider") == "gemini" and cfg.get("unit", "scene") == "scene":
-        cfg.setdefault("_f0_hist", [])   # 12/2: 장면마다 cfg 복사본을 넘겨 기준 음높이가 매번 초기화되던 버그 → 같은 리스트를 공유
+        cfg.setdefault("_f0_hist", [float(cfg["f0_ref"])] if cfg.get("f0_ref") else [])   # 12/3: 일부 묶음만 다시 녹음할 때 기존 목소리 음높이(Hz)를 기준으로 · 12/2: 장면마다 cfg 복사본을 넘겨 기준 음높이가 매번 초기화되던 버그 → 같은 리스트를 공유
         chunk = int(cfg.get("chunk", 1))
         if chunk > 1:   # 12/2 사용자: 3~4장면씩 한 번에 녹음 → 묶음 안에서는 목소리가 같음 · 문장 시각으로 장면별로 나눔
             groups, cur = [], []
@@ -449,11 +475,12 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                         log(f"  ⚠ 장면 경계 {j_} ({c:.2f}초)가 말소리 위에 있음 (크기 {lv * 1000:.0f}) — 확인 필요")
                 for j, sc in enumerate(g):
                     a_, b_ = cuts[j], cuts[j + 1]
-                    q = Path(str(p_) + f".part{j}_{int(a_ * 100)}_{int(b_ * 100)}.wav")   # 경계가 바뀌면 새 파일
+                    q = Path(str(p_) + f".part{j}_{int(a_ * 100)}_{int(b_ * 100)}.nb.wav")   # 경계가 바뀌면 새 파일 · .nb = 숨소리 지움(12/3)
                     if not q.exists():
                         with wave.open(str(q), "wb") as w:
                             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
                             seg_ = pcm_[int(a_ * SR):int(b_ * SR)].copy()
+                            seg_ = _debreath(seg_, pcm_)   # 12/3 사용자: 장면 넘어갈 때 한숨 소리 → 말 앞 들숨 · 말 뒤 날숨을 지움
                             fd_ = min(len(seg_) // 4, int(SR * 0.012))   # 12/3 잘린 자리 '틱' 소리 방지 12ms 페이드
                             if fd_ > 0:
                                 seg_[:fd_] *= np.linspace(0, 1, fd_); seg_[-fd_:] *= np.linspace(1, 0, fd_)
@@ -598,6 +625,7 @@ GEMINI_STYLE = ("다음 한국어 대본을 그대로 읽어 줘. 경제 유튜�
                 "{speed} 숫자는 또렷하게, 질문은 진짜 궁금한 듯이, 반전 앞에서는 한 박자 쉬어 줘. "
                 "목소리 높낮이와 톤은 처음부터 끝까지 같은 사람이 이어서 말하듯 일정하게, 들뜨거나 갑자기 낮아지지 않게.")
 GEMINI_PRON = {"물건": "'물건'은 된소리 없이 [물건]으로 읽어 줘 (물껀 X).",
+               "퀴즈": "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X).",   # 12/3 사용자 (ep034)
                "육백구억": "'육백구억'은 숫자 609억이야. 끊지 말고 '육백구억'으로 또박또박 한 번에 읽어 줘 (육백 아홉 억 X, 육공구 X)."}   # 2026-12-02 사용자   # 2026-11-15 사용자 피드백
 GEMINI_SPEED = {"보통": "차분하지만 지루하지 않은 보통 속도로.", "빠르게": "템포 빠르고 경쾌하게, 쇼츠처럼 몰입감 있게."}
 

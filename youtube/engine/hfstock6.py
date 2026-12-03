@@ -421,14 +421,15 @@ def t_pledge(v, th, dur):
                  f'<div class="pn">{i + 1}</div><div class="pic">{ICON.get(r.get("icon", "cal"), "")}</div>'
                  f'<div class="ptx"><b>{_esc(r["head"])}</b><small>{_esc(r.get("sub", ""))}</small></div>'
                  f'<div id="pk{i}" class="pk"><svg viewBox="0 0 64 64"><path d="M16 34l11 11 22-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>'
-                 f'<div id="g{i}" class="abs gseg" style="left:{360 + i * 400}px"></div>')
+                 + (f'<div id="g{i}" class="abs gseg" style="left:{360 + i * 400}px"></div>' if v.get("gauge") else ""))
         T = r["T"]
         js += (f'tl.fromTo("#pr{i}",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{T:.3f});\n'
                f'tl.fromTo("#pr{i} .pn",{{scale:0}},{{scale:1,duration:.4,ease:"back.out(2.2)"}},{T + 0.1:.3f});\n'
                f'tl.fromTo("#pk{i}",{{opacity:0,scale:2.4,rotation:-25}},{{opacity:1,scale:1,rotation:0,duration:.32,ease:"back.out(1.8)"}},{T + 1.2:.3f});\n'
                f'tl.fromTo("#pr{i}",{{borderColor:"rgba(255,255,255,.14)"}},{{borderColor:"{GREEN}",duration:.3}},{T + 1.2:.3f});\n'
-               f'tl.fromTo("#g{i}",{{scaleX:0}},{{scaleX:1,duration:.6,ease:"power2.out"}},{T + 1.3:.3f});\n')
-    body += (f'<div class="abs glb">시간</div><div class="abs gtr"></div>')
+               + (f'tl.fromTo("#g{i}",{{scaleX:0}},{{scaleX:1,duration:.6,ease:"power2.out"}},{T + 1.3:.3f});\n' if v.get("gauge") else ""))
+    if v.get("gauge"):   # 12/3 사용자(ep034): 맥락 없는 '시간' 바는 지움 → 필요한 편만 gauge: 시간
+        body += (f'<div class="abs glb">{_esc(str(v["gauge"]))}</div><div class="abs gtr"></div>')
     cb, cc, cj = _center(v, top=430)
     body += cb
     css = c0 + f"""
