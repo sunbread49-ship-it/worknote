@@ -1471,6 +1471,76 @@
  },
  {
   "channel": "science",
+  "id": "b3i5gUeZdIM",
+  "at": "2026-12-04T15:50",
+  "note": "sci11_suwon long",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "YgyKCe0_nGg",
+  "at": "2026-12-04T15:50",
+  "note": "sci11_suwon 쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "Rsl-SkokRxg",
+  "at": "2026-12-04T16:50",
+  "note": "sci11_suwon 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "3MVUvdf0szU",
+  "at": "2026-12-04T17:50",
+  "note": "sci11_suwon 쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "n_Z3UDjhK9Y",
+  "at": "2026-12-04T18:50",
+  "note": "sci11_suwon 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "d1xB5qsAzto",
+  "at": "2026-12-04T19:50",
+  "note": "sci11_suwon 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "3w70fot76Jc",
+  "at": "2026-12-05T06:50",
+  "note": "sci11_suwon 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "EDQSoT91nuM",
+  "at": "2026-12-05T07:50",
+  "note": "sci11_suwon 쇼츠7",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "aVQNOV-4scQ",
+  "at": "2026-12-05T08:50",
+  "note": "sci11_suwon 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "yAyFW-Tt7jg",
+  "at": "2026-12-05T09:50",
+  "note": "sci11_suwon 쇼츠9",
+  "done": null
+ },
+ {
+  "channel": "science",
   "id": "3MiN5kkFIrU",
   "at": "2026-12-05T15:50",
   "note": "sci12_cloud_weight long",

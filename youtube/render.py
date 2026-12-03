@@ -250,6 +250,8 @@ def _worker(args):
 
 
 def render_video(c, ep_dir, out, only, workers):
+    global _C
+    _C = c   # 2026-12-03 작업자(fork)가 음성 계획을 다시 짜지 않도록 본 프로세스 결과를 물려줌 (재계획 → TTS 재호출 → 402로 실패했음)
     n = int(round((c.t1 - c.t0) * S.FPS))
     tmp = out / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
