@@ -584,9 +584,9 @@ def plan(scenes, cfg, work_dir: Path, log=print):
 # 키: 환경 Network secrets — generativelanguage.googleapis.com / 헤더 x-goog-api-key (요청에 자동으로 붙음)
 GEMINI_MODEL = "gemini-2.5-flash-preview-tts"
 GEMINI_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]   # 하루 한도가 모델마다 따로 (Tier 1: 각 100번)
+import os as _os
 if not _os.environ.get("TTS_ALLOW_PRO"):   # 12/3 사용자: 장면별 목소리 차이 → 한 편 안에서 모델이 섞이면 목소리가 달라짐. 기본은 Flash만, 한도 끝나면 멈췄다가 17시 이후 이어서
     GEMINI_MODELS = GEMINI_MODELS[:1]
-import os as _os
 if _os.environ.get("GEMINI_ONLY"):   # 2026-11-19: 한 영상 = 한 모델 — 다른 모델로 만든 캐시도 안 씀 (톤 통일)
     GEMINI_MODEL = _os.environ["GEMINI_ONLY"]
     GEMINI_MODELS = [GEMINI_MODEL]
