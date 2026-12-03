@@ -290,6 +290,49 @@ def unify_scenes(paths, log=print, f0_tol=0.05, db_tol=1.5, sps_tol=0.15, texts=
     return out
 
 
+def _frame_rms(x, fr):
+    n = len(x) // fr
+    return np.sqrt((x[:n * fr].reshape(n, fr) ** 2).mean(axis=1) + 1e-12)
+
+
+def _pause_cut(x, guess, win=2.0):
+    """12/3: guess ±win초 안에서 쉼(조용한 10ms 칸이 이어진 곳)을 찾아, 길이 − 거리×0.15 점수가 가장 높은 쉼의 한가운데 시각"""
+    fr = int(SR * 0.01)
+    a = max(0, int((guess - win) * SR)); b = min(len(x), int((guess + win) * SR))
+    r = _frame_rms(x[a:b], fr)
+    if not len(r):
+        return guess
+    thr = max(0.004, float(np.percentile(_frame_rms(x, fr), 90)) * 0.06)
+    g = int((guess * SR - a) / fr)
+    if 0 <= g < len(r) and r[g] < thr:   # 추정 위치가 이미 쉼 안이면 그 쉼의 한가운데 (멀리 다른 문장 쉼으로 뛰지 않게)
+        s, e = g, g
+        while s > 0 and r[s - 1] < thr:
+            s -= 1
+        while e + 1 < len(r) and r[e + 1] < thr:
+            e += 1
+        if (e - s + 1) * 0.01 >= 0.08:
+            return (a + (s + e + 1) / 2 * fr) / SR
+    best, k = None, 0
+    while k < len(r):
+        if r[k] < thr:
+            s = k
+            while k < len(r) and r[k] < thr:
+                k += 1
+            ln = (k - s) * 0.01
+            if ln >= 0.12:
+                c = (a + (s + k) / 2 * fr) / SR
+                sc_ = ln - abs(c - guess) * 0.3
+                if best is None or sc_ > best[0]:
+                    best = (sc_, c)
+        k += 1
+    return best[1] if best else guess
+
+
+def _edge_level(x, c, w=0.025):
+    i = int(c * SR); seg = x[max(0, i - int(SR * w)):i + int(SR * w)]
+    return float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
+
+
 def plan(scenes, cfg, work_dir: Path, log=print):
     """각 장면에 start/dur/lines를 채우고 내레이션 wav 경로 반환"""
     # 2026-11-11 두 채널 통일: 남자 15번(Umbriel) 1.15배 — 롱폼 · 쇼츠 모두 (에피소드 tts에 따로 적으면 그게 우선)
@@ -393,17 +436,28 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                             continue
                         mid = (wpos[k_ - 1][3] + wpos[k_][2]) / 2
                         if abs(mid - cuts[j]) < 6:
-                            cuts[j] = _snap(mid, 0.35)
+                            cuts[j] = mid
                     log(f"  묶음 경계(받아쓰기 맞춤): " + " · ".join(f"{c:.2f}" for c in cuts[1:-1]))
                 except Exception as e_:
                     log(f"  묶음 경계 받아쓰기 맞춤 생략: {str(e_)[:60]}")
+                # 12/3 사용자: 수원 · 구름에서도 장면 끝/시작이 잘리거나 붙음 → 측정해 보니 경계 2곳이 말 한가운데(가장자리 소리 크기 100·259)
+                # 받아쓰기는 숫자('500톤'↔'오백 톤') 때문에 자주 어긋남 → 마지막 결정은 소리로: 추정 ±2초 안의 쉼 구간 중 '길고 가까운' 곳 한가운데
+                cuts[1:-1] = [_pause_cut(pcm_, c) for c in cuts[1:-1]]
+                for j_, c in enumerate(cuts[1:-1], 1):
+                    lv = _edge_level(pcm_, c)
+                    if lv > 0.02:
+                        log(f"  ⚠ 장면 경계 {j_} ({c:.2f}초)가 말소리 위에 있음 (크기 {lv * 1000:.0f}) — 확인 필요")
                 for j, sc in enumerate(g):
                     a_, b_ = cuts[j], cuts[j + 1]
                     q = Path(str(p_) + f".part{j}_{int(a_ * 100)}_{int(b_ * 100)}.wav")   # 경계가 바뀌면 새 파일
                     if not q.exists():
                         with wave.open(str(q), "wb") as w:
                             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-                            w.writeframes((np.clip(pcm_[int(a_ * SR):int(b_ * SR)], -1, 1) * 32767).astype("<i2").tobytes())
+                            seg_ = pcm_[int(a_ * SR):int(b_ * SR)].copy()
+                            fd_ = min(len(seg_) // 4, int(SR * 0.012))   # 12/3 잘린 자리 '틱' 소리 방지 12ms 페이드
+                            if fd_ > 0:
+                                seg_[:fd_] *= np.linspace(0, 1, fd_); seg_[-fd_:] *= np.linspace(1, 0, fd_)
+                            w.writeframes((np.clip(seg_, -1, 1) * 32767).astype("<i2").tobytes())
                     made[id(sc)] = (q, [(max(0.0, x_ - a_), max(0.0, y_ - a_)) for x_, y_ in spans[idx[j]:idx[j + 1]]])
                 log(f"  묶음 녹음: 장면 {len(g)}개 · 문장 {len(lines)}개 · {tot:.0f}초")
         for sc in scenes:
@@ -425,13 +479,16 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                 spans = [(a / tq, b / tq) for a, b in spans]
             tempo = float(cfg.get("tempo", 1.0))   # 2026-11-21: 지식창고 롱폼 = 쇼츠(1.2)의 0.9 → 1.08 (음높이 유지)
             if abs(tempo - 1.0) > 1e-3:
-                tp = Path(str(p_) + f".t{tempo:.3f}.wav")
+                tp = Path(str(p_) + f".rb{tempo:.3f}.wav")
                 if not tp.exists():
-                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(p_), "-af", f"atempo={tempo}", str(tp)], check=True)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(p_), "-af", f"rubberband=tempo={tempo}:pitchq=quality:formant=preserved:window=short", str(tp)], check=True)   # 12/3 atempo 기계음 → rubberband
                 p_, spans = tp, [(a / tempo, b / tempo) for a, b in spans]
             pcm = _pcm(p_)
-            if spans:   # 대본 끝 뒤 덧붙은 말 제거 (마지막 문장 끝 + 0.25초)
+            if spans and ".part" not in str(made[id(sc)][0]):   # 대본 끝 뒤 덧붙은 말 제거 (마지막 문장 끝 + 0.25초) — 묶음 조각은 이미 쉼에서 잘렸으니 건드리지 않음(12/3 끝말 잘림)
                 pcm = pcm[:int((spans[-1][1] + 0.25) * SR)]
+            nzt = np.where(np.abs(pcm) > 0.01)[0]
+            if len(nzt):   # 뒤쪽 침묵만 정리(소리 기준)
+                pcm = pcm[:min(len(pcm), nzt[-1] + int(0.12 * SR))]
             nz = np.where(np.abs(pcm) > 0.01)[0]
             st0 = nz[0] if len(nz) else 0
             pcm = pcm[max(0, st0 - 480):]

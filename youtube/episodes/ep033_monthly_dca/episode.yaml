@@ -19,7 +19,7 @@ tts:
   voice: Umbriel
   speed: 빠르게
   voice_lock: true
-  chunk: 4
+  chunk: 5
   lock_takes: 2
   say:
     SOXL: 쏙쓸
