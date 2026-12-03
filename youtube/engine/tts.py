@@ -377,6 +377,8 @@ def plan(scenes, cfg, work_dir: Path, log=print):
             for sc in scenes:
                 if not sc.narration:
                     continue
+                if sc.spec.get("tts_solo"):   # 12/3: 나중에 붙인 장면(엔딩 등)은 따로 녹음 → 기존 묶음 캐시를 깨지 않음
+                    continue
                 if all(l.lstrip().startswith("[낮게]") for l in sc.narration):
                     if cur:
                         groups.append(cur); cur = []
@@ -625,7 +627,6 @@ GEMINI_STYLE = ("다음 한국어 대본을 그대로 읽어 줘. 경제 유튜�
                 "{speed} 숫자는 또렷하게, 질문은 진짜 궁금한 듯이, 반전 앞에서는 한 박자 쉬어 줘. "
                 "목소리 높낮이와 톤은 처음부터 끝까지 같은 사람이 이어서 말하듯 일정하게, 들뜨거나 갑자기 낮아지지 않게.")
 GEMINI_PRON = {"물건": "'물건'은 된소리 없이 [물건]으로 읽어 줘 (물껀 X).",
-               "퀴즈": "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X).",   # 12/3 사용자 (ep034)
                "육백구억": "'육백구억'은 숫자 609억이야. 끊지 말고 '육백구억'으로 또박또박 한 번에 읽어 줘 (육백 아홉 억 X, 육공구 X)."}   # 2026-12-02 사용자   # 2026-11-15 사용자 피드백
 GEMINI_SPEED = {"보통": "차분하지만 지루하지 않은 보통 속도로.", "빠르게": "템포 빠르고 경쾌하게, 쇼츠처럼 몰입감 있게."}
 
@@ -646,13 +647,13 @@ def gemini_text(text, extra=None):
     return t.strip()
 
 
-def gemini_synth(text, voice="Umbriel", speed="보통", cache_dir=Path("."), style=None, take=0):
+def gemini_synth(text, voice="Umbriel", speed="보통", cache_dir=Path("."), style=None, take=0, pron=None):
     """문장/문단 → wav(24kHz) 경로. 같은 입력이면 캐시. take를 바꾸면 다시 만든다(어색할 때 재시도)."""
     import time
     cache_dir.mkdir(parents=True, exist_ok=True)
     global GEMINI_MODEL
     prompt = (style or GEMINI_STYLE).format(speed=GEMINI_SPEED.get(speed, speed))
-    hints = [h for w_, h in GEMINI_PRON.items() if w_ in text]
+    hints = [h for w_, h in {**GEMINI_PRON, **(pron or {})}.items() if w_ in text]   # 12/3: 편마다 tts.pron 으로 추가 (전역에 넣으면 다른 편 캐시가 깨져 재녹음됨)
     if hints:   # 철자를 바꿀 수 없는 발음은 지시문으로 (2026-11-15 '물건' → 물껀 X)
         prompt += " 발음 주의: " + " ".join(hints)
     for m_ in GEMINI_MODELS:   # 어느 모델로 만든 것이든 캐시에 있으면 그대로
@@ -725,7 +726,7 @@ def gemini_line(text, cfg, cache, log=print):
     speed = "낮고 차분한 톤으로, 한 박자 천천히." if low else cfg.get("speed", "빠르게")
     best = None
     for take in range(3):
-        p = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take)
+        p = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take, pron=cfg.get("pron"))
         try:
             import voice_check as VC
             x = VC._pcm(p)
@@ -796,7 +797,7 @@ def gemini_scene(lines, cfg, cache, log=print):
     best = None
     t0 = cfg.get("_take0", 0) * 10   # 장면별 다시 녹음: tts_take N → take 10N부터 (기존 0~3과 안 겹치게)
     for take in range(t0, t0 + 3):
-        p = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take)
+        p = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take, pron=cfg.get("pron"))
         try:
             words = _stt_words(p)
         except Exception:
@@ -840,7 +841,7 @@ def gemini_scene(lines, cfg, cache, log=print):
             elif m0:
                 cand = [(_dev(m0, ref), ratio, p, words)]
                 for take in range(3, 3 + int(cfg.get("lock_takes", 1))):   # 추가 take (기본 1개 · 12/2 버핏 편: 통일 최우선 → 2개)
-                    p2 = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take)
+                    p2 = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take, pron=cfg.get("pron"))
                     m2 = _med(p2)
                     if not m2:
                         continue
