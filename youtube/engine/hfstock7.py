@@ -209,6 +209,11 @@ def _dio_core(name, v, th, dur):
 .lrow{{font-family:Pretendard;color:#fff;background:rgba(14,18,32,.88);border-left:10px solid;border-radius:22px;padding:20px 30px;box-shadow:0 20px 50px rgba(0,0,0,.45)}}
 .lrow em{{display:block;font-style:normal;font-size:34px}} .lrow b{{display:block;font-size:50px;font-weight:400;line-height:1.2}} .lrow>span{{display:block;font-size:30px;color:#CFC8B8;margin-top:4px}} .lrow b span{{display:inline-block;font-size:inherit;color:inherit;margin:0 .08em}}
 {c2}"""
+    if v.get("skin") == "light":   # 12/3: 밝은 그림(종이 · 장난감 · 과슈)엔 밝은 카드
+        css += """
+.pcard,.chip,.cnt,#dhd,.days{background:rgba(255,250,240,.93)!important;color:#1B1B1B!important;box-shadow:0 18px 40px rgba(60,40,20,.25)!important}
+.pcard>span,.chip>span,.cnt>span,.cnt em,.days em{color:#5A5246!important} #cwrap::after{background:none!important}
+.cnt b{color:#E8553E!important} .days b{color:#E8553E!important}"""
     return body, css, _fmt_js(int(max([m.get("dec", 0) for m in marks if m["kind"] in ("count", "days")] + [0]))) + js
 
 

@@ -30,13 +30,27 @@ STYLES = {"felt": STYLE,
                   "professional engineering-documentary look, high detail. "
                   "Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: ")}
 CGI_MODEL = "gemini-3-pro-image"
+# 12/3 사용자: 디오라마가 다 같은 톤인가? → 다른 느낌 5종 (모두 CGI_MODEL)
+STYLES.update({
+    "noir": ("A cinematic 3D miniature diorama at night, dark moody background, dramatic low-key lighting with warm practical lights and cool blue rim light, "
+             "volumetric haze, glossy wet reflections, tilt-shift depth of field, film still, high contrast, tiny realistic people." + " Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: "),
+    "paper": ("A handcrafted layered paper-cut diorama, made of stacked colored cardstock layers with visible paper edges and soft drop shadows between layers, "
+              "pastel cream, coral and mint palette, soft top light, shallow depth of field, cute but tidy craft look." + " Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: "),
+    "toy": ("A bright glossy plastic toy-like 3D miniature diorama, rounded chunky shapes like premium designer toys, saturated primary colors (red, yellow, blue) on a clean white studio sweep, "
+            "soft global illumination, playful isometric view, tiny round-headed toy figures, no brand." + " Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: "),
+    "glass": ("A premium futuristic 3D diorama made of frosted glass, brushed aluminium and soft glowing light strips, dark navy gradient background, "
+              "cyan and gold accent glow, clean tech keynote aesthetic, subtle reflections, isometric three-quarter view, tiny minimalist figures." + " Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: "),
+    "gouache": ("A hand-painted gouache illustration of a miniature diorama, visible brush texture, warm storybook colors, soft paper grain, "
+                "slightly naive charming shapes, cozy afternoon light, isometric view, tiny painted people." + " Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: "),
+})
+
 
 
 def generate(name, scene, aspect="16:9", force=False, style="felt"):
     out = OUT / f"{name}.png"
     if out.exists() and not force:
         return out
-    model = CGI_MODEL if style == "cgi" else MODEL
+    model = MODEL if style == "felt" else CGI_MODEL
     body = {"contents": [{"parts": [{"text": STYLES[style] + scene}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
