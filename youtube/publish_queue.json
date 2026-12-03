@@ -1485,16 +1485,16 @@
  },
  {
   "channel": "stock",
-  "id": "t2xEg-2W-6k",
+  "id": "eIw2xFcnuME",
   "at": "2026-12-04T15:50",
-  "note": "ep033_monthly_dca long",
+  "note": "ep033_monthly_dca 쇼츠1",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "eIw2xFcnuME",
+  "id": "nwKyAFYSwvE",
   "at": "2026-12-04T15:50",
-  "note": "ep033_monthly_dca 쇼츠1",
+  "note": "ep033_monthly_dca long",
   "done": null
  },
  {
@@ -1624,10 +1624,31 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "SSHpmMJSl_w",
+  "at": "2026-12-05T15:50",
+  "note": "ep034_etf_inside long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "CCmUywq1FWs",
+  "at": "2026-12-05T15:50",
+  "note": "ep034_etf_inside 쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "ltG3uU-DNOw",
   "at": "2026-12-05T16:50",
   "note": "sci12_cloud_weight 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "mBOA94s9zaA",
+  "at": "2026-12-05T16:50",
+  "note": "ep034_etf_inside 쇼츠2",
   "done": null
  },
  {
@@ -1638,10 +1659,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "8scZYMJlFTg",
+  "at": "2026-12-05T17:50",
+  "note": "ep034_etf_inside 쇼츠3",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "mKHYVGIPujA",
   "at": "2026-12-05T18:50",
   "note": "sci12_cloud_weight 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "ifvfuBFkfHg",
+  "at": "2026-12-05T18:50",
+  "note": "ep034_etf_inside 쇼츠4",
   "done": null
  },
  {
@@ -1652,10 +1687,31 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "lWOseGZGE6c",
+  "at": "2026-12-05T19:50",
+  "note": "ep034_etf_inside 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "4Gcy_0TPNsg",
+  "at": "2026-12-06T06:50",
+  "note": "ep034_etf_inside 쇼츠6",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "Fao_gKwfOnQ",
   "at": "2026-12-06T06:50",
   "note": "sci12_cloud_weight 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "lvGUKl0CSgI",
+  "at": "2026-12-06T07:50",
+  "note": "ep034_etf_inside 쇼츠7",
   "done": null
  },
  {
@@ -1666,10 +1722,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "0nZ6CNs7GRw",
+  "at": "2026-12-06T08:50",
+  "note": "ep034_etf_inside 쇼츠8",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "FDrH9xBdo-Q",
   "at": "2026-12-06T08:50",
   "note": "sci12_cloud_weight 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "yjOw8ayTZro",
+  "at": "2026-12-06T09:50",
+  "note": "ep034_etf_inside 쇼츠9",
   "done": null
  },
  {
