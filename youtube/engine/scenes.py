@@ -466,22 +466,22 @@ class Outro(Scene):
         sp = self.spec
         o = G.appear(t, 0.1, 0.7)
         h = G.text_img(sp["heading"], "Black", 84, S.FG, max_w=1500, align="center", highlight=sp.get("highlight", ""))
-        G.blit(f, h, (S.W / 2, 260 + (1 - o) * 30), o, "mt")
-        y = 260 + h.height + 50
+        G.blit(f, h, (S.W / 2, 220 + (1 - o) * 30), o, "mt")
+        y = 220 + h.height + 50
         if sp.get("sub"):
             s = G.text_img(sp["sub"], "SemiBold", 42, S.MUTED, max_w=1500, align="center")
             G.blit(f, s, (S.W / 2, y), G.appear(t, 0.6), "mt")
-            y += s.height + 60
+            y += s.height + 40
         o = G.appear(t, self.line_start(sp.get("subscribe_on", len(self.narration))))
         p = G.pill("구독  ·  좋아요  ·  알림 설정", "ExtraBold", 40, S.ON_ACCENT, S.GOLD, pad=(44, 18))
         G.blit(f, p, (S.W / 2, y + 20), o, "mt")
         if sp.get("signature"):
             so = G.appear(t, self.line_start(sp.get("signature_on", len(self.narration))), 0.5)
             G.blit(f, G.text_img(sp["signature"], "Black", 52, S.GOLD, max_w=1500, align="center"),
-                   (S.W / 2, y + 140 + (1 - so) * 20), so, "mt")
+                   (S.W / 2, y + 120 + (1 - so) * 20), so, "mt")
         if sp.get("disclaimer"):
-            G.blit(f, G.text_img(sp["disclaimer"], "Medium", 24, S.MUTED, max_w=1400, align="center"),
-                   (S.W / 2, 870), G.appear(t, 0.8), "mt")
+            G.blit(f, G.text_img(sp["disclaimer"], "Medium", 22, S.MUTED, max_w=1500, align="center"),
+                   (S.W / 2, 900), G.appear(t, 0.8), "mb")  # 자막 영역(≈925~) 위로
         self.draw_common(f, t)
 
 
