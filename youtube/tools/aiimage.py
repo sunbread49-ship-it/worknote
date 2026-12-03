@@ -22,13 +22,24 @@ STYLE = ("A cozy handmade felt-and-clay miniature diorama, tiny clay figures, so
          "Absolutely no text, no letters, no numbers, no writing, no logos, no signs anywhere in the image. Scene: ")
 
 
-def generate(name, scene, aspect="16:9", force=False):
+STYLES = {"felt": STYLE,
+          # 12/3 사용자: '숨겨진 공학사전' 같은 3D 미니어처 디오라마(무광 클레이 · 틸트시프트 · 단면도) — 주식 ETF편부터
+          "cgi": ("A highly detailed 3D CGI miniature diorama render, isometric three-quarter view, matte clay-like materials, "
+                  "soft diffused studio lighting, gentle tilt-shift depth of field, clean cutaway cross-section where useful, "
+                  "muted warm grey concrete and beige tones with bright yellow and teal accent colors, tiny realistic people for scale, "
+                  "professional engineering-documentary look, high detail. "
+                  "Absolutely no text, no letters, no numbers, no writing, no logos, no signs, no labels anywhere in the image. Scene: ")}
+CGI_MODEL = "gemini-3-pro-image"
+
+
+def generate(name, scene, aspect="16:9", force=False, style="felt"):
     out = OUT / f"{name}.png"
     if out.exists() and not force:
         return out
-    body = {"contents": [{"parts": [{"text": STYLE + scene}]}],
+    model = CGI_MODEL if style == "cgi" else MODEL
+    body = {"contents": [{"parts": [{"text": STYLES[style] + scene}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     for k in range(5):
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -53,4 +64,7 @@ if __name__ == "__main__":
     asp = sys.argv[sys.argv.index("--aspect") + 1] if "--aspect" in sys.argv else "16:9"
     if asp in a:
         a.remove(asp)
-    generate(a[0], a[1], asp, "--force" in sys.argv)
+    sty = sys.argv[sys.argv.index("--style") + 1] if "--style" in sys.argv else "felt"
+    if sty in a:
+        a.remove(sty)
+    generate(a[0], a[1], asp, "--force" in sys.argv, sty)

@@ -1,0 +1,334 @@
+# EP034 · S&P500 ETF 1주 안에는 진짜 뭐가 들어 있을까? (사용자 12/3: "쉽지만 논리적인 느낌" · 방식 1+2 = AI 디오라마 + HyperFrames 덧그림 + 요소별 효과음)
+# 자료 (2026.11 기준 · 근사)
+#   S&P500 = 미국 대형주 500개 지수, 종목 수 503개(한 회사가 주식 종류 2개인 경우 포함)
+#   비중: 엔비디아 약 7.8% · 애플 약 6.9% · 마이크로소프트 약 5.6% · 상위 10개 약 39%
+#   ETF 자산은 운용사가 아니라 수탁은행(신탁)에 따로 보관 → 운용사가 망해도 투자자 재산 (자본시장법 신탁재산 분리)
+#   ETN은 증권사가 발행한 '약속(채권)' → 발행사 신용 위험
+#   설정 · 환매: 지정참가회사(AP)가 주식 바구니 ↔ ETF 교환 / 유동성공급자(LP)는 호가를 깔아 괴리를 줄임
+#   LP 호가 의무 예외: 장 시작 후 5분(09:00~09:05) · 장 마감 동시호가(15:20~15:30)
+#   국내 상장 S&P500 ETF 총보수 최저 연 0.0068% 수준 · 실부담비용(기타비용 + 매매중개수수료 포함)은 연 0.1~0.2%대
+#   30년 · 1억 · 연 8% 가정: 비용 0.01% → 약 10억 300만 / 0.2% → 약 9억 5천만 / 1.5% → 약 6억 6천만
+title: "운용사가 망하면 내 S&P500 ETF는? | ETF 1주를 해부했습니다"
+series_tag: ETF 해부
+theme: 08
+pace: punchy
+clip_theme: stock
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  chunk: 5
+  lock_takes: 4
+  say:
+    S&P500: 에스앤피 오백
+    ETF: 이티에프
+    ETN: 이티엔
+    NAV: 내브
+    LP: 엘피
+    AP: 에이피
+    "503": 오백세
+    100만: 백만
+    7만 8천: 칠만 팔천
+    6만 9천: 육만 구천
+    5만 6천: 오만 육천
+    39만: 삼십구만
+    0.0068%: 영 점 영영육팔 퍼센트
+    0.2%: 영 점 이 퍼센트
+    0.01%: 영 점 영일 퍼센트
+    1.5%: 일 점 오 퍼센트
+    10억: 십억
+    9억 5천만: 구억 오천만
+    6억 6천만: 육억 육천만
+    9시 5분: 아홉 시 오 분
+    3시 20분: 세 시 이십 분
+    548원: 오백사십팔 원
+    1억: 일억
+bgm:
+  volume: 0.22
+  chapters:
+    인트로: tense
+    ETF 공장: drive
+    내 돈은 어디에: tense
+    가격표가 두 개: drive
+    새는 돈: tense
+    결론: hope
+chapter_titles:
+  인트로: ETF 1주 안에 회사 503개 · 퀴즈
+  ETF 공장: 설정과 환매 · 100만 원의 행방
+  내 돈은 어디에: 수탁은행 금고 · ETF vs ETN
+  가격표가 두 개: NAV와 시장 가격 · 괴리율 · 저울질 · 피해야 할 시간
+  새는 돈: 매일 조금씩 빠지는 보수 · 숨은 비용 · 30년의 차이
+  결론: ETF 사기 전 체크리스트
+youtube:
+  title: "운용사가 망하면 내 S&P500 ETF는? | ETF 1주를 해부했습니다"
+  description: |-
+    ▶ 지난 영상: 매달 50만 원 적립의 결말
+
+    S&P500 ETF 1주를 사면, 그 안에는 회사 503개가 들어 있습니다.
+    그런데 그 주식은 누가, 어디에 보관하고 있을까요? 운용사가 망하면 내 돈은요?
+
+    ✔ ETF 공장: 설정과 환매는 이렇게 돌아간다
+    ✔ 100만 원을 넣으면 엔비디아 · 애플 · 마이크로소프트를 얼마씩 살까
+    ✔ 운용사가 망해도 괜찮은 이유: 수탁은행 금고 · ETF vs ETN
+    ✔ 가격표가 두 개: NAV와 괴리율 · 저울질로 가격이 맞춰지는 원리
+    ✔ 피해야 할 시간: 장 시작 5분 · 마감 10분
+    ✔ 매일 조금씩 빠지는 보수 · 총보수보다 큰 숨은 비용 · 30년 뒤 차이
+
+    자료: 지수 구성 비중 · 국내 ETF 공시 · 자본시장법(신탁재산 분리) · 2026.11 기준 근사치
+    ※ 수익률 계산은 연 8% 가정 단순 예시이며 특정 상품의 매수 · 매도 추천이 아닙니다.
+  tags: [ETF, S&P500, S&P500ETF, ETN, 괴리율, 총보수, 실부담비용, 미국주식, 적립식투자, 주식악어새]
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: dio_zoom
+  chapter: 인트로
+  theme: navy
+  img: etf_hook
+  cam: [1.0, 1.06]
+  fx: 45
+  fy: 45
+  marks:
+  - {kind: push, x: 45, y: 52, s: 1.45, 'on': 1, offset: 1.2}
+  - {kind: count, x: 80, y: 50, from: 0, to: 503, suffix: 개, label: 'S&P500 ETF 1주 안의 회사', 'on': 1, offset: 2.4, roll: 1.8}
+  - {kind: chip, x: 20, y: 40, kicker: 그런데, text: '운용사가 망하면?', hl: 망하면, col: red, 'on': 3, offset: 0.2}
+  narration:
+  - S&P500 ETF 딱 1주. 상자를 열어 보면, 그 안에 회사가 몇 개 들어 있을까요?
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+  - 그런데 이 상자, 누가 만들고 누가 지키고 있을까요? 만든 회사가 망하면 내 돈은 어떻게 될까요?
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: navy
+  kicker: 퀴즈 · 3초 안에 맞혀 보세요
+  question: ETF 운용사가 망하면, 내 ETF는?
+  highlight: 망하면
+  choices: [같이 사라진다, 절반만 돌려받는다, 그대로 남아 있다]
+  answer: 2
+  hint: 힌트 · 주식은 운용사 금고에 없다
+  countdown_on: 2
+  reveal_on: 3
+  narration:
+  - 퀴즈 하나 낼게요. ETF를 만든 운용사가 망하면, 내 ETF는 어떻게 될까요?
+  - 같이 사라진다, 절반만 돌려받는다, 그대로 남아 있다. 3초 드릴게요.
+  - 정답은, 그대로 남아 있다예요. 왜 그런지, 상자가 만들어지는 공장부터 들어가 볼게요.
+# ── ETF 공장 ──
+- type: hf
+  template: dio_flow
+  chapter: ETF 공장
+  theme: navy
+  img: etf_factory
+  kicker: ETF 공장
+  title: 주식 바구니가 ETF 상자가 된다
+  title_hl: ETF 상자
+  cam: [1.04, 1.1]
+  fx: 50
+  fy: 55
+  marks:
+  - {kind: pin, x: 17, y: 45, head: 주식 503개 바구니, sub: '지정참가회사(AP)가 가져옴', side: d, 'on': 1, offset: 0.3}
+  - {kind: tokens, pts: [[14, 55], [40, 64], [60, 53], [77, 60], [90, 68]], n: 5, lap: 3.2, col: gold, label: 설정, 'on': 2, offset: 0.2}
+  - {kind: arrow, x1: 22, y1: 30, x2: 86, y2: 52, bend: -0.18, col: teal, label: '설정 · 주식 → ETF', 'on': 2, offset: 1.0}
+  - {kind: arrow, x1: 88, y1: 74, x2: 30, y2: 72, bend: 0.08, col: red, label: '환매 · ETF → 주식', 'on': 3, offset: 0.3}
+  - {kind: pin, x: 92, y: 60, head: 거래소, sub: 우리는 여기서 1주씩 산다, side: l, 'on': 4, offset: 0.2}
+  narration:
+  - ETF는 공장에서 만들어져요. 큰 증권사인 지정참가회사가 주식 503개를 비중대로 담은 바구니를 공장에 넣으면,
+  - 공장은 그 바구니를 받고 ETF 상자를 찍어 줍니다. 이걸 설정이라고 해요.
+  - 거꾸로, ETF 상자를 돌려주면 다시 주식 바구니로 바꿔 주는데, 이건 환매예요.
+  - 우리 같은 개인은 이렇게 만들어진 상자를, 거래소에서 1주씩 사고파는 거예요.
+- type: hf
+  template: bars
+  chapter: ETF 공장
+  theme: navy
+  title: 100만 원어치 사면, 실제로 사지는 것
+  title_hl: 실제로
+  vmax: 62
+  rows:
+  - {label: 엔비디아, value: 7.8, text: 7만 8천 원, 'on': 1, offset: 0.4}
+  - {label: 애플, value: 6.9, text: 6만 9천 원, 'on': 1, offset: 1.6}
+  - {label: 마이크로소프트, value: 5.6, text: 5만 6천 원, 'on': 1, offset: 2.8}
+  - {label: 상위 10개 합계, value: 39, text: 39만 원, hl: true, 'on': 2, offset: 0.3}
+  - {label: 나머지 493개, value: 61, text: 61만 원, 'on': 3, offset: 0.3}
+  narration:
+  - 그럼 100만 원어치 ETF를 사면, 내 돈은 어디로 갈까요? 엔비디아에 약 7만 8천 원, 애플에 6만 9천 원, 마이크로소프트에 5만 6천 원.
+  - 상위 10개 회사에만 39만 원이 들어가요. 회사가 클수록 많이 담는 시가총액 방식이거든요.
+  - 나머지 493개 회사가 61만 원을 나눠 가져요. 그래서 S&P500은 사실, 큰 회사 몇 개의 움직임에 크게 흔들려요.
+# ── 내 돈은 어디에 ──
+- type: hf
+  template: dio
+  chapter: 내 돈은 어디에
+  theme: navy
+  img: etf_vault
+  kicker: 퀴즈 정답의 이유
+  title: 주식은 운용사가 아니라 금고에
+  title_hl: 금고에
+  cam: [1.02, 1.1]
+  fx: 50
+  fy: 60
+  marks:
+  - {kind: pin, x: 26, y: 55, head: 운용사 사무실, sub: '주문만 낸다 · 주식은 없음', side: d, 'on': 1, offset: 0.3}
+  - {kind: pin, x: 62, y: 66, head: 수탁은행 금고, sub: 투자자 몫으로 따로 보관, side: r, col: green, 'on': 2, offset: 0.2, sfx: vault, sfx_vol: 0.6}
+  - {kind: spot, x: 62, y: 66, r: 230, 'on': 3, offset: 0.1}
+  - {kind: stamp, x: 62, y: 40, text: 운용사가 망해도 안전, col: green, 'on': 3, offset: 1.4}
+  narration:
+  - 이제 퀴즈 정답의 이유예요. ETF를 만든 운용사는 사고팔라는 주문만 내요. 실제 주식은 운용사 사무실에 없어요.
+  - 주식은 수탁은행이라는 별도의 금고에, 투자자 몫으로 따로 보관돼요. 법으로 운용사 재산과 섞지 못하게 막아 둔 거예요.
+  - 그래서 운용사가 망해도, 금고 속 주식은 그대로예요. 다른 운용사가 이어받거나, 그 가치만큼 돈으로 돌려받아요.
+- type: hf
+  template: twinbox
+  chapter: 내 돈은 어디에
+  theme: navy
+  title: 이름은 비슷한데, 속은 완전히 다르다
+  title_hl: 속은
+  left: {name: ETF, tag: 진짜 주식이 든 상자, lines: [금고에 주식이 실제로 있음, 운용사가 망해도 남음], verdict: 상자}
+  right: {name: ETN, tag: 증권사의 약속 종이, lines: ['지수만큼 주겠다는 약속', 발행 증권사가 망하면 위험], verdict: 약속}
+  at_a: [1, 0.3]
+  at_b: [2, 0.2]
+  at_c: [3, 0.3]
+  narration:
+  - 여기서 헷갈리기 쉬운 친구가 있어요. 이름이 비슷한 ETN이에요. ETF는 금고에 진짜 주식이 들어 있는 상자예요.
+  - 반면 ETN은, 지수만큼 돈을 주겠다는 증권사의 약속 종이예요. 그래서 발행한 증권사가 망하면 돈을 못 받을 수도 있어요.
+  - 겉모습은 똑같이 거래되지만, 하나는 상자, 하나는 약속. 레버리지 상품 중에 ETN이 많으니까 꼭 이름을 확인하세요.
+# ── 가격표가 두 개 ──
+- type: hf
+  template: equation
+  chapter: 가격표가 두 개
+  theme: navy
+  kicker: ETF에는 가격표가 두 개
+  question: 진짜 값(NAV) vs 시장 가격
+  q_hl: NAV
+  answer: 괴리율
+  parts:
+  - {text: 시장 가격, key: 시장}
+  - {text: NAV, key: NAV}
+  op: '−'
+  signs: [벌어진 만큼 비싸게 산다]
+  a0: [1, 0.2]
+  a1: [2, 0.4]
+  a2: [2, 2.6]
+  a3: [3, 0.6]
+  narration:
+  - ETF에는 가격표가 두 개 붙어 있어요. 하나는 상자 속 주식을 지금 값으로 다 더한 진짜 값, NAV예요.
+  - 다른 하나는 거래소에서 실제로 사고파는 시장 가격이죠. 이 둘 사이의 차이를, 괴리율이라고 불러요.
+  - 괴리율이 크게 벌어졌을 때 사면, 진짜 값보다 비싸게 사는 셈이에요. 그런데 보통은 이 차이가 금방 줄어들어요. 왜일까요?
+- type: hf
+  template: dio_split
+  chapter: 가격표가 두 개
+  theme: navy
+  img: etf_scale
+  kicker: 가격이 맞춰지는 원리
+  title: 차이가 나면, 누군가 돈을 번다
+  title_hl: 돈을 번다
+  cam: [1.0, 1.08]
+  fx: 45
+  fy: 45
+  marks:
+  - {kind: pin, x: 33, y: 33, head: ETF 시장 가격, side: u, 'on': 1, offset: 0.2}
+  - {kind: pin, x: 59, y: 50, head: 속 주식 값(NAV), side: d, col: teal, 'on': 1, offset: 0.9}
+  rows:
+  - {if: ETF가 비싸지면, then: '주식으로 ETF를 만들어 판다', sub: 팔려 나온 만큼 값이 내려옴, col: red, 'on': 2, offset: 0.2}
+  - {if: ETF가 싸지면, then: 'ETF를 사서 주식으로 바꾼다', sub: 사들인 만큼 값이 올라옴, col: green, 'on': 3, offset: 0.2}
+  - {if: 결과, then: 저울이 다시 평평해진다, hl: 평평해진다, 'on': 4, offset: 0.2}
+  sfx:
+  - {'on': 4, offset: 0.4, name: clank, vol: 0.5}
+  narration:
+  - 저울의 한쪽엔 ETF 시장 가격, 다른 쪽엔 상자 속 주식의 진짜 값이 올라가 있어요.
+  - ETF가 더 비싸지면, 큰 증권사는 주식을 모아 ETF를 새로 만들어서 비싸게 팔아요. 그 차이가 이익이고, 팔려 나온 만큼 ETF 값은 내려와요.
+  - 반대로 ETF가 싸지면, ETF를 싸게 사서 주식으로 바꿔 팔아요. 사들인 만큼 ETF 값은 다시 올라가죠.
+  - 누군가 차이로 돈을 버는 동안, 저울은 저절로 평평해져요. 그런데 이 저울이 잘 안 맞는 시간이 있어요.
+- type: hf
+  template: dio_spot
+  chapter: 가격표가 두 개
+  theme: navy
+  img: etf_dawn
+  kicker: 피해야 할 시간
+  title: 호가 도우미가 쉬는 시간
+  title_hl: 쉬는 시간
+  cam: [1.02, 1.08]
+  fx: 50
+  fy: 50
+  marks:
+  - {kind: pin, x: 40, y: 30, head: 'LP · 호가 도우미', sub: 사고팔 가격을 촘촘히 깔아 줌, side: d, 'on': 1, offset: 0.2, 'off': 2}
+  - {kind: spot, x: 40, y: 26, r: 240, label: '장 시작 09:00 ~ 09:05', 'on': 2, offset: 0.2, 'off': 3}
+  - {kind: chip, x: 74, y: 76, kicker: 의무 없음, text: '09:00 ~ 09:05', hl: '09:05', 'on': 2, offset: 0.6, 'off': 3}
+  - {kind: spot, x: 68, y: 40, r: 220, label: '마감 동시호가 15:20 ~ 15:30', 'on': 3, offset: 0.2}
+  - {kind: chip, x: 26, y: 76, kicker: 의무 없음, text: '15:20 ~ 15:30', hl: '15:20', 'on': 3, offset: 0.6}
+  - {kind: stamp, x: 50, y: 52, text: 이 시간엔 시장가 주문 금지, col: red, 'on': 4, offset: 0.3}
+  narration:
+  - ETF 거래소에는 LP라는 호가 도우미가 있어요. 사려는 가격과 팔려는 가격을 촘촘히 깔아서, 진짜 값 근처에서 거래되게 도와줘요.
+  - 그런데 장이 열리고 처음 5분, 9시 5분까지는 이 도우미가 호가를 낼 의무가 없어요.
+  - 장 마감 전 3시 20분부터 30분까지도 마찬가지예요. 이때는 호가가 비어서 엉뚱한 가격에 체결되기 쉬워요.
+  - 그래서 이 두 시간대에는 시장가 주문을 피하고, 원하는 가격을 정해서 지정가로 사는 게 안전해요.
+# ── 새는 돈 ──
+- type: hf
+  template: dio_tick
+  chapter: 새는 돈
+  theme: navy
+  img: etf_drip
+  kicker: 보수는 청구서가 없다
+  title: 매일 조금씩, 수도꼭지로 빠진다
+  title_hl: 매일
+  cam: [1.0, 1.1]
+  fx: 52
+  fy: 55
+  marks:
+  - {kind: pin, x: 57, y: 70, head: 운용 보수, sub: 상자 속 값에서 매일 조금씩, side: r, 'on': 1, offset: 0.4, sfx: drip}
+  - {kind: days, n: 30, per: 0.16, step: 548, label: '1억 · 연 0.2%라면', unit: 원, 'on': 2, offset: 0.2}
+  - {kind: chip, x: 24, y: 30, kicker: 1년이면, text: 약 20만 원, hl: 20만, 'on': 3, offset: 0.4}
+  narration:
+  - ETF 보수는 따로 청구서가 날아오지 않아요. 상자 속 진짜 값에서 매일 조금씩, 수도꼭지로 물이 새듯 빠져나가요.
+  - 1억 원을 넣었고 1년 비용이 0.2%라면, 하루에 548원씩 빠지는 셈이에요. 한 달이면 1만 6천 원쯤 되죠.
+  - 1년이면 약 20만 원. 눈에 안 보일 뿐, 분명히 내고 있는 돈이에요.
+- type: hf
+  template: feeberg
+  chapter: 새는 돈
+  theme: navy
+  title: 광고 속 보수는, 빙산의 일각
+  title_hl: 빙산의 일각
+  tip: {label: 총보수, value: 연 0.0068%}
+  layers:
+  - {label: 기타 비용, value: '+ 지수 사용료 · 회계 등', 'on': 2, offset: 0.2}
+  - {label: 매매중개수수료, value: '+ 주식 사고팔 때', 'on': 2, offset: 1.6}
+  total: '실제로 내는 돈 = 실부담비용 연 0.1~0.2%대'
+  total_hl: 실부담비용
+  at_a: [1, 0.3]
+  at_c: [3, 0.3]
+  narration:
+  - 요즘 S&P500 ETF 광고를 보면, 총보수 연 0.0068%처럼 아주 작은 숫자가 보여요. 그런데 이건 빙산의 일각이에요.
+  - 물 아래에는 지수 사용료 같은 기타 비용과, 상자 속 주식을 사고팔 때 드는 매매 수수료가 숨어 있어요.
+  - 이걸 다 더한 게 실부담비용인데, 많게는 총보수보다 수십 배 커요. ETF를 고를 땐, 총보수 말고 실부담비용을 보세요.
+- type: hf
+  template: ladder
+  chapter: 새는 돈
+  theme: navy
+  title: 1억, 30년 뒤 (연 8% 가정)
+  title_hl: 30년 뒤
+  invest: 10000
+  vmax: 105000
+  rows:
+  - {label: '비용 연 0.01%', value: 100300, mult: 약 10억, color: green, 'on': 1, offset: 0.3}
+  - {label: '비용 연 0.2%', value: 95100, mult: 약 9억 5천, color: gold, 'on': 2, offset: 0.2}
+  - {label: '비용 연 1.5%', value: 66100, mult: 약 6억 6천, color: red, 'on': 2, offset: 2.2}
+  bottom: 작은 숫자가, 30년이면 집 한 채
+  bottom_hl: 30년이면
+  at_c: [3, 0.3]
+  narration:
+  - 이 작은 숫자가 정말 중요할까요? 1억 원을 연 8%로 30년 굴린다고 해 볼게요. 비용이 0.01%면 약 10억 원.
+  - 비용이 0.2%면 9억 5천만 원으로, 5천만 원이 사라져요. 1.5%짜리 펀드라면 6억 6천만 원까지 줄어들어요.
+  - 같은 시장에 투자했는데, 비용 하나로 3억 원 넘게 차이가 나요. 작은 숫자가, 30년이면 집 한 채예요.
+# ── 결론 ──
+- type: hf
+  template: pledge
+  chapter: 결론
+  theme: navy
+  title: ETF 사기 전 체크리스트
+  title_hl: 체크리스트
+  rows:
+  - {head: 'ETF인지 ETN인지', sub: '상자인가, 약속인가', icon: shield, 'on': 1, offset: 0.3}
+  - {head: 총보수 말고 실부담비용, sub: 숨은 비용까지 더한 진짜 비용, icon: coin, 'on': 2, offset: 0.2}
+  - {head: '09:05 전 · 15:20 후는 피하기', sub: 시장가 대신 지정가로, icon: clock, 'on': 3, offset: 0.2}
+  - {head: 괴리율 한 번 확인, sub: 진짜 값보다 비싸게 사지 않기, icon: eye, 'on': 4, offset: 0.2}
+  narration:
+  - 정리할게요. ETF 사기 전 체크리스트. 첫째, 이게 ETF인지 ETN인지. 상자인지 약속인지 확인하세요.
+  - 둘째, 광고 속 총보수 말고 실부담비용을 보세요.
+  - 셋째, 장 시작 5분과 마감 10분은 피하고, 지정가로 사세요.
+  - 넷째, 괴리율을 한 번만 확인하세요. 이 네 가지면, 상자 속 503개 회사를 제값에 담을 수 있어요.

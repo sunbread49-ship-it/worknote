@@ -410,7 +410,10 @@ def t_pledge(v, th, dur):
     TOP, RH = 215, 190
     ICON = {"cal": '<svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M6 26h52M20 6v12M44 6v12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="6" fill="currentColor"/></svg>',
             "down": '<svg viewBox="0 0 64 64"><path d="M6 14l18 20 12-10 22 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 52h14V38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
-            "coin": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 24l5 18 5-12 5 12 5-18M20 31h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+            "coin": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 24l5 18 5-12 5 12 5-18M20 31h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+            "clock": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 18v15l10 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+            "shield": '<svg viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M22 32l7 7 13-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+            "eye": '<svg viewBox="0 0 64 64"><path d="M4 32C14 16 50 16 60 32C50 48 14 48 4 32Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="currentColor"/></svg>'}
     body, js = t0, j0
     for i, r in enumerate(rows):
         top = TOP + i * RH

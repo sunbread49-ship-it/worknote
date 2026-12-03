@@ -288,8 +288,55 @@ def heartbeat():
     return out
 
 
+
+# ── 12/3 ETF편 폴리(foley): 공장 · 도장 · 금고 · 물방울 ──
+def conveyor():   # 컨베이어 '덜컥덜컥' (0.9초)
+    n = int(0.9 * SR); x = np.zeros(n)
+    for k in range(6):
+        s = int(k * 0.15 * SR); m = min(n - s, int(0.06 * SR))
+        x[s:s + m] += _lp(_noise(m, k), 6) * _env(m, 0.001, 0.015) * 0.8
+    t = _t(0.9); x += 0.15 * np.sin(2 * np.pi * 55 * t) * np.exp(-t * 2)
+    return x
+
+
+def stamp():   # 도장 '쾅' (나무 + 종이)
+    t = _t(0.35); n = len(t)
+    body = np.sin(2 * np.pi * (140 - 60 * t) * t) * np.exp(-t * 18)
+    return 0.9 * body + 0.6 * _lp(_noise(n, 7), 3) * _env(n, 0.0005, 0.02)
+
+
+def clank():   # 금속 '깡'
+    t = _t(0.6)
+    x = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((620, .5), (1530, .35), (2410, .2), (3900, .12)))
+    return x * np.exp(-t * 7) * 0.8
+
+
+def drip():   # 물방울 '똑'
+    t = _t(0.18)
+    return np.sin(2 * np.pi * (900 + 1600 * t / 0.18) * t) * np.exp(-t * 30) * 0.7
+
+
+def lamp():   # 조명 켜짐 '탁 · 웅'
+    t = _t(0.7); n = len(t)
+    click = _lp(_noise(n, 3), 2) * _env(n, 0.0003, 0.008)
+    hum = 0.25 * np.sin(2 * np.pi * 120 * t) * np.minimum(1, t / 0.1) * np.exp(-t * 3)
+    return click + hum
+
+
+def vault():   # 금고 문 '끼익 · 철컥'
+    t = _t(1.1); n = len(t)
+    creak = 0.3 * np.sin(2 * np.pi * (180 + 60 * np.sin(2 * np.pi * 3 * t)) * t) * np.exp(-t * 2.5) * (t < 0.8)
+    lock = np.zeros(n); s = int(0.85 * SR); m = n - s
+    lock[s:] = clank()[:m] * 1.2
+    return creak + lock
+
+
+def coin():   # 동전 '찰랑'
+    t = _t(0.5)
+    return (np.sin(2 * np.pi * 2600 * t) + .6 * np.sin(2 * np.pi * 3900 * t)) * np.exp(-t * 12) * 0.5
+
 BANK = {k: v for k, v in globals().items() if k in
-        "pop bubble whoosh ding cash boom fail riser tick scratch drum laugh accent accent_low reveal flyby wow glide sos_beep sonar zoom_in count_roll sparkle fall_burn splash typewriter eerie heartbeat".split()}
+        "pop bubble whoosh ding cash boom fail riser tick scratch drum laugh accent accent_low reveal flyby wow glide sos_beep sonar zoom_in count_roll sparkle fall_burn splash typewriter eerie heartbeat conveyor stamp clank drip lamp vault coin".split()}
 BANK["zip"] = zip_
 _cache = {}
 
