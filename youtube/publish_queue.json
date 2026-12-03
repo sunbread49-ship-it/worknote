@@ -1468,5 +1468,75 @@
   "at": "2026-12-04T09:50",
   "note": "ep032_buffett_legacy 쇼츠9",
   "done": null
+ },
+ {
+  "channel": "science",
+  "id": "3MiN5kkFIrU",
+  "at": "2026-12-05T15:50",
+  "note": "sci12_cloud_weight long",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "AgGS-cl2HuQ",
+  "at": "2026-12-05T15:50",
+  "note": "sci12_cloud_weight 쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "ltG3uU-DNOw",
+  "at": "2026-12-05T16:50",
+  "note": "sci12_cloud_weight 쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "7NgGQBAgPN8",
+  "at": "2026-12-05T17:50",
+  "note": "sci12_cloud_weight 쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "mKHYVGIPujA",
+  "at": "2026-12-05T18:50",
+  "note": "sci12_cloud_weight 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "3MYo0jar5Xs",
+  "at": "2026-12-05T19:50",
+  "note": "sci12_cloud_weight 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "Fao_gKwfOnQ",
+  "at": "2026-12-06T06:50",
+  "note": "sci12_cloud_weight 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "WFBbEQExfUI",
+  "at": "2026-12-06T07:50",
+  "note": "sci12_cloud_weight 쇼츠7",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "FDrH9xBdo-Q",
+  "at": "2026-12-06T08:50",
+  "note": "sci12_cloud_weight 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "XxQIz3bBchE",
+  "at": "2026-12-06T09:50",
+  "note": "sci12_cloud_weight 쇼츠9",
+  "done": null
  }
 ]

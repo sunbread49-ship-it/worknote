@@ -82,6 +82,16 @@ youtube:
     자료: USGS Water Science School · 기상학 교재(Practical Meteorology · Penn State METEO 300) · 속도는 공식으로 계산한 대략값
     사진: Pixabay
   tags: [구름, 구름무게, 비, 과학, 물리, 수학, 날씨, 기상, 지식, 악어새지식창고]
+clips:   # 본 렌더(12/3) 시각 기준
+- {start: 0.0, end: 31.0, hook: "구름 한 덩이 500톤\n왜 안 떨어질까?", hl: "500톤"}
+- {start: 36.3, end: 66.6, hook: "구름은\n어떻게 생길까?", hl: "구름은"}
+- {start: 67.0, end: 92.9, hook: "구름 무게\n직접 계산해 보면", hl: "직접"}
+- {start: 93.2, end: 118.6, hook: "코끼리 100마리 무게\n그런데 반전", hl: "반전"}
+- {start: 119.0, end: 137.0, hook: "빗방울 하나 =\n구름방울 100만 개", hl: "100만 개"}
+- {start: 137.4, end: 169.4, hook: "구름방울이 땅까지\n28시간", hl: "28시간"}
+- {start: 169.9, end: 190.8, hook: "비는 이렇게\n만들어진다", hl: "비는"}
+- {start: 191.2, end: 207.5, hook: "500톤 구름이\n전부 비가 되면?", hl: "전부"}
+- {start: 207.9, end: 244.6, hook: "에베레스트보다\n높은 구름", hl: "에베레스트"}
 scenes:
 # ── 인트로 ──
 - type: hf
