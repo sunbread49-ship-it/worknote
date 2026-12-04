@@ -19,7 +19,7 @@ def bg(name, dark=0.35):
     return RT.photo_tint(name, None, dark=dark, gray=False).convert("RGBA")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 1:
     B = "산타랠리"
     ims = {"1": T33.s2_on(bg("santa_rally", 0.25), "S&P500 76년 데이터", "산타랠리,", "진짜 올까?", "산타랠리,", "진짜"),
            "2": T33.s2_on(bg("santa_rally", 0.25), "3년 연속 산타 실종", "11월에 빠진 해", "12월엔 87% 올랐다", "빠진", "87%"),
@@ -36,3 +36,33 @@ if __name__ == "__main__":
         sh.paste(im.convert("RGB").resize((640, 360)), (x, y)); d.text((x + 4, y + 364), k, fill=(20, 20, 20))
     sh.save(OUT / "비교표.jpg", quality=88)
     print(OUT / "비교표.jpg")
+
+
+def make_pick():   # 12/4 사용자: 3번 기준 · 왼쪽 위 노란 배지 지움 · '평소보다' 앞에 노란 '산타랠리' · '연말 딱 7일' 크게(산타는 안 가리게)
+    from PIL import ImageFilter
+    import thumbs as TH
+    W, H = RT.W, RT.H
+    f = RT.photo_tint("santa_rally", None, dark=0.45, gray=False)
+    vg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(vg).rectangle((0, H // 2, W, H), fill=(0, 0, 0, 120))
+    f.alpha_composite(vg.filter(ImageFilter.GaussianBlur(80)))
+    l2 = TH.fit("5배 오른다", 170, 1700, color=RT.WHITE, hl="5배", hl_color=RT.YEL)
+    band = Image.new("RGBA", (l2.width + 120, l2.height + 50), (210, 30, 40, 255)).rotate(-2, expand=True, resample=Image.BICUBIC)
+    f.alpha_composite(band, (20, H - band.height - 40))
+    TH.shadowed(f, l2, (80, H - band.height - 40 + (band.height - l2.height) // 2))
+    l1 = TH.fit("산타랠리 평소보다", 150, 1700, color=RT.WHITE, hl="산타랠리", hl_color=RT.YEL)
+    TH.shadowed(f, l1, (70, H - band.height - 50 - l1.height))
+    t = TH.T("연말 딱 7일", 128, (20, 22, 30), stroke=0)
+    w, h = t.width + 110, t.height + 80
+    bb = Image.new("RGBA", (w, h + 70), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bb)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 54, fill=(255, 255, 255, 255))
+    d.polygon(((w - 260, h - 2), (w - 150, h - 2), (w - 60, h + 66)), fill=(255, 255, 255, 255))   # 꼬리 → 오른쪽 산타 쪽
+    bb.alpha_composite(t, (55, 36))
+    TH.shadowed(f, bb, (50, 40))
+    f.convert("RGB").save(OUT / "pick.png")
+    f.convert("RGB").resize((1280, 720)).save(OUT.parent / "thumbnail_pick.png")
+
+
+if len(sys.argv) > 1 and sys.argv[1] == "pick":
+    make_pick()

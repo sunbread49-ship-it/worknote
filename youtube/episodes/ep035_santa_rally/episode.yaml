@@ -25,8 +25,8 @@ tts:
   voice: Umbriel
   speed: 빠르게
   voice_lock: true
-  chunk: 5
-  lock_takes: 4
+  chunk: 2
+  lock_takes: 3
   pron:
     퀴즈: "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X)."
   f0_ref: 106
@@ -97,127 +97,28 @@ youtube:
 
     ※ 과거 데이터 통계이며, 미래 수익을 보장하지 않습니다. 매수 · 매도 추천이 아닙니다.
   tags: [산타랠리, S&P500, 미국주식, 12월증시, 연말랠리, 주식악어새]
-clips:   # 본 렌더(12/4) 시각 기준
-- {start: 0.0, end: 38.6, hook: "11월에 빠진 해\n12월엔 87% 올랐다", hl: "87%"}
-- {start: 39.0, end: 60.2, hook: "11월 -3% 넘게 빠지면\n확률이 뚝", hl: "뚝"}
-- {start: 60.1, end: 100.5, hook: "1년 중 가장 많이\n오른 달은?", hl: "가장 많이"}
-- {start: 101.2, end: 124.1, hook: "12월 앞 보름 vs\n뒤 보름", hl: "뒤 보름"}
-- {start: 124.6, end: 158.8, hook: "진짜 산타랠리는\n딱 7일", hl: "7일"}
-- {start: 159.3, end: 181.6, hook: "1년에 7일만 투자하면\n2.5배", hl: "2.5배"}
-- {start: 181.5, end: 217.9, hook: "산타는 왜 오고\n왜 3년째 안 올까", hl: "3년째"}
-- {start: 218.6, end: 245.4, hook: "산타가 안 오면\n곰이 온다?", hl: "곰"}
-- {start: 281.4, end: 310.4, hook: "7일 투자 2.5배 vs\n1년 내내 400배", hl: "400배"}
 scenes:
-# ── 인트로 · 첫 3초 훅 ──
 - type: hf
   template: dio_zoom
-  chapter: 인트로
+  chapter: 결론부터
   theme: navy
   img: santa_rally
   cam: [1.0, 1.08]
   fx: 58
   fy: 35
   marks:
-  - {kind: chip, x: 22, y: 30, kicker: "최근 3년", text: "산타 연속 실종", hl: "실종", col: red, on: 1, offset: 0.1}
-  - {kind: chip, x: 76, y: 30, kicker: "올해 11월", text: "고점 대비 -11%", hl: "-11%", col: red, on: 1, offset: 1.6}
-  - {kind: push, x: 60, y: 32, s: 1.35, on: 2, offset: 0.2}
-  - {kind: count, x: 78, y: 62, from: 0, to: 87, suffix: "%", label: "이런 해, 12월에 오른 확률", on: 3, offset: 0.4, roll: 1.6}
+  - {kind: count, x: 74, y: 62, from: 1000, to: 2520, suffix: "만 원", label: "1년에 딱 7일만 투자 · 76년", on: 1, offset: 3.2, roll: 2.2}
+  - {kind: chip, x: 24, y: 30, kicker: "일주일 일하고", text: "2.5배", hl: "2.5배", on: 2, offset: 0.2}
+  - {kind: push, x: 60, y: 32, s: 1.35, on: 3, offset: 0.1}
+  - {kind: chip, x: 22, y: 52, kicker: "최근 3년", text: "산타 연속 실종", hl: "실종", col: red, on: 3, offset: 0.6}
+  - {kind: chip, x: 22, y: 72, kicker: "올해 11월", text: "고점 대비 -11%", hl: "-11%", col: red, on: 3, offset: 3.4}
   narration:
-  - 3년 연속, 산타가 안 왔어요. 그리고 올해 11월, S&P500은 고점에서 11% 넘게 빠졌죠.
-  - 그럼 올해 연말은 끝난 걸까요? 76년치 데이터를 다 털어 봤더니, 정반대의 숫자가 나왔어요.
-  - 바로 87%. 이 숫자의 정체, 지금부터 하나씩 풀어 볼게요.
-- type: hf
-  template: quiz
-  chapter: 인트로
-  theme: navy
-  kicker: 퀴즈 · 3초 안에 맞혀 보세요
-  question: 11월에 떨어진 해, 12월엔?
-  highlight: 12월엔?
-  choices: [40% 확률로 올랐다, 60% 확률로 올랐다, 87% 확률로 올랐다]
-  answer: 2
-  hint: 힌트 · 떨어질수록 산타가 바빠진다
-  countdown_on: 2
-  reveal_on: 3
-  narration:
-  - 바로 퀴즈. 1950년 이후, 11월에 주가가 떨어진 해는 23번이에요. 그 해들의 12월은 어땠을까요?
-  - 40%, 60%, 87%. 3초 드릴게요.
-  - 정답은 87%. 23번 중 20번이나, 12월에 다시 올랐어요. 평균 상승률은 2.8%예요.
-- type: hf
-  template: vsbars
-  chapter: 인트로
-  theme: navy
-  title: 11월 성적에 따라, 12월에 오른 확률
-  title_hl: 12월에 오른 확률
-  name_a: 11월에 오른 해 (53번)
-  name_b: 11월에 내린 해 (23번)
-  vmax: 100
-  rows:
-  - {label: 12월 상승 확률, a: 66, b: 87, a_text: "66%", b_text: "87%", on: 1, offset: 0.6}
-  bottom: "단, 11월에 -3% 넘게 폭락한 해는 67%"
-  bottom_hl: "67%"
-  at_c: [3, 0.2]
-  narration:
-  - 오히려 11월에 오른 해보다, 내린 해의 12월이 더 좋았어요. 66% 대 87%.
-  - 그런데 함정이 하나 있어요. 11월에 3% 넘게 크게 빠진 해만 보면, 확률이 67%로 뚝 떨어져요.
-  - 올해 11월은 꽤 크게 빠졌죠. 그래서 숫자를 더 꼼꼼히 봐야 해요. 진짜 산타는 따로 있거든요.
-# ── 12월 성적표 ──
-- type: hf
-  template: bars
-  chapter: 12월 성적표
-  theme: navy
-  title: 달마다, 오른 해의 비율 (1950~2025)
-  title_hl: 오른 해의 비율
-  rows:
-  - {label: 12월, value: 72.4, text: "72%", hl: true, on: 1, offset: 0.4}
-  - {label: 11월, value: 69.7, text: "70%", on: 1, offset: 0.9}
-  - {label: 4월, value: 69.7, text: "70%", on: 1, offset: 1.4}
-  - {label: 1월, value: 60.5, text: "61%", on: 2, offset: 0.2}
-  - {label: 9월, value: 44.7, text: "45% · 꼴찌", on: 3, offset: 0.2}
-  narration:
-  - 먼저 큰 그림부터요. 열두 달을 줄 세워 보면, 오른 해가 가장 많은 달이 바로 12월이에요. 76년 중 55번, 72%.
-  - 11월과 4월이 70%로 바짝 뒤따르고, 1월은 61%예요.
-  - 꼴찌는 9월. 오른 해가 45%로, 절반도 안 돼요.
-- type: hf
-  template: gauge
-  chapter: 12월 성적표
-  theme: navy
-  title: 올해처럼 10월까지 오른 해의 12월
-  title_hl: 10월까지 오른 해
-  value: 77
-  max: 100
-  unit: "%"
-  kicker: 1950~2025 · 56번 중 43번
-  record: 12월 상승 확률 77%
-  sub: 10월까지 내린 해(20번)는 60% · 평균 -0.1%
-  at_a: [1, 0.3]
-  at_b: [2, 0.2]
-  narration:
-  - 조건을 하나 더 붙여 볼게요. 1월부터 10월까지 이미 오른 해만 골라 보면, 12월에도 오른 해가 77%예요.
-  - 반대로 10월까지 내린 해는 60%. 평균으로는 오히려 조금 빠졌어요.
-  - 올해 S&P500은 10월까지 10.7% 올랐으니, 77% 쪽이에요. 그런데 진짜 재밌는 건, 12월 안에서도 날짜에 따라 완전히 달라진다는 거예요.
-- type: hf
-  template: bigstat
-  chapter: 12월 성적표
-  theme: navy
-  title: 같은 12월, 앞 보름 vs 뒤 보름
-  title_hl: 뒤 보름
-  photo: santa_hook.png
-  cards:
-  - {num: 0.08, dec: 2, unit: "%", label: "12월 1~15일 평균", on: 1, offset: 0.6}
-  - {num: 1.33, dec: 2, unit: "%", label: "12월 16~31일 평균", on: 2, offset: 0.2}
-  source: 자료 · S&P500 1950~2025 일별 종가
-  bottom: 산타는 크리스마스 직전에 온다
-  bottom_hl: 크리스마스 직전에
-  at_c: [3, 0.2]
-  assets: [santa_hook.png]
-  narration:
-  - 12월을 반으로 잘라 볼게요. 1일부터 15일까지는 평균 0.08%. 거의 제자리예요.
-  - 그런데 16일부터 31일까지는 평균 1.33%. 오른 해도 78%로 확 뛰어요.
-  - 12월 상승의 대부분이 뒤 보름에 몰려 있는 거죠. 산타는 크리스마스 직전에 온다는 말, 숫자로도 맞아요.
-# ── 산타 구간 ──
+  - 1년에 딱 7일만 주식에 투자하고, 나머지 358일은 쉬었다면? 1950년부터 76년 동안 이렇게 했더니, 1,000만 원이 2,520만 원이 됐어요.
+  - 일주일만 일하고 2.5배. 그런데 이보다 훨씬 큰 부자가 된 방법이 따로 있어요. 그건 마지막에 알려 드릴게요.
+  - 문제는 올해예요. 최근 3년 연속 산타가 안 왔고, 올해 11월 S&P500은 고점에서 11% 넘게 빠졌죠. 올해 산타는 올까요?
 - type: hf
   template: dio_spot
-  chapter: 산타 구간
+  chapter: 마법의 7일
   theme: navy
   img: santa_week_m
   kicker: 진짜 산타랠리 · 1972년 이름 붙음
@@ -248,12 +149,12 @@ scenes:
   - {kind: spot, x: 56, y: 42, r: 220, label: 1월 첫 2거래일, on: 3, offset: 0.2}
   - {kind: chip, x: 80, y: 74, kicker: 딱 7일, text: 산타 구간, hl: 산타, on: 3, offset: 1.0}
   narration:
-  - 사실 원래 말하는 산타랠리는 12월 전체가 아니에요. 1972년, 미국의 주식 연감 편집자 예일 허시가 처음 이름 붙인 구간이 따로 있어요.
+  - 그 마법의 7일은 언제일까요? 1972년, 미국의 주식 연감 편집자 예일 허시가 처음 이름 붙인 구간이에요.
   - 바로 크리스마스 무렵, 12월 마지막 5거래일.
   - 여기에 새해 첫 2거래일까지 더한 딱 7일. 이게 진짜 산타 구간이에요.
 - type: hf
   template: tower
-  chapter: 산타 구간
+  chapter: 마법의 7일
   theme: navy
   title: 7일 동안 평균 수익률 (1950~2024)
   title_hl: 평균 수익률
@@ -265,27 +166,8 @@ scenes:
   - 1년 중 아무 때나 7일을 잘라 보면, 평균 0.25% 올라요. 오른 확률은 58%.
   - 그런데 산타 구간 7일은 평균 1.26%. 같은 7일인데 무려 5배예요. 오른 확률도 77%까지 올라가요.
 - type: hf
-  template: stat
-  chapter: 산타 구간
-  theme: navy
-  kicker: 1년에 딱 7일만 투자했다면 (76년)
-  value: 2520
-  decimals: 0
-  from: 1000
-  suffix: 만 원
-  sub: 처음 넣은 돈 1,000만 원 · 나머지 358일은 쉬었다
-  sub_hl: 358일은
-  stamp: 2.5배
-  on: 1
-  sub_on: 2
-  stamp_on: 2
-  narration:
-  - 그럼 이런 상상도 해 볼 수 있죠. 1950년부터 해마다, 딱 산타 구간 7일만 투자하고, 나머지 358일은 쉬었다면?
-  - 1,000만 원이 2,520만 원이 됐어요. 1년에 일주일만 일했는데, 2.5배.
-  - 다만 진짜 부자는 나머지 358일에도 들고 있던 사람이에요. 그 이야기는 마지막에 할게요.
-- type: hf
   template: signals
-  chapter: 산타 구간
+  chapter: 왜 올까
   theme: navy
   title: 산타는 왜 올까? 3가지 이유
   label: 이유
@@ -295,18 +177,105 @@ scenes:
   - {head: 연말 보너스 · 연금 돈이 들어온다, sub: 새 돈이 주식 시장으로, on: 1, offset: 0.4}
   - {head: 세금 때문에 판 주식, 다 팔렸다, sub: 연말 절세 매도가 끝나면 다시 사는 사람들, on: 2, offset: 0.2}
   - {head: 큰손들은 휴가, 분위기는 낙관, sub: 거래가 적어 작은 매수에도 잘 오른다, on: 3, offset: 0.2}
-  bottom: 그런데, 산타가 안 온 해도 있다
-  bottom_hl: 안 온 해도
+  bottom: 더 자세히 · 12월 한 달로 넓혀 보면
+  bottom_hl: 12월 한 달
   at_c: [4, 0.2]
   narration:
   - 산타는 왜 올까요? 첫째, 연말 보너스와 연금 같은 새 돈이 주식 시장으로 들어와요.
   - 둘째, 미국에선 손해 본 주식을 연말에 팔아 세금을 줄이는데, 그 매도가 끝나면 다시 사는 사람들이 생겨요.
   - 셋째, 큰손들이 휴가를 떠나 거래가 적어지고, 연말 분위기가 들뜨면서 작은 매수에도 잘 올라요.
-  - 그런데요, 이렇게 잘 오던 산타가 최근엔 이상해졌어요.
-# ── 산타 실종 ──
+  - 그럼 좀 더 자세히 볼까요? 7일을 넘어 12월 한 달로 넓혀 보면, 더 놀라운 숫자가 나와요.
+- type: hf
+  template: quiz
+  chapter: 자세히 보면
+  theme: navy
+  kicker: 퀴즈 · 3초 안에 맞혀 보세요
+  question: 11월에 떨어진 해, 12월엔?
+  highlight: 12월엔?
+  choices: [40% 확률로 올랐다, 60% 확률로 올랐다, 87% 확률로 올랐다]
+  answer: 2
+  hint: 힌트 · 떨어질수록 산타가 바빠진다
+  countdown_on: 2
+  reveal_on: 3
+  narration:
+  - 여기서 퀴즈 하나. 1950년 이후, 11월에 주가가 떨어진 해는 23번이에요. 그 해들의 12월은 어땠을까요?
+  - 40%, 60%, 87%. 3초 드릴게요.
+  - 정답은 87%. 23번 중 20번이나, 12월에 다시 올랐어요. 평균 상승률은 2.8%예요.
+- type: hf
+  template: vsbars
+  chapter: 자세히 보면
+  theme: navy
+  title: 11월 성적에 따라, 12월에 오른 확률
+  title_hl: 12월에 오른 확률
+  name_a: 11월에 오른 해 (53번)
+  name_b: 11월에 내린 해 (23번)
+  vmax: 100
+  rows:
+  - {label: 12월 상승 확률, a: 66, b: 87, a_text: "66%", b_text: "87%", on: 1, offset: 0.6}
+  bottom: "단, 11월에 -3% 넘게 폭락한 해는 67%"
+  bottom_hl: "67%"
+  at_c: [3, 0.2]
+  narration:
+  - 오히려 11월에 오른 해보다, 내린 해의 12월이 더 좋았어요. 66% 대 87%.
+  - 그런데 함정이 하나 있어요. 11월에 3% 넘게 크게 빠진 해만 보면, 확률이 67%로 뚝 떨어져요.
+  - 올해 11월은 꽤 크게 빠졌죠. 그래서 조건을 몇 개 더 걸어 볼게요.
+- type: hf
+  template: bars
+  chapter: 자세히 보면
+  theme: navy
+  title: 달마다, 오른 해의 비율 (1950~2025)
+  title_hl: 오른 해의 비율
+  rows:
+  - {label: 12월, value: 72.4, text: "72%", hl: true, on: 1, offset: 0.4}
+  - {label: 11월, value: 69.7, text: "70%", on: 1, offset: 0.9}
+  - {label: 4월, value: 69.7, text: "70%", on: 1, offset: 1.4}
+  - {label: 1월, value: 60.5, text: "61%", on: 2, offset: 0.2}
+  - {label: 9월, value: 44.7, text: "45% · 꼴찌", on: 3, offset: 0.2}
+  narration:
+  - 먼저 열두 달을 줄 세워 보면, 오른 해가 가장 많은 달이 바로 12월이에요. 76년 중 55번, 72%.
+  - 11월과 4월이 70%로 바짝 뒤따르고, 1월은 61%예요.
+  - 꼴찌는 9월. 오른 해가 45%로, 절반도 안 돼요.
+- type: hf
+  template: gauge
+  chapter: 자세히 보면
+  theme: navy
+  title: 올해처럼 10월까지 오른 해의 12월
+  title_hl: 10월까지 오른 해
+  value: 77
+  max: 100
+  unit: "%"
+  kicker: 1950~2025 · 56번 중 43번
+  record: 12월 상승 확률 77%
+  sub: 10월까지 내린 해(20번)는 60% · 평균 -0.1%
+  at_a: [1, 0.3]
+  at_b: [2, 0.2]
+  narration:
+  - 조건을 하나 더 붙여 볼게요. 1월부터 10월까지 이미 오른 해만 골라 보면, 12월에도 오른 해가 77%예요.
+  - 반대로 10월까지 내린 해는 60%. 평균으로는 오히려 조금 빠졌어요.
+  - 올해 S&P500은 10월까지 10.7% 올랐으니, 77% 쪽이에요. 그런데 진짜 재밌는 건, 12월 안에서도 날짜에 따라 완전히 달라진다는 거예요.
+- type: hf
+  template: bigstat
+  chapter: 자세히 보면
+  theme: navy
+  title: 같은 12월, 앞 보름 vs 뒤 보름
+  title_hl: 뒤 보름
+  photo: santa_hook.png
+  cards:
+  - {num: 0.08, dec: 2, unit: "%", label: "12월 1~15일 평균", on: 1, offset: 0.6}
+  - {num: 1.33, dec: 2, unit: "%", label: "12월 16~31일 평균", on: 2, offset: 0.2}
+  source: 자료 · S&P500 1950~2025 일별 종가
+  bottom: 산타는 크리스마스 직전에 온다
+  bottom_hl: 크리스마스 직전에
+  at_c: [3, 0.2]
+  assets: [santa_hook.png]
+  narration:
+  - 12월을 반으로 잘라 볼게요. 1일부터 15일까지는 평균 0.08%. 거의 제자리예요.
+  - 그런데 16일부터 31일까지는 평균 1.33%. 오른 해도 78%로 확 뛰어요.
+  - 12월 상승의 대부분이 뒤 보름에 몰려 있는 거죠. 산타는 크리스마스 직전에 온다는 말, 숫자로도 맞아요.
+  - 그럼 반대로, 산타가 안 온 해는 어땠을까요?
 - type: hf
   template: dio_tick
-  chapter: 산타 실종
+  chapter: 반대로 보면
   theme: navy
   img: santa_bear_m
   kicker: 최근 3년 · 산타 구간 7일
@@ -333,11 +302,11 @@ scenes:
   - {kind: pin, x: 83, y: 45, head: 산타 모자 쓴 곰, sub: 선물 자루를 들고 도망, side: d, col: red, on: 2, offset: 0.1}
   - {kind: stamp, x: 55, y: 22, text: 3년 연속 산타 실종, col: red, on: 2, offset: 0.8}
   narration:
-  - 2023년 말 산타 구간은 0.9% 하락, 2024년 말은 0.5% 하락, 그리고 작년 말도 0.1% 하락.
+  - 최근 3년이 바로 그랬어요. 2023년 말 산타 구간은 0.9% 하락, 2024년 말은 0.5% 하락, 그리고 작년 말도 0.1% 하락.
   - 3년 연속 산타가 안 왔어요. 76년 동안 이런 일은 드물었어요.
 - type: hf
   template: reversal
-  chapter: 산타 실종
+  chapter: 반대로 보면
   theme: navy
   front:
     title: 산타가 안 온 해 → 다음 해
@@ -363,7 +332,7 @@ scenes:
   - 그러니까 산타 구간 7일로 1년을 점치는 건, 무리예요.
 - type: hf
   template: scars
-  chapter: 산타 실종
+  chapter: 반대로 보면
   theme: navy
   title: 12월 한 달이 통째로 무너진 해
   title_hl: 통째로
@@ -397,7 +366,6 @@ scenes:
   - 우리 코스피는 어떨까요? 1990년부터 36년 동안 12월에 오른 해는 19번. 딱 반반이에요.
   - 재밌는 건 최근이에요. 2020년 이후엔 S&P500이 12월에 오른 해가 절반뿐이에요.
   - 오히려 코스피가 67%로 앞섰어요. 산타도 시대에 따라 바뀌는 거죠.
-# ── 결론 ──
 - type: hf
   template: pledge
   chapter: 결론

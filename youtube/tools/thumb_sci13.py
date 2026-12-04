@@ -47,7 +47,28 @@ def k4():
     return finish(f)
 
 
-if __name__ == "__main__":
+def k3b():   # 12/4 사용자 선택: K03 · 문구 '욕먹으면서도 국회의원 되려는 이유' + 작은 말풍선 '연봉 공개'
+    f = base()
+    f.alpha_composite(TS.polaroid("na_12", 560, 380, "의원 1명 = 보좌진 9명", -4), (1240, 40))
+    f.alpha_composite(TS.polaroid("na_dio", 560, 360, "법 · 예산 · 감시", 4), (1280, 560))
+    f.alpha_composite(TS.text("빙산 아래 숨은 돈", PEN, 92, RED), (70, 90))
+    y = title(f, "욕먹으면서도\n국회의원\n되려는 이유", (60, 210), 150)
+    t = TS.text("연봉 공개!", PEN, 84, RED)
+    w, h = t.width + 70, t.height + 40
+    bb = Image.new("RGBA", (w, h + 50), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bb)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 36, fill=(255, 255, 255, 255), outline=(40, 40, 40, 255), width=5)
+    d.polygon(((50, h - 4), (120, h - 4), (30, h + 46)), fill=(255, 255, 255, 255), outline=(40, 40, 40, 255))
+    d.line(((52, h - 3), (118, h - 3)), fill=(255, 255, 255, 255), width=7)
+    bb.alpha_composite(t, (35, 18))
+    bb = bb.rotate(4, expand=True, resample=Image.BICUBIC)
+    f.alpha_composite(bb, (835, 380))
+    return finish(f)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "pick":
+    im = k3b(); im.save(OUT / "K03b.png"); im.convert("RGB").resize((1280, 720)).save(OUT.parent / "thumbnail_pick.png")
+elif __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fns = dict(K01=k1, K02=k2, K03=k3, K04=k4)
     for k, fn in fns.items():

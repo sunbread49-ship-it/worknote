@@ -525,6 +525,18 @@ def plan(scenes, cfg, work_dir: Path, log=print):
             spans = [(max(0.0, a - off), max(0.0, b - off)) for a, b in spans]
             off = 0.0
             pcm, spans = _squeeze_pauses(pcm, spans, cfg.get("max_pause", 0.8), cfg.get("squeeze_to", 0.45))
+            if not sc.spec.get("hold_after") and sc.spec.get("template") in ("quiz", "quizorder"):   # 12/4: 모든 퀴즈 기본값
+                for _j, _l in enumerate(sc.narration):
+                    if "초 드릴게요" in _l:
+                        sc.spec["hold_after"] = {"line": _j + 1, "sec": 3.2}
+                        sc.spec.setdefault("silent_countdown", 3)
+                        break
+            if sc.spec.get("hold_after"):   # 12/4 사용자: '3초 드릴게요' 직후 정답이 나옴 → 그 문장 끝에 침묵을 넣어 진짜 3초를 줌 (녹음 다시 안 함)
+                _li = int(sc.spec["hold_after"].get("line", 2)) - 1; _sec = float(sc.spec["hold_after"].get("sec", 3.2))
+                if 0 <= _li < len(spans):
+                    _cut = min(len(pcm), int((spans[_li][1] + 0.12) * SR))
+                    pcm = np.concatenate([pcm[:_cut], np.zeros(int(_sec * SR), dtype=pcm.dtype), pcm[_cut:]])
+                    spans = [(a_, b_) if j_ <= _li else (a_ + _sec, b_ + _sec) for j_, (a_, b_) in enumerate(spans)]
             if sc.spec.get("beat_line"):   # 퀴즈 '셋 · 둘 · 하나'를 정확히 1초 간격으로 (녹음 다시 안 함 · 사이에 침묵 삽입)
                 pcm, spans, beats = _beat_line(pcm, spans, sc.spec["beat_line"] - 1, sc.spec.get("beat", 1.0))
                 sc.spec["_beats"] = beats

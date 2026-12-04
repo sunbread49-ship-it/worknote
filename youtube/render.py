@@ -287,7 +287,7 @@ def render_video(c, ep_dir, out, only, workers):
         voice = tmp / "voice.wav"
         src = c.narr
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{c.t0:.3f}", "-t", f"{dur:.3f}", "-i", str(src),
-                        "-af", "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
+                        "-af", "highpass=f=80,deesser=i=0.35,highshelf=f=6500:g=-3.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"   # 12/4 사용자 '기계음' → 지글거리는 고음 완화
                                "loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000",
                         "-ac", "1", str(voice)], check=True)
     final = out / ("video.mp4" if not only else f"preview_{only[0]:02d}-{only[1]:02d}.mp4")
