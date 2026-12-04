@@ -66,7 +66,29 @@ def k3b():   # 12/4 사용자 선택: K03 · 문구 '욕먹으면서도 국회�
     return finish(f)
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "pick":
+def k1b():   # 12/4 사용자: 올렸던 K01 유지 + '1년 8억' 밑에 강하게 한 줄 추가
+    f = base()
+    f.alpha_composite(TS.polaroid("na_04", 720, 480, "여의도 국회의사당", 4), (1150, 330))
+    f.alpha_composite(TS.text("연봉은 1억 6천인데", PEN, 92, RED), (70, 90))
+    y = title(f, "국회의원 1명에\n1년 8억?", (60, 210), 160)
+    lines = [TS.text(t, "NanumMyeongjo-ExtraBold.ttf", 92, (255, 255, 255), stroke=0) for t in ("욕먹으면서도 무조건", "국회의원 되려는 이유")]
+    bw = max(l.width for l in lines) + 80; bh = sum(l.height for l in lines) + 70
+    band = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    ImageDraw.Draw(band).rounded_rectangle((0, 0, bw - 1, bh - 1), 22, fill=(200, 30, 40, 255))
+    yy = 30
+    for i, l in enumerate(lines):
+        band.alpha_composite(l, (40, yy)); yy += l.height + 10
+    band = band.rotate(-1.5, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", band.size, (0, 0, 0, 0)); sh.putalpha(band.getchannel("A").point(lambda a: a * 0.35))
+    from PIL import ImageFilter
+    f.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (68, y + 38))
+    f.alpha_composite(band, (60, y + 30))
+    return finish(f)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "pick1":
+    im = k1b(); im.save(OUT / "K01b.png"); im.convert("RGB").resize((1280, 720)).save(OUT.parent / "thumbnail_pick.png")
+elif __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "pick":
     im = k3b(); im.save(OUT / "K03b.png"); im.convert("RGB").resize((1280, 720)).save(OUT.parent / "thumbnail_pick.png")
 elif __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
