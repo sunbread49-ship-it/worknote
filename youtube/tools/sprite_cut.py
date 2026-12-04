@@ -101,6 +101,9 @@ def run(name):
         if comp.sum() > 0.02 * m.sum():
             keep |= comp
     m = fill_holes(keep)
+    if c["drop"] == "santa":   # 닫기 · 구멍 채우기로 다시 들어온 배경 회색 테 제거
+        m = m & ~drop_mask(bg, "santa")
+        m = fill_holes(morph(morph(m, 3, "dil"), 3, "ero"))
     ys, xs = np.nonzero(m)
     m_a = morph(m, 3, "ero")                          # 가장자리 배경 테 깎기
     alpha = np.array(Image.fromarray(m_a.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(1.0)))
