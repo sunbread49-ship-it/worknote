@@ -192,7 +192,7 @@ def speakable(text, extra=None):
     t = re.sub(r"(\d+\.\d*?[1-9])0+(?=\s?억)", r"\1", t)
     t = re.sub(r"(\d+)\.0+(?=\s?억)", r"\1", t)
     for k, v in sorted({**SAY, **(extra or {})}.items(), key=lambda kv: -len(str(kv[0]))):
-        t = t.replace(k, v)
+        t = t.replace(str(k), str(v))
     t = re.sub(r"(?<![\w.])-(\d)", r"마이너스 \1", t)      # -80% → 마이너스 80%
     t = re.sub(r"(?<![\w.])\+(\d)", r"플러스 \1", t)      # +4% → 플러스 4%
     t = t.replace("…", ",").replace("...", ",")
@@ -635,7 +635,7 @@ def gemini_text(text, extra=None):
     """Gemini용 가벼운 다듬기: 자막 표시 · 쉼 표시 제거 + 발음 사전 + 소수 '쩜' (나머지 숫자는 Gemini가 자연스럽게 읽음)"""
     t = re.sub(r"\s//?\s", " ", text).replace("[낮게]", "").replace(" | ", " ").replace("|", "").replace("**", "").replace("!!", "")
     for k, v in sorted({**SAY, **(extra or {})}.items(), key=lambda kv: -len(str(kv[0]))):
-        t = t.replace(k, v)
+        t = t.replace(str(k), str(v))
     t = re.sub(r"(?<![\d.,])0\s?(원|주|명|개)", r"영 \1", t)
     t = re.sub(r"(?<![\d.,])(\d{1,2})번(가|길)", lambda m: hangul_num(int(m.group(1))) + "번" + m.group(2), t)   # 8번가 → 팔번가 (11/22)   # 0원을 '영혼'으로 읽음 (2026-11-22 EP022 받아쓰기)
     t = re.sub(r"(?<![\d.,])(\d+)\.(\d+)(?![\d.])", lambda m: hangul_num(int(m.group(1))) + "쩜" + "".join(_DIG[int(c)] for c in m.group(2)), t)

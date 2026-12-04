@@ -201,6 +201,12 @@ def main():
     a = ap.parse_args()
     global CHANNEL
     CHANNEL = a.channel.upper()
+    if not CHANNEL and a.episode:   # 12/4: 지식창고 편을 --channel 없이 올려 주식 채널에 올라간 사고 → yaml 채널 이름으로 자동 선택
+        import yaml as _y
+        _ep = Path(a.episode); _ep = _ep if _ep.is_dir() else Path("episodes") / a.episode
+        _nm = ((_y.safe_load((_ep / "episode.yaml").read_text(encoding="utf-8")) or {}).get("channel") or {}).get("name", "")
+        if "지식창고" in str(_nm):
+            CHANNEL = "SCIENCE"; print("  채널 자동 선택: 악어새 지식창고 (yaml channel.name)")
     if a.file:
         when = dt.datetime.fromisoformat(a.publish_at).replace(tzinfo=KST) if a.publish_at else None
         desc = Path(a.desc_file).read_text(encoding="utf-8") if a.desc_file else ""
