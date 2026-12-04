@@ -71,7 +71,12 @@ def k1b():   # 12/4 사용자: 올렸던 K01 유지 + '1년 8억' 밑에 강하�
     f.alpha_composite(TS.polaroid("na_04", 720, 480, "여의도 국회의사당", 4), (1150, 330))
     f.alpha_composite(TS.text("연봉은 1억 6천인데", PEN, 92, RED), (70, 90))
     y = title(f, "국회의원 1명에\n1년 8억?", (60, 210), 160)
-    lines = [TS.text(t, "NanumMyeongjo-ExtraBold.ttf", 92, (255, 255, 255), stroke=0) for t in ("욕먹으면서도 무조건", "국회의원 되려는 이유")]
+    MJ = "NanumMyeongjo-ExtraBold.ttf"
+    a = TS.text("국회의원", MJ, 92, (255, 214, 0), stroke=0)   # 12/4 사용자: '국회의원'만 잘 보이는 노랑
+    b = TS.text(" 되려는 이유", MJ, 92, (255, 255, 255), stroke=0)
+    l2 = Image.new("RGBA", (a.width + b.width, max(a.height, b.height)), (0, 0, 0, 0))
+    l2.alpha_composite(a, (0, 0)); l2.alpha_composite(b, (a.width, 0))
+    lines = [TS.text("욕먹으면서도 무조건", MJ, 92, (255, 255, 255), stroke=0), l2]
     bw = max(l.width for l in lines) + 80; bh = sum(l.height for l in lines) + 70
     band = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
     ImageDraw.Draw(band).rounded_rectangle((0, 0, bw - 1, bh - 1), 22, fill=(200, 30, 40, 255))
