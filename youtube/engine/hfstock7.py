@@ -128,6 +128,28 @@ def _dio_core(name, v, th, dur):
                 js += f'tl.fromTo("#sl{i}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35}},{T + 0.4:.3f});\n'
                 if m.get("off"):
                     js += f'tl.to("#sl{i}",{{opacity:0,duration:.3}},{m["OFF"]:.3f});\n'
+        elif k == "sprite":   # 12/4: 그림 속 캐릭터를 오려 내 움직임 (tools/sprite_cut.py) · 무료
+            # src(오린 PNG · bg25 와 같은 크기) · layer bg|fg · ox,oy(발 위치 화면 %) · x0,y0,s0,r0(시작 · 화면 px)
+            # moves:[{t(마크 T 기준 초), dx, dy, s, rot, dur, hop(px), ease}] · bob:{amp, period, rot}(걷기 · 숨쉬기 반복)
+            ox, oy = _px({"x": m.get("ox", 50), "y": m.get("oy", 50)})
+            inner += (f'<div id="spl{i}" class="abs" style="inset:0;z-index:2"><div id="sw{i}" class="abs" style="inset:0;transform-origin:{ox:.0f}px {oy:.0f}px">'
+                      f'<img id="si{i}" class="spr" src="assets/{m["src"]}" style="transform-origin:{ox:.0f}px {oy:.0f}px"></div></div>')
+            if m.get("layer") == "fg":
+                js += f'tl.fromTo("#spl{i}",{{x:0,y:0,scale:1}},{{x:{-v.get("par", 46)},y:{-v.get("par", 46) * 0.25:.0f},scale:1.05,duration:{dur:.2f},ease:"none"}},0);\n'
+            js += f'tl.set("#sw{i}",{{x:{m.get("x0", 0)},y:{m.get("y0", 0)},scale:{m.get("s0", 1)},rotation:{m.get("r0", 0)}}},0);\n'
+            cx, cy, cs, cr = m.get("x0", 0), m.get("y0", 0), m.get("s0", 1), m.get("r0", 0)
+            for mv in m.get("moves", []):
+                t0 = T + float(mv.get("t", 0)); d_ = float(mv.get("dur", 0.6))
+                cx += mv.get("dx", 0); cy += mv.get("dy", 0); cs = mv.get("s", cs); cr = mv.get("rot", cr)
+                js += f'tl.to("#sw{i}",{{x:{cx},y:{cy},scale:{cs},rotation:{cr},duration:{d_},ease:"{mv.get("ease", "power1.inOut")}"}},{t0:.3f});\n'
+                if mv.get("hop"):
+                    js += (f'tl.to("#si{i}",{{keyframes:[{{y:{-float(mv["hop"])},scaleY:1.06,duration:{d_ / 2:.3f},ease:"power2.out"}},'
+                           f'{{y:0,scaleY:.92,duration:{d_ / 2:.3f},ease:"power2.in"}},{{scaleY:1,duration:.12}}]}},{t0:.3f});\n')
+            if m.get("bob"):
+                b_ = m["bob"]; per = float(b_.get("period", 0.5))
+                n_ = max(1, int((dur - T) / per))
+                js += (f'tl.to("#si{i}",{{keyframes:[{{y:{-float(b_.get("amp", 6))},rotation:{b_.get("rot", 2)},duration:{per / 2:.3f}}},'
+                       f'{{y:0,rotation:{-float(b_.get("rot", 2))},duration:{per / 2:.3f}}}],ease:"sine.inOut",repeat:{n_ - 1}}},{T + float(b_.get("t", 0)):.3f});\n')
         elif k == "chip":
             px, py = _px(m)
             outer += (f'<div id="cp{i}" class="chip" style="left:{px:.0f}px;top:{py:.0f}px;border-color:{col}">'
@@ -186,7 +208,7 @@ def _dio_core(name, v, th, dur):
              if split else "inset:0;overflow:hidden")
     css = f"""
 #cwrap{{{cwrap}}} #cam{{left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;{"transform:scale(.5625)" if split else ""}}}
-#cam img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+#cam img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}} #cam img.spr{{width:1920px;height:1080px}}
 #cwrap::after{{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,{dark + .35})),rgba(0,0,0,{dark})}}
 #msvg{{left:0;top:0;width:1920px;height:1080px;overflow:visible;z-index:3}}
 .pdot{{position:absolute;width:26px;height:26px;border-radius:50%;z-index:4;box-shadow:0 0 0 8px rgba(255,255,255,.25),0 0 30px rgba(255,220,140,.8)}}
@@ -310,7 +332,14 @@ def _vars(self):
     for m in v.get("marks", []) if isinstance(v.get("marks"), list) else []:
         if m.get("off"):
             m["OFF"] = self.line_start(m["off"]) + m.get("off_offset", 0)
+        if m.get("kind") == "sprite":   # moves 에 on/offset 이 있으면 마크 T 기준 t 로 바꿈
+            for mv in m.get("moves", []):
+                if "on" in mv:
+                    mv["t"] = self.line_start(mv["on"]) + mv.get("offset", 0) - m["T"]
     return v
+
+
+from .depth import PHOTOS as DP_PH
 
 
 def _prep(self, v):
@@ -320,12 +349,13 @@ def _prep(self, v):
         v["_bg"], v["_fg"] = bg.name, fg.name
         if cr and not self.spec.get("credit"):
             self.spec["credit"] = cr
-        return [bg, fg]
+        extra = [DP_PH / m["src"] for m in v.get("marks", []) if m.get("kind") == "sprite"]
+        return [bg, fg] + extra
     return _prep0(self, v)
 
 
 MSFX = {"pin": ("pop", 0.45), "arrow": ("whoosh", 0.4), "tokens": ("conveyor", 0.5), "stamp": ("stamp", 0.8), "spot": ("lamp", 0.6),
-        "push": ("zoom_in", 0.5), "chip": ("tick", 0.4), "count": ("count_roll", 0.55)}
+        "push": ("zoom_in", 0.5), "sprite": ("", 0), "chip": ("tick", 0.4), "count": ("count_roll", 0.55)}
 
 
 def _sfx(self):

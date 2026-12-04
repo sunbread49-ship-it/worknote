@@ -209,7 +209,7 @@ scenes:
   template: dio_spot
   chapter: 산타 구간
   theme: navy
-  img: santa_week
+  img: santa_week_m
   kicker: 진짜 산타랠리 · 1972년 이름 붙음
   title: 연말 마지막 5일 + 새해 첫 2일
   title_hl: 5일 + 2일
@@ -217,7 +217,23 @@ scenes:
   fx: 50
   fy: 50
   marks:
-  - {kind: pin, x: 36, y: 33, head: 산타 = 연말 상승, sub: 선물 계단을 하나씩, side: l, on: 1, offset: 0.2, off: 2}
+  - kind: sprite
+    src: santa_week_m.sprite.png
+    ox: 35.9
+    oy: 40.9
+    x0: -78
+    y0: 54
+    'on': 1
+    offset: 0.0
+    moves:
+    - {'on': 1, offset: 0.9, dx: 78, dy: -54, hop: 60, dur: 0.7}
+    - {'on': 1, offset: 4.5, rot: -8, dur: 0.25}
+    - {'on': 1, offset: 4.8, rot: 6, dur: 0.25}
+    - {'on': 1, offset: 5.1, rot: 0, dur: 0.25}
+    - {'on': 2, offset: 0.4, hop: 28, dur: 0.45}
+    - {'on': 3, offset: 0.3, dx: 73, dy: -103, hop: 80, dur: 0.85}
+    - {'on': 3, offset: 2.4, hop: 30, dur: 0.45}
+  - {kind: pin, x: 36, y: 33, head: 산타 = 연말 상승, sub: 선물 계단을 하나씩, side: l, on: 1, offset: 1.8, off: 2}
   - {kind: spot, x: 33, y: 52, r: 230, label: 12월 마지막 5거래일, on: 2, offset: 0.2, off: 3}
   - {kind: spot, x: 56, y: 42, r: 220, label: 1월 첫 2거래일, on: 3, offset: 0.2}
   - {kind: chip, x: 80, y: 74, kicker: 딱 7일, text: 산타 구간, hl: 산타, on: 3, offset: 1.0}
@@ -282,7 +298,7 @@ scenes:
   template: dio_tick
   chapter: 산타 실종
   theme: navy
-  img: santa_bear
+  img: santa_bear_m
   kicker: 최근 3년 · 산타 구간 7일
   title: 산타 대신 곰이 왔다
   title_hl: 곰이
@@ -290,6 +306,17 @@ scenes:
   fx: 50
   fy: 55
   marks:
+  - kind: sprite
+    src: santa_bear_m.sprite.png
+    layer: fg
+    ox: 67
+    oy: 58
+    s0: 1.04
+    'on': 1
+    offset: 0.0
+    bob: {amp: 7, rot: 2.5, period: 0.6}
+    moves:
+    - {'on': 2, offset: 0.0, dx: 24, dy: 10, s: 1.12, dur: 3.5, ease: none}
   - {kind: chip, x: 20, y: 32, kicker: "2023년 말", text: "-0.9%", hl: "-0.9%", col: red, on: 1, offset: 0.4}
   - {kind: chip, x: 20, y: 50, kicker: "2024년 말", text: "-0.5%", hl: "-0.5%", col: red, on: 1, offset: 1.6}
   - {kind: chip, x: 20, y: 68, kicker: "2025년 말", text: "-0.1%", hl: "-0.1%", col: red, on: 1, offset: 2.8}

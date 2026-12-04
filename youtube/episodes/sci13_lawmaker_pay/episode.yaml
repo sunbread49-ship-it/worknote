@@ -98,15 +98,20 @@ youtube:
 scenes:
 # ── 인트로 · 첫 3초 훅 ──
 - type: hf
-  template: docu
+  template: dio_zoom
   chapter: 인트로
   theme: paper
-  shots:
-  - {img: na_04.jpg, p25: true, kicker: "국회의원 1명에게 드는 세금", head: "1년에 8억 원", sub: "연봉은 1억 6천만 원인데?", on: 1, offset: 0.0}
-  - {img: na_10.jpg, p25: true, kicker: "그리고 어제, 이 300명이", head: "825조 원을 정했다", sub: "2027년 나라 살림 · 역대 최대", on: 2, offset: 0.0}
-  assets: [na_04.bg25.jpg, na_04.fg25.png, na_10.bg25.jpg, na_10.fg25.png]
+  img: na_04
+  cam: [1.0, 1.12]
+  fx: 55
+  fy: 40
+  marks:
+  - {kind: count, x: 74, y: 40, from: 0, to: 8, suffix: "억 원", label: "국회의원 1명 · 1년 세금", on: 1, offset: 0.3, roll: 1.6}
+  - {kind: chip, x: 24, y: 30, kicker: "그런데", text: "연봉은 1.6억", hl: "1.6억", on: 1, offset: 3.3}
+  - {kind: stamp, x: 50, y: 62, text: "나머지 6.4억은 어디로?", col: red, on: 1, offset: 5.2}
+  - {kind: chip, x: 76, y: 72, kicker: "그리고 어제", text: "나라 살림 825조 결정", hl: "825조", on: 2, offset: 1.0}
   narration:
-  - 국회의원 한 명에게 1년에 들어가는 세금, 8억 원이에요. 연봉은 1억 6천만 원인데, 나머지 6억은 어디로 가는 걸까요?
+  - 국회의원 한 명에게 1년에 들어가는 세금, 8억 원이에요. 연봉은 1억 6천만 원인데, 나머지 6억 4천만 원은 어디로 가는 걸까요?
   - 그리고 바로 어제, 이 국회의원 300명이 825조 원이라는 어마어마한 나라 살림을 정했어요. 이 사람들, 대체 뭘 하길래 이런 돈을 쓸까요?
 - type: hf
   template: quiz
