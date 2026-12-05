@@ -471,6 +471,9 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                 # 12/3 사용자: 수원 · 구름에서도 장면 끝/시작이 잘리거나 붙음 → 측정해 보니 경계 2곳이 말 한가운데(가장자리 소리 크기 100·259)
                 # 받아쓰기는 숫자('500톤'↔'오백 톤') 때문에 자주 어긋남 → 마지막 결정은 소리로: 추정 ±2초 안의 쉼 구간 중 '길고 가까운' 곳 한가운데
                 cuts[1:-1] = [_pause_cut(pcm_, c) for c in cuts[1:-1]]
+                for j_ in range(1, len(g)):   # 12/5 사용자: 다음 장면 첫 말('일곱')이 앞 장면에 붙음 → yaml tts_cut(묶음 녹음 안 초)로 경계 직접 지정
+                    if g[j_].spec.get("tts_cut") is not None:
+                        cuts[j_] = float(g[j_].spec["tts_cut"])
                 for j_, c in enumerate(cuts[1:-1], 1):
                     lv = _edge_level(pcm_, c)
                     if lv > 0.02:

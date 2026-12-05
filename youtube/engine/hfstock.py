@@ -257,12 +257,15 @@ def t_journey(v, th, dur):
 .flg b{{display:block;font-size:46px}} .flg small{{font-size:30px;color:#C9D2E8}} .fpt{{width:24px;height:24px;border-radius:50%;opacity:0}}"""
     W_ = json.dumps([round(x, 1) for x in w.values])
     XS, YS, YR = json.dumps([round(x, 1) for x in xs]), json.dumps([round(y, 1) for y in ys]), json.dumps([round(y, 3) for y in yrs])
-    js = _fmt_js(0) + f"""const WV={W_},XS={XS},YS={YS},YR={YR},N={n};
+    _seg = [0.0] + [((xs[k] - xs[k - 1]) ** 2 + (ys[k] - ys[k - 1]) ** 2) ** 0.5 for k in range(1, len(xs))]
+    _cum = [sum(_seg[:k + 1]) for k in range(len(_seg))]; _tot = _cum[-1] or 1.0
+    LF = json.dumps([round(c / _tot, 5) for c in _cum])   # 12/5 사용자: 흰 점이 선보다 앞서감 → 선 길이 비율로 그리기 (점 순번 비율 X)
+    js = _fmt_js(0) + f"""const WV={W_},XS={XS},YS={YS},YR={YR},LF={LF},N={n};
 const S={{p:0}};
 function upd(){{const i=Math.min(N-1,Math.max(0,Math.round(S.p)));document.getElementById('yr').textContent=Math.floor(YR[i]);
  document.getElementById('mv').textContent=fmt(WV[i]);document.getElementById('mv').style.color=WV[i]<{v.get("base", 1000)}?"{RED}":"{GREEN}";
  const d=document.getElementById('jd');d.setAttribute('cx',XS[i]);d.setAttribute('cy',YS[i]);
- document.getElementById('jl').style.strokeDashoffset=String(1-(i/(N-1)));}}
+ document.getElementById('jl').style.strokeDashoffset=String(1-LF[i]);}}
 tl.fromTo("#kk",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},0.05);
 tl.fromTo("#hud",{{opacity:0,y:-30}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},0.15);
 tl.call(upd,null,0);

@@ -90,11 +90,11 @@ def t_brake(v, th, dur):
 #bls li{{margin-bottom:34px;padding-left:26px;border-left:8px solid {GOLD};opacity:0}}
 {cc}"""
     js = (j0 + f'tl.fromTo("#gw",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{A:.3f});\n'
-          f'tl.fromTo("#ndl",{{rotation:-110}},{{rotation:{ang(hot):.1f},duration:1.6,ease:"power2.inOut"}},{A + 0.3:.3f});\n'
-          f'tl.to("#ndl",{{rotation:{ang(hot) + 3:.1f},duration:.12,repeat:9,yoyo:true}},{A + 1.9:.3f});\n'
+          f'tl.fromTo("#ndl",{{rotation:-110,svgOrigin:"300 300"}},{{svgOrigin:"300 300",rotation:{ang(hot):.1f},duration:1.6,ease:"power2.inOut"}},{A + 0.3:.3f});\n'
+          f'tl.to("#ndl",{{svgOrigin:"300 300",rotation:{ang(hot) + 3:.1f},duration:.12,repeat:9,yoyo:true}},{A + 1.9:.3f});\n'
           f'tl.fromTo("#pw",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{B - 0.4:.3f});\n'
           f'tl.to("#pd",{{rotationX:38,scaleY:.86,duration:.35,ease:"power3.in"}},{B:.3f});\n'
-          f'tl.to("#ndl",{{rotation:{ang(after):.1f},duration:1.4,ease:"power3.out"}},{B + 0.3:.3f});\n')
+          f'tl.to("#ndl",{{svgOrigin:"300 300",rotation:{ang(after):.1f},duration:1.4,ease:"power3.out"}},{B + 0.3:.3f});\n')
     for j, r in enumerate(v.get("lines", [])):
         js += f'tl.fromTo("#bl{j}",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{r["T"]:.3f});\n'
     return body, css, js + cj
@@ -200,14 +200,14 @@ def t_wreck(v, th, dur):
 .wk{{top:190px;width:800px;height:540px;border-radius:30px;{FONT};color:#fff;overflow:hidden;opacity:0}}
 .wk h3{{margin:26px 0 0 34px;font-size:60px;font-weight:400}} .wk .cz{{position:absolute;left:34px;bottom:96px;font-size:46px;color:{GOLD}}}
 .wk .tk{{position:absolute;left:34px;bottom:36px;font-size:34px;color:#C9D2E8}} .wk .dp{{position:absolute;font-size:56px;color:{RED}}}
-.crk{{position:absolute;width:200px;height:200px;opacity:0}}"""
+.crk{{position:absolute;width:30px;height:30px;border-radius:50%;background:{RED};border:5px solid #fff;box-sizing:border-box;box-shadow:0 0 0 10px rgba(255,90,78,.25),0 6px 14px rgba(0,0,0,.4);opacity:0}}"""
     for k, c in enumerate(cols):
         x = 120 + k * 880
         ys = [p[1] for p in c["pts"]]; lo, hi = min(ys), max(ys)
         P = [(40 + p[0] * 720, 130 + (hi - p[1]) / (hi - lo + 1e-9) * 220) for p in c["pts"]]
         d = "M " + " L ".join(f"{a:.0f} {b:.0f}" for a, b in P)
         li = ys.index(lo); lx, ly = P[li]
-        crack = (f'<svg class="crk" id="ck{k}" viewBox="0 0 200 200" style="left:{lx - 100:.0f}px;top:{ly - 100:.0f}px"><path d="M100 100 L40 30 M100 100 L170 50 M100 100 L150 180 M100 100 L20 140 M100 100 L110 10 M70 65 L55 90 M135 75 L160 95" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/></svg>')
+        crack = (f'<div class="crk" id="ck{k}" style="left:{lx - 15:.0f}px;top:{ly - 15:.0f}px"></div>')   # 12/5 사용자: 골짜기 흰 금 선 → 깔끔한 바닥 점 + 퍼지는 링
         body += (f'<div id="wk{k}" class="abs wk glass" style="left:{x}px"><h3>{_esc(c["year"])}</h3>'
                  f'<svg viewBox="0 0 800 540" style="position:absolute;inset:0"><path id="wl{k}" d="{d}" fill="none" stroke="{RED}" stroke-width="7" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/>'
                  f'<line x1="40" y1="{P[0][1]:.0f}" x2="760" y2="{P[0][1]:.0f}" stroke="rgba(255,255,255,.3)" stroke-dasharray="8 8" stroke-width="3"/></svg>'
