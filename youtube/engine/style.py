@@ -39,7 +39,7 @@ SUB_Y = 1032          # 자막 기준선(하단)
 @lru_cache(maxsize=None)
 def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     """weight: Regular / Medium / SemiBold / Bold / ExtraBold / Black"""
-    path = FONT_DIR / f"Pretendard-{weight}.otf"
+    path = FONT_DIR / (weight if "." in weight else f"Pretendard-{weight}.otf")   # 12/5: 파일명을 주면 다른 폰트
     if not path.exists():
         raise SystemExit("폰트가 없습니다. 먼저 `python tools/fetch_assets.py` 를 실행하세요.")
     return ImageFont.truetype(str(path), size)
