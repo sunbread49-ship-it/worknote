@@ -74,7 +74,8 @@ def ass_for(cues, s, e, path):
          "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV",
          ("Style: S,Pretendard Black,86,&H00FFFFFF,&H00000000,&H90000000,1,9,3,8,40,40,1045" if BIG else
-          "Style: S,Pretendard Black,66,&H00FFFFFF,&H00000000,&H80000000,1,7,2,2,50,50,590"), "",
+          "Style: S,Pretendard Black,66,&H00FFFFFF,&H00000000,&H80000000,1,7,2,2,50,50,590"),
+         "Style: E,Pretendard Black,58,&H003CC9FF,&H00000000,&H90000000,1,6,2,2,40,40,430", "",
          "[Events]", "Format: Layer, Start, End, Style, Text"]
     for a, b, t in cues:
         if b <= s or a >= e:
@@ -86,6 +87,9 @@ def ass_for(cues, s, e, path):
                 k = min(sp, key=lambda i: abs(i - len(t) / 2))
                 t = t[:k] + "\\N" + t[k + 1:]
         L.append(f"Dialogue: 0,{ts(a - s)},{ts(min(b, e) - s)},S,{t}")
+    # 12/5 사용자: 쇼츠 끝 2.5초에 '전체 영상' 안내 자막만(음성 X) — 쇼츠 설명 링크는 눌리지 않으니 화면 아래 '관련 동영상'으로 안내
+    if os.environ.get("SHORTS_CTA", "1") == "1" and e - s > 6:
+        L.append(f"Dialogue: 1,{ts(e - s - 2.5)},{ts(e - s)},E,전체 영상은 ▼ 아래 링크에서")
     Path(path).write_text("\n".join(L), encoding="utf-8")
 
 
