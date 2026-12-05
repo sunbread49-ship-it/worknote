@@ -352,6 +352,7 @@ scenes:
 - type: hf
   template: checks
   chapter: 결론
+  tts_take: 1   # 12/5 사용자: 5:07~ 기계음 → 다시 녹음
   theme: navy
   title: 야수의 심장에도 요령이 있다
   title_hl: 요령
@@ -365,6 +366,8 @@ scenes:
   - 셋째, 알트코인보다 비트코인. 그리고 최소 2년은 기다릴 각오예요.
 - type: outro
   chapter: 결론
+  tts_solo: true   # 12/5: 엔딩 따로 녹음(묶음 짧게 → 기계음 줄임)
+  tts_take: 1
   heading: "지금, 야수의 심장으로\n사시겠어요?"
   highlight: 야수의 심장으로
   sub: 산다 · 기다린다 · 댓글로 알려 주세요

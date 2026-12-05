@@ -855,7 +855,7 @@ def gemini_scene(lines, cfg, cache, log=print):
                 hist.append(m0)
             elif m0:
                 cand = [(_dev(m0, ref), ratio, p, words)]
-                for take in range(3, 3 + int(cfg.get("lock_takes", 1))):   # 추가 take (기본 1개 · 12/2 버핏 편: 통일 최우선 → 2개)
+                for take in range(t0 + 3, t0 + 3 + int(cfg.get("lock_takes", 1))):   # 추가 take (기본 1개 · 12/2 버핏 편: 통일 최우선 → 2개)
                     p2 = gemini_synth(txt, cfg.get("voice", "Umbriel"), speed, cache, take=take, pron=cfg.get("pron"))
                     m2 = _med(p2)
                     if not m2:

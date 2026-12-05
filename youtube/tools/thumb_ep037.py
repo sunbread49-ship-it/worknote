@@ -18,10 +18,7 @@ YEL, RED, WHITE = RT.YEL, RT.RED, RT.WHITE
 def crash_bg(dark=(8, 10, 18)):
     f = Image.new("RGBA", (W, H), dark + (255,))
     d = ImageDraw.Draw(f)
-    for x in range(0, W, 96):
-        d.line((x, 0, x, H), fill=(255, 255, 255, 14), width=2)
-    for y in range(0, H, 96):
-        d.line((0, y, W, y), fill=(255, 255, 255, 14), width=2)
+    # 12/5 사용자: 썸네일 뒤 격자 제거
     s = pd.read_csv(ROOT / "assets/data/upbit_btc_daily.csv", parse_dates=["date"]).set_index("date")["close"]["2025-06-01":]
     s = s.rolling(3, min_periods=1).mean()
     lo, hi = s.min() * 0.9, s.max() * 1.03
