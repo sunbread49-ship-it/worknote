@@ -30,6 +30,9 @@ for _a in sys.argv[1:]:   # 에피소드 YAML의 theme: 08 → 엔진 import 전
         _m = _re.search(r"^theme:\s*'?(\w+)", _p.read_text(), _re.M)
         if _m:
             _os.environ.setdefault("CH_THEME", _m.group(1))
+        _f = _re.search(r"^slide_font:\s*'?([\w.\-]+)", _p.read_text(), _re.M)   # 12/5 사용자: 슬라이드 폰트 바꾸기 (예: NanumSquareRoundEB.ttf)
+        if _f:
+            _os.environ.setdefault("HF_FONT", _f.group(1))
 from engine import bgm, charts, sfx, timeline  # noqa: E402
 from engine import draw as G  # noqa: E402
 from engine import scenes as SC  # noqa: E402

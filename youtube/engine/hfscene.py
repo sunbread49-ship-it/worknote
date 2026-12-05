@@ -59,6 +59,8 @@ def _hl(text, hl, mark_id):
 
 def _page(th, dur, body, css, js):
     faces = "".join(f'@font-face{{font-family:"{k}";src:url("assets/fonts/{v}");}}' for k, v in FONTS.items())
+    if os.environ.get("HF_FONT"):   # 12/5: 에피소드 slide_font → 슬라이드 글자 전부 그 폰트로 (아이콘 · 한자 이미지는 그대로)
+        faces += f'@font-face{{font-family:"SLIDEFONT";src:url("assets/fonts/{os.environ["HF_FONT"]}");}} #root,#root *{{font-family:"SLIDEFONT" !important;}}'
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <script src="assets/gsap.min.js"></script><script src="assets/three.min.js"></script>
 <style>{faces}
@@ -384,7 +386,7 @@ def render_frames(page, work, dur, files=None):
         shutil.rmtree(work / "frames", ignore_errors=True)
         shutil.rmtree(work / "snaps", ignore_errors=True)
         (work / "assets/fonts").mkdir(parents=True, exist_ok=True)
-        for f in FONTS.values():
+        for f in list(FONTS.values()) + ([os.environ["HF_FONT"]] if os.environ.get("HF_FONT") else []):
             dst = work / "assets/fonts" / f
             if not dst.exists():
                 shutil.copy(ROOT / "assets/fonts" / f, dst)
@@ -453,7 +455,7 @@ class HFScene(Editorial):
                "cycles", "rewards", "pins", "coins", "chips", "series", "floors", "marks", "events", "bands", "notes", "results", "bounces"):   # 11/28 ep029 세트: 목록 항목의 on → T
             if isinstance(sp.get(k_), list) and tpl != "headline" and sp[k_] and isinstance(sp[k_][0], dict) and "on" in sp[k_][0]:
                 v[k_] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp[k_]]
-        for k_ in ("left", "right", "total", "line"):   # 11/28 tower 등: {on, offset} → T
+        for k_ in ("left", "right", "total", "line", "count", "seal"):   # 11/28 tower 등: {on, offset} → T
             if isinstance(sp.get(k_), dict) and "on" in sp[k_]:
                 v[k_] = dict(sp[k_], T=self.line_start(sp[k_]["on"]) + sp[k_].get("offset", 0.1))
         if tpl in ("quiz", "quizorder"):
@@ -612,4 +614,5 @@ from . import hfsci7  # noqa: E402,F401  (지식채널 세트 7 · 구름)
 from . import hfstock7  # noqa: E402,F401  (주식채널 세트 7 · ETF 디오라마)
 from . import hfstock8  # noqa: E402,F401  (주식채널 세트 8 · ep036 금리 인상)
 from . import hfsci8  # noqa: E402,F401  (지식채널 세트 8 · 게임 회사)
+from . import hfsci9  # noqa: E402,F401  (지식채널 세트 9 · 전관예우)
 from . import hfstock9  # noqa: E402,F401  (주식채널 세트 9 · ep037 코인 폭락 · 벤치마킹 1차)

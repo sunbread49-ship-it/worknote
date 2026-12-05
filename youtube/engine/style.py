@@ -1,4 +1,5 @@
 """채널 공통 디자인 토큰. 색·폰트·크기를 여기서만 바꾸면 전 영상에 반영된다."""
+import os as _os
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,6 +40,8 @@ SUB_Y = 1032          # 자막 기준선(하단)
 @lru_cache(maxsize=None)
 def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     """weight: Regular / Medium / SemiBold / Bold / ExtraBold / Black"""
+    if "." not in weight and _os.environ.get("HF_FONT") and _os.environ.get("HF_FONT_SKIP") != "1":   # 12/5: 자막 · 헤더도 슬라이드 폰트로
+        weight = _os.environ["HF_FONT"]
     path = FONT_DIR / (weight if "." in weight else f"Pretendard-{weight}.otf")   # 12/5: 파일명을 주면 다른 폰트
     if not path.exists():
         raise SystemExit("폰트가 없습니다. 먼저 `python tools/fetch_assets.py` 를 실행하세요.")

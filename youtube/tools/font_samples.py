@@ -40,6 +40,29 @@ def slide(label, fnt):
     return im
 
 
+FONTS2 = [("11 본고딕(Noto)", "NotoSansKR-Black.otf"), ("12 본명조(Noto)", "NotoSerifKR-Black.otf"), ("13 IBM 플렉스", "IBMPlexSansKR-Bold.ttf"),
+          ("14 고운돋움", "GowunDodum-Regular.ttf"), ("15 고운바탕", "GowunBatang-Bold.ttf"), ("16 해바라기", "Sunflower-Bold.ttf"),
+          ("17 스포카 한 산스", "SpoqaHanSansNeo-Bold.otf"), ("18 원티드 산스", "WantedSans-Black.otf"), ("19 나눔스퀘어라운드", "NanumSquareRoundEB.ttf"),
+          ("20 하이멜로디(손글씨)", "HiMelody-Regular.ttf")]
+
+
+def sheet(items, name):
+    cw, ch = 940, 529
+    rows = (len(items) + 1) // 2
+    sh = Image.new("RGB", (2 * cw + 30, rows * (ch + 60) + 10), (245, 245, 245))
+    for i, (label, im) in enumerate(items):
+        x, y = 10 + (i % 2) * (cw + 10), 10 + (i // 2) * (ch + 60)
+        sh.paste(im.resize((cw, ch)), (x, y))
+        lab = G.text_img(label, "Bold", 36, (20, 20, 20))
+        sh.paste(lab, (x + 6, y + ch + 8), lab)
+    sh.save(OUT / name, quality=85)
+    return OUT / name
+
+
+def main2():
+    print(sheet([(l, slide(l, f)) for l, f in FONTS2], "폰트비교_슬라이드2.jpg"))
+
+
 def main():
     ths, sls = [], []
     for label, fnt in FONTS:

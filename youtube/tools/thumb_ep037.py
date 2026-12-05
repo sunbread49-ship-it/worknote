@@ -105,7 +105,8 @@ def num_arrow(weight, size=230, maxw=1230):
 def v2(weight="Black"):   # 숫자 하나 크게: 1,000만 → 1억 (12/5 수정: 비트코인, 두 줄 붙이기, 말풍선 꼬리 반대·아래로, 사자 갈기에 '야수의 심장!')
     f, pts = crash_bg()
     paste_h(f, "lion2", 900, (W + 60, H + 20), "rb")
-    TH.shadowed(f, bubble_r("다들 팔 때 샀다", weight), (150, 130))
+    b = bubble_r("다들 팔 때 샀다", weight)   # 12/5: 사자가 말하듯 사자 머리 왼쪽 옆, 꼬리는 사자 입 쪽
+    TH.shadowed(f, b, (1340 - b.width, 300))
     l2 = TH.fit("비트코인 폭락날 산 사람", 150, 1230, color=WHITE, hl="폭락날", hl_color=RED, weight=weight)
     y2 = H - l2.height - 70
     n = num_arrow(weight)
