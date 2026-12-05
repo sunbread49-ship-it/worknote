@@ -135,6 +135,7 @@ scenes:
 # ── 왜 무너졌나 ──
 - type: hf
   template: dominos
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 왜 무너졌나
   theme: navy
   title: 이번 폭락, 도미노 3장
@@ -154,6 +155,7 @@ scenes:
 # ── 과거 바닥 ──
 - type: hf
   template: valleys
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 과거 바닥
   theme: navy
   title: 꼭대기에서 바닥까지, 과거 4번과 지금
@@ -172,6 +174,7 @@ scenes:
 # ── 시나리오 ──
 - type: hf
   template: scen3
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 시나리오
   theme: navy
   title: 지금 5천만 원 넣으면, 3가지 길
@@ -191,6 +194,7 @@ scenes:
 # ── 바닥 신호 ──
 - type: hf
   template: signalrows
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 바닥 신호
   theme: navy
   title: 과거 바닥 때 신호 vs 지금
@@ -207,6 +211,7 @@ scenes:
   - 하지만 네 번째, 외국인은 12월 4일 다시 팔기 시작했어요. 과거 바닥은 외국인이 돌아올 때 확인됐어요. 아직 빨간불이에요.
 - type: hf
   template: tiltscale
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 바닥 신호
   theme: navy
   title: 실적과 가격, 어느 쪽이 무거울까
@@ -226,6 +231,7 @@ scenes:
 # ── 체크포인트 ──
 - type: hf
   template: bulbs
+  tts_take: 1   # 12/5 음높이 차이 19~23% → 이 묶음만 재녹음
   chapter: 체크포인트
   theme: navy
   title: 바닥 신호 6개, 몇 개 켜졌나

@@ -197,6 +197,7 @@ scenes:
   - 품질이 아니라, 버티는 힘에서 진 거예요. 나라 돈으로 버티는 상대를, 기업 혼자 버틸 수는 없었죠.
 - type: hf
   template: lostline
+  tts_take: 1   # 12/5 음높이 차이 16% · 35% → 이 묶음만 재녹음
   chapter: 우리가 진 싸움
   theme: space
   title: 우리가 내준 자리
@@ -215,6 +216,7 @@ scenes:
 # ── 전기차 ──
 - type: hf
   template: donutrace
+  tts_take: 1   # 12/5 음높이 차이 16% · 35% → 이 묶음만 재녹음
   chapter: 전기차 · 배터리
   theme: space
   title: 전기차 배터리 점유율 (2026년 1~7월)
@@ -235,6 +237,7 @@ scenes:
 # ── 다음 차례 ──
 - type: hf
   template: dangerduo
+  tts_take: 1   # 12/5 음높이 차이 16% · 35% → 이 묶음만 재녹음
   chapter: 다음 차례는
   theme: space
   title: 다음 차례는 우리 주력 산업
@@ -268,6 +271,7 @@ scenes:
 # ── 미국도 ──
 - type: hf
   template: usaboard
+  tts_take: 1   # 12/5 음높이 차이 16% · 35% → 이 묶음만 재녹음
   chapter: 미국도 흔들린다
   theme: space
   title: 미국도 흔들린다
