@@ -617,4 +617,5 @@ from . import hfsci8  # noqa: E402,F401  (지식채널 세트 8 · 게임 회사
 from . import hfsci9  # noqa: E402,F401  (지식채널 세트 9 · 전관예우)
 from . import hfstock9  # noqa: E402,F401  (주식채널 세트 9 · ep037 코인 폭락 · 벤치마킹 1차)
 from . import hfstock10  # noqa: E402,F401  (주식채널 세트 10 · ep038 코스피 사이드카)
+from . import hfstock11  # noqa: E402,F401  (주식채널 세트 11 · ep038 v2 바닥 신호)
 from . import hfsci10  # noqa: E402,F401  (지식채널 세트 10 · 중국의 추격)

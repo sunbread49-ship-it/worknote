@@ -50,9 +50,23 @@ def s3():   # 무시하던 중국의 반격 (전기차 · 로봇)
     return finish(f)
 
 
+def s4():   # 12/5 사용자: S1 + S3 문구 합치기 · 국기 · 자극적 이미지 · 여백 채우기
+    f = base()
+    f.alpha_composite(TS.polaroid("cn_flag", 660, 400, "무시하던 중국", 4), (1190, 30))
+    f.alpha_composite(TS.polaroid("cn_krflag", 330, 300, "한국", -7), (1030, 560))
+    f.alpha_composite(TS.polaroid("cn_usflag", 380, 270, "이젠 미국까지", 6), (1450, 590))
+    f.alpha_composite(TS.polaroid("cn_trini", 280, 200, "1990년대 · 소니", -8), (690, 420))
+    x_mark(f, (760, 440), 190)
+    f.alpha_composite(TS.text("이제 미국까지 흔드는 중국", PEN, 84, RED), (110, 60))
+    title(f, "일본 이긴 한국,\n중국에\n밀린다?", (100, 180), 150)
+    b = bubble("TV, 태양광, 배터리 다음은?", 64)
+    f.alpha_composite(b, (250, 760))
+    return finish(f)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    fns = dict(S1=s1, S2=s2, S3=s3)
+    fns = dict(S4=s4, S1=s1, S3=s3)
     for k, fn in fns.items():
         fn().save(OUT / f"{k}.png")
     sh = Image.new("RGB", (3 * 650 + 10, 420), (245, 245, 245))
