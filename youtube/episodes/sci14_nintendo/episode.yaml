@@ -15,6 +15,13 @@
 #   사진(모두 Wikimedia Commons): 1889 닌텐도 가게(Public domain) · 쇼와 초기 화투(Nintendo, Public domain) · 화투 패(Marcus Richert, CC BY 2.0)
 #     옛 본사(Pdfworm, CC BY-SA 4.0) · 게임&워치(Xabi Vazquez, CC BY 2.0) · 패미컴 · NES · 게임보이 · Wii · 스위치(Evan-Amos, Public domain)
 #     스위치 2(Crisco 1492, CC BY-SA 4.0) · 본사(Tokumeigakarinoaoshima, CC BY-SA 4.0) · 미야모토 시게루(일본 문부과학성, CC BY 4.0) · 이와타 사토루(Official GDC, CC BY 2.0) · 로고(Public domain)
+#   12/5 보강 (닌텐도 IR · 공식 발표): 마리오 첫 등장 1981 '동키콩' 점프맨 · Wii 스포츠 8,290만 장 · 마리오 카트 8 디럭스 6천만 장 넘게 · 모여봐요 동물의 숲 4,500만 장 넘게(2023년 9월 4,585만)
+#     젤다 야생의 숨결 3천만 장 넘게 · 게임보이 테트리스 3,500만 장 · 십자 버튼 1982 게임&워치 '동키콩' · Wii 핏(2007) 재활 치료 활용
+#     슈퍼 닌텐도 월드: 2021.3 오사카 USJ · 2023.2 할리우드 · 2025.5 올랜도 에픽 유니버스 · 닌텐도 뮤지엄 2024.10 교토 우지(옛 우지 오구라 공장) · 닌텐도 도쿄 2019.11 시부야 파르코
+#     사진 추가(Commons): 동키콩 오락기(ZapWizard, CC BY-SA 2.0) · 슈퍼 마리오 카트리지(Y katsu 810, PD) · 슈퍼 닌텐도 월드(archive 2025 ark CC0 / Jeremy Thompson CC BY 2.0 / TalkTuahLunchly CC BY 4.0)
+#     닌텐도 뮤지엄(Nagomijirap, CC BY-SA 4.0) · 닌텐도 도쿄(IagoQnsi, CC BY 4.0) · Wii 볼링(daveynin, CC BY 2.0) · 마리오 카트 놀이기구(Dick Thomas Johnson, CC BY 2.0) · 게임보이 테트리스(Studio Alijn, CC0)
+#     Wii 밸런스 보드(Dddeco, CC BY 2.5) · 슈퍼 패미컴(Sammlung der Medien und Wissenschaft, CC BY 4.0) · E3 2011 닌텐도 부스(The Conmunity, CC BY 2.0)
+#   ※ 공식 트레일러 · 플레이 영상은 닌텐도 저작권(콘텐츠 ID 차단 위험)이라 쓰지 않고, 자유 라이선스 사진 · 영상만 사용
 #   ※ 창업자 야마우치 후사지로 · 야마우치 히로시 사진은 자유 라이선스 사진을 찾지 못해 쓰지 않음
 title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
 series_tag: 기업 이야기
@@ -63,6 +70,19 @@ tts:
     3년: 삼 년
     4일: 나흘
     NES: 엔이에스
+    1981년: 천구백팔십일 년
+    1982년: 천구백팔십이 년
+    2019년: 이천십구 년
+    2021년: 이천이십일 년
+    2023년: 이천이십삼 년
+    2024년: 이천이십사 년
+    2025년: 이천이십오 년
+    8,290만: 팔천이백구십만
+    6천만: 육천만
+    4,500만: 사천오백만
+    3천만: 삼천만
+    3,500만: 삼천오백만
+    40년: 사십 년
     任天堂: 닌텐도
 youtube:
   title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
@@ -198,6 +218,40 @@ scenes:
   - 그래서 닌텐도는 꾀를 냈어요. 게임기를 게임기라고 부르지 않은 거예요.
   - 이름은 엔터테인먼트 시스템, 줄여서 NES. 게다가 로봇 장난감까지 함께 넣어서, 장난감처럼 보이게 했죠.
   - 그리고 이 게임기와 함께 나온 게임 하나가, 모든 걸 바꿔 놔요.
+# ── 마리오 ──
+- type: hf
+  template: levelup
+  chapter: 마리오의 성장
+  theme: paper
+  title: 점프맨에서 세계 최고 캐릭터로
+  title_hl: 세계 최고 캐릭터로
+  steps:
+  - {img: nin_dk_arcade.jpg, year: '1981', head: 동키콩 '점프맨', sub: 오락실에서 첫 등장, 'on': 1, offset: 2.0}
+  - {img: nin_smb_cart.jpg, year: '1985', head: 슈퍼 마리오, sub: '4,024만 장', 'on': 2, offset: 0.2}
+  - {img: nin_snw_mario.jpg, year: '2021', head: 마리오 놀이공원, sub: 슈퍼 닌텐도 월드, 'on': 3, offset: 1.0}
+  - {year: '2023', head: 마리오 영화, sub: 13억 6천만 달러, 'on': 3, offset: 3.4}
+  assets: [nin_dk_arcade.jpg, nin_smb_cart.jpg, nin_snw_mario.jpg]
+  narration:
+  - 바로 슈퍼 마리오예요. 사실 마리오는 1981년 오락실 게임 동키콩에서, 점프맨이라는 이름으로 처음 나왔어요.
+  - 1985년 슈퍼 마리오브라더스는 4,024만 장이 팔리며, 무너진 미국 게임 시장을 거의 혼자 다시 살려 냈어요.
+  - 그 뒤로 40년. 마리오는 놀이공원이 됐고, 2023년엔 영화로 전 세계에서 13억 6천만 달러를 벌었어요.
+- type: hf
+  template: cartshelf
+  chapter: 마리오의 성장
+  theme: paper
+  title: 여러분도 한 번쯤 해 봤을 닌텐도 게임
+  title_hl: 한 번쯤
+  rank: false
+  note: 닌텐도 공식 판매 집계 · '+'는 그 이상
+  items:
+  - {name: Wii 스포츠, sub: '2006 · Wii', val: 8290, img: nin_wii_bowling.jpg, platform: Wii, 'on': 1, offset: 1.6}
+  - {name: 마리오 카트 8 디럭스, sub: '2017 · 스위치', val: 6000, plus: '+', img: nin_mk_ride.jpg, platform: SWITCH, 'on': 1, offset: 4.6}
+  - {name: 모여봐요 동물의 숲, sub: '2020 · 스위치', val: 4500, plus: '+', platform: SWITCH, 'on': 2, offset: 0.2}
+  - {name: 젤다의 전설 야생의 숨결, sub: '2017 · 스위치', val: 3000, plus: '+', platform: SWITCH, 'on': 2, offset: 2.4}
+  assets: [nin_wii_bowling.jpg, nin_mk_ride.jpg]
+  narration:
+  - 마리오만이 아니에요. 닌텐도 게임 중 가장 많이 팔린 건 Wii 스포츠, 8,290만 장. 마리오 카트 8 디럭스는 6천만 장을 넘었어요.
+  - 모여봐요 동물의 숲은 4,500만 장 넘게, 젤다의 전설 야생의 숨결도 3천만 장 넘게 팔렸어요. 여러분도 하나쯤은 해 보셨죠?
 # ── 사람들 ──
 - type: hf
   template: roster
@@ -207,10 +261,10 @@ scenes:
   title_hl: 살린
   assets: [nin_miyamoto.jpg, nin_iwata.jpg]
   rows:
-  - {logo: nin_miyamoto.jpg, name: 미야모토 시게루, line: 슈퍼 마리오 · 젤다의 전설을 만든 사람, tag: 슈퍼 마리오 4,024만 장, 'on': 1, offset: 0.4}
+  - {logo: nin_miyamoto.jpg, name: 미야모토 시게루, line: 슈퍼 마리오 · 젤다의 전설을 만든 사람, tag: 마리오 · 젤다 · 동키콩, 'on': 1, offset: 0.4}
   - {logo: nin_iwata.jpg, name: 이와타 사토루, line: 위기 때 내 월급부터 깎은 사장, tag: 연봉 절반 삭감, 'on': 2, offset: 0.2}
   narration:
-  - 바로 슈퍼 마리오예요. 만든 사람은 미야모토 시게루. 슈퍼 마리오브라더스는 4,024만 장이 팔리며, 미국 게임 시장을 다시 살려 냈어요.
+  - 이 게임들을 만든 사람이 미야모토 시게루예요. 마리오도, 젤다의 전설도 이 사람 머리에서 나왔죠.
   - 세 번째 위기는 2012년에 왔어요. 새 게임기 Wii U가 1,356만 대밖에 안 팔리면서, 3년 내리 적자가 났죠. 그때 이와타 사장은 직원을 자르는 대신, 자기 월급을 절반으로 깎았어요.
   - 직원을 자르면 남은 직원들이 겁을 먹고, 좋은 게임을 못 만든다는 이유였어요.
 - type: hf
@@ -229,6 +283,49 @@ scenes:
   - 닌텐도는 위기를 넘길 때마다, 남들이 생각 못 한 게임기를 내놨어요. 1989년 게임보이는 1억 1,869만 대, 2006년 몸으로 하는 게임기 Wii는 1억 163만 대가 팔렸어요.
   - 그리고 Wii U 실패 뒤에 나온 닌텐도 스위치. TV에 꽂아도 되고 들고 다녀도 되는 게임기로, 1억 5천만 대 넘게 팔렸어요.
   - 2025년에 나온 스위치 2는 나흘 만에 350만 대. 닌텐도 역사상 가장 빨리 팔린 게임기가 됐어요.
+# ── 게임 밖 닌텐도 ──
+- type: showcase
+  chapter: 게임 밖 닌텐도
+  media: {kind: video, file: nin_snw_tour1}
+  credit: '영상: Vacation Request, CC BY 3.0 (Wikimedia Commons)'
+  tag: 슈퍼 닌텐도 월드
+  keys:
+  - {text: '초록 파이프를 지나면', 'on': 1}
+  - {text: '게임 속 마리오 세상', 'on': 2}
+  narration:
+  - 이 초록 파이프, 어디서 많이 보셨죠? 마리오가 쏙 들어가던 그 파이프예요.
+  - 이걸 지나면, 게임 속 마리오 세상이 그대로 펼쳐져요.
+- type: hf
+  template: ticketstack
+  chapter: 게임 밖 닌텐도
+  theme: paper
+  title: 이제는 게임 밖에서도 번다
+  title_hl: 게임 밖에서도
+  cards:
+  - {img: nin_snw_jp.jpg, year: 2021 · 오사카, head: 슈퍼 닌텐도 월드, place: 유니버설 스튜디오 재팬, 'on': 1, offset: 1.6}
+  - {img: nin_snw_hw.jpg, year: 2023 · 할리우드, head: 닌텐도 월드 2호, place: 2025년엔 올랜도까지, 'on': 1, offset: 5.2}
+  - {img: nin_museum.jpg, year: 2024 · 교토 우지, head: 닌텐도 뮤지엄, place: 옛 화투 · 카드 공장 자리, 'on': 2, offset: 0.4}
+  - {img: nin_tokyo.jpg, year: 2019 · 도쿄 시부야, head: 닌텐도 공식 매장, place: 닌텐도 도쿄, 'on': 2, offset: 4.0}
+  assets: [nin_snw_jp.jpg, nin_snw_hw.jpg, nin_museum.jpg, nin_tokyo.jpg]
+  narration:
+  - 여기가 바로 슈퍼 닌텐도 월드예요. 요즘 닌텐도는 이렇게, 게임 밖에서도 돈을 벌어요. 2021년 오사카 유니버설 스튜디오에 슈퍼 닌텐도 월드가 문을 열었고, 2023년엔 할리우드, 2025년엔 올랜도까지 생겼어요.
+  - 2024년엔 옛 카드 공장 자리에 닌텐도 뮤지엄을 열었고, 도쿄 시부야엔 공식 매장도 있어요. 게임을 사러 가는 게 아니라, 닌텐도를 경험하러 가는 거죠.
+- type: hf
+  template: achieve
+  chapter: 게임 밖 닌텐도
+  theme: paper
+  title: 게임 산업에 남긴 것들
+  title_hl: 남긴 것들
+  panels:
+  - {img: nin_snes.jpg, head: 십자 버튼, sub: 1982년 게임&워치에서 처음 · 지금은 거의 모든 패드에, badge: 표준 컨트롤러, 'on': 1, offset: 1.8}
+  - {img: nin_gb_tetris.jpg, head: 게임보이 테트리스, sub: '3,500만 장 · 어른도 게임하게 만들다', badge: 국민 게임, 'on': 2, offset: 0.3}
+  - {img: nin_wiifit.jpg, head: Wii 핏, sub: 운동 · 병원 재활 치료에도 쓰였다, badge: 게임 밖으로, 'on': 2, offset: 3.6}
+  - {img: nin_e3.jpg, head: 신작 발표회, sub: 전 세계 팬들의 축제가 되다, badge: 게임 축제, 'on': 3, offset: 0.3}
+  assets: [nin_snes.jpg, nin_gb_tetris.jpg, nin_wiifit.jpg, nin_e3.jpg]
+  narration:
+  - 게임 산업에 남긴 흔적도 커요. 지금 거의 모든 게임 패드에 있는 십자 버튼, 1982년 닌텐도 게임&워치에서 처음 쓰였어요.
+  - 게임보이에 넣어 판 테트리스는 3,500만 장이 팔리며 어른도 게임을 하게 만들었고, Wii 핏은 병원 재활 치료에까지 쓰였죠.
+  - 그리고 닌텐도의 신작 발표회는, 매번 전 세계 팬들의 축제가 됐어요.
 # ── 비밀 ──
 - type: hf
   template: headline
@@ -247,7 +344,7 @@ scenes:
   narration:
   - 그럼 약속한 비밀을 알려 드릴게요. 첫째, 닌텐도는 늘 남들이 안 하는 놀이를 찾았어요. 화투에서 장난감으로, 장난감에서 게임기로요.
   - 둘째, 최신 기술보다 새로운 재미. 요코이 군페이는 이걸 오래된 기술을 새롭게 쓰는 생각이라고 불렀어요. 게임보이도 Wii도, 경쟁 게임기보다 성능은 낮았거든요.
-  - 셋째, 캐릭터는 늙지 않아요. 40년 된 마리오는 2023년 영화로 13억 6천만 달러를 벌었고, 놀이공원까지 생겼어요.
+  - 셋째, 캐릭터는 늙지 않아요. 40년 넘은 마리오가 지금도 게임으로, 놀이공원으로, 영화로 계속 돈을 벌고 있잖아요.
 # ── 엔딩 ──
 - type: hf
   template: sciend

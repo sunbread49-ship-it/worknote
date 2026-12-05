@@ -30,10 +30,10 @@ def n2():   # 망할 뻔한 세 번
 
 def n3():   # 이름 뜻
     f = base()
-    f.alpha_composite(TS.polaroid("nin_hanafuda_old", 620, 420, "닌텐도가 만든 화투", -4), (1180, 60))
+    f.alpha_composite(TS.polaroid("nin_hanafuda_old", 620, 420, "닌텐도가 만든 화투", -4), (1210, 60))
     f.alpha_composite(TS.polaroid("nin_famicom", 520, 340, "1983 · 패미컴", 5), (1300, 580))
-    f.alpha_composite(TS.text("이름 뜻은 '운은 하늘에'", PEN, 88, RED), (70, 90))
-    title(f, "닌텐도가\n화투 회사\n였다고?", (60, 210), 150)
+    f.alpha_composite(TS.text("이름 뜻은 '운은 하늘에'", PEN, 100, RED), (150, 70))   # 12/5: 글씨 키우고 아주 살짝 가운데로
+    title(f, "닌텐도가\n화투 회사\n였다고?", (150, 200), 182)
     return finish(f)
 
 

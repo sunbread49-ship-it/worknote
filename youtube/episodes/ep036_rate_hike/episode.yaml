@@ -12,7 +12,7 @@
 #   '내린 뒤 다시 올린' 닮은꼴: 1995~96 세 번 인하 → 1997년 3월 한 번 인상 / 1998 세 번 인하 → 1999년 6월부터 여섯 번 인상
 #   지금: 2024년 세 번 · 2025년 세 번 인하 → 2026년 12월 8~9일 FOMC 인상 유력(Citi 등 · 10월 CME FedWatch 85~90%) · S&P500 10월 고점 7,819 → 11/20 6,910 (-11.6%)
 #   ※ 렌더 전 최신 시세 · FOMC 전망 다시 확인
-title: "금리 올린 날 주식 산 사람들의 결말 | 과거 7번, 2년 뒤 6번 웃었다"
+title: "금리 올린 날, 오히려 주식을 산 사람들의 결말"
 series_tag: 금리 인상
 theme: 08
 pace: punchy
@@ -63,33 +63,36 @@ bgm:
     반대는: tense
     결론: hope
 chapter_titles:
-  인트로: 금리 올린 날 1,000만 원 · 첫 한 달 퀴즈
+  인트로: 금리 인상 속보 날 산 사람들 · 첫 한 달 퀴즈
   왜 오를까: 금리를 올리는 진짜 이유
   자세히: 2015년 실제 계좌 · 7번 성적표 · 1년 안의 흔들림
   반대는: 1999년과 2022년 · 지금과 닮은 두 번
   결론: 금리 인상 활용법
 youtube:
-  title: "금리 올린 날 주식 산 사람들의 결말 | 과거 7번, 2년 뒤 6번 웃었다"
+  title: "금리 올린 날, 오히려 주식을 산 사람들의 결말"
   tags: [금리인상, FOMC, S&P500, 미국주식, 연준, 주식악어새]
 scenes:
 # ── 인트로 · 결론부터 ──
 - type: hf
-  template: stat
+  template: newsflip
   chapter: 인트로
   theme: navy
-  kicker: 연준이 금리를 올리기 시작한 날, S&P500에 1,000만 원
-  value: 1255
+  news: "연준,\n금리 인상"
+  news_sub: "\"일단 팔고 보자\" 공포 확산"
+  ticker: "속보 · 미 연준 기준금리 인상 · 증시 출렁 · 투자자들 매도 행렬 · 속보 · 미 연준 기준금리 인상"
+  result_kicker: 그날, 오히려 산 사람들
+  from_label: 1,000만 원 → 2년 뒤 (과거 7번 평균)
   from: 1000
-  decimals: 0
+  to: 1255
   suffix: 만 원
-  sub: 2년 뒤 평균 · 과거 7번 중 6번 돈을 벌었다
-  sub_hl: 6번
-  stamp: 평균 +25%
-  'on': 1
-  sub_on: 2
-  stamp_on: 2
+  result_label: S&P500 · 금리 인상 첫날 매수
+  stamp: 7번 중 6번 웃었다
+  at_a: [1, 0.0]
+  at_b: [2, 0.3]
+  at_c: [3, 0.6]
   narration:
-  - 금리를 올린다는 뉴스가 나온 바로 그날, 미국 주식에 1,000만 원을 넣었다면? 2년 뒤 평균 1,255만 원이 됐어요.
+  - 금리 인상 속보가 뜬 날, 다들 겁먹고 주식을 팔았어요.
+  - 그런데 그날 오히려 1,000만 원어치 산 사람들, 결말은 어땠을까요? 2년 뒤 평균 1,255만 원이 됐어요.
   - 1988년부터 금리를 올리기 시작한 날은 모두 7번. 그중 6번은 2년 뒤에 돈을 벌었어요. 평균 25% 수익이에요.
   - 그리고 다음 주 12월 9일, 미국이 다시 금리를 올릴 가능성이 높아요. 그런데 딱 한 번, 크게 잃은 해가 있어요. 그 해가 지금과 닮았는지는 마지막에 확인해 볼게요.
 - type: hf
@@ -135,28 +138,21 @@ scenes:
   - 여기에 금리 인상까지 온다니, 다들 겁이 나죠. 그런데 숫자는, 반대 이야기를 해요.
 # ── 왜 오를까 ──
 - type: hf
-  template: twinbox
+  template: brake
   chapter: 왜 오를까
   theme: navy
-  title: 금리 인상, 우리가 아는 것과 실제
-  title_hl: 실제
-  left:
-    name: 우리 생각
-    tag: 금리가 오르면
-    lines:
-    - 돈 빌리기 어려워진다
-    - 그러니 주식은 떨어진다
-    verdict: 공포
-  right:
-    name: 실제 데이터
-    tag: 금리를 올리는 이유
-    lines:
-    - 경제가 뜨거워서 올린다
-    - 회사들 이익이 금리를 이긴다
-    verdict: 체력
-  at_a: [1, 0.3]
-  at_b: [2, 0.2]
-  at_c: [3, 0.3]
+  title: 금리 인상 = 너무 달리는 경제에 밟는 브레이크
+  title_hl: 브레이크
+  gauge_label: 경제 속도
+  pedal_label: 금리 인상
+  hot: 86
+  after: 60
+  lines:
+  - {text: 장사가 잘되고 물가가 오를 때 올린다, 'on': 2, offset: 0.4}
+  - {text: 경제 체력이 좋다는 신호, 'on': 3, offset: 0.2}
+  - {text: 시장은 몇 달 전부터 미리 반영, 'on': 3, offset: 3.0}
+  at_a: [1, 0.2]
+  at_b: [2, 2.6]
   narration:
   - 보통은 이렇게 생각하죠. 금리가 오르면 돈 빌리기 어려워지고, 그러니 주식은 떨어진다.
   - 그런데 연준이 금리를 올리는 건, 경제가 너무 뜨거울 때예요. 장사가 잘되고, 물가가 오르니까 브레이크를 살짝 밟는 거죠.
@@ -189,64 +185,53 @@ scenes:
   - 그럼 좀 더 자세히 볼까요? 2015년 12월, 9년 만에 처음 금리를 올린 날 1,000만 원을 넣었어요. 두 달 만에 882만 원. 11.8%가 빠졌어요.
   - 여기서 무서워서 판 사람이 많았죠. 그런데 1년 뒤엔 1,091만 원, 2년 뒤엔 1,291만 원이 됐어요.
 - type: hf
-  template: dotboard
+  template: thermo
   chapter: 자세히
   theme: navy
-  title: 금리 올린 날 1,000만 원, 2년 뒤 성적표
+  title: 금리 올린 날 1,000만 원, 2년 뒤 온도
   title_hl: 2년 뒤
-  rows:
-  - name: 웃은 6번
-    color: green
-    items:
-    - {year: '1988', mult: 1.32}
-    - {year: '1994', mult: 1.37}
-    - {year: '1997', mult: 1.64}
-    - {year: '2004', mult: 1.11}
-    - {year: '2015', mult: 1.29}
-    - {year: '2022', mult: 1.17}
-    summary: 최고는 1997년 · 1,635만 원
-    'on': 1
-    offset: 0.6
-  - name: 운 1번
-    color: red
-    items:
-    - {year: '1999', mult: 0.89}
-    summary: 1999년 · 892만 원
-    'on': 2
-    offset: 0.3
+  base: 1000
+  items:
+  - {year: '1988', val: 1317, 'on': 1, offset: 0.6}
+  - {year: '1994', val: 1365, 'on': 1, offset: 1.0}
+  - {year: '1997', val: 1635, 'on': 1, offset: 1.4, hl: true}
+  - {year: '1999', val: 892, 'on': 2, offset: 0.3}
+  - {year: '2004', val: 1113, 'on': 1, offset: 2.2}
+  - {year: '2015', val: 1291, 'on': 1, offset: 2.6}
+  - {year: '2022', val: 1174, 'on': 1, offset: 3.0}
   narration:
   - 7번을 모두 펼쳐 보면, 6번이 웃었어요. 가장 좋았던 건 1997년. 2년 만에 1,000만 원이 1,635만 원이 됐어요.
   - 딱 한 번 운 해는 1999년. 892만 원이었어요. 이 이야기는 조금 뒤에 자세히 할게요.
 - type: hf
-  template: scars
+  template: quake
   chapter: 자세히
   theme: navy
   title: 대신, 1년 안에 한 번은 이만큼 흔들렸다
   title_hl: 흔들렸다
   base_label: 금리 올린 날
+  scale: 17
+  avg: 평균 -8.8%
   cols:
-  - {year: '1988', depth: -2.8, 'on': 1, offset: 0.4}
-  - {year: '1994', depth: -6.6, 'on': 1, offset: 0.8}
-  - {year: '1997', depth: -6.5, 'on': 1, offset: 1.2}
-  - {year: '1999', depth: -9.1, 'on': 1, offset: 1.6}
-  - {year: '2004', depth: -6.8, 'on': 1, offset: 2.0}
-  - {year: '2015', depth: -11.8, 'on': 1, offset: 2.4}
+  - {year: '1988', depth: -2.8, 'on': 1, offset: 0.6}
+  - {year: '1994', depth: -6.6, 'on': 1, offset: 1.0}
+  - {year: '1997', depth: -6.5, 'on': 1, offset: 1.4}
+  - {year: '1999', depth: -9.1, 'on': 1, offset: 1.8}
+  - {year: '2004', depth: -6.8, 'on': 1, offset: 2.2}
+  - {year: '2015', depth: -11.8, 'on': 1, offset: 2.6}
   - {year: '2022', depth: -17.9, sub: 물가 9%, 'on': 2, offset: 0.2}
   narration:
   - 물론 공짜는 없어요. 금리를 올린 뒤 1년 안에, 평균 8.8%는 한 번씩 빠졌어요.
   - 가장 크게 흔들린 건 2022년. 17.9%까지 빠졌죠.
 - type: hf
-  template: ladder
+  template: exits
   chapter: 자세히
   theme: navy
-  title: 같은 1,000만 원, 언제 팔았느냐에 따라 (7번 평균)
-  title_hl: 언제 팔았느냐
-  invest: 1000
-  vmax: 1350
+  title: 같은 1,000만 원, 어느 출구로 나갔느냐 (7번 평균)
+  title_hl: 어느 출구로
   rows:
-  - {label: 첫 달에 겁먹고 판 사람, value: 976, mult: 976만, color: red, 'on': 1, offset: 0.3}
-  - {label: 1년 버틴 사람, value: 1093, mult: '1,093만', color: gold, 'on': 2, offset: 0.2}
-  - {label: 2년 버틴 사람, value: 1255, mult: '1,255만', color: green, 'on': 2, offset: 2.4}
+  - {label: 첫 달 출구 · 겁먹고 판 사람, text: 976만, color: red, 'on': 1, offset: 0.6}
+  - {label: 1년 출구, text: '1,093만', color: gold, 'on': 2, offset: 0.2}
+  - {label: 2년 출구, text: '1,255만', color: green, 'on': 2, offset: 2.4}
   bottom: 흔들릴 때 판 사람만 잃었다
   bottom_hl: 판 사람만
   at_c: [3, 0.2]
@@ -256,14 +241,26 @@ scenes:
   - 결국 흔들릴 때 판 사람만 잃었던 거죠. 그럼 반대로, 금리 인상이 진짜 독이 된 경우는 언제였을까요?
 # ── 반대는 ──
 - type: hf
-  template: comeback
+  template: wreck
   chapter: 반대는
   theme: navy
   title: 금리 인상이 독이 된 두 번
   title_hl: 독이
   cols:
-  - {year: 1999년, series: spx, start: '1999-06-30', end: '2006-10-23', depth: -43%, mult: 닷컴 거품 붕괴, took: 그 가격을 다시 넘기까지 7년, 'on': 1, offset: 1.5}
-  - {year: 2022년, series: spx, start: '2022-03-16', end: '2023-06-13', depth: -18%, mult: 물가 9% · 초고속 인상, took: 원금 회복까지 1년 3개월, 'on': 2, offset: 0.2}
+  - year: 1999년
+    pts: [[0,100],[0.1,104],[0.2,96],[0.32,84],[0.44,66],[0.5,56.6],[0.62,70],[0.78,88],[1,101]]
+    depth: -43%
+    cause: 닷컴 거품 붕괴
+    took: 그 가격을 다시 넘기까지 7년
+    'on': 1
+    offset: 1.2
+  - year: 2022년
+    pts: [[0,100],[0.12,93],[0.25,89],[0.38,86],[0.48,82.1],[0.62,90],[0.8,96],[1,100.5]]
+    depth: -18%
+    cause: 물가 9% · 초고속 인상
+    took: 원금 회복까지 1년 3개월
+    'on': 2
+    offset: 0.3
   bottom: 공통점 · 거품, 그리고 물가
   bottom_hl: 거품,
   at_c: [3, 0.2]
@@ -272,15 +269,17 @@ scenes:
   - 두 번째는 2022년. 물가가 9%까지 치솟자, 연준이 한 번에 0.75%포인트씩 금리를 확 올렸어요. 1년 3개월 동안 원금 아래에 있었어요.
   - 정리하면, 거품이 잔뜩 꼈거나 물가가 폭주할 때. 이럴 땐 금리 인상이 진짜 독이 됐어요.
 - type: hf
-  template: splitfate
+  template: fork
   chapter: 반대는
   theme: navy
-  kicker: 지금처럼 '내렸다가 다시 올린' 해는 딱 두 번 · 1,000만 원 · 2년 뒤
-  left: {year: 1997년, label: 세 번 내린 뒤 다시 인상, start: 1000, end: 1635, sub: 2년 뒤, color: green}
-  right: {year: 1999년, label: 세 번 내린 뒤 다시 인상, start: 1000, end: 892, sub: 2년 뒤, color: red}
+  kicker: 지금처럼 '세 번 내렸다가 다시 올린' 해는 딱 두 번 · 2년 뒤
+  start: 1000
+  start_label: 금리 다시 올린 날
+  up: {year: 1997년, label: 2년 뒤, end: 1635, sub: +63%}
+  down: {year: 1999년, label: 2년 뒤, end: 892, sub: 닷컴 붕괴}
   bottom: 지금은 1997년일까, 1999년일까?
   bottom_hl: 1997년일까,
-  at_a: [1, 0.3]
+  at_a: [1, 0.0]
   at_b: [2, 0.2]
   at_c: [3, 0.2]
   narration:

@@ -608,3 +608,5 @@ from . import hfsci5  # noqa: E402,F401  (지식채널 세트 5 · 도시 시리
 from . import hfsci6  # noqa: E402,F401  (지식채널 세트 6 · 수원)
 from . import hfsci7  # noqa: E402,F401  (지식채널 세트 7 · 구름)
 from . import hfstock7  # noqa: E402,F401  (주식채널 세트 7 · ETF 디오라마)
+from . import hfstock8  # noqa: E402,F401  (주식채널 세트 8 · ep036 금리 인상)
+from . import hfsci8  # noqa: E402,F401  (지식채널 세트 8 · 게임 회사)

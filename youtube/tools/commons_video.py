@@ -53,13 +53,22 @@ def get(title, name, ss=0, dur=14):
         raise SystemExit(f"라이선스 불가: {lic}")
     artist = re.sub(r"<[^>]+>", "", ii["extmetadata"].get("Artist", {}).get("value", "")).strip()
     OUT.mkdir(parents=True, exist_ok=True)
-    src = OUT / f"{name}.src"
-    req = urllib.request.Request(ii["url"], headers=UA)
-    src.write_bytes(urllib.request.urlopen(req, timeout=300).read())
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(ss), "-t", str(dur), "-i", str(src), "-an",
-                    "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-c:v", "libx264",
-                    "-crf", "22", "-pix_fmt", "yuv420p", str(OUT / f"{name}.mp4")], check=True)
-    src.unlink()
+    vf = ["-an", "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p", str(OUT / f"{name}.mp4")]
+    # 12/5: 긴 4K 원본을 통째로 받지 않고, 720p 변환본에서 필요한 구간만 HTTP 범위 요청으로 잘라 받기 (429 · 용량 절약)
+    u = ii["url"]; fn = u.rsplit("/", 1)[1]
+    trans = u.replace("/wikipedia/commons/", "/wikipedia/commons/transcoded/") + f"/{fn}.720p.vp9.webm"
+    ok = False
+    for url in (trans, u):
+        for k in range(4):
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"], "-ss", str(ss), "-t", str(dur), "-i", url] + vf)
+            if r.returncode == 0:
+                ok = True
+                break
+            time.sleep(30 * (k + 1))
+        if ok:
+            break
+    if not ok:
+        raise SystemExit("영상 받기 실패")
     meta = {"title": title, "license": lic, "artist": artist, "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title),
             "credit": f"영상: {artist}, {lic} (Wikimedia Commons)"}
     (OUT / f"{name}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
