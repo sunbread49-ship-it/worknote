@@ -1,0 +1,445 @@
+# SCI14 · 기업 · 산업 — 닌텐도, 화투 가게가 게임 왕이 되기까지 (12/5 아침 자동 주제 · 드래프트 · 로테이션: 과학(sci12) → 사회 · 돈(sci13) → 기업 · 산업)
+# 사실 근거 (닌텐도 공식 연혁 · 판매량 = 닌텐도 IR 공식 집계)
+#   1889년 9월 교토, 야마우치 후사지로가 화투(하나후다) 가게 '닌텐도 골패'로 시작 · 1902년 일본 최초 서양식 트럼프 카드
+#   1959년 디즈니 캐릭터 트럼프 · 1960년대 택시 회사 · 인스턴트 밥 등 새 사업 실패
+#   1966년 공장 정비 담당 요코이 군페이의 장난감 '울트라 핸드' 100만 개 넘게 판매
+#   1980년 게임&워치(신칸센에서 계산기 만지작거리는 회사원을 보고 착안) · 4,340만 대
+#   1983년 패미컴 · 1983~85년 미국 게임 시장 매출 약 32억 달러 → 약 1억 달러(약 97% 감소, '아타리 쇼크')
+#   1985년 미국에 'Nintendo Entertainment System(NES)'라는 이름으로 출시 · 로봇 장난감 R.O.B. 함께 판매
+#   슈퍼 마리오브라더스(1985) 4,024만 장 · 미야모토 시게루
+#   게임보이(1989) · 게임보이 컬러 합계 1억 1,869만 대 / Wii(2006) 1억 163만 대 / Wii U(2012) 1,356만 대 → 2012~2014년 3년 영업 적자
+#   2014년 이와타 사토루 사장 연봉 절반 삭감 · "직원을 자르면 남은 직원의 사기가 떨어진다"
+#   닌텐도 스위치(2017) 1억 5천만 대 이상 / 스위치 2(2025년 6월 5일) 출시 4일 만에 350만 대 · 역대 가장 빨리 팔린 닌텐도 게임기
+#   슈퍼 마리오 브라더스 무비(2023) 전 세계 약 13억 6천만 달러 · 2021년 유니버설 스튜디오 재팬 '슈퍼 닌텐도 월드'
+#   '닌텐도(任天堂)' 이름: 흔히 '운은 하늘에 맡긴다'는 뜻으로 풀이 · 요코이 군페이 '시든 기술의 수평 사고'
+#   사진(모두 Wikimedia Commons): 1889 닌텐도 가게(Public domain) · 쇼와 초기 화투(Nintendo, Public domain) · 화투 패(Marcus Richert, CC BY 2.0)
+#     옛 본사(Pdfworm, CC BY-SA 4.0) · 게임&워치(Xabi Vazquez, CC BY 2.0) · 패미컴 · NES · 게임보이 · Wii · 스위치(Evan-Amos, Public domain)
+#     스위치 2(Crisco 1492, CC BY-SA 4.0) · 본사(Tokumeigakarinoaoshima, CC BY-SA 4.0) · 미야모토 시게루(일본 문부과학성, CC BY 4.0) · 이와타 사토루(Official GDC, CC BY 2.0) · 로고(Public domain)
+#   12/5 보강 (닌텐도 IR · 공식 발표): 마리오 첫 등장 1981 '동키콩' 점프맨 · Wii 스포츠 8,290만 장 · 마리오 카트 8 디럭스 6천만 장 넘게 · 모여봐요 동물의 숲 4,500만 장 넘게(2023년 9월 4,585만)
+#     젤다 야생의 숨결 3천만 장 넘게 · 게임보이 테트리스 3,500만 장 · 십자 버튼 1982 게임&워치 '동키콩' · Wii 핏(2007) 재활 치료 활용
+#     슈퍼 닌텐도 월드: 2021.3 오사카 USJ · 2023.2 할리우드 · 2025.5 올랜도 에픽 유니버스 · 닌텐도 뮤지엄 2024.10 교토 우지(옛 우지 오구라 공장) · 닌텐도 도쿄 2019.11 시부야 파르코
+#     사진 추가(Commons): 동키콩 오락기(ZapWizard, CC BY-SA 2.0) · 슈퍼 마리오 카트리지(Y katsu 810, PD) · 슈퍼 닌텐도 월드(archive 2025 ark CC0 / Jeremy Thompson CC BY 2.0 / TalkTuahLunchly CC BY 4.0)
+#     닌텐도 뮤지엄(Nagomijirap, CC BY-SA 4.0) · 닌텐도 도쿄(IagoQnsi, CC BY 4.0) · Wii 볼링(daveynin, CC BY 2.0) · 마리오 카트 놀이기구(Dick Thomas Johnson, CC BY 2.0) · 게임보이 테트리스(Studio Alijn, CC0)
+#     Wii 밸런스 보드(Dddeco, CC BY 2.5) · 슈퍼 패미컴(Sammlung der Medien und Wissenschaft, CC BY 4.0) · E3 2011 닌텐도 부스(The Conmunity, CC BY 2.0)
+#   피카츄 · 포켓몬: 1996년 2월 게임보이 '포켓몬스터 적 · 녹'으로 첫 등장 · 1998년 닌텐도 · 게임프리크 · 크리처스가 '포켓몬 컴퍼니' 설립 · 본편 게임은 닌텐도가 발매 · 상표 Nintendo 등록
+#     게임 4억 8천만 장 넘게(2024년 3월) · 카드 640억 장 넘게(2023년 3월) · 애니메이션 190여 개 나라 방송 · '세계에서 가장 많이 번 미디어 프랜차이즈'(여러 추정 공통 1위)
+#     사진: 피카츄 퍼레이드(Yoshikazu TAKADA, CC BY 2.0) · 슈투트가르트 대형 피카츄(Almanta, CC BY-SA 4.0) · 게임보이 컬러 피카츄(Xabi Vazquez, CC BY 2.0) · 포켓몬 센터 싱가포르(A339, CC BY-SA 4.0)
+#     포켓몬 GO 멕시코시티(ProtoplasmaKid, CC BY 4.0) · 포켓몬 GO 프랑스 포(Unuaiga, CC BY-SA 4.0) · 포켓몬 센터 메가 도쿄(Maplestrip, CC BY 3.0) · 마리오 · 루이지 누끼(슈퍼 닌텐도 월드 사진, TalkTuahLunchly CC BY 4.0)
+#   ※ 공식 트레일러 · 플레이 영상은 닌텐도 저작권(콘텐츠 ID 차단 위험)이라 쓰지 않고, 자유 라이선스 사진 · 영상만 사용
+#   ※ 창업자 야마우치 후사지로 · 야마우치 히로시 사진은 자유 라이선스 사진을 찾지 못해 쓰지 않음
+title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
+series_tag: 기업 이야기
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 2
+  pron:
+    퀴즈: "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X)."
+  say:
+    1889년: 천팔백팔십구 년
+    130년: 백삼십 년
+    1902년: 천구백이 년
+    1959년: 천구백오십구 년
+    1966년: 천구백육십육 년
+    1980년: 천구백팔십 년
+    1983년: 천구백팔십삼 년
+    1985년: 천구백팔십오 년
+    1989년: 천구백팔십구 년
+    2006년: 이천육 년
+    2012년: 이천십이 년
+    2017년: 이천십칠 년
+    97%: 구십칠 퍼센트
+    100만: 백만
+    4,340만: 사천삼백사십만
+    4,024만: 사천이십사만
+    1억 1,869만: 일억 천팔백육십구만
+    1억 163만: 일억 백육십삼만
+    1,356만: 천삼백오십육만
+    1억 5천만: 일억 오천만
+    350만: 삼백오십만
+    13억 6천만: 십삼억 육천만
+    32억: 삼십이억
+    1억 달러: 일억 달러
+    3년: 삼 년
+    4일: 나흘
+    NES: 엔이에스
+    1981년: 천구백팔십일 년
+    1982년: 천구백팔십이 년
+    2019년: 이천십구 년
+    2021년: 이천이십일 년
+    2023년: 이천이십삼 년
+    2024년: 이천이십사 년
+    2025년: 이천이십오 년
+    8,290만: 팔천이백구십만
+    6천만: 육천만
+    4,500만: 사천오백만
+    3천만: 삼천만
+    3,500만: 삼천오백만
+    40년: 사십 년
+    1996년: 천구백구십육 년
+    2016년: 이천십육 년
+    4억 8천만: 사억 팔천만
+    640억: 육백사십억
+    190여: 백구십여
+    GO: 고
+    任天堂: 닌텐도
+youtube:
+  title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
+  tags: [닌텐도, 닌텐도스위치, 스위치2, 슈퍼마리오, 기업이야기, 악어새지식창고]
+clips:   # 12/5 렌더 시각 기준
+- {start: 0.0, end: 30.6, hook: "마리오 만든 회사\n시작은 화투?", hl: "화투"}
+- {start: 38.0, end: 56.4, hook: "닌텐도라는 이름\n무슨 뜻일까?", hl: "뜻"}
+- {start: 87.8, end: 106.5, hook: "망할 뻔한 닌텐도\n살린 장난감 손", hl: "장난감"}
+- {start: 106.5, end: 126.2, hook: "계산기 보고 만든\n게임기", hl: "계산기"}
+- {start: 129.9, end: 164.5, hook: "게임기를 게임기라\n부르지 않은 이유", hl: "게임기"}
+- {start: 164.8, end: 188.0, hook: "마리오의 원래 이름은\n점프맨", hl: "점프맨"}
+- {start: 205.7, end: 229.3, hook: "마리오보다 돈 많이 번\n캐릭터", hl: "캐릭터"}
+- {start: 251.2, end: 270.9, hook: "직원 대신 자기 월급을\n깎은 사장", hl: "월급"}
+- {start: 298.5, end: 330.8, hook: "마리오 파이프를\n지나면?", hl: "파이프"}
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: charpop
+  chapter: 인트로
+  theme: paper
+  kicker: 이 친구들, 다 아시죠?
+  kicker_hl: 아시죠?
+  kicker_size: 76
+  cards:
+  - {img: chr_mario.png, name: 마리오, x: 230, h: 600, bx: 330, by: 250, 'on': 1, offset: 0.3}
+  - {img: chr_luigi.png, name: 루이지, color: '#2E9E6B', x: 760, h: 570, bx: 820, by: 280, 'on': 1, offset: 2.6}
+  - {img: chr_pikachu.png, name: 피카츄, sub: 포켓몬, color: '#E0A82E', x: 1260, h: 560, sink: 20, bx: 1430, by: 300, 'on': 2, offset: 0.2}
+  assets: [chr_mario.png, chr_luigi.png, chr_pikachu.png]
+  narration:
+  - 이 친구, 아시죠? 바로 마리오예요. 옆에 초록 모자는 동생 루이지.
+  - 그리고 피카츄까지. 포켓몬도 닌텐도가 내는 게임이에요. 모두 닌텐도 게임에서 태어난 캐릭터들이죠.
+  - 그런데 이 캐릭터들을 만든 회사, 시작은 게임이 아니었어요.
+- type: hf
+  template: beforeafter
+  chapter: 인트로
+  theme: paper
+  before:
+    img: nin_hanafuda_old.jpg
+    label: 쇼와 초기 · 닌텐도 화투
+  after:
+    img: nin_switch.jpg
+    label: 지금 · 닌텐도 스위치
+  split: 0
+  film: true
+  at_a: [1, 0.2]
+  at_b: [2, 0.0]
+  bottom: 화투 가게가 어떻게 게임 왕이 됐을까?
+  bottom_hl: 게임 왕이
+  at_c: [3, 0.2]
+  assets: [nin_hanafuda_old.jpg, nin_switch.jpg]
+  narration:
+  - 바로 이 화투예요. 130년 전, 닌텐도는 화투를 만들던 작은 가게였어요.
+  - 그런데 지금은 전 세계에서 게임기를 가장 많이 판 회사 중 하나가 됐죠. 새 게임기는 나오자마자 나흘 만에 350만 대가 팔렸어요.
+  - 이 회사는 망할 뻔한 순간이 세 번이나 있었어요. 그때마다 살아난 비밀은, 마지막에 알려 드릴게요.
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: paper
+  kicker: 퀴즈 · 3초 안에 맞혀 보세요
+  question: '닌텐도(任天堂), 이름의 뜻은?'
+  highlight: 이름의 뜻은?
+  choices: ["하늘의 놀이터", "운은 하늘에 맡긴다", "천 가지 놀이"]
+  answer: 1
+  hint: 힌트 · 화투는 운이 중요한 놀이
+  countdown_on: 2
+  reveal_on: 3
+  narration:
+  - 먼저 퀴즈부터요. 닌텐도라는 이름에는 어떤 뜻이 담겨 있을까요?
+  - 하늘의 놀이터, 운은 하늘에 맡긴다, 천 가지 놀이. 3초 드릴게요.
+  - 정답은 운은 하늘에 맡긴다. 운이 중요한 화투 가게다운 이름이죠.
+# ── 화투 가게 ──
+- type: hf
+  template: docu
+  chapter: 화투 가게
+  theme: paper
+  shots:
+  - {img: nin_1889.jpg, kicker: 1889 · 일본 교토, head: 화투 가게로 시작, sub: 창업자 야마우치 후사지로, 'on': 1, offset: 0.0}
+  - {img: nin_hanafuda.jpg, kicker: 화투 패, head: 꽃과 동물이 그려진 카드, sub: 일본에서 시작해 우리나라까지 건너온 놀이, 'on': 2, offset: 0.0}
+  - {img: nin_oldhq.jpg, kicker: 옛 본사 건물, head: 지금도 교토에 남아 있다, sub: 문 옆엔 아직 '닌텐도' 간판, 'on': 3, offset: 0.0}
+  assets: [nin_1889.jpg, nin_hanafuda.jpg, nin_oldhq.jpg]
+  narration:
+  - 1889년, 일본 교토. 야마우치 후사지로라는 사람이 작은 화투 가게를 열어요. 이게 닌텐도의 시작이에요.
+  - 우리가 명절에 치는 화투, 원래 일본에서 건너온 놀이예요. 닌텐도는 손으로 그린 예쁜 화투로 금방 유명해졌어요.
+  - 그때 쓰던 건물은 지금도 교토에 남아 있어요. 그런데 화투만 팔아서는, 회사가 크게 자랄 수 없었죠.
+- type: hf
+  template: yearline
+  chapter: 화투 가게
+  theme: paper
+  title: 카드 회사에서 장난감 회사로
+  title_hl: 장난감 회사로
+  stops:
+  - {year: '1902', img: yl_cards.jpg, title: 일본 첫 트럼프 카드, sub: 서양 카드도 만들기 시작, 'on': 1, offset: 0.2}
+  - {year: '1959', img: yl_mickey.jpg, pos: '50% 30%', title: 디즈니 카드, sub: 미키마우스 트럼프로 대박, 'on': 1, offset: 3.2}
+  - {year: 1960년대, img: yl_taxi.jpg, title: 위기 1 · 엉뚱한 새 사업, sub: 택시 회사 · 인스턴트 밥 → 줄줄이 실패, 'on': 2, offset: 0.2}
+  - {year: '1966', svg: ultrahand, title: 울트라 핸드, sub: 공장 정비공이 만든 장난감 · 100만 개 넘게, 'on': 3, offset: 0.2}
+  assets: [yl_cards.jpg, yl_mickey.jpg, yl_taxi.jpg]
+  narration:
+  - 1902년엔 일본에서 처음으로 서양식 트럼프 카드를 만들었고, 1959년엔 미키마우스가 그려진 디즈니 카드로 큰 인기를 끌었어요.
+  - 그런데 1960년대, 첫 번째 위기가 와요. 카드가 덜 팔리자 택시 회사, 인스턴트 밥까지 손을 댔는데, 줄줄이 실패했어요.
+  - 이때 회사를 살린 건 공장에서 기계를 고치던 직원 요코이 군페이였어요. 심심풀이로 만든 쭉 늘어나는 장난감 손, 울트라 핸드가 100만 개 넘게 팔린 거예요.
+# ── 게임기의 탄생 ──
+- type: hf
+  template: scrapbook
+  chapter: 게임기의 탄생
+  theme: paper
+  shots:
+  - {img: nin_gamewatch.jpg, year: '1980', cap: 게임&워치, x: 90, y: 150, w: 860, rot: -2, 'on': 1, offset: 0.3}
+  - {img: nin_famicom.jpg, year: '1983', cap: 패미컴, x: 980, y: 200, w: 860, rot: 2.5, 'on': 2, offset: 0.2}
+  film: true
+  bottom: 계산기에서 떠올린 게임기
+  bottom_hl: 계산기에서
+  at_c: [3, 0.2]
+  assets: [nin_gamewatch.jpg, nin_famicom.jpg]
+  narration:
+  - 1980년, 요코이는 신칸센 기차에서 계산기를 만지작거리는 회사원을 보고 생각해요. 이걸로 게임을 하면 어떨까? 그렇게 나온 손바닥 게임기, 게임&워치는 4,340만 대가 팔렸어요.
+  - 그리고 1983년, 집에서 TV에 연결해 하는 게임기, 패미컴이 나와요. 일본에선 그야말로 난리가 났죠.
+  - 그런데 미국으로 가려던 순간, 두 번째 위기가 찾아와요.
+- type: hf
+  template: stat
+  chapter: 게임기의 탄생
+  theme: paper
+  kicker: 1983년 → 1985년, 미국 게임 시장 매출
+  value: 97
+  from: 0
+  decimals: 0
+  suffix: "% 증발"
+  sub: 약 32억 달러 → 약 1억 달러 · '아타리 쇼크'
+  sub_hl: 1억 달러
+  stamp: 위기 2
+  'on': 1
+  sub_on: 2
+  stamp_on: 2
+  narration:
+  - 1983년, 미국 게임 시장이 무너졌어요. 재미없는 게임이 쏟아지자 사람들이 게임에 질려 버린 거예요.
+  - 2년 만에 매출이 32억 달러에서 1억 달러로, 97%가 사라졌어요. 미국 가게들은 이제 게임기는 안 판다고 손사래를 쳤죠.
+- type: hf
+  template: twinbox
+  chapter: 게임기의 탄생
+  theme: paper
+  title: 게임기를 게임기라 부르지 않았다
+  title_hl: 부르지 않았다
+  left:
+    name: 비디오 게임기
+    tag: 1985년 미국 가게
+    img: nin_atari.jpg
+    lines:
+    - 아타리 쇼크 뒤 '게임기 사절'
+    - 아무도 들여놓지 않음
+    verdict: 거절
+  right:
+    name: 엔터테인먼트 시스템
+    tag: 닌텐도의 새 이름
+    img: nin_nes.jpg
+    lines:
+    - 이름부터 'NES'로 바꾸고
+    - 로봇 장난감까지 함께
+    verdict: 대박
+  lines_gap: 46
+  at_a: [1, 0.3]
+  at_b: [2, 0.2]
+  at_c: [3, 0.3]
+  assets: [nin_atari.jpg, nin_nes.jpg]
+  narration:
+  - 그래서 닌텐도는 꾀를 냈어요. 게임기를 게임기라고 부르지 않은 거예요.
+  - 이름은 엔터테인먼트 시스템, 줄여서 NES. 게다가 로봇 장난감까지 함께 넣어서, 장난감처럼 보이게 했죠.
+  - 그리고 이 게임기와 함께 나온 게임 하나가, 모든 걸 바꿔 놔요.
+# ── 마리오 ──
+- type: hf
+  template: levelup
+  chapter: 마리오의 성장
+  theme: paper
+  title: 점프맨에서 세계 최고 캐릭터로
+  title_hl: 세계 최고 캐릭터로
+  hero: false
+  hbase: 70
+  hstep: 50
+  right: 1680
+  qb_x: 1740
+  qb_y: 420
+  steps:
+  - {img: lg_dk2.png, fit: contain, pixel: true, bg: '#000', year: '1981', head: 동키콩 '점프맨', sub: 오락실에서 첫 등장, 'on': 1, offset: 2.0}
+  - {img: lg_smb.png, fit: contain, bg: '#B83A0F', year: '1985', head: 슈퍼 마리오, sub: '4,024만 장', 'on': 2, offset: 0.2}
+  - {img: lg_snw.png, fit: contain, year: '2021', head: 마리오 놀이공원, sub: 슈퍼 닌텐도 월드, 'on': 3, offset: 1.0}
+  - {img: lg_movie2.png, fit: contain, year: '2023', head: 마리오 영화, sub: 13억 6천만 달러, 'on': 3, offset: 3.4}
+  assets: [lg_dk2.png, lg_smb.png, lg_snw.png, lg_movie2.png]
+  narration:
+  - 바로 슈퍼 마리오예요. 사실 마리오는 1981년 오락실 게임 동키콩에서, 점프맨이라는 이름으로 처음 나왔어요.
+  - 1985년 슈퍼 마리오브라더스는 4,024만 장이 팔리며, 무너진 미국 게임 시장을 거의 혼자 다시 살려 냈어요.
+  - 그 뒤로 40년. 마리오는 놀이공원이 됐고, 2023년엔 영화로 전 세계에서 13억 6천만 달러를 벌었어요.
+- type: hf
+  template: cartshelf
+  chapter: 마리오의 성장
+  theme: paper
+  title: 여러분도 한 번쯤 해 봤을 닌텐도 게임
+  title_hl: 한 번쯤
+  rank: false
+  note: 닌텐도 공식 판매 집계 · '+'는 그 이상
+  items:
+  - {name: Wii 스포츠, sub: '2006 · Wii', val: 8290, img: pr_wii.png, fit: contain, platform: Wii, 'on': 1, offset: 1.6}
+  - {name: 마리오 카트 8 디럭스, sub: '2017 · 스위치', val: 6000, plus: '+', img: lg_mk8.png, fit: contain, bg: '#14141C', platform: SWITCH, 'on': 1, offset: 4.6}
+  - {name: 모여봐요 동물의 숲, sub: '2020 · 스위치', val: 4500, plus: '+', img: lg_acnh.png, fit: contain, platform: SWITCH, 'on': 2, offset: 0.2}
+  - {name: 젤다의 전설 야생의 숨결, sub: '2017 · 스위치', val: 3000, plus: '+', img: lg_zelda.webp, fit: contain, bg: '#1E2A3A', platform: SWITCH, 'on': 2, offset: 2.4}
+  assets: [pr_wii.png, lg_mk8.png, lg_acnh.png, lg_zelda.webp]
+  narration:
+  - 마리오만이 아니에요. 닌텐도 게임 중 가장 많이 팔린 건 Wii 스포츠, 8,290만 장. 마리오 카트 8 디럭스는 6천만 장을 넘었어요.
+  - 모여봐요 동물의 숲은 4,500만 장 넘게, 젤다의 전설 야생의 숨결도 3천만 장 넘게 팔렸어요. 여러분도 하나쯤은 해 보셨죠?
+# ── 피카츄 ──
+- type: hf
+  template: pokedex
+  chapter: 피카츄와 포켓몬
+  theme: paper
+  head: 포켓몬 도감 No.025
+  name: 피카츄
+  stand: chr_pikachu.png
+  stand_T: 1.2
+  screen0: lg_pokemon.png
+  rows:
+  - {label: 1996 · 닌텐도 게임보이, text: 포켓몬스터 첫 등장, img: pk_gbc.jpg, 'on': 1, offset: 2.4}
+  - {label: 포켓몬 게임 판매, text: 4억 8천만 장+, img: pk_center_sg.jpg, 'on': 2, offset: 0.3}
+  - {label: 포켓몬 카드, num: 640, unit: 억 장, plus: +, img: lg_ptcg.png, fit: contain, bg: '#fff', 'on': 2, offset: 3.4}
+  - {label: 애니메이션 방송, text: 190여 개 나라, img: lg_pkanime.png, fit: contain, bg: '#fff', 'on': 2, offset: 6.2}
+  assets: [chr_pikachu.png, lg_pokemon.png, pk_gbc.jpg, pk_center_sg.jpg, lg_ptcg.png, lg_pkanime.png]
+  narration:
+  - 피카츄도 닌텐도와 한 식구예요. 1996년 닌텐도 게임보이로 나온 포켓몬스터에서 처음 등장했고, 지금도 포켓몬 게임은 닌텐도가 직접 내요.
+  - 포켓몬 게임은 4억 8천만 장 넘게, 카드는 640억 장 넘게 팔렸어요. 애니메이션은 190여 개 나라에서 방송됐죠.
+  - 그래서 포켓몬은, 세계에서 돈을 가장 많이 번 캐릭터 브랜드로 꼽혀요. 마리오보다도 더요.
+- type: hf
+  template: worldpins
+  chapter: 피카츄와 포켓몬
+  theme: paper
+  title: 전 세계가 피카츄를 쫓는다
+  title_hl: 전 세계가
+  spots:
+  - {lon: 139.7, lat: 35.7, img: chr_pika_parade.jpg, place: 일본, head: 피카츄 퍼레이드, cx: 1560, cy: 170, 'on': 1, offset: 0.4}
+  - {lon: 9.18, lat: 48.78, img: chr_pika_big.jpg, place: 독일 슈투트가르트, head: 광장에 대형 피카츄, cx: 1000, cy: 170, 'on': 1, offset: 3.2}
+  - {lon: 103.8, lat: 1.35, img: pk_center_sg.jpg, place: 싱가포르, head: 포켓몬 공식 매장, cx: 1100, cy: 560, 'on': 2, offset: 0.3}
+  - {lon: -99.13, lat: 19.43, img: pk_go_mexico.jpg, place: 멕시코시티, head: 포켓몬 GO, cx: 120, cy: 520, 'on': 2, offset: 3.4}
+  - {lon: -0.37, lat: 43.3, img: pk_go_france.jpg, place: 프랑스, head: 공원마다 포켓몬 GO, cx: 420, cy: 170, 'on': 2, offset: 5.2}
+  assets: [chr_pika_parade.jpg, chr_pika_big.jpg, pk_center_sg.jpg, pk_go_mexico.jpg, pk_go_france.jpg]
+  narration:
+  - 일본에선 수십 마리 피카츄가 거리를 행진하는 축제가 열리고, 독일 광장엔 집채만 한 피카츄가 서요.
+  - 싱가포르엔 포켓몬 공식 매장이 있고, 2016년 포켓몬 GO가 나오자 멕시코에서 프랑스까지, 사람들이 스마트폰을 들고 거리로 쏟아져 나왔어요.
+# ── 사람들 ──
+- type: hf
+  template: roster
+  chapter: 닌텐도의 사람들
+  theme: paper
+  title: 닌텐도를 살린 사람들
+  title_hl: 살린
+  assets: [nin_miyamoto.jpg, nin_iwata.jpg]
+  rows:
+  - {logo: nin_miyamoto.jpg, name: 미야모토 시게루, line: 슈퍼 마리오 · 젤다의 전설을 만든 사람, tag: 마리오 · 젤다 · 동키콩, 'on': 1, offset: 0.4}
+  - {logo: nin_iwata.jpg, name: 이와타 사토루, line: 위기 때 내 월급부터 깎은 사장, tag: 연봉 절반 삭감, 'on': 2, offset: 0.2}
+  narration:
+  - 이 게임들을 만든 사람이 미야모토 시게루예요. 마리오도, 젤다의 전설도 이 사람 머리에서 나왔죠.
+  - 세 번째 위기는 2012년에 왔어요. 새 게임기 Wii U가 1,356만 대밖에 안 팔리면서, 3년 내리 적자가 났죠. 그때 이와타 사장은 직원을 자르는 대신, 자기 월급을 절반으로 깎았어요.
+  - 직원을 자르면 남은 직원들이 겁을 먹고, 좋은 게임을 못 만든다는 이유였어요.
+- type: hf
+  template: accordion
+  chapter: 닌텐도의 사람들
+  theme: paper
+  title: 위기 뒤에 나온 게임기들
+  title_hl: 위기 뒤에
+  shots:
+  - {img: nin_gameboy.jpg, tag: '1989', head: 게임보이, sub: 컬러까지 1억 1,869만 대, 'on': 1, offset: 0.2}
+  - {img: nin_wii.png, tag: '2006', head: Wii, sub: 온 가족이 몸으로 하는 게임 · 1억 163만 대, 'on': 1, offset: 3.2}
+  - {img: nin_switch.jpg, tag: '2017', head: 닌텐도 스위치, sub: 들고 다니는 TV 게임기 · 1억 5천만 대 넘게, 'on': 2, offset: 0.2}
+  - {img: nin_switch2.jpg, tag: '2025', head: 스위치 2, sub: 나흘 만에 350만 대 · 역대 가장 빠른 기록, 'on': 3, offset: 0.2}
+  assets: [nin_gameboy.jpg, nin_wii.png, nin_switch.jpg, nin_switch2.jpg]
+  narration:
+  - 닌텐도는 위기를 넘길 때마다, 남들이 생각 못 한 게임기를 내놨어요. 1989년 게임보이는 1억 1,869만 대, 2006년 몸으로 하는 게임기 Wii는 1억 163만 대가 팔렸어요.
+  - 그리고 Wii U 실패 뒤에 나온 닌텐도 스위치. TV에 꽂아도 되고 들고 다녀도 되는 게임기로, 1억 5천만 대 넘게 팔렸어요.
+  - 2025년에 나온 스위치 2는 나흘 만에 350만 대. 닌텐도 역사상 가장 빨리 팔린 게임기가 됐어요.
+# ── 게임 밖 닌텐도 ──
+- type: showcase
+  chapter: 게임 밖 닌텐도
+  media: {kind: video, file: nin_snw_pipe}
+  credit: '영상: Vacation Request, CC BY 3.0 (Wikimedia Commons)'
+  tag: 슈퍼 닌텐도 월드
+  keys:
+  - {text: '초록 파이프를 지나면', 'on': 1}
+  - {text: '게임 속 마리오 세상', 'on': 2}
+  narration:
+  - 이 초록 파이프, 어디서 많이 보셨죠? 마리오가 쏙 들어가던 그 파이프예요.
+  - 이걸 지나면, 게임 속 마리오 세상이 그대로 펼쳐져요.
+- type: hf
+  template: ticketstack
+  chapter: 게임 밖 닌텐도
+  theme: paper
+  title: 이제는 게임 밖에서도 번다
+  title_hl: 게임 밖에서도
+  cards:
+  - {img: nin_snw_jp.jpg, year: 2021 · 오사카, head: 슈퍼 닌텐도 월드, place: 유니버설 스튜디오 재팬, 'on': 1, offset: 1.6}
+  - {img: nin_snw_hw.jpg, year: 2023 · 할리우드, head: 닌텐도 월드 2호, place: 2025년엔 올랜도까지, 'on': 1, offset: 5.2}
+  - {img: nin_museum.jpg, year: 2024 · 교토 우지, head: 닌텐도 뮤지엄, place: 옛 화투 · 카드 공장 자리, 'on': 2, offset: 0.4}
+  - {img: nin_tokyo.jpg, year: 2019 · 도쿄 시부야, head: 닌텐도 공식 매장, place: 닌텐도 도쿄, 'on': 2, offset: 4.0}
+  assets: [nin_snw_jp.jpg, nin_snw_hw.jpg, nin_museum.jpg, nin_tokyo.jpg]
+  narration:
+  - 여기가 바로 슈퍼 닌텐도 월드예요. 요즘 닌텐도는 이렇게, 게임 밖에서도 돈을 벌어요. 2021년 오사카 유니버설 스튜디오에 슈퍼 닌텐도 월드가 문을 열었고, 2023년엔 할리우드, 2025년엔 올랜도까지 생겼어요.
+  - 2024년엔 옛 카드 공장 자리에 닌텐도 뮤지엄을 열었고, 도쿄 시부야엔 공식 매장도 있어요. 게임을 사러 가는 게 아니라, 닌텐도를 경험하러 가는 거죠.
+- type: hf
+  template: achieve
+  chapter: 게임 밖 닌텐도
+  theme: paper
+  title: 게임 산업에 남긴 것들
+  title_hl: 남긴 것들
+  panels:
+  - {img: nin_snes.jpg, head: 십자 버튼, sub: 1982년 게임&워치에서 처음 · 지금은 거의 모든 패드에, badge: 표준 컨트롤러, 'on': 1, offset: 1.8}
+  - {img: nin_gb_tetris.jpg, head: 게임보이 테트리스, sub: '3,500만 장 · 어른도 게임하게 만들다', badge: 국민 게임, 'on': 2, offset: 0.3}
+  - {img: nin_wiifit.jpg, head: Wii 핏, sub: 운동 · 병원 재활 치료에도 쓰였다, badge: 게임 밖으로, 'on': 2, offset: 3.6}
+  - {img: nin_e3.jpg, head: 신작 발표회, sub: 전 세계 팬들의 축제가 되다, badge: 게임 축제, 'on': 3, offset: 0.3}
+  assets: [nin_snes.jpg, nin_gb_tetris.jpg, nin_wiifit.jpg, nin_e3.jpg]
+  narration:
+  - 게임 산업에 남긴 흔적도 커요. 지금 거의 모든 게임 패드에 있는 십자 버튼, 1982년 닌텐도 게임&워치에서 처음 쓰였어요.
+  - 게임보이에 넣어 판 테트리스는 3,500만 장이 팔리며 어른도 게임을 하게 만들었고, Wii 핏은 병원 재활 치료에까지 쓰였죠.
+  - 그리고 닌텐도의 신작 발표회는, 매번 전 세계 팬들의 축제가 됐어요.
+# ── 비밀 ──
+- type: hf
+  template: headline
+  chapter: 살아난 비밀
+  theme: paper
+  lines:
+  - text: 남들이 안 하는 놀이를 찾는다
+    hl: 안 하는
+    'on': 1
+  - text: 최신 기술보다 새로운 재미
+    hl: 새로운 재미
+    'on': 2
+  - text: 캐릭터는 늙지 않는다
+    hl: 늙지 않는다
+    'on': 3
+  narration:
+  - 그럼 약속한 비밀을 알려 드릴게요. 첫째, 닌텐도는 늘 남들이 안 하는 놀이를 찾았어요. 화투에서 장난감으로, 장난감에서 게임기로요.
+  - 둘째, 최신 기술보다 새로운 재미. 요코이 군페이는 이걸 오래된 기술을 새롭게 쓰는 생각이라고 불렀어요. 게임보이도 Wii도, 경쟁 게임기보다 성능은 낮았거든요.
+  - 셋째, 캐릭터는 늙지 않아요. 40년 넘은 마리오도, 서른 살 피카츄도 지금도 게임으로, 놀이공원으로, 영화로 계속 돈을 벌고 있잖아요.
+# ── 엔딩 ──
+- type: hf
+  template: sciend
+  chapter: 엔딩
+  theme: paper
+  heading: "다음엔 어떤 회사의\n이야기가 궁금하세요?"
+  highlight: 회사의
+  sub: 궁금한 회사 · 브랜드를 댓글로 남겨 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  at_s: [2, 0.0]
+  assets: [sci_sticker.png]
+  narration:
+  - 다음엔 어떤 회사의 이야기가 궁금하세요? 댓글로 남겨 주시면, 쏙쏙 골라서 풀어 드릴게요.
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정까지 부탁드려요.
+  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.

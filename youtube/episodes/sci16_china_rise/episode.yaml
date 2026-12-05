@@ -1,0 +1,330 @@
+# SCI16 · 산업 · 경제 — 일본을 이긴 한국이, 무시하던 중국에 밀리는 이유 (12/5 · 사용자: "TV뿐 아니라 태양광 · 전기차 · AI · 자본력 · 국가지원 · 섬뜩하게 · 처참하게 진 과거 · 경계할 산업 · 미국도 위협 · 쉽지만 전문성")
+# 사실 근거
+#   TV 2025년 연간 출하량(카운터포인트 · 한국경제 2026.2.19): 삼성 15% · TCL 13% · 하이센스 12% · LG 9% → TCL+하이센스 25% vs 삼성+LG 24%
+#     매출 기준은 삼성 1위(2006년부터 20년) · LG전자 중저가 TV 중국 업체 생산 위탁 보도(2026.12.4)
+#   일본: 파이오니아 TV 철수(2010) · 샤프 → 폭스콘(2016) · 도시바 TV → 하이센스(2018)
+#   폴리실리콘 중국 몫 66%(2019) → 95%(2024) · OCI · 한화솔루션 국내 생산 중단(2020.2, 가격이 원가 절반 수준) · 웅진에너지 상장폐지
+#   LG전자 태양광 패널 철수(2022) · 삼성디스플레이 LCD 종료(2022) · LG디스플레이 광저우 LCD 공장 TCL CSOT 매각(2025) · 석유화학 NCC 2030년까지 18~25% 감축
+#   배터리(SNE리서치 · 2026년 1~7월): CATL 39.9% · BYD 14.7% · 상위 10곳 중 중국 7곳 합계 72.8% · LG엔솔 8.3% · SK온 3.1% · 전기차 판매 BYD 14.5% vs 테슬라 11.3%(닛케이)
+#   CSIS: 중국 전기차 국가 지원 2009~2023년 약 2,309억 달러 · 중국 제조 2025(2015)
+#   조선 수주 잔량 중국 67% · 한국 18% · D램 CXMT 4% → 10% · 기술 격차(반도체산업협회): HBM 약 3년 · D램 2년 · 낸드 1년
+#   딥시크 쇼크 2025.1.27 엔비디아 -17% · 시총 약 5,900억 달러 증발 · 미국 중국산 전기차 관세 100%(2024) · 산업용 로봇 신규 설치 54% 중국(IFR 2024) · DJI 세계 소비자 드론 약 70%(추정)
+slide_font: NanumSquareRoundEB.ttf
+title: "일본을 이긴 한국, 무시하던 중국에 밀리는 진짜 이유"
+series_tag: 산업 · 경제
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  pron:
+    퀴즈: "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X)."
+  say:
+    TCL: 티씨엘
+    LG: 엘지
+    CATL: 씨에이티엘
+    BYD: 비와이디
+    CXMT: 씨엑스엠티
+    HBM: 에이치비엠
+    DJI: 디제이아이
+    NCC: 엔씨씨
+    OCI: 오씨아이
+    AI: 에이아이
+    D램: 디램
+    1990년대: 천구백구십 년대
+    2006년: 이천육 년
+    2009년: 이천구 년
+    2010년: 이천십 년
+    2015년: 이천십오 년
+    2016년: 이천십육 년
+    2018년: 이천십팔 년
+    2019년: 이천십구 년
+    2020년: 이천이십 년
+    2022년: 이천이십이 년
+    2023년: 이천이십삼 년
+    2024년: 이천이십사 년
+    2025년: 이천이십오 년
+    2030년: 이천삼십 년
+    20년: 이십 년
+    95%: 구십오 퍼센트
+    66%: 육십육 퍼센트
+    25%: 이십오 퍼센트
+    24%: 이십사 퍼센트
+    39.9%: 삼십구 점 구 퍼센트
+    72.8%: 칠십이 점 팔 퍼센트
+    14.5%: 십사 점 오 퍼센트
+    11.3%: 십일 점 삼 퍼센트
+    67%: 육십칠 퍼센트
+    18%: 십팔 퍼센트
+    17%: 십칠 퍼센트
+    54%: 오십사 퍼센트
+    70%: 칠십 퍼센트
+    100%: 백 퍼센트
+    4%: 사 퍼센트
+    10%: 십 퍼센트
+    18~25%: 십팔에서 이십오 퍼센트
+    2,300억 달러: 이천삼백억 달러
+    5,900억 달러: 오천구백억 달러
+    300조: 삼백조
+    10곳: 열 곳
+    7곳: 일곱 곳
+    3년: 삼 년
+    2년: 이 년
+    1년: 일 년
+    14억: 십사억
+youtube:
+  title: "일본을 이긴 한국, 무시하던 중국에 밀리는 진짜 이유"
+  tags: [중국, 중국경제, 중국제조2025, TV, 태양광, 전기차, 배터리, 반도체, 조선, 딥시크, BYD, CATL, 악어새지식창고]
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: tvthrone
+  chapter: 인트로
+  theme: space
+  tvs:
+  - {era: 1990년대, label: 일본 소니, img: cn_trini.jpg, marks: [{word: SONY}], 'on': 1, offset: 0.4}
+  - {era: 2006년~, label: 한국 삼성 · LG, marks: [{img: cn_logo_samsung.jpg}, {img: cn_logo_lg.jpg}], 'on': 2, offset: 0.4}
+  - {era: 지금, label: 중국 TCL · 하이센스, img: cn_hisense_tv.jpg, marks: [{img: cn_logo_tcl.jpg}, {word: Hisense, color: '#00A39A'}], 'on': 3, offset: 0.4}
+  news: {text: "LG전자, 중저가 TV 생산 중국 업체에 맡긴다", 'on': 4, offset: 1.2}
+  assets: [cn_trini.jpg, cn_logo_samsung.jpg, cn_logo_lg.jpg, cn_hisense_tv.jpg, cn_logo_tcl.jpg]
+  credit: '자료: 카운터포인트리서치(한국경제 2026.2.19) · 2026.12.4 보도'
+  narration:
+  - 1990년대, 세계 TV의 왕은 일본 소니였어요. 장인정신의 상징이었죠.
+  - 그 왕관을 2006년, 한국 삼성이 빼앗았어요. 그 뒤로 20년 동안, 삼성과 LG가 세계 TV 시장을 지배했죠.
+  - 그런데 작년, 판매 대수로는 중국 TCL과 하이센스를 합친 몫이 삼성과 LG를 넘어섰어요.
+  - 그리고 바로 어제, LG전자가 중저가 TV 생산을 중국 업체에 맡긴다는 보도까지 나왔어요. 우리가 무시하던 중국, 도대체 어디까지 올라온 걸까요?
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: space
+  kicker: 퀴즈
+  question: '태양광 핵심 재료 폴리실리콘, 중국 몫은?'
+  highlight: 중국 몫은?
+  choices: ['35%', '65%', '95%']
+  answer: 2
+  hint: 힌트 · 생각보다 훨씬 많아요
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 퀴즈 하나. 태양광 패널의 핵심 재료, 폴리실리콘. 전 세계 생산 중 중국 몫은 얼마나 될까요?
+  - 정답은 3번, 무려 95%예요. 스무 개 중 열아홉 개가 중국산이라는 뜻이죠.
+# ── 일본의 몰락 ──
+- type: hf
+  template: japanfall
+  chapter: 일본은 왜 졌나
+  theme: space
+  title: 장인정신의 일본, 하나씩 무너졌다
+  title_hl: 무너졌다
+  cards:
+  - {year: 2010년, name: 파이오니아, sub: "명품 TV의 대명사", stamp: 철수, buyer: TV 사업 포기, 'on': 1, offset: 3.4}
+  - {year: 2016년, name: 샤프, sub: "액정 화면의 원조", stamp: 팔림, buyer: 대만 폭스콘, 'on': 2, offset: 0.2}
+  - {year: 2018년, name: 도시바, sub: "TV 사업부", stamp: 팔림, buyer: 중국 하이센스, 'on': 2, offset: 4.2}
+  bottom: 그 일본을 꺾은 게, 바로 한국이었다
+  bottom_hl: 한국이었다
+  at_c: [3, 2.6]
+  credit: '자료: 각 사 발표 · 언론 보도'
+  narration:
+  - 한국이 이기기 전, 세계 전자 시장의 주인은 일본이었어요. 명품 TV로 유명했던 파이오니아는 2010년 TV 사업을 접었고,
+  - 액정 화면의 원조 샤프는 2016년 대만 폭스콘에 팔렸어요. 그리고 2018년, 도시바 TV는 중국 하이센스 손에 넘어갔죠.
+  - 기술은 최고였지만, 더 싸고 더 빠른 경쟁자를 이기지 못한 거예요. 그 일본을 꺾은 게 바로 한국이었고요.
+- type: hf
+  template: sharerace
+  chapter: TV 전쟁
+  theme: space
+  title: 2025년 세계 TV 판매 대수 점유율
+  title_hl: 판매 대수
+  rows:
+  - {name: 삼성, val: 15, kr: true, 'on': 1, offset: 0.6}
+  - {name: TCL, val: 13, cn: true, 'on': 1, offset: 2.2}
+  - {name: 하이센스, val: 12, cn: true, 'on': 1, offset: 3.4}
+  - {name: LG, val: 9, kr: true, 'on': 1, offset: 4.8}
+  team: {left: TCL+하이센스, right: 삼성+LG, lv: 25, rv: 24, 'on': 2, offset: 0.4}
+  foot: ※ 매출 기준으로는 아직 삼성 1위
+  at_fT: [3, 0.4]
+  credit: '자료: 카운터포인트리서치 · 출하량 기준 (한국경제 2026.2.19)'
+  narration:
+  - 작년 한 해 TV 판매 대수를 보면, 삼성이 15%로 여전히 1등이에요. 그런데 2등 TCL, 3등 하이센스, 둘 다 중국 회사예요. LG는 9%로 4등이고요.
+  - 중국 두 회사를 합치면 25%, 한국 두 회사는 24%. 처음으로 역전된 거예요.
+  - 물론 비싼 TV를 많이 팔아서 매출로는 아직 삼성이 1위예요. 하지만 일본도 처음엔 이렇게, 싼 TV부터 밀렸어요.
+# ── 중국의 무기 ──
+- type: hf
+  template: govengine
+  chapter: 중국의 무기
+  theme: space
+  title: 중국 산업을 돌리는 엔진 3개
+  title_hl: 엔진 3개
+  gears:
+  - {name: 나라 돈, sub: "보조금 · 싼 대출", 'on': 1, offset: 1.2}
+  - {name: 14억 내수, sub: "안에서 몸집 키우기", 'on': 2, offset: 0.2}
+  - {name: 국가 계획, sub: "중국 제조 2025", 'on': 2, offset: 3.6}
+  outputs:
+  - {head: 싸게, sub: "원가 이하로도 버팀", 'on': 3, offset: 0.4}
+  - {head: 많이, sub: "세계 수요보다 더 만듦", 'on': 3, offset: 2.0}
+  - {head: 빨리, sub: "공장 짓는 속도가 다름", 'on': 3, offset: 3.6}
+  credit: '자료: CSIS(2024) · 중국 국무원 중국 제조 2025(2015)'
+  narration:
+  - 중국은 어떻게 이렇게 빨리 올라왔을까요? 첫 번째 무기는 나라 돈이에요. 미국 연구소 CSIS는 중국이 2009년부터 2023년까지 전기차에만 약 2,300억 달러, 우리 돈 300조 원 넘게 쏟아부었다고 봐요.
+  - 두 번째는 14억 명 내수 시장. 일단 안에서 팔며 몸집을 키워요. 세 번째는 국가 계획이에요. 2015년 중국은 중국 제조 2025라는 계획으로, 키울 산업을 콕 찍었죠.
+  - 이 엔진이 돌면 결과는 세 가지예요. 싸게, 많이, 빨리. 기업 혼자 싸우는 나라가 이걸 이기기는 정말 어려워요.
+# ── 처참하게 진 과거 ──
+- type: hf
+  template: sunpanel
+  chapter: 우리가 진 싸움
+  theme: space
+  img: cn_solar.jpg
+  title: 태양광 폴리실리콘, 중국 몫
+  title_hl: 중국 몫
+  stages:
+  - {year: 2019년, pct: 66, text: "이미 3분의 2", 'on': 1, offset: 1.6}
+  - {year: 2024년, pct: 95, text: "사실상 전부", 'on': 1, offset: 6.0}
+  stamp_text: "OCI · 한화 국내 생산 중단"
+  at_st: [2, 0.4]
+  assets: [cn_solar.jpg]
+  credit: '자료: IEA · 언론 보도(2020.2)'
+  narration:
+  - 우리가 처참하게 진 싸움이 있어요. 바로 태양광이에요. 2019년 폴리실리콘의 중국 몫은 66%, 그리고 2024년엔 95%가 됐어요.
+  - 그 사이 2020년 2월, 중국산 가격이 우리 생산 원가의 절반 수준까지 떨어지자, OCI와 한화는 결국 국내 생산을 멈췄어요. 웅진에너지는 상장 폐지됐고요.
+  - 품질이 아니라, 버티는 힘에서 진 거예요. 나라 돈으로 버티는 상대를, 기업 혼자 버틸 수는 없었죠.
+- type: hf
+  template: lostline
+  chapter: 우리가 진 싸움
+  theme: space
+  title: 우리가 내준 자리
+  title_hl: 내준 자리
+  stops:
+  - {year: 2020, title: 폴리실리콘, sub: "OCI · 한화 국내 생산 중단", 'on': 1, offset: 0.4}
+  - {year: 2022, title: 태양광 패널, sub: "LG전자 사업 철수", 'on': 1, offset: 3.8}
+  - {year: 2022, title: LCD 화면, sub: "삼성디스플레이 생산 종료", 'on': 2, offset: 0.2}
+  - {year: 2025, title: LCD 공장, sub: "LG디스플레이 광저우 공장 TCL에 매각", 'on': 2, offset: 3.4}
+  - {year: ~2030, title: 석유화학, sub: "에틸렌 설비 18~25% 감축", live: true, 'on': 3, offset: 0.4}
+  credit: '자료: 각 사 공시 · 산업통상부(2025)'
+  narration:
+  - 태양광만이 아니에요. 2020년 폴리실리콘을 시작으로, 2022년엔 LG전자가 태양광 패널 사업에서 손을 뗐어요.
+  - 같은 해 삼성디스플레이는 LCD 생산을 끝냈고, 2025년엔 LG디스플레이가 중국 광저우 LCD 공장을 바로 TCL에 팔았어요.
+  - 그리고 지금은 석유화학이에요. 중국산 공급 과잉에 밀려, 2030년까지 에틸렌 설비를 18~25% 줄이는 구조조정이 진행 중이에요.
+# ── 전기차 ──
+- type: hf
+  template: donutrace
+  chapter: 전기차 · 배터리
+  theme: space
+  title: 전기차 배터리 점유율 (2026년 1~7월)
+  title_hl: 배터리
+  segs:
+  - {name: CATL, pct: 39.9, cn: true, 'on': 1, offset: 1.4}
+  - {name: BYD, pct: 14.7, cn: true, 'on': 1, offset: 3.4}
+  - {name: 그 밖의 중국 5곳, pct: 18.2, cn: true, color: '#A8322A', 'on': 1, offset: 5.0}
+  - {name: LG에너지솔루션, pct: 8.3, 'on': 2, offset: 2.2}
+  - {name: SK온, pct: 3.1, color: '#8FB0FF', 'on': 2, offset: 3.6}
+  center: {label: 중국 합계, val: 72.8, 'on': 2, offset: 0.2}
+  vs: {text: "전기차 판매도 <b>BYD 14.5%</b> vs 테슬라 11.3%", 'on': 3, offset: 0.4}
+  credit: '자료: SNE리서치(2026) · 닛케이'
+  narration:
+  - 한때 우리가 앞서던 배터리는 어떨까요? 세계 1위 CATL이 39.9%, 2위 BYD가 14.7%, 그 뒤로도 중국 회사가 줄줄이 있어요.
+  - 상위 10곳 중 7곳이 중국, 합치면 72.8%예요. LG에너지솔루션은 8.3%, SK온은 3%대에 머물러요.
+  - 전기차 판매에서도 BYD가 14.5%로 테슬라 11.3%를 앞질렀어요. 휴대폰 회사, 배터리 회사였던 BYD가 이제 세계 전기차 1등이에요.
+# ── 다음 차례 ──
+- type: hf
+  template: dangerduo
+  chapter: 다음 차례는
+  theme: space
+  title: 다음 차례는 우리 주력 산업
+  title_hl: 우리 주력 산업
+  left:
+    img: cn_ship.jpg
+    head: 조선 · 남은 일감
+    bars:
+    - {name: 중국, val: 67, cn: true}
+    - {name: 한국, val: 18}
+    foot: 세계 수주 잔량 기준 · 중국이 한국의 3배 이상
+    'on': 1
+    offset: 0.4
+  right:
+    head: 반도체 · 기술 격차
+    gaps:
+    - {name: HBM, years: 3, text: 약 3년}
+    - {name: D램, years: 2, text: 약 2년}
+    - {name: 낸드, years: 1, text: 약 1년}
+    share: {label: 중국 CXMT D램 점유율, from: 4, to: 10}
+    foot: 격차는 한국반도체산업협회 추정
+    'on': 2
+    offset: 0.2
+  at_sh: [3, 0.4]
+  assets: [cn_ship.jpg]
+  credit: '자료: 클락슨리서치 · 한국반도체산업협회 · 언론 보도'
+  narration:
+  - 이제 남은 건 우리 주력 산업이에요. 먼저 조선. 세계 조선소에 남은 일감, 수주 잔량을 보면 중국이 67%, 한국은 18%예요.
+  - 그리고 반도체. 중국과의 기술 격차는 HBM이 약 3년, D램은 2년, 낸드는 고작 1년 정도로 좁혀졌다는 분석이 나와요.
+  - 실제로 중국 D램 회사 CXMT의 점유율은 4%에서 10%까지 올라왔어요. 태양광 때와 똑같은 길이 보이기 시작한 거예요.
+# ── 미국도 ──
+- type: hf
+  template: usaboard
+  chapter: 미국도 흔들린다
+  theme: space
+  title: 미국도 흔들린다
+  title_hl: 미국도
+  tiles:
+  - {img: cn_logo_deepseek.jpg, kicker: AI · 딥시크 쇼크, big: 엔비디아 하루 -17%, sub: "2025.1.27 · 시가총액 약 5,900억 달러 증발", 'on': 1, offset: 0.6}
+  - {img: cn_port.jpg, kicker: 전기차, big: 중국산 관세 100%, sub: "2024년 미국, 아예 막아 버림", 'on': 2, offset: 0.2}
+  - {img: cn_robot.jpg, kicker: 로봇, big: 세계 설치 54%, sub: "2024년 새 산업용 로봇 절반 이상이 중국에", 'on': 2, offset: 3.4}
+  - {img: cn_dji.jpg, kicker: 드론, big: DJI 약 70%, sub: "세계 소비자 드론 시장 (추정)", 'on': 3, offset: 0.4}
+  assets: [cn_logo_deepseek.jpg, cn_port.jpg, cn_robot.jpg, cn_dji.jpg]
+  credit: '자료: 블룸버그 · 미국 무역대표부(2024) · IFR(2025) · 업계 추정'
+  narration:
+  - 이건 우리만의 문제가 아니에요. 2025년 1월, 중국 AI 딥시크가 공개되자, 미국 엔비디아 주가가 하루 만에 17% 빠졌어요. 시가총액 약 5,900억 달러가 하루에 사라졌죠.
+  - 전기차는 미국이 아예 관세 100%를 매겨 막아 버렸어요. 로봇은 어떨까요? 2024년 세계에 새로 설치된 산업용 로봇의 54%가 중국에 들어갔어요.
+  - 하늘의 드론도 마찬가지. 중국 DJI가 세계 소비자 드론의 약 70%를 차지하는 것으로 추정돼요. 세계 최강 미국도 막기에 급급한 상황이에요.
+# ── 정리 ──
+- type: hf
+  template: playbook
+  chapter: 중국의 공식
+  theme: space
+  title: 산업마다 반복되는 중국의 공식
+  title_hl: 중국의 공식
+  steps:
+  - {text: "전략 산업으로 콕 지정", 'on': 2, offset: 1.4}
+  - {text: "보조금 · 싼 대출 쏟아붓기", 'on': 1, offset: 3.8}
+  - {text: "내수로 키우고 값 내리기", 'on': 2, offset: 0.2}
+  - {text: "경쟁자 퇴출 → 다음 산업", 'on': 2, offset: 3.0}
+  center: {text: "다음은 어디?", hl: "어디?", 'on': 3, offset: 0.4}
+  narration:
+  - 정리하면 중국의 공식은 늘 같아요. 나라가 산업을 콕 찍고, 보조금과 싼 대출을 쏟아부어요.
+  - 그리고 큰 내수 시장에서 몸집을 키운 뒤 가격을 확 낮춰서, 해외 경쟁자들이 버티다 못해 떠나면, 다음 산업으로 넘어가요.
+  - TV, 태양광, LCD, 배터리, 그리고 지금은 조선과 반도체. 이 공식의 다음 칸은, 어디일까요?
+- type: hf
+  template: threepath
+  chapter: 우리의 길
+  theme: space
+  title: 그럼 우리는 어떻게 해야 할까
+  title_hl: 어떻게
+  cards:
+  - {icon: 🔬, head: 초격차 기술, text: "따라올 수 없는 기술로 값싼 경쟁을 피하기", 'on': 1, offset: 1.0}
+  - {icon: 🤝, head: 동맹 공급망, text: "미국 · 일본 · 유럽과 손잡고 시장 지키기", 'on': 2, offset: 0.2}
+  - {icon: 🏛️, head: 국가 차원 전략, text: "기업 혼자가 아닌 나라 전체의 싸움으로", 'on': 3, offset: 0.2}
+  narration:
+  - 그럼 우리는 어떻게 해야 할까요? 첫째, 중국이 따라올 수 없는 기술이에요. 값으로 싸우면 이길 수 없으니까요.
+  - 둘째, 동맹이에요. 미국, 일본, 유럽과 손잡고 공급망을 함께 지키는 거죠.
+  - 셋째, 이건 기업 혼자의 싸움이 아니라는 걸 인정하는 거예요. 상대는 나라 전체로 덤비고 있으니까요. 일본이 우리에게 졌듯, 우리도 질 수 있어요.
+- type: hf
+  template: sciend
+  chapter: 엔딩
+  theme: paper
+  heading: "중국에 절대 지지 않을\n우리 산업은 뭘까요?"
+  highlight: 절대
+  sub: 여러분의 생각을 댓글로 남겨 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  at_s: [2, 0.0]
+  assets: [sci_sticker.png]
+  narration:
+  - 여러분은 중국에 절대 지지 않을 우리 산업, 뭐라고 생각하세요? 댓글로 남겨 주세요.
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정까지 부탁드려요.
+  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.

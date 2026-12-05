@@ -1,0 +1,344 @@
+# SCI12 · 과학 — 500톤 구름은 왜 안 떨어질까 (사용자 12/2: 과학 · 수학 · 모션그래픽 · 길게)
+# 사실 근거
+#   USGS Water Science School: 1km × 1km × 1km 뭉게구름 · 물 0.5g/㎥ → 약 50만 kg(500톤, 110만 파운드)
+#   코끼리 1마리 약 5톤 → 100마리 · 욕조 200L → 2,500개 · 같은 부피 공기(1~1.5km 높이 밀도 약 1.0~1.1kg/㎥) ≈ 100만 톤 → 물은 약 2,000분의 1
+#   구름방울 평균 지름 약 20㎛(0.02mm) · 빗방울 평균 2mm = 지름 100배 → 부피 100만 배 (Practical Meteorology · Penn State METEO 300)
+#   종단 속도: 20㎛ 약 1cm/s(스토크스 계산) → 1km 약 10만 초(28시간) · 2mm 빗방울 약 6.5m/s → 약 154초
+#   500톤을 1㎢에 펴면 0.5mm · 종이 1장 약 0.1mm · 적란운: 높이 10km 넘음 · 수십만 ~ 수백만 톤
+title: "500톤 구름은 왜 안 떨어질까? | 구름 무게 직접 계산해 보기"
+series_tag: 과학
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.08
+  voice_lock: true
+  chunk: 4
+  lock_takes: 2
+  say:
+    1번: 일 번
+    2번: 이 번
+    3번: 삼 번
+    1km: 일 킬로미터
+    1km²: 일 제곱킬로미터
+    1m: 일 미터
+    6.5m: 육 점 오 미터
+    1cm: 일 센티미터
+    0.02mm: 영 점 영이 밀리미터
+    2mm: 이 밀리미터
+    0.5mm: 영 점 오 밀리미터
+    0.5g: 영 점 오 그램
+    5억 g: 오억 그램
+    10km: 십 킬로미터
+    10억: 십억
+    1,000m: 천 미터
+    1,000: 천
+    500톤: 오백 톤
+    2,500개: 이천오백 개
+    2,000분의 1: 이천분의 일
+    100만: 백만
+    4분의 1: 사분의 일
+    2분 30초: 이 분 삼십 초
+    100m: 백 미터
+    1℃: 일 도
+    6km: 육 킬로미터
+bgm:
+  volume: 0.18
+  chapters:
+    인트로: tense
+    구름의 탄생: hope
+    무게 계산: drive
+    작은 물방울: drive
+    비가 되는 법: hope
+    큰 구름: tense
+    엔딩: hope
+chapter_titles:
+  인트로: 구름 한 덩이 500톤 · 퀴즈
+  구름의 탄생: 올라가고 식고 먼지에 맺히기
+  무게 계산: 1km 상자로 계산 · 코끼리 100마리 · 공기 100만 톤
+  작은 물방울: 0.02mm vs 2mm · 1초에 1cm vs 6.5m
+  비가 되는 법: 부딪히고 합쳐지기 · 다 내려도 0.5mm
+  큰 구름: 새털구름 · 뭉게구름 · 먹구름 · 적란운 · 왜 어두울까
+  엔딩: 다음 궁금증은?
+youtube:
+  title: "500톤 구름은 왜 안 떨어질까? | 구름 무게 직접 계산해 보기"
+  description: |-
+    머리 위 뭉게구름 한 덩이, 무게가 500톤입니다. 코끼리 100마리예요. 그런데 왜 안 떨어질까요?
+
+    ✔ 구름은 어떻게 생길까: 먼지 한 톨이 씨앗
+    ✔ 구름 무게 직접 계산: 1km 상자 · 10억 ㎥ · 500톤
+    ✔ 반전: 같은 상자 속 공기는 100만 톤
+    ✔ 구름방울 0.02mm vs 빗방울 2mm · 부피 100만 배
+    ✔ 떨어지는 속도: 1초에 1cm vs 6.5m · 위로 부는 바람
+    ✔ 비가 되는 법 · 구름 하나가 다 내려도 0.5mm · 적란운
+
+    자료: USGS Water Science School · 기상학 교재(Practical Meteorology · Penn State METEO 300) · 속도는 공식으로 계산한 대략값
+    사진: Pixabay
+  tags: [구름, 구름무게, 비, 과학, 물리, 수학, 날씨, 기상, 지식, 악어새지식창고]
+clips:   # 본 렌더(12/3) 시각 기준
+- {start: 0.0, end: 31.0, hook: "구름 한 덩이 500톤\n왜 안 떨어질까?", hl: "500톤"}
+- {start: 36.3, end: 66.6, hook: "구름은\n어떻게 생길까?", hl: "구름은"}
+- {start: 67.0, end: 92.9, hook: "구름 무게\n직접 계산해 보면", hl: "직접"}
+- {start: 93.2, end: 118.6, hook: "코끼리 100마리 무게\n그런데 반전", hl: "반전"}
+- {start: 119.0, end: 137.0, hook: "빗방울 하나 =\n구름방울 100만 개", hl: "100만 개"}
+- {start: 137.4, end: 169.4, hook: "구름방울이 땅까지\n28시간", hl: "28시간"}
+- {start: 169.9, end: 190.8, hook: "비는 이렇게\n만들어진다", hl: "비는"}
+- {start: 191.2, end: 207.5, hook: "500톤 구름이\n전부 비가 되면?", hl: "전부"}
+- {start: 207.9, end: 244.6, hook: "에베레스트보다\n높은 구름", hl: "에베레스트"}
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: cloudweigh
+  chapter: 인트로
+  theme: paper
+  photo: cl_sky.jpg
+  cloud_label: 500톤
+  n: 100
+  at_a: [1, 0.3]
+  at_b: [2, 0.0]
+  bottom: 그런데 왜 안 떨어질까?
+  bottom_hl: 왜
+  at_c: [3, 0.2]
+  assets: [cl_sky.jpg]
+  narration:
+  - 머리 위 저 뭉게구름 한 덩이, 무게가 500톤입니다.
+  - 저울 반대편에 코끼리를 100마리 올려야, 겨우 수평이 맞아요.
+  - 그런데 이렇게 무거운 게, 왜 우리 머리 위로 떨어지지 않을까요?
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: paper
+  kicker: 퀴즈
+  question: 구름이 안 떨어지는 이유는?
+  highlight: 이유는?
+  choices: [사실 무게가 없어서, 물방울이 작고 느려서, 하늘에 붙어 있어서]
+  answer: 1
+  hint: 힌트 · 크기가 중요해요
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 퀴즈 하나. 500톤짜리 구름이 안 떨어지는 진짜 이유는 뭘까요?
+  - 정답은 2번. 구름 속 물방울은 너무 작아서, 아주 천천히 떨어져요. 오늘은 구름 무게를 직접 계산해 보고, 왜 안 떨어지는지 차근차근 풀어 볼게요.
+- type: hf
+  template: cityopen
+  chapter: 인트로
+  theme: paper
+  kicker: 악어새 지식창고 · 과학
+  title: "구름은\n왜 안 떨어질까?"
+  title_hl: 안
+  chips: [무게 계산, 물방울 크기, 떨어지는 속도, 비가 되는 법]
+  imgs: [cl_cumulus.jpg, cl_sky.jpg, cl_pano.jpg, cl_sky2.jpg, cl_sunset.jpg, cl_storm.jpg, cl_drops.jpg, cl_cumulus.jpg]
+  assets: [cl_cumulus.jpg, cl_sky.jpg, cl_pano.jpg, cl_sky2.jpg, cl_sunset.jpg, cl_storm.jpg, cl_drops.jpg]
+  narration:
+  - 악어새 지식창고 과학 편. 500톤 구름의 비밀을 풀어 볼게요.
+# ── 구름의 탄생 ──
+- type: hf
+  template: spotlight
+  chapter: 구름의 탄생
+  theme: paper
+  img: cl_cumulus.jpg
+  kicker: 구름은 어떻게 생길까
+  name: 먼지 한 톨이 씨앗
+  name_hl: 씨앗
+  n: 1
+  unit: ℃
+  num_label: 100m 오를 때마다 약 1℃씩 식어요
+  at_num_at: [2, 1.0]
+  lines:
+  - {text: 데워진 공기가 열기구처럼 위로, 'on': 1, offset: 2.0}
+  - {text: 차가워지면 수증기가 물방울로, 'on': 2, offset: 5.0}
+  - {text: 먼지 · 소금 알갱이에 달라붙어 맺혀요, 'on': 3, offset: 2.0}
+  assets: [cl_cumulus.jpg]
+  narration:
+  - 먼저, 구름은 어떻게 생길까요? 햇볕에 데워진 공기는 주변보다 가벼워서, 열기구처럼 위로 올라가요.
+  - 그런데 하늘은 높이 올라갈수록 추워요. 100m 올라갈 때마다 1℃쯤 차가워지죠. 공기 속에는 눈에 안 보이는 물, 수증기가 섞여 있는데, 차가워지면 이 수증기가 작은 물방울로 바뀌어요.
+  - 이때 물방울에게는 붙잡을 씨앗이 필요해요. 공기에 떠다니는 아주 작은 먼지나 소금 알갱이에 물이 달라붙으면서, 구름방울이 생겨요. 추운 날 입김이 하얗게 보이는 것도 똑같은 원리예요.
+# ── 무게 계산 ──
+- type: hf
+  template: cubecalc
+  chapter: 무게 계산
+  theme: paper
+  title: 구름 무게, 직접 계산하기
+  title_hl: 직접
+  side: 1km
+  at_fill: [3, 0.0]
+  lines:
+  - {text: '가로 1km × 세로 1km × 높이 1km', 'on': 1, offset: 2.0}
+  - {text: '= 1m 작은 상자 10억 개', hl: 10억, 'on': 2, offset: 3.0}
+  - {text: '× 상자 하나에 물 0.5g', hl: 0.5g, 'on': 3, offset: 0.2}
+  - {text: '= 5억 g = 500톤', hl: 500톤, big: true, 'on': 3, offset: 6.5}
+  narration:
+  - 이제 구름 무게를 직접 계산해 볼게요. 가로, 세로, 높이가 모두 1km인 구름 덩어리를 떠올려 봐요.
+  - 이 큰 상자를 1m짜리 작은 상자로 나누면, 몇 개가 들어갈까요? 가로 1,000개, 세로 1,000개, 높이 1,000개. 다 곱하면 무려 10억 개예요.
+  - 작은 상자 하나에 든 물은 겨우 0.5g. 물방울 몇 방울뿐이에요. 그런데 상자가 10억 개나 되니까, 다 모으면 5억 g. 바로 500톤이 되는 거예요.
+- type: hf
+  template: bigstat
+  chapter: 무게 계산
+  theme: paper
+  title: 500톤이면 얼마나 될까?
+  title_hl: 500톤이면
+  photo: cl_elephant.jpg
+  cards:
+  - {num: 500, unit: 톤, label: 구름 한 덩이의 물, 'on': 1, offset: 0.3}
+  - {num: 100, unit: 마리, label: '코끼리 (1마리 약 5톤)', 'on': 1, offset: 3.0}
+  - {num: 2500, unit: 개, label: '욕조 (1개 200L)', 'on': 2, offset: 0.3}
+  source: 자료 · USGS · 대략값
+  assets: [cl_elephant.jpg]
+  narration:
+  - 500톤이면 어느 정도일까요? 코끼리 한 마리가 5톤쯤이니까, 코끼리 100마리예요.
+  - 물로 치면, 집 욕조 2,500개를 가득 채우는 양이에요.
+- type: hf
+  template: massbar
+  chapter: 무게 계산
+  theme: paper
+  title: 반전 · 같은 상자 속 공기는?
+  title_hl: 공기는?
+  big: 1000000
+  small: 500
+  big_label: 공기 약 100만 톤
+  big_sub: 같은 1km 상자 속 공기
+  small_label: 물 500톤
+  small_sub: 공기의 2,000분의 1
+  at_a: [1, 1.0]
+  at_b: [2, 0.2]
+  at_z: [2, 2.5]
+  bottom: 구름 = 공기 속에 살짝 섞인 물
+  band_top: 125
+  bottom_hl: 살짝
+  at_c: [3, 0.2]
+  narration:
+  - 그런데 반전이 있어요. 공기에도 무게가 있거든요. 같은 1km 상자에 든 공기는, 무려 100만 톤이에요.
+  - 그러니까 물 500톤은 공기의 2,000분의 1. 이 작은 점 하나가 구름 속 물이에요.
+  - 구름은 사실, 거대한 공기 속에 물이 아주 조금 섞여 있는 상태예요.
+# ── 작은 물방울 ──
+- type: hf
+  template: zoomdrop
+  chapter: 작은 물방울
+  theme: paper
+  title: 구름방울 vs 빗방울
+  title_hl: vs
+  big_label: 빗방울 · 지름 2mm
+  small_label: 구름방울 · 지름 0.02mm
+  r1: 폭이 100배
+  r1_hl: 100배
+  r2: 크기는 100만 배
+  r2_hl: 100만
+  count: 1000000
+  count_unit: 개가 모여야 빗방울 하나
+  at_b: [1, 1.0]
+  at_a: [2, 0.0]
+  at_f: [3, 1.0]
+  narration:
+  - 그럼 구름 속 물방울은 얼마나 작을까요? 구름방울은 머리카락 굵기의 4분의 1. 눈으로는 하나하나 보이지도 않아요.
+  - 우리가 아는 빗방울은 그보다 폭이 100배나 커요.
+  - 폭이 100배면, 크기는 가로, 세로, 높이 모두 100배씩이라 100만 배가 돼요. 그러니까 빗방울 하나를 만들려면, 구름방울 100만 개가 모여야 해요.
+- type: hf
+  template: fallrace
+  chapter: 작은 물방울
+  theme: paper
+  title: 1km 낙하 경주
+  title_hl: 낙하
+  lanes:
+  - {name: 구름방울, speed_label: 1초에 1cm, time_label: 1km에 약 28시간, frac: 0.03, drop: small, fall: 4.0, up: true, 'on': 1, offset: 0.5}
+  - {name: 빗방울, speed_label: 1초에 6.5m, time_label: 1km에 약 2분 30초, frac: 1.0, drop: big, fall: 1.4, 'on': 3, offset: 0.2}
+  at_up: [2, 0.5]
+  bottom: 작으면 떠 있고, 커지면 떨어진다
+  bottom_hl: 커지면
+  at_c: [4, 0.2]
+  narration:
+  - 이제 떨어지는 속도를 비교해 볼게요. 깃털이 돌멩이보다 천천히 떨어지는 것처럼, 아주 작은 구름방울은 공기의 저항을 크게 받아서 1초에 1cm밖에 못 내려와요. 땅까지 오려면 하루하고도 4시간이 걸려요.
+  - 게다가 구름 속에는 아래에서 위로 부는 바람이 있어요. 이 바람이 구름방울을 계속 위로 밀어 올려서, 떨어지기는커녕 오히려 올라가기도 해요.
+  - 반면 무거운 빗방울은 1초에 6.5m. 땅까지 2분 30초면 도착해요.
+  - 작으면 바람을 타고 떠 있고, 커지면 바람을 이기고 떨어지는 거예요.
+# ── 비가 되는 법 ──
+- type: hf
+  template: dotmerge
+  chapter: 비가 되는 법
+  theme: paper
+  title: 구름방울이 빗방울이 되기까지
+  title_hl: 빗방울이
+  photo: cl_sky2.jpg
+  steps:
+  - {text: ① 바람에 섞이며 부딪힌다, 'on': 1, offset: 0.3}
+  - {text: ② 합쳐져 조금씩 커진다, 'on': 2, offset: 0.2}
+  - {text: ③ 무거워지면 떨어진다 = 비, 'on': 3, offset: 0.2}
+  at_a: [1, 0.2]
+  at_b: [2, 0.0]
+  at_f: [3, 1.5]
+  assets: [cl_sky2.jpg]
+  narration:
+  - 그럼 비는 어떻게 내릴까요? 구름 속에서 바람에 휩쓸리던 구름방울들이, 서로 부딪혀요.
+  - 부딪힌 방울은 하나로 합쳐지고, 눈덩이를 굴리면 점점 빨리 커지듯 커진 방울일수록 더 많은 방울과 부딪혀서 더 빨리 자라요.
+  - 그렇게 100만 개쯤 모여 무거워지면, 위로 부는 바람도 더는 못 버텨요. 그렇게 떨어지는 게 바로 비예요.
+- type: hf
+  template: equation
+  chapter: 비가 되는 법
+  theme: paper
+  kicker: 재밌는 계산 하나 더
+  question: 구름 하나가 다 비로 내리면?
+  q_hl: 비로
+  answer: 0.5mm
+  op: ÷
+  parts:
+  - {text: 물 500톤, key: 500톤}
+  - {text: 땅 1km², key: 1km²}
+  signs: [종이 다섯 장 두께, 소나기엔 턱없이 부족]
+  dy: 30
+  a0: [1, 0.1]
+  a1: [2, 0.2]
+  a2: [2, 3.2]
+  a3: [3, 0.2]
+  narration:
+  - 재밌는 계산 하나 더. 500톤 구름이 전부 비가 되어서, 구름 크기만 한 땅에 골고루 내리면 얼마나 쌓일까요?
+  - 정답은 고작 0.5mm. 종이 다섯 장을 겹친 두께예요. 생각보다 훨씬 적죠.
+  - 그래서 소나기를 쏟으려면, 훨씬 크고 두꺼운 구름이 필요해요.
+# ── 큰 구름 ──
+- type: hf
+  template: accordion
+  chapter: 큰 구름
+  theme: paper
+  title: 높이마다 다른 구름
+  title_hl: 높이마다
+  shots:
+  - {img: cl_cirrus.jpg, tag: 높은 하늘, head: 새털구름, sub: '6km 위 · 물이 아니라 얼음 알갱이', 'on': 1, offset: 0.2}
+  - {img: cl_cumulus.jpg, tag: 낮은 하늘, head: 뭉게구름, sub: 오늘 무게를 잰 솜뭉치, 'on': 2, offset: 0.1}
+  - {img: cl_dark.jpg, tag: 비 오기 전, head: 먹구름, sub: 비를 잔뜩 품은 두꺼운 구름, 'on': 3, offset: 0.1}
+  assets: [cl_cirrus.jpg, cl_cumulus.jpg, cl_dark.jpg]
+  narration:
+  - 구름은 높이에 따라 모양도 달라요. 아주 높은 하늘의 새털구름은 너무 추운 곳에 있어서, 물방울이 아니라 작은 얼음 알갱이로 돼 있어요.
+  - 맑은 날 낮은 하늘에 둥둥 떠 있는 솜뭉치가, 오늘 무게를 잰 뭉게구름이고요.
+  - 하늘을 낮게 덮는 두꺼운 먹구름은, 비를 잔뜩 품은 구름이에요.
+- type: hf
+  template: docu
+  chapter: 큰 구름
+  theme: paper
+  shots:
+  - {img: cl_pano.jpg, kicker: 적란운, head: 키가 10km를 넘는 구름, sub: '물만 수십만 ~ 수백만 톤', 'on': 1, offset: 0.0}
+  - {img: cl_storm.jpg, kicker: 소나기 · 천둥 · 번개, head: 하늘의 물탱크, sub: 두꺼울수록 무겁다, 'on': 1, offset: 5.0}
+  - {img: cl_sky2.jpg, kicker: '왜 어두울까?', head: 햇빛이 못 뚫고 나와서, sub: 얇은 구름은 하얗게, 'on': 2, offset: 0.2}
+  assets: [cl_pano.jpg, cl_storm.jpg, cl_sky2.jpg]
+  narration:
+  - 소나기와 천둥을 부르는 큰 구름, 적란운은 키가 10km를 넘기도 해요. 에베레스트산보다 높죠. 이 구름은 물을 수십만 톤에서 수백만 톤까지 품고 있어요.
+  - 이렇게 두꺼운 구름은 햇빛이 뚫고 나오지 못해서, 아래에서 보면 어두운 회색으로 보여요. 커튼이 두꺼울수록 방이 어두워지는 것과 같은 원리예요.
+# ── 엔딩 ──
+- type: hf
+  template: sciend
+  chapter: 엔딩
+  theme: paper
+  heading: "다음엔 어떤\n궁금증을 풀어 볼까요?"
+  highlight: 궁금증을
+  sub: 궁금한 과학 질문을 댓글로 남겨 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  at_s: [3, 0.0]
+  assets: [sci_sticker.png]
+  narration:
+  - 오늘은 500톤 구름이 왜 안 떨어지는지 풀어 봤어요. 작으면 떠 있고, 커지면 떨어진다. 이게 구름과 비의 비밀이었어요.
+  - 다음에 풀어 보고 싶은 과학 궁금증이 있다면, 댓글로 남겨 주세요.
+  - 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.

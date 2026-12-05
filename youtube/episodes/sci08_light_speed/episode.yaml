@@ -1,0 +1,297 @@
+# SCI08 · 상상 실험 — 빛을 타고 날아가면 어디까지 갈까? (사용자 11/30 · 벤치마킹: '종이 42번 접으면 달' 쇼츠의 진행률 바 · 기준물 크기 비교 · 가속)
+# 숫자: 빛 299,792km/s · 지구 둘레 40,075km(1초 7.48바퀴) · 서울-부산 약 325km(약 1천분의 1초) · 정지궤도 35,786km(0.12초) · 달 384,400km(1.28초 · 지구 지름 30개)
+#   태양 1억 4,960만km(499초 = 8분 19초) · 태양에서: 수성 3분 13초 · 지구 8분 19초 · 화성 12분 40초 · 목성 43분 · 토성 1시간 20분 · 해왕성 4시간 10분
+#   지름(km): 달 3,474 · 수성 4,879 · 화성 6,779 · 금성 12,104 · 지구 12,742 · 해왕성 49,244 · 천왕성 50,724 · 토성 116,460 · 목성 139,820(지구 11배) · 태양 1,391,400(지구 109배)
+#   보이저 1호: 1977.9.5 발사 · 2026.11.18 지구에서 25,902,068,356km = 빛으로 하루(NASA) · 프록시마 센타우리 4.24광년(4년 3개월) · 보이저 속도(약 17km/s)로 7만 년 넘게
+#   우리은하 지름 약 10만 광년 · 안드로메다 약 250만 광년
+# 사진: NASA · 위키미디어 공용(퍼블릭 도메인 · 화성 ESA CC BY-SA 3.0 IGO) 오려 붙이기
+title: 빛의 속도 우주선을 탄다면 어디까지 갈까? | 달 1.3초 · 태양 8분 · 보이저 하루
+series_tag: 상상 실험
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.08
+  say:
+    2번: 이 번
+    3번: 삼 번
+    1.3초: 일쩜삼 초
+    0.12초: 영쩜일이 초
+    8분 19초: 팔 분 십구 초
+    259억: 이백오십구억
+    1977년: 천구백칠십칠 년
+    49년: 사십구 년
+    4년 3개월: 사 년 삼 개월
+    7만 년: 칠만 년
+    10만 년: 십만 년
+    250만 년: 이백오십만 년
+    109개: 백아홉 개
+    1시간 20분: 한 시간 이십 분
+    4시간 10분: 네 시간 십 분
+    43분: 사십삼 분
+    12분 40초: 십이 분 사십 초
+    11월 18일: 십일월 십팔일
+    30만: 삼십만
+    2.6초: 이쩜육 초
+    2.56초: 이쩜오육 초
+    1,300개: 천삼백 개
+    130만: 백삼십만
+    20분: 이십 분
+    23와트: 이십삼 와트
+    900킬로미터: 구백 킬로미터
+    500만 년: 오백만 년
+    430년: 사백삼십 년
+    18일: 십팔 일
+    19년: 십구 년
+    4분의 1: 사분의 일
+    8년 7개월: 팔 년 칠 개월
+bgm:
+  volume: 0.18
+  chapters:
+    인트로: tense
+    지구와 달: drive
+    행성 크기: drive
+    태양까지: tense
+    태양계 끝: drive
+    가장 먼 곳: hope
+    엔딩: hope
+chapter_titles:
+  인트로: 빛으로 1초 = 지구 7바퀴 반 · 퀴즈
+  지구와 달: 진짜 비율의 지구와 달 · 1.3초
+  행성 크기: 달부터 태양까지 크기 줄 세우기
+  태양까지: 8분 19초 · 지금 보는 해는 과거
+  태양계 끝: 수성 3분 · 목성 43분 · 해왕성 4시간
+  가장 먼 곳: 보이저 1호 49년 = 빛으로 하루 · 가장 가까운 별
+  엔딩: 우리은하 · 안드로메다 · 밤하늘은 과거의 사진
+youtube:
+  title: 빛의 속도 우주선을 탄다면 어디까지 갈까? | 달 1.3초 · 태양 8분 · 보이저 하루
+  description: |-
+    빛의 속도로 나는 우주선이 있다면, 우리는 어디까지 갈 수 있을까요? 달까지 몇 초, 태양까지 몇 분, 그 너머는?
+
+    ✔ 진짜 비율로 본 지구와 달 · 빛으로 1.3초
+    ✔ 달부터 태양까지 크기 줄 세우기 · 태양 = 지구 109개
+    ✔ 지금 보는 햇빛은 8분 19초 전 빛
+    ✔ 해왕성까지 4시간 10분
+    ✔ 보이저 1호, 49년 만에 '빛으로 하루' (2026년 11월 18일)
+    ✔ 가장 가까운 별까지 4년 3개월
+
+    사진: NASA · 위키미디어 공용(퍼블릭 도메인), 화성 ESA/OSIRIS(CC BY-SA 3.0 IGO) · 자료: NASA
+  tags: [빛의속도, 광속, 우주, 태양계, 행성크기, 보이저1호, 과학상식, 상상실험, 지식, 악어새지식창고]
+clips:   # 본 렌더(11/30) 시각 기준
+- {start: 0.0, end: 36.8, hook: "빛의 속도 우주선\n달까지 몇 초?", hl: "몇 초?"}
+- {start: 47.0, end: 70.5, hook: "지구와 달\n진짜 거리는 이 정도", hl: "진짜"}
+- {start: 70.9, end: 100.0, hook: "달부터 태양까지\n진짜 크기 줄 세우기", hl: "진짜 크기"}
+- {start: 100.4, end: 130.5, hook: "지금 보는 햇빛은\n8분 19초 전 빛", hl: "8분 19초"}
+- {start: 131.0, end: 154.9, hook: "태양에서 빛을 쏘면\n해왕성까지 4시간", hl: "4시간"}
+- {start: 155.3, end: 189.8, hook: "보이저 1호 49년\n= 빛으로 딱 하루", hl: "하루"}
+- {start: 190.2, end: 208.1, hook: "가장 가까운 별까지\n빛으로 얼마나?", hl: "얼마나?"}
+- {start: 208.5, end: 230.4, hook: "북극성 빛은\n임진왜란 무렵 출발", hl: "임진왜란"}
+- {start: 224.4, end: 245.1, hook: "안드로메다 빛은\n250만 년 전 출발", hl: "250만"}
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: orbitlaps
+  chapter: 인트로
+  theme: space
+  title: 빛의 속도 우주선을 탄다면?
+  title_hl: 빛의
+  laps: 7.5
+  tag: 실제로는 딱 1초
+  assets: [sn_earth_cut.png]
+  at_a: [2, 2.2]
+  at_b: [2, 4.6]
+  narration:
+  - 만약 빛의 속도로 나는 우주선이 있다면, 우리는 어디까지 갈 수 있을까요? 달까지는 몇 초, 태양까지는 몇 분, 그리고 그 너머는?
+  - 빛의 속도는 1초에 약 30만 킬로미터. 1초면 지구를 일곱 바퀴 반 돌아요. 서울에서 부산은, 천분의 1초면 끝이고요.
+  - 이 우주선을 타고, 지구에서 출발해 보겠습니다. 우주가 얼마나 큰지, 빛으로 직접 재 볼게요.
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: space
+  kicker: 퀴즈 1
+  question: 빛으로 지구에서 달까지는?
+  highlight: 달까지는?
+  choices: [0.13초, 1.3초, 13초]
+  answer: 1
+  hint: 힌트 · 지구 30개를 줄 세운 거리
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 먼저 퀴즈 하나. 빛이 지구에서 달까지 가는 데, 몇 초가 걸릴까요?
+  - 정답은 2번, 1.3초예요. 우리가 보는 달은, 늘 1.3초 전의 달인 거죠.
+- type: sci_title
+  tts_take: 1   # 음높이 +43% → 다시 녹음
+  chapter: 인트로
+  kicker: 악어새 지식창고 · 상상 실험
+  title: "빛을 타고\n우주 끝까지"
+  highlight: 빛을 타고
+  subtitle: 달은 몇 초? · 태양은 몇 분? · 태양계 끝은?
+  tone: night
+  narration:
+  - 지금부터 빛의 속도 우주선에 올라타서, 우주 끝까지 가 볼게요. 지구에서 출발해 달, 태양, 태양계 끝, 그리고 다른 별까지. 차례로 재 보겠습니다.
+# ── 지구와 달 ──
+- type: hf
+  template: lighttrip
+  chapter: 지구와 달
+  theme: space
+  title: 지구와 달, 진짜 크기 · 거리 그대로
+  title_hl: 진짜
+  secs: 1.28
+  travel: 3.4
+  note: 지구 30개가 들어가는 거리
+  flags:
+  - {frac: 0.093, label: 정지궤도 위성, sub: 0.12초}
+  assets: [sn_earth_cut.png, pl_moon_cut.png]
+  at_a: [1, 0.2]
+  at_b: [2, 0.2]
+  at_c: [3, 0.3]
+  echo: 무전 왕복 2.6초
+  narration:
+  - 지구와 달을 진짜 비율 그대로 놓으면 이 정도예요. 생각보다 훨씬 멀죠? 지구가 서른 개 들어가는 거리예요. 비행기로 쉬지 않고 날아도, 18일 가까이 걸려요.
+  - 빛이 출발합니다. 정지궤도 위성까지는 0.12초. 그리고 1.3초 만에, 달 도착.
+  - 그래서 아폴로 우주인과 지구가 무전을 주고받으면, 말이 오가는 데만 2.6초가 걸렸어요. 대답이 늘 한 박자씩 늦었던 거죠.
+# ── 행성 크기 ──
+- type: hf
+  template: sizeline
+  chapter: 행성 크기
+  theme: space
+  title: 달부터 태양까지, 진짜 크기 줄 세우기
+  title_hl: 진짜 크기
+  earth_px: 260
+  items:
+  - {img: pl_moon_cut.png, name: 달, d: 3474}
+  - {img: pl_mercury_cut.png, name: 수성, d: 4879}
+  - {img: pl_mars_cut.png, name: 화성, d: 6779}
+  - {img: pl_venus_cut.png, name: 금성, d: 12104}
+  - {img: sn_earth_cut.png, name: 지구, d: 12742}
+  - {img: pl_neptune_cut.png, name: 해왕성, d: 49244}
+  - {img: pl_uranus_cut.png, name: 천왕성, d: 50724}
+  - {img: pl_saturn_cut.png, name: 토성, d: 271000}
+  - {img: pl_jupiter_cut.png, name: 목성, d: 139820}
+  - {img: pl_sun_cut.png, name: 태양, d: 1391400}
+  stages:
+  - {from: 0, to: 4, label: '달 · 수성 · 화성 · 금성 · 지구', show: [0, 1, 2, 3, 4], 'on': 1, offset: 0.2}
+  - {from: 0, to: 8, label: '해왕성 · 천왕성 지구 4배 · 목성 지구 11배', show: [5, 6, 7, 8], hide_names: [0, 1, 2], 'on': 2, offset: 0.2}
+  - {from: 0, to: 9, label: '태양 = 지구 109개', show: [9], hide_names: [3, 4, 5, 6], 'on': 3, offset: 0.2, dur: 2.0}
+  - {from: 4, to: 8, label: '부피로는 목성 = 지구 1,300개', 'on': 4, offset: 0.3, dur: 1.6}
+  - {from: 0, to: 9, label: '태양 = 지구 130만 개', 'on': 5, offset: 0.1, dur: 1.8}
+  assets: [pl_moon_cut.png, pl_mercury_cut.png, pl_mars_cut.png, pl_venus_cut.png, sn_earth_cut.png, pl_neptune_cut.png, pl_uranus_cut.png, pl_saturn_cut.png, pl_jupiter_cut.png, pl_sun_cut.png]
+  narration:
+  - 이번엔 크기예요. 달, 수성, 화성, 금성, 그리고 지구. 달은 지구의 4분의 1 크기예요.
+  - 바깥 행성은 차원이 달라요. 해왕성과 천왕성은 지구의 네 배, 토성, 그리고 목성은 지름이 지구의 열한 배예요.
+  - 그리고 태양. 지구를 109개 줄 세워야 태양 지름이에요. 우리 지구는, 이제 점이 됐죠.
+  - 부피로 따지면 더 놀라워요. 목성 안에는, 지구가 1,300개 넘게 들어가요.
+  - 그리고 태양 안에는, 무려 130만 개가 들어가요.
+# ── 태양까지 ──
+- type: hf
+  template: lightclock
+  chapter: 태양까지
+  theme: space
+  title: 그 태양까지, 빛으로는?
+  title_hl: 빛으로는?
+  seconds: 499
+  bottom: 지금 보는 햇빛은 8분 19초 전에 출발한 빛
+  bottom_hl: 8분
+  assets: [pl_sun_cut.png, sn_earth_cut.png]
+  at_a: [1, 3.6]
+  at_b: [2, -0.6]
+  at_c: [3, 0.2]
+  core: '중심 → 표면: 수만 년'
+  narration:
+  - 그 거대한 태양까지, 빛으로는 얼마나 걸릴까요? 비행기로는 19년이 걸리는 거리예요. 빛은 1분, 2분, 계속 날아가서, 8분 19초.
+  - 그러니까 지금 우리가 보는 햇빛은, 8분 19초 전에 태양을 떠난 빛이에요. 태양이 지금 사라져도, 우리는 8분 넘게 모르는 거죠.
+  - 더 놀라운 건 그 전 이야기예요. 태양 중심에서 만들어진 빛이 표면까지 빠져나오는 데만, 수만 년이 넘게 걸려요. 8분은 마지막 여정일 뿐이죠.
+# ── 태양계 끝 ──
+- type: hf
+  template: ripple
+  chapter: 태양계 끝
+  theme: space
+  title: 태양에서 빛을 쏘면, 행성마다 몇 분?
+  title_hl: 몇 분?
+  rows:
+  - {img: pl_mercury_cut.png, name: 수성, au: 0.39, time: 3분, px: 30, 'on': 1, offset: 1.6}
+  - {img: sn_earth_cut.png, name: 지구, au: 1.0, time: 8분 19초, px: 40, 'on': 1, offset: 2.6}
+  - {img: pl_mars_cut.png, name: 화성, au: 1.52, time: 12분 40초, px: 34, 'on': 1, offset: 3.6}
+  - {img: pl_jupiter_cut.png, name: 목성, au: 5.2, time: 43분, px: 80, 'on': 2, offset: 0.6}
+  - {img: pl_saturn_cut.png, name: 토성, au: 9.54, time: 1시간 20분, px: 110, 'on': 2, offset: 2.0}
+  - {img: pl_neptune_cut.png, name: 해왕성, au: 30.1, time: 4시간 10분, px: 60, 'on': 3, offset: 1.4}
+  assets: [pl_sun_cut.png, pl_mercury_cut.png, sn_earth_cut.png, pl_mars_cut.png, pl_jupiter_cut.png, pl_saturn_cut.png, pl_neptune_cut.png]
+  narration:
+  - 이번엔 태양에서 빛을 쏴 볼게요. 수성 3분, 지구 8분, 화성 13분.
+  - 목성까지 43분, 토성은 1시간 20분.
+  - 그리고 해왕성까지는 4시간 10분이에요. 빛도 네 시간 넘게 달려야, 태양계 끝 행성에 닿아요.
+  - 그래서 화성 탐사 로버는 지구에서 실시간으로 조종할 수가 없어요. 명령이 닿는 데만, 길게는 20분이 넘게 걸리거든요.
+# ── 가장 먼 곳 ──
+- type: hf
+  template: probe
+  chapter: 가장 먼 곳
+  theme: space
+  title: 사람이 보낸 가장 먼 물건, 보이저 1호
+  title_hl: 보이저 1호
+  km_eok: 259
+  stamp: 빛으로 딱 하루
+  assets: [pl_voyager_cut.png]
+  at_a: [1, 0.3]
+  at_b: [2, 2.6]
+  at_c: [3, 1.0]
+  narration:
+  - 그럼 사람이 보낸 물건 중에 가장 멀리 간 건 어디쯤일까요? 1977년에 떠난 보이저 1호예요. 원래는 목성과 토성을 보러 간 탐사선이었죠.
+  - 49년을 날아서, 바로 지난 11월 18일, 지구에서 259억 킬로미터를 넘었어요.
+  - 이 거리, 빛으로는 딱 하루예요. 인류가 49년 걸려 간 길을, 빛은 하루 만에 가는 거죠.
+  - 보이저가 보내는 신호의 세기는 약 23와트, 냉장고 전구 정도예요. 그 희미한 신호가 하루를 달려, 지금도 지구에 닿고 있어요.
+- type: hf
+  template: quiz
+  chapter: 가장 먼 곳
+  theme: space
+  kicker: 퀴즈 2
+  question: 가장 가까운 별까지 빛으로는?
+  highlight: 가장
+  choices: [4일, 4달, 4년]
+  answer: 2
+  hint: 힌트 · 태양 다음으로 가까운 별 '프록시마'
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 그럼 태양 다음으로 가까운 별까지, 빛으로는 얼마나 걸릴까요?
+  - 정답은 3번, 4년 3개월이에요. 보이저 1호의 속도로 가면, 7만 년이 넘게 걸려요.
+  - 시속 900킬로미터 비행기로 간다면? 무려 500만 년이에요.
+# ── 엔딩 ──
+- type: hf
+  template: lookback
+  chapter: 엔딩
+  theme: space
+  ruler: 우리은하, 끝에서 끝까지 빛으로
+  items:
+  - {img: pl_sun_cut.png, name: 태양, ago: 8분 19초 전, era: 방금 전 빛, years: 0.0000158, 'on': 2, offset: 2.4}
+  - {glow: '#9FD8FF', name: 시리우스, ago: 8년 7개월 전, era: 밤하늘에서 가장 밝은 별, years: 8.6, 'on': 2, offset: 5.6}
+  - {glow: '#FFF2C0', name: 북극성, ago: 약 430년 전, era: 임진왜란 무렵 출발, years: 430, 'on': 3, offset: 0.4}
+  - {img: pl_andromeda.jpg, name: 안드로메다, ago: 250만 년 전, era: 현생 인류 등장 훨씬 전, years: 2500000, 'on': 4, offset: 1.0}
+  caption: 밤하늘은 전부 과거의 사진
+  caption_hl: 과거의
+  assets: [pl_sun_cut.png, pl_andromeda.jpg]
+  at_a: [1, 0.2]
+  at_c: [5, 0.2]
+  narration:
+  - 이제 태양계를 넘어가 볼게요. 우리은하는 끝에서 끝까지, 빛으로 10만 년이에요.
+  - 그래서 밤하늘을 올려다보는 건, 시간을 거슬러 보는 거예요. 햇빛은 8분 19초 전, 밤하늘에서 가장 밝은 별 시리우스는 8년 7개월 전의 빛이에요.
+  - 북극성은 약 430년 전. 임진왜란 무렵 출발한 빛이, 지금 우리 눈에 닿는 거죠.
+  - 그리고 맨눈으로 보이는 가장 먼 천체, 안드로메다 은하. 오늘 밤 보는 그 빛은 250만 년 전, 지금의 인류가 나타나기 훨씬 전에 출발한 빛이에요.
+  - 결국 우리가 보는 밤하늘은, 전부 과거의 사진이에요.
+- type: sci_outro
+  chapter: 엔딩
+  heading: "빛을 타고 딱 하루,\n여러분은 어디 가 볼래요?"
+  highlight: 어디
+  sub: 달 · 태양 · 해왕성 · 보이저 · 댓글로 알려 주세요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: night
+  narration:
+  - 빛을 타고 딱 하루 날 수 있다면, 여러분은 어디에 가 볼래요? 댓글로 알려 주세요.
+  - 오늘 밤 하늘을 한번 올려다보세요. 거기 보이는 별빛은 모두, 각자 다른 과거에서 온 편지예요.
+  - 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
