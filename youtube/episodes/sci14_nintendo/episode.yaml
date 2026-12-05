@@ -109,7 +109,7 @@ scenes:
   cards:
   - {img: chr_mario.png, name: 마리오, x: 230, h: 600, bx: 330, by: 250, 'on': 1, offset: 0.3}
   - {img: chr_luigi.png, name: 루이지, color: '#2E9E6B', x: 760, h: 570, bx: 820, by: 280, 'on': 1, offset: 2.6}
-  - {img: chr_pikachu.png, name: 피카츄, sub: 포켓몬, color: '#E0A82E', x: 1240, h: 540, sink: 70, bx: 1430, by: 300, 'on': 2, offset: 0.2}
+  - {img: chr_pikachu.png, name: 피카츄, sub: 포켓몬, color: '#E0A82E', x: 1260, h: 560, sink: 20, bx: 1430, by: 300, 'on': 2, offset: 0.2}
   assets: [chr_mario.png, chr_luigi.png, chr_pikachu.png]
   narration:
   - 이 친구, 아시죠? 바로 마리오예요. 옆에 초록 모자는 동생 루이지.
@@ -174,10 +174,11 @@ scenes:
   title: 카드 회사에서 장난감 회사로
   title_hl: 장난감 회사로
   stops:
-  - {year: '1902', title: 일본 첫 트럼프 카드, sub: 서양 카드도 만들기 시작, 'on': 1, offset: 0.2}
-  - {year: '1959', title: 디즈니 카드, sub: 미키마우스 트럼프로 대박, 'on': 1, offset: 3.2}
-  - {year: 1960년대, title: 위기 1 · 엉뚱한 새 사업, sub: 택시 회사 · 인스턴트 밥 → 줄줄이 실패, 'on': 2, offset: 0.2}
-  - {year: '1966', title: 울트라 핸드, sub: 공장 정비공이 만든 장난감 · 100만 개 넘게, 'on': 3, offset: 0.2}
+  - {year: '1902', img: yl_cards.jpg, title: 일본 첫 트럼프 카드, sub: 서양 카드도 만들기 시작, 'on': 1, offset: 0.2}
+  - {year: '1959', img: yl_mickey.jpg, pos: '50% 30%', title: 디즈니 카드, sub: 미키마우스 트럼프로 대박, 'on': 1, offset: 3.2}
+  - {year: 1960년대, img: yl_taxi.jpg, title: 위기 1 · 엉뚱한 새 사업, sub: 택시 회사 · 인스턴트 밥 → 줄줄이 실패, 'on': 2, offset: 0.2}
+  - {year: '1966', svg: ultrahand, title: 울트라 핸드, sub: 공장 정비공이 만든 장난감 · 100만 개 넘게, 'on': 3, offset: 0.2}
+  assets: [yl_cards.jpg, yl_mickey.jpg, yl_taxi.jpg]
   narration:
   - 1902년엔 일본에서 처음으로 서양식 트럼프 카드를 만들었고, 1959년엔 미키마우스가 그려진 디즈니 카드로 큰 인기를 끌었어요.
   - 그런데 1960년대, 첫 번째 위기가 와요. 카드가 덜 팔리자 택시 회사, 인스턴트 밥까지 손을 댔는데, 줄줄이 실패했어요.
@@ -239,6 +240,7 @@ scenes:
     - 이름부터 'NES'로 바꾸고
     - 로봇 장난감까지 함께
     verdict: 대박
+  lines_gap: 46
   at_a: [1, 0.3]
   at_b: [2, 0.2]
   at_c: [3, 0.3]
@@ -254,12 +256,18 @@ scenes:
   theme: paper
   title: 점프맨에서 세계 최고 캐릭터로
   title_hl: 세계 최고 캐릭터로
+  hero: false
+  hbase: 70
+  hstep: 50
+  right: 1680
+  qb_x: 1740
+  qb_y: 420
   steps:
-  - {img: nin_dk_arcade.jpg, year: '1981', head: 동키콩 '점프맨', sub: 오락실에서 첫 등장, 'on': 1, offset: 2.0}
-  - {img: nin_smb_cart.jpg, year: '1985', head: 슈퍼 마리오, sub: '4,024만 장', 'on': 2, offset: 0.2}
-  - {img: nin_snw_mario.jpg, year: '2021', head: 마리오 놀이공원, sub: 슈퍼 닌텐도 월드, 'on': 3, offset: 1.0}
-  - {year: '2023', head: 마리오 영화, sub: 13억 6천만 달러, 'on': 3, offset: 3.4}
-  assets: [nin_dk_arcade.jpg, nin_smb_cart.jpg, nin_snw_mario.jpg]
+  - {img: lg_dk2.png, fit: contain, pixel: true, bg: '#000', year: '1981', head: 동키콩 '점프맨', sub: 오락실에서 첫 등장, 'on': 1, offset: 2.0}
+  - {img: lg_smb.png, fit: contain, bg: '#B83A0F', year: '1985', head: 슈퍼 마리오, sub: '4,024만 장', 'on': 2, offset: 0.2}
+  - {img: lg_snw.png, fit: contain, year: '2021', head: 마리오 놀이공원, sub: 슈퍼 닌텐도 월드, 'on': 3, offset: 1.0}
+  - {img: lg_movie2.png, fit: contain, year: '2023', head: 마리오 영화, sub: 13억 6천만 달러, 'on': 3, offset: 3.4}
+  assets: [lg_dk2.png, lg_smb.png, lg_snw.png, lg_movie2.png]
   narration:
   - 바로 슈퍼 마리오예요. 사실 마리오는 1981년 오락실 게임 동키콩에서, 점프맨이라는 이름으로 처음 나왔어요.
   - 1985년 슈퍼 마리오브라더스는 4,024만 장이 팔리며, 무너진 미국 게임 시장을 거의 혼자 다시 살려 냈어요.
@@ -273,11 +281,11 @@ scenes:
   rank: false
   note: 닌텐도 공식 판매 집계 · '+'는 그 이상
   items:
-  - {name: Wii 스포츠, sub: '2006 · Wii', val: 8290, img: nin_wii_bowling.jpg, platform: Wii, 'on': 1, offset: 1.6}
-  - {name: 마리오 카트 8 디럭스, sub: '2017 · 스위치', val: 6000, plus: '+', img: nin_mk_ride.jpg, platform: SWITCH, 'on': 1, offset: 4.6}
-  - {name: 모여봐요 동물의 숲, sub: '2020 · 스위치', val: 4500, plus: '+', platform: SWITCH, 'on': 2, offset: 0.2}
-  - {name: 젤다의 전설 야생의 숨결, sub: '2017 · 스위치', val: 3000, plus: '+', platform: SWITCH, 'on': 2, offset: 2.4}
-  assets: [nin_wii_bowling.jpg, nin_mk_ride.jpg]
+  - {name: Wii 스포츠, sub: '2006 · Wii', val: 8290, img: pr_wii.png, fit: contain, platform: Wii, 'on': 1, offset: 1.6}
+  - {name: 마리오 카트 8 디럭스, sub: '2017 · 스위치', val: 6000, plus: '+', img: lg_mk8.png, fit: contain, bg: '#14141C', platform: SWITCH, 'on': 1, offset: 4.6}
+  - {name: 모여봐요 동물의 숲, sub: '2020 · 스위치', val: 4500, plus: '+', img: lg_acnh.png, fit: contain, platform: SWITCH, 'on': 2, offset: 0.2}
+  - {name: 젤다의 전설 야생의 숨결, sub: '2017 · 스위치', val: 3000, plus: '+', img: lg_zelda.webp, fit: contain, bg: '#1E2A3A', platform: SWITCH, 'on': 2, offset: 2.4}
+  assets: [pr_wii.png, lg_mk8.png, lg_acnh.png, lg_zelda.webp]
   narration:
   - 마리오만이 아니에요. 닌텐도 게임 중 가장 많이 팔린 건 Wii 스포츠, 8,290만 장. 마리오 카트 8 디럭스는 6천만 장을 넘었어요.
   - 모여봐요 동물의 숲은 4,500만 장 넘게, 젤다의 전설 야생의 숨결도 3천만 장 넘게 팔렸어요. 여러분도 하나쯤은 해 보셨죠?
@@ -288,14 +296,15 @@ scenes:
   theme: paper
   head: 포켓몬 도감 No.025
   name: 피카츄
-  peek: chr_pikachu.png
-  peek_T: 1.2
+  stand: chr_pikachu.png
+  stand_T: 1.2
+  screen0: lg_pokemon.png
   rows:
   - {label: 1996 · 닌텐도 게임보이, text: 포켓몬스터 첫 등장, img: pk_gbc.jpg, 'on': 1, offset: 2.4}
   - {label: 포켓몬 게임 판매, text: 4억 8천만 장+, img: pk_center_sg.jpg, 'on': 2, offset: 0.3}
-  - {label: 포켓몬 카드, num: 640, unit: 억 장, plus: +, img: nin_pokecenter.jpg, 'on': 2, offset: 3.4}
-  - {label: 애니메이션 방송, text: 190여 개 나라, img: chr_pika_parade.jpg, 'on': 2, offset: 6.2}
-  assets: [chr_pikachu.png, pk_gbc.jpg, pk_center_sg.jpg, nin_pokecenter.jpg, chr_pika_parade.jpg]
+  - {label: 포켓몬 카드, num: 640, unit: 억 장, plus: +, img: lg_ptcg.png, fit: contain, bg: '#fff', 'on': 2, offset: 3.4}
+  - {label: 애니메이션 방송, text: 190여 개 나라, img: lg_pkanime.png, fit: contain, bg: '#fff', 'on': 2, offset: 6.2}
+  assets: [chr_pikachu.png, lg_pokemon.png, pk_gbc.jpg, pk_center_sg.jpg, lg_ptcg.png, lg_pkanime.png]
   narration:
   - 피카츄도 닌텐도와 한 식구예요. 1996년 닌텐도 게임보이로 나온 포켓몬스터에서 처음 등장했고, 지금도 포켓몬 게임은 닌텐도가 직접 내요.
   - 포켓몬 게임은 4억 8천만 장 넘게, 카드는 640억 장 넘게 팔렸어요. 애니메이션은 190여 개 나라에서 방송됐죠.
@@ -350,7 +359,7 @@ scenes:
 # ── 게임 밖 닌텐도 ──
 - type: showcase
   chapter: 게임 밖 닌텐도
-  media: {kind: video, file: nin_snw_tour1}
+  media: {kind: video, file: nin_snw_pipe}
   credit: '영상: Vacation Request, CC BY 3.0 (Wikimedia Commons)'
   tag: 슈퍼 닌텐도 월드
   keys:

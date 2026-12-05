@@ -212,18 +212,19 @@ def _series_pts(name, start, end, base, every="W"):
 def t_journey(v, th, dur):
     import pandas as pd
     s, w = _series_pts(v["series"], v["start"], v["end"], v.get("base", 1000))
-    X0, X1, Y0, Y1 = 200, 1760, 250, 900
+    X0, X1, Y0, Y1 = 200, 1760, v.get("y0", 250), v.get("y1", 900)   # 12/5: y0 · y1 · vmin 으로 선을 화면 가운데에 (헤더 · 자막과 거리)
     vmax = float(v.get("vmax", max(w)))
+    vmin = float(v.get("vmin", 0))
     n = len(w)
     xs = [X0 + i * (X1 - X0) / (n - 1) for i in range(n)]
-    ys = [Y1 - min(val, vmax) / vmax * (Y1 - Y0) for val in w.values]
+    ys = [Y1 - (min(val, vmax) - vmin) / (vmax - vmin) * (Y1 - Y0) for val in w.values]
     path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     yrs = [d.year + (d.dayofyear - 1) / 365.25 for d in w.index]
     keys = []   # (인덱스, 시각) — 선이 그 인덱스까지 그 시각에 도착
     for k in v["keys"]:
         idx = int(w.index.get_indexer([pd.Timestamp(k["date"])], method="nearest")[0])
         keys.append((idx, v[k["at"]]))
-    base_y = Y1 - v.get("base", 1000) / vmax * (Y1 - Y0)
+    base_y = Y1 - (v.get("base", 1000) - vmin) / (vmax - vmin) * (Y1 - Y0)
     flags, fjs = "", ""
     for j, f in enumerate(v.get("flags", [])):
         idx = int(w.index.get_indexer([pd.Timestamp(f["date"])], method="nearest")[0])
@@ -248,7 +249,7 @@ def t_journey(v, th, dur):
 <div class="abs bl" style="left:{X0 + 10}px;top:{base_y - 50:.0f}px;color:{GREEN}">{_esc(v.get("base_label", "원금 1,000만 원"))}</div>
 {ticks}{flags}"""
     css = f"""#kk{{left:200px;top:150px;font-family:Pretendard;font-size:50px;color:#fff}}
-#hud{{left:560px;top:250px;min-width:380px;background:rgba(7,11,24,.85);border:2px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 28px;font-family:Pretendard}}
+#hud{{left:{v.get("hud_x", 560)}px;top:{v.get("hud_y", 250)}px;min-width:380px;background:rgba(7,11,24,.85);border:2px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 28px;font-family:Pretendard}}
 .hl{{font-size:30px;color:{th['sub']}}} #yr{{font-size:72px;color:#fff;line-height:1.1}} #mv{{display:inline-block;font-size:90px;color:{GOLD};line-height:1.05}}
 #hud small{{font-size:34px;color:{th['sub']};margin-left:8px}}
 .yt{{width:80px;text-align:center;font-family:Pretendard;font-size:30px;color:{th['sub']}}} .bl{{font-family:Pretendard;font-size:32px}}

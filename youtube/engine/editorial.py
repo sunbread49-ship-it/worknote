@@ -193,10 +193,18 @@ def photo_card(name, w, h, gray=0.0, focus=(0.5, 0.35)):
     return card, meta["credit"]
 
 
+def _fitw(im, wmax):
+    """출처 글자 이미지가 화면 폭보다 길면 비율 유지 축소 (blit 4번째 인자는 투명도라 크기 조절이 안 됨)"""
+    if im.width <= wmax:
+        return im
+    return im.resize((int(wmax), max(1, int(im.height * wmax / im.width))), Image.LANCZOS)
+
+
 def credit(f, sp):
     if sp.get("credit"):
         # 2026-11-24: 오른쪽 위(y128)는 제목 · 키커와 겹침 → 화면 맨 아래 오른쪽(자막 아래 여백)으로
-        G.blit(f, T(sp["credit"], 20, (200, 204, 214), "SemiBold"), (S.W - 40, S.H - 12), 0.75, "rb")
+        im = _fitw(T(sp["credit"], 20, (200, 204, 214), "SemiBold"), S.W - 80)   # 12/5: 길면 화면 폭에 맞춰 축소(왼쪽 잘림 방지)
+        G.blit(f, im, (S.W - 40, S.H - 12), 0.75, "rb")
 
 
 def counter(text, k):
@@ -701,7 +709,7 @@ def riso_credit(f, sp):
     if sp.get("credit"):
         im = T(sp["credit"], 20, (110, 104, 92), "SemiBold")
         if im.width * 0.9 > 1100:   # 12/5 사용자: 위쪽 헤더(로고 · 시리즈 태그) 침범 금지 → 사진이 많아 길면 화면 맨 아래(자막 아래 여백)로
-            G.blit(f, im, (S.W - 40, S.H - 10), min(0.75, (S.W - 80) / im.width), "rb")
+            G.blit(f, _fitw(im, S.W - 80), (S.W - 40, S.H - 10), 0.75, "rb")
         else:
             G.blit(f, im, (S.W - S.SAFE_X + 40, 128), 0.9, "rt")
 

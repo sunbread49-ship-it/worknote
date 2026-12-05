@@ -21,13 +21,15 @@ def _num(el, a, b, T, d=1.3, suffix=""):
 def t_levelup(v, th, dur):
     t0, c0, j0 = _ttl(v, 50, 62)
     steps = v["steps"]   # [{img?, year, head, sub, T}]
-    n = len(steps); L, R = 120, 1800; w = (R - L) / n
+    n = len(steps); L, R = 120, v.get("right", 1800); w = (R - L) / n
+    hstep, hbase = v.get("hstep", 70), v.get("hbase", 90)
     body, js = t0, j0
     css = c0 + f"""
 .blk{{width:{w - 30:.0f}px;border-radius:14px;background:repeating-linear-gradient(90deg,#C86B2E 0 46px,#B35A22 46px 50px),#C86B2E;
  box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 18px 30px rgba(60,30,10,.25);transform-origin:bottom}}
 .lv{{width:{w - 30:.0f}px;{FONT};text-align:center;color:{INK}}}
-.lv img{{width:100%;height:{int((w - 30) * 0.66)}px;object-fit:cover;border-radius:14px;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}}
+.lv img{{width:100%;height:{int((w - 30) * 0.66)}px;object-fit:cover;border-radius:14px;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25);box-sizing:border-box;display:block}}
+.lv img.ct{{object-fit:contain;padding:18px}} .lv img.px{{image-rendering:pixelated}}
 .lv em{{display:block;font-style:normal;font-size:34px;color:{ACC};margin-top:8px}} .lv b{{display:block;font-size:44px;font-weight:400;line-height:1.15}}
 .lv span{{display:block;font-size:30px;color:{SUB};margin-top:4px}}
 .qb{{width:70px;height:70px;border-radius:10px;background:#F5B323;border:5px solid #9A6510;{FONT};font-size:50px;line-height:62px;text-align:center;color:#fff;box-shadow:0 6px 0 #9A6510}}
@@ -36,9 +38,10 @@ def t_levelup(v, th, dur):
     tops = []
     for j, s in enumerate(steps):
         x = L + j * w + 15
-        hgt = 90 + j * 70; top = 900 - hgt; tops.append(top)
+        hgt = hbase + j * hstep; top = 900 - hgt; tops.append(top)
         body += f'<div id="bk{j}" class="abs blk" style="left:{x:.0f}px;top:{top}px;height:{hgt}px"></div>'
-        img = f'<img src="assets/{s["img"]}">' if s.get("img") else ""
+        cl = ("ct" if s.get("fit") == "contain" else "") + (" px" if s.get("pixel") else "")
+        img = f'<img class="{cl}" style="background:{s.get("bg", "#fff")}" src="assets/{s["img"]}">' if s.get("img") else ""
         lv_top = top - (int((w - 30) * 0.66) + 200 if s.get("img") else 190)
         body += (f'<div id="lv{j}" class="abs lv" style="left:{x:.0f}px;top:{lv_top}px">{img}<em>{_esc(s.get("year", ""))}</em>'
                  f'<b>{_esc(s["head"])}</b><span>{_esc(s.get("sub", ""))}</span></div>')
@@ -46,12 +49,17 @@ def t_levelup(v, th, dur):
         js += (f'tl.fromTo("#bk{j}",{{scaleY:0}},{{scaleY:1,duration:.5,ease:"back.out(1.4)"}},{T:.3f});\n'
                f'tl.fromTo("#lv{j}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{T + 0.25:.3f});\n')
     # ? 블록 + 코인 (마지막 계단 위 오른쪽)
-    qx = L + (n - 1) * w + w - 100
-    body += f'<div id="qb" class="abs qb" style="left:{qx:.0f}px;top:{tops[-1] - 380 if not steps[-1].get("img") else tops[-1] - int((w - 30) * 0.66) - 300}px">?</div>'
-    body += f'<div id="cn0" class="abs coin" style="left:{qx + 15:.0f}px;top:{tops[-1] - 440 if not steps[-1].get("img") else tops[-1] - int((w - 30) * 0.66) - 360}px"></div>'
-    body += f'<div id="hero" class="abs" style="left:{L + 15 + (w - 30) / 2 - 23:.0f}px;top:{tops[0] - 52}px"></div>'
+    if v.get("qb_x"):
+        qx, qy = v["qb_x"], v["qb_y"]
+    else:
+        qx = L + (n - 1) * w + w - 100
+        qy = tops[-1] - 380 if not steps[-1].get("img") else tops[-1] - int((w - 30) * 0.66) - 300
+    body += f'<div id="qb" class="abs qb" style="left:{qx:.0f}px;top:{qy}px">?</div>'
+    body += f'<div id="cn0" class="abs coin" style="left:{qx + 15:.0f}px;top:{qy - 60}px"></div>'
+    hero = v.get("hero", True)
+    body += f'<div id="hero" class="abs" style="left:{L + 15 + (w - 30) / 2 - 23:.0f}px;top:{tops[0] - 52}px;{"" if hero else "display:none"}"></div>'
     js += f'tl.fromTo("#hero",{{opacity:0}},{{opacity:1,duration:.3}},{steps[0]["T"] + 0.4:.3f});\n'
-    for j in range(1, n):
+    for j in range(1 if hero else n, n):
         dx = w * j; dy = tops[j] - tops[0]
         js += (f'tl.to("#hero",{{x:{dx:.0f},duration:.5,ease:"none"}},{steps[j]["T"] + 0.1:.3f});\n'
                f'tl.to("#hero",{{keyframes:[{{y:{dy - 120:.0f},duration:.25,ease:"power2.out"}},{{y:{dy:.0f},duration:.25,ease:"power2.in"}}]}},{steps[j]["T"] + 0.1:.3f});\n')
@@ -74,14 +82,14 @@ def t_cartshelf(v, th, dur):
     css = c0 + f"""#shelf{{left:80px;right:80px;top:{Y0}px;height:26px;border-radius:6px;background:linear-gradient(#9B7650,#6E5236);box-shadow:0 16px 30px rgba(60,40,20,.3);transform-origin:left}}
 .cs{{width:{w - 40:.0f}px;border-radius:16px 16px 6px 6px;overflow:hidden;{FONT};color:#fff;transform-origin:bottom;box-shadow:0 18px 34px rgba(0,0,0,.28)}}
 .cs .hd{{height:44px;background:rgba(255,255,255,.95);color:{INK};font-size:24px;line-height:44px;text-align:center;letter-spacing:.08em}}
-.cs img{{width:100%;height:46%;object-fit:cover;display:block}}
+.cs img{{width:100%;height:46%;object-fit:cover;display:block;box-sizing:border-box}} .cs img.ct{{object-fit:contain;padding:14px 18px}}
 .cs .nm{{padding:10px 14px 0;font-size:40px;line-height:1.15}} .cs .sb{{padding:4px 14px;font-size:26px;opacity:.9}}
 .cv{{width:{w - 40:.0f}px;text-align:center;{FONT};font-size:58px;color:{INK}}} .cv small{{font-size:30px;color:{SUB}}}
 .rk{{width:62px;height:62px;border-radius:50%;background:{GOLD};color:#fff;{FONT};font-size:36px;line-height:62px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}}"""
     js = j0 + 'tl.fromTo("#shelf",{scaleX:0},{scaleX:1,duration:.6,ease:"expo.out"},0.3);\n'
     for j, it in enumerate(items):
         x = L + j * w + 20; h = 240 + 300 * float(it["val"]) / vmax; col = it.get("color") or cols[j % len(cols)]
-        img = f'<img src="assets/{it["img"]}">' if it.get("img") else ""
+        img = (f'<img class="{"ct" if it.get("fit") == "contain" else ""}" style="background:{it.get("bg", "#fff")}" src="assets/{it["img"]}">' if it.get("img") else "")
         body += (f'<div id="cs{j}" class="abs cs" style="left:{x:.0f}px;top:{Y0 - h:.0f}px;height:{h:.0f}px;background:linear-gradient(160deg,{col},{col}CC)">'
                  f'<div class="hd">{_esc(it.get("platform", "NINTENDO"))}</div>{img}<div class="nm">{_esc(it["name"])}</div><div class="sb">{_esc(it.get("sub", ""))}</div></div>'
                  f'<div id="cv{j}" class="abs cv" style="left:{x:.0f}px;top:{Y0 - h - 84:.0f}px"><span id="cvn{j}">0</span><small>{_esc(it.get("unit", "만 장"))}</small></div>'
@@ -187,9 +195,9 @@ def t_pokedex(v, th, dur):
     rows = v["rows"]   # [{label, num?, unit?, plus?, text?, img?, T}]
     body = (f'<div id="dev" class="abs"><div class="lens"></div><i class="led" style="left:170px;background:#FF5A4E"></i><i class="led" style="left:205px;background:#FFD23C"></i>'
             f'<i class="led" style="left:240px;background:#3DDC97"></i><div id="dh">{_esc(v.get("head", ""))}</div><div id="scr">')
-    imgs = [r for r in rows if r.get("img")]
+    imgs = ([{"img": v["screen0"], "fit": v.get("screen0_fit", "contain"), "bg": v.get("screen0_bg", "#fff")}] if v.get("screen0") else []) + [r for r in rows if r.get("img")]
     for j, r in enumerate(imgs):
-        body += f'<img id="dimg{j}" src="assets/{r["img"]}">'
+        body += f'<img id="dimg{j}" class="{"ct" if r.get("fit") == "contain" else ""}" style="background:{r.get("bg", "#1B2033")}" src="assets/{r["img"]}">'
     body += f'</div><div id="dn">{_esc(v.get("name", ""))}</div></div><div id="dl" class="abs">'
     for j, r in enumerate(rows):
         val = (f'<b><span id="dv{j}">0</span>{_esc(r.get("unit", ""))}{_esc(r.get("plus", ""))}</b>' if r.get("num") is not None else f'<b>{_esc(r.get("text", ""))}</b>')
@@ -197,12 +205,15 @@ def t_pokedex(v, th, dur):
     body += '</div>'
     if v.get("peek"):
         body += f'<img id="pk" class="abs" src="assets/{v["peek"]}">'
+    if v.get("stand"):
+        body += f'<img id="st" class="abs" src="assets/{v["stand"]}">'
     css = f"""#dev{{left:90px;top:180px;width:760px;height:640px;border-radius:40px 40px 40px 120px;background:linear-gradient(160deg,#E8473C,#B82A22);box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 30px 60px rgba(80,20,10,.35)}}
 .lens{{position:absolute;left:40px;top:30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#BFE8FF,#2F8BE0 55%,#174A8C);border:10px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}}
 .led{{position:absolute;top:46px;width:24px;height:24px;border-radius:50%;border:4px solid rgba(0,0,0,.25)}}
 #dh{{position:absolute;left:290px;top:44px;{FONT};font-size:40px;color:#fff;letter-spacing:.04em}}
 #scr{{position:absolute;left:70px;top:170px;width:620px;height:360px;border-radius:18px;background:#1B2033;border:14px solid #E9E4D8;overflow:hidden}}
-#scr img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
+#scr img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;box-sizing:border-box}} #scr img.ct{{object-fit:contain;padding:26px 34px}}
+#st{{left:{v.get("stand_x", 1570)}px;top:{v.get("stand_y", 360)}px;height:{v.get("stand_h", 480)}px;transform-origin:50% 100%}}
 #dn{{position:absolute;left:70px;top:560px;width:620px;{FONT};font-size:44px;color:#fff;text-align:center}}
 #dl{{left:900px;top:200px;width:{v.get("list_w", 640)}px}}
 .dr{{{FONT};padding:16px 26px;margin-bottom:20px;border-radius:20px;background:#FFFDF6;box-shadow:0 12px 26px rgba(60,40,20,.18);border-left:12px solid #E8473C;opacity:0}}
@@ -211,6 +222,13 @@ def t_pokedex(v, th, dur):
     js = 'tl.fromTo("#dev",{opacity:0,x:-80,rotation:-4},{opacity:1,x:0,rotation:0,duration:.6,ease:"expo.out"},0.1);\n'
     js += 'tl.fromTo(".led",{opacity:.3},{opacity:1,duration:.15,repeat:7,yoyo:true,stagger:.08},0.5);\n'
     k = 0
+    if v.get("screen0"):
+        js += 'tl.fromTo("#dimg0",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5,ease:"back.out(1.6)"},0.6);\n'
+        k = 1
+    if v.get("stand"):
+        Ts = v.get("stand_T", 1.0)
+        js += (f'tl.fromTo("#st",{{opacity:0,y:300,scaleY:.7}},{{opacity:1,y:0,scaleY:1,duration:.6,ease:"back.out(1.8)"}},{Ts:.3f});\n'
+               f'tl.to("#st",{{y:-26,scaleY:1.03,duration:.45,ease:"sine.inOut",yoyo:true,repeat:{int(max(1, (dur - Ts) / 0.45))}}},{Ts + 0.6:.3f});\n')
     for j, r in enumerate(rows):
         T = r["T"]
         js += f'tl.fromTo("#dr{j}",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{T:.3f});\n'

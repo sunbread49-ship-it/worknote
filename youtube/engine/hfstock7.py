@@ -279,9 +279,9 @@ def t_twinbox(v, th, dur):
 .tb{top:190px;width:780px;height:680px;font-family:Pretendard;color:#fff;background:rgba(12,16,30,.82);border:3px solid;border-radius:34px;padding:30px 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .tb .tg{display:inline-block;color:#0B1020;font-size:32px;padding:6px 20px;border-radius:30px} .tb h2{margin:12px 0 0;font-size:84px;font-weight:400}
 .tb .art{height:220px;display:flex;justify-content:center} .tb .art svg{height:220px} .tb .art img{height:220px;max-width:100%;object-fit:contain;border-radius:14px;background:#fff;padding:6px}
-.tb ul{margin:10px 0 0;padding-left:34px;font-size:40px;line-height:1.55;color:#EDE6D6}
+.tb ul{margin:LGpx 0 0;padding-left:34px;font-size:40px;line-height:1.55;color:#EDE6D6}
 .tv{position:absolute;right:36px;bottom:34px;font-size:52px;border:6px solid;border-radius:14px;padding:4px 20px;background:rgba(10,14,26,.6)}
-#tvs{left:910px;top:490px;width:100px;text-align:center;font:400 70px Pretendard;color:#FFD36B}"""
+#tvs{left:910px;top:490px;width:100px;text-align:center;font:400 70px Pretendard;color:#FFD36B}""".replace("LG", str(v.get("lines_gap", 10)))
     return body, css, js
 
 

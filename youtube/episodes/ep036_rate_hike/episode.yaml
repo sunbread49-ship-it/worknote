@@ -71,6 +71,16 @@ chapter_titles:
 youtube:
   title: "금리 올린 날, 오히려 주식을 산 사람들의 결말"
   tags: [금리인상, FOMC, S&P500, 미국주식, 연준, 주식악어새]
+clips:   # 본 렌더(12/5 12:02) 시각 기준
+- {start: 0.0, end: 28.9, hook: "금리 올린 날 산 사람들\n2년 뒤 결말", hl: "결말"}
+- {start: 29.5, end: 50.6, hook: "금리 올린 뒤 한 달\n7번 중 몇 번 떨어졌나", hl: "몇 번"}
+- {start: 67.2, end: 89.6, hook: "금리 인상은\n경제의 브레이크", hl: "브레이크"}
+- {start: 89.9, end: 110.2, hook: "금리 올린 날\n1,000만 원 넣었다면", hl: "1,000만 원"}
+- {start: 110.3, end: 126.1, hook: "7번 중 6번\n웃었다", hl: "6번"}
+- {start: 126.5, end: 155.8, hook: "언제 팔았느냐가\n전부였다", hl: "전부"}
+- {start: 156.5, end: 186.1, hook: "금리 인상이\n독이 된 두 번", hl: "독이"}
+- {start: 186.1, end: 214.8, hook: "1997년 vs 1999년\n지금은 어느 쪽?", hl: "어느 쪽?"}
+- {start: 215.1, end: 241.0, hook: "금리 인상 앞두고\n딱 3가지만 기억", hl: "3가지"}
 scenes:
 # ── 인트로 · 결론부터 ──
 - type: hf
@@ -167,6 +177,12 @@ scenes:
   start: '2015-12-16'
   end: '2017-12-15'
   base: 1000
+  vmin: 820
+  vmax: 1340
+  y0: 360
+  y1: 800
+  hud_x: 300
+  hud_y: 260
   hud_label: 내 1,000만 원
   base_label: 원금 1,000만 원
   color: '#3DDC84'
@@ -175,7 +191,7 @@ scenes:
   - {date: '2016-12-16', at: k2}
   - {date: '2017-12-15', at: k3}
   flags:
-  - {date: '2016-02-11', at: k1, label: '882만', sub: 두 달 뒤 · -11.8%, color: red, dx: 60, dy: 150}
+  - {date: '2016-02-11', at: k1, label: '882만', sub: 두 달 뒤 · -11.8%, color: red, dx: 110, dy: -10}
   - {date: '2016-12-16', at: k2, label: '1,091만', sub: 1년 뒤, color: green, dy: -130}
   - {date: '2017-12-15', at: k3, label: '1,291만', sub: 2년 뒤 · +29%, color: green, dx: -120, dy: 110}
   at_k1: [1, 5.0]

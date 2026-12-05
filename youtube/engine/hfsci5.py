@@ -178,15 +178,28 @@ def t_yearline(v, th, dur):
     js = j0 + f'tl.fromTo(".ax",{{scaleX:0}},{{scaleX:1,duration:.8,ease:"expo.out"}},0.3);\n'
     for i, p in enumerate(pts):
         x = X0 + i * (X1 - X0) / max(1, n - 1)
-        img = f'<div class="yi"><img src="assets/{p["img"]}"></div>' if p.get("img") else ""
+        img = f'<div class="yi"><img src="assets/{p["img"]}" style="object-position:{p.get("pos", "50% 50%")}"></div>' if p.get("img") else ""
+        if p.get("svg") == "ultrahand":
+            X = "".join(f'<path d="M{150 + k * 60} 95 L{210 + k * 60} 175 M{150 + k * 60} 175 L{210 + k * 60} 95" stroke="#F2F2F2" stroke-width="13" stroke-linecap="round"/>'
+                        f'<circle cx="{180 + k * 60}" cy="135" r="7" fill="#E8473C"/>' for k in range(6))
+            img = (f'<div class="yi uh"><svg viewBox="0 0 640 270" width="100%" height="100%">'
+                   f'<rect x="20" y="70" width="70" height="130" rx="22" fill="#F2F2F2"/><rect x="70" y="90" width="90" height="34" rx="12" fill="#E8473C"/><rect x="70" y="146" width="90" height="34" rx="12" fill="#E8473C"/>'
+                   f'<g id="uh{i}">{X}<g transform="translate(510,0)"><path d="M0 95 Q40 70 70 92 M0 175 Q40 200 70 178" stroke="#E8473C" stroke-width="16" fill="none" stroke-linecap="round"/></g></g>'
+                   f'<circle id="ub{i}" cx="600" cy="135" r="34" fill="#F5B323" stroke="#C98A10" stroke-width="6"/></svg></div>')
         body += (f'<div id="yd{i}" class="abs yd" style="left:{x - 16:.0f}px;top:{AY - 16}px"></div>'
                  f'<div id="yy{i}" class="abs yy" style="left:{x - 110:.0f}px;top:{AY + 34}px">{_esc(p["year"])}</div>'
-                 f'<div id="yc{i}" class="abs yc" style="left:{min(max(x - 230, 40), 1420):.0f}px;top:{AY - 60 - (470 if img else 220)}px">{img}<b>{_esc(p["title"])}</b><span>{_esc(p.get("sub", ""))}</span></div>')
+                 f'<div id="yc{i}" class="abs yc{" ycw" if img else ""}" style="left:{(min(max(x - 316, 40), 1248) if img else min(max(x - 230, 40), 1388)):.0f}px;top:{AY - 60 - (500 if img else 220)}px">{img}<b>{_esc(p["title"])}</b><span>{_esc(p.get("sub", ""))}</span></div>')
         T = p["T"]
         js += (f'tl.to("#axf",{{scaleX:{(x - X0) / (X1 - X0):.3f},duration:.6,ease:"power2.out"}},{T:.3f});\n'
                f'tl.fromTo("#yd{i}",{{scale:0}},{{scale:1,duration:.35,ease:"back.out(3)"}},{T + 0.3:.3f});\n'
                f'tl.fromTo("#yy{i}",{{opacity:0}},{{opacity:1,duration:.3}},{T + 0.3:.3f});\n'
-               f'tl.fromTo("#yc{i}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{T + 0.4:.3f});\n')
+               + (f'tl.fromTo("#yc{i}",{{opacity:0,y:60,scale:.55}},{{opacity:1,y:0,scale:1,duration:.55,ease:"back.out(1.7)"}},{T + 0.4:.3f});\n' if img else
+                  f'tl.fromTo("#yc{i}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{T + 0.4:.3f});\n'))
+        if img and not p.get("svg"):
+            js += f'tl.fromTo("#yc{i} .yi img",{{scale:1.18}},{{scale:1,duration:2.6,ease:"sine.out"}},{T + 0.4:.3f});\n'
+        if p.get("svg") == "ultrahand":
+            js += (f'tl.fromTo("#uh{i}",{{scaleX:.45,svgOrigin:"150 135"}},{{scaleX:1,duration:.7,ease:"power2.inOut",yoyo:true,repeat:5,repeatDelay:.3}},{T + 0.9:.3f});\n'
+                   f'tl.fromTo("#ub{i}",{{opacity:0}},{{opacity:1,duration:.2}},{T + 1.5:.3f});\n')
         if i < n - 1:
             js += f'tl.to("#yc{i}",{{opacity:.0,duration:.3}},{pts[i + 1]["T"]:.3f});\n'
     css = c0 + f"""
@@ -195,7 +208,7 @@ def t_yearline(v, th, dur):
 .yd{{width:32px;height:32px;border-radius:50%;background:{ACC};border:6px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}}
 .yy{{width:220px;text-align:center;font-family:Pretendard;font-size:46px;color:{INK}}}
 .yc{{width:460px;background:#FFFDF8;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(40,30,10,.18);font-family:Pretendard;text-align:center;opacity:0}}
-.yi{{height:270px;overflow:hidden;border-radius:12px;margin-bottom:12px}} .yi img{{width:100%;height:100%;object-fit:cover}}
+.yi{{height:270px;overflow:hidden;border-radius:12px;margin-bottom:12px}} .yi img{{width:100%;height:100%;object-fit:cover}} .ycw{{width:600px}} .ycw .yi{{height:330px}} .yi.uh{{background:linear-gradient(160deg,#2F8BE0,#174A8C)}}
 .yc b{{display:block;font-size:50px;color:{INK};font-weight:400}} .yc span{{font-size:30px;color:{SUB}}}"""
     return body, css, js
 
