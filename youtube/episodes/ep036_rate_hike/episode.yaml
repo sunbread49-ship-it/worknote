@@ -141,7 +141,7 @@ scenes:
   template: brake
   chapter: 왜 오를까
   theme: navy
-  title: 금리 인상 = 너무 달리는 경제에 밟는 브레이크
+  title: 금리 인상 = 달리는 경제의 브레이크
   title_hl: 브레이크
   gauge_label: 경제 속도
   pedal_label: 금리 인상
@@ -162,7 +162,7 @@ scenes:
   template: journey
   chapter: 자세히
   theme: navy
-  kicker: 좀 더 자세히 · 2015년 12월 16일, 금리 올린 날 넣은 1,000만 원
+  kicker: 좀 더 자세히 · 2015년 12월, 금리 올린 날 1,000만 원
   series: spx
   start: '2015-12-16'
   end: '2017-12-15'
@@ -177,7 +177,7 @@ scenes:
   flags:
   - {date: '2016-02-11', at: k1, label: '882만', sub: 두 달 뒤 · -11.8%, color: red, dx: 60, dy: 150}
   - {date: '2016-12-16', at: k2, label: '1,091만', sub: 1년 뒤, color: green, dy: -130}
-  - {date: '2017-12-15', at: k3, label: '1,291만', sub: 2년 뒤 · +29%, color: green, dx: -150, dy: -120}
+  - {date: '2017-12-15', at: k3, label: '1,291만', sub: 2년 뒤 · +29%, color: green, dx: -120, dy: 110}
   at_k1: [1, 5.0]
   at_k2: [2, 0.4]
   at_k3: [2, 3.6]
@@ -226,7 +226,7 @@ scenes:
   template: exits
   chapter: 자세히
   theme: navy
-  title: 같은 1,000만 원, 어느 출구로 나갔느냐 (7번 평균)
+  title: 1,000만 원, 어느 출구로 나갔나 (7번 평균)
   title_hl: 어느 출구로
   rows:
   - {label: 첫 달 출구 · 겁먹고 판 사람, text: 976만, color: red, 'on': 1, offset: 0.6}
@@ -272,7 +272,7 @@ scenes:
   template: fork
   chapter: 반대는
   theme: navy
-  kicker: 지금처럼 '세 번 내렸다가 다시 올린' 해는 딱 두 번 · 2년 뒤
+  kicker: 내렸다가 다시 올린 해, 딱 두 번 · 2년 뒤
   start: 1000
   start_label: 금리 다시 올린 날
   up: {year: 1997년, label: 2년 뒤, end: 1635, sub: +63%}

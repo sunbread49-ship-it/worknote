@@ -36,18 +36,18 @@ def t_newsflip(v, th, dur):
             f'<div id="rn" class="gnum"><span id="rv">{int(v["from"]):,}</span><small>{_esc(v.get("suffix", ""))}</small></div>'
             f'<div id="rl">{_esc(v.get("result_label", ""))}</div></div>'
             f'<div id="rs" class="abs">{_esc(v.get("stamp", ""))}</div>')
-    css = f"""#tv{{left:90px;top:120px;width:960px;height:700px;border-radius:26px;background:#05070E;border:14px solid #20283F;box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden}}
+    css = f"""#tv{{left:90px;top:180px;width:960px;height:640px;border-radius:26px;background:#05070E;border:14px solid #20283F;box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden}}
 .tvin{{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#2A0E14,#0A0508 70%)}}
 #brk{{position:absolute;left:40px;top:40px;background:{RED};color:#fff;{FONT};font-size:46px;padding:4px 22px;border-radius:8px}}
 #nh{{position:absolute;left:40px;right:40px;top:150px;white-space:pre-line;{FONT};font-size:96px;line-height:1.15;color:#fff}}
 #ns{{position:absolute;left:40px;right:40px;top:420px;{FONT};font-size:44px;color:#FFB4AE}}
 #tick{{position:absolute;left:0;right:0;bottom:0;height:70px;background:{RED};color:#fff;{FONT};font-size:40px;line-height:70px;padding-left:30px;white-space:nowrap}}
 .sa{{position:absolute;{FONT};font-size:40px;color:{RED};opacity:.5;z-index:0}} #nh,#ns{{z-index:2}}
-#res{{left:1090px;top:160px;width:740px;height:620px;border-radius:32px;text-align:center;{FONT};color:#fff;opacity:0}}
-#rk{{margin-top:50px;font-size:48px;color:{GREEN}}} #rf{{margin-top:20px;font-size:40px;color:#C9D2E8}}
+#res{{left:1090px;top:200px;width:740px;height:600px;border-radius:32px;text-align:center;{FONT};color:#fff;opacity:0}}
+#rk{{margin-top:40px;font-size:48px;color:{GREEN}}} #rf{{margin-top:20px;font-size:40px;color:#C9D2E8}}
 #rn{{margin-top:30px;font-size:170px;line-height:1;background-image:linear-gradient(180deg,#fff 10%,{GREEN} 95%)}} #rn small{{font-size:70px}}
 #rl{{margin-top:34px;font-size:44px;color:#EDE6D6}}
-#rs{{left:1420px;top:110px;{FONT};font-size:58px;color:{GOLD};border:7px solid {GOLD};border-radius:16px;padding:4px 22px;background:rgba(10,14,26,.8);opacity:0}}"""
+#rs{{left:1270px;top:690px;{FONT};font-size:58px;color:{GOLD};border:7px solid {GOLD};border-radius:16px;padding:4px 22px;background:rgba(10,14,26,.8);opacity:0}}"""
     js = (f'tl.fromTo("#tv",{{opacity:0,scale:.9}},{{opacity:1,scale:1,duration:.5,ease:"expo.out"}},{A:.3f});\n'
           f'tl.fromTo("#brk",{{opacity:0}},{{opacity:1,duration:.12,repeat:5,yoyo:true}},{A + 0.3:.3f});\n'
           f'tl.fromTo("#nh",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.5,ease:"expo.out"}},{A + 0.4:.3f});\n'
@@ -239,7 +239,7 @@ def t_fork(v, th, dur):
             f'<div id="fdc" class="abs fc glass" style="left:1400px;top:650px;border-color:{RED}"><em>{_esc(D["year"])} · {_esc(D.get("label", ""))}</em><b style="color:{RED}"><span id="fdv">{int(S):,}</span>만</b><i>{_esc(D.get("sub", ""))}</i></div>')
     css = f"""#fk{{left:0;right:0;top:70px;text-align:center;{FONT};font-size:52px;color:#fff;opacity:0}}
 .fc{{box-sizing:border-box;width:440px;border-radius:24px;padding:18px 26px;{FONT};color:#fff;border:3px solid rgba(255,255,255,.3);opacity:0}}
-.fc em{{display:block;font-style:normal;font-size:30px;color:#C9D2E8}} .fc b{{display:block;font-size:84px;font-weight:400;line-height:1.1}} .fc i{{display:block;font-style:normal;font-size:30px;color:{GOLD}}}
+.fc em{{display:block;font-style:normal;font-size:30px;color:#C9D2E8}} .fc b{{display:block;font-size:76px;font-weight:400;line-height:1.1;white-space:nowrap}} .fc i{{display:block;font-style:normal;font-size:30px;color:{GOLD}}}
 #fst{{left:120px;top:300px}} #f0{{stroke-dasharray:620;stroke-dashoffset:620}}"""
     js = (f'tl.fromTo("#fk",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:.4}},0.1);\n'
           f'tl.fromTo("#fst",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:"expo.out"}},{A:.3f});\n'

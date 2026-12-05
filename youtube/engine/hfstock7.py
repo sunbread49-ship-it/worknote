@@ -265,6 +265,8 @@ def t_twinbox(v, th, dur):
     for k, (S_, art, col, T) in enumerate(((L, box, GREEN, A), (R, iou, "#FF8A5B", B))):
         x = 140 + k * 860
         lines = "".join(f'<li id="tl{k}_{j}">{_esc(t)}</li>' for j, t in enumerate(S_.get("lines", [])))
+        if S_.get("img"):   # 12/5 사용자: 상자 · 약속증서 같은 범용 그림 반복 금지 → 내용에 맞는 실제 사진
+            art = f'<img src="assets/{S_["img"]}">'
         body += (f'<div id="tb{k}" class="abs tb" style="left:{x}px;border-color:{col}"><div class="tg" style="background:{col}">{_esc(S_["tag"])}</div>'
                  f'<h2>{_esc(S_["name"])}</h2><div class="art">{art}</div><ul>{lines}</ul>'
                  f'<div id="tv{k}" class="tv" style="color:{col};border-color:{col}">{_esc(S_.get("verdict", ""))}</div></div>')
@@ -276,7 +278,7 @@ def t_twinbox(v, th, dur):
     css = c0 + """
 .tb{top:190px;width:780px;height:680px;font-family:Pretendard;color:#fff;background:rgba(12,16,30,.82);border:3px solid;border-radius:34px;padding:30px 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .tb .tg{display:inline-block;color:#0B1020;font-size:32px;padding:6px 20px;border-radius:30px} .tb h2{margin:12px 0 0;font-size:84px;font-weight:400}
-.tb .art{height:220px;display:flex;justify-content:center} .tb .art svg{height:220px}
+.tb .art{height:220px;display:flex;justify-content:center} .tb .art svg{height:220px} .tb .art img{height:220px;max-width:100%;object-fit:contain;border-radius:14px;background:#fff;padding:6px}
 .tb ul{margin:10px 0 0;padding-left:34px;font-size:40px;line-height:1.55;color:#EDE6D6}
 .tv{position:absolute;right:36px;bottom:34px;font-size:52px;border:6px solid;border-radius:14px;padding:4px 20px;background:rgba(10,14,26,.6)}
 #tvs{left:910px;top:490px;width:100px;text-align:center;font:400 70px Pretendard;color:#FFD36B}"""

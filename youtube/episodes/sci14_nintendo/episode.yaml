@@ -21,6 +21,10 @@
 #     사진 추가(Commons): 동키콩 오락기(ZapWizard, CC BY-SA 2.0) · 슈퍼 마리오 카트리지(Y katsu 810, PD) · 슈퍼 닌텐도 월드(archive 2025 ark CC0 / Jeremy Thompson CC BY 2.0 / TalkTuahLunchly CC BY 4.0)
 #     닌텐도 뮤지엄(Nagomijirap, CC BY-SA 4.0) · 닌텐도 도쿄(IagoQnsi, CC BY 4.0) · Wii 볼링(daveynin, CC BY 2.0) · 마리오 카트 놀이기구(Dick Thomas Johnson, CC BY 2.0) · 게임보이 테트리스(Studio Alijn, CC0)
 #     Wii 밸런스 보드(Dddeco, CC BY 2.5) · 슈퍼 패미컴(Sammlung der Medien und Wissenschaft, CC BY 4.0) · E3 2011 닌텐도 부스(The Conmunity, CC BY 2.0)
+#   피카츄 · 포켓몬: 1996년 2월 게임보이 '포켓몬스터 적 · 녹'으로 첫 등장 · 1998년 닌텐도 · 게임프리크 · 크리처스가 '포켓몬 컴퍼니' 설립 · 본편 게임은 닌텐도가 발매 · 상표 Nintendo 등록
+#     게임 4억 8천만 장 넘게(2024년 3월) · 카드 640억 장 넘게(2023년 3월) · 애니메이션 190여 개 나라 방송 · '세계에서 가장 많이 번 미디어 프랜차이즈'(여러 추정 공통 1위)
+#     사진: 피카츄 퍼레이드(Yoshikazu TAKADA, CC BY 2.0) · 슈투트가르트 대형 피카츄(Almanta, CC BY-SA 4.0) · 게임보이 컬러 피카츄(Xabi Vazquez, CC BY 2.0) · 포켓몬 센터 싱가포르(A339, CC BY-SA 4.0)
+#     포켓몬 GO 멕시코시티(ProtoplasmaKid, CC BY 4.0) · 포켓몬 GO 프랑스 포(Unuaiga, CC BY-SA 4.0) · 포켓몬 센터 메가 도쿄(Maplestrip, CC BY 3.0) · 마리오 · 루이지 누끼(슈퍼 닌텐도 월드 사진, TalkTuahLunchly CC BY 4.0)
 #   ※ 공식 트레일러 · 플레이 영상은 닌텐도 저작권(콘텐츠 ID 차단 위험)이라 쓰지 않고, 자유 라이선스 사진 · 영상만 사용
 #   ※ 창업자 야마우치 후사지로 · 야마우치 히로시 사진은 자유 라이선스 사진을 찾지 못해 쓰지 않음
 title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
@@ -83,12 +87,34 @@ tts:
     3천만: 삼천만
     3,500만: 삼천오백만
     40년: 사십 년
+    1996년: 천구백구십육 년
+    2016년: 이천십육 년
+    4억 8천만: 사억 팔천만
+    640억: 육백사십억
+    190여: 백구십여
+    GO: 고
     任天堂: 닌텐도
 youtube:
   title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
   tags: [닌텐도, 닌텐도스위치, 스위치2, 슈퍼마리오, 기업이야기, 악어새지식창고]
 scenes:
 # ── 인트로 ──
+- type: hf
+  template: charpop
+  chapter: 인트로
+  theme: paper
+  kicker: 이 친구들, 다 아시죠?
+  kicker_hl: 아시죠?
+  kicker_size: 76
+  cards:
+  - {img: chr_mario.png, name: 마리오, x: 230, h: 600, bx: 330, by: 250, 'on': 1, offset: 0.3}
+  - {img: chr_luigi.png, name: 루이지, color: '#2E9E6B', x: 760, h: 570, bx: 820, by: 280, 'on': 1, offset: 2.6}
+  - {img: chr_pikachu.png, name: 피카츄, sub: 포켓몬, color: '#E0A82E', x: 1240, h: 540, sink: 70, bx: 1430, by: 300, 'on': 2, offset: 0.2}
+  assets: [chr_mario.png, chr_luigi.png, chr_pikachu.png]
+  narration:
+  - 이 친구, 아시죠? 바로 마리오예요. 옆에 초록 모자는 동생 루이지.
+  - 그리고 피카츄까지. 포켓몬도 닌텐도가 내는 게임이에요. 모두 닌텐도 게임에서 태어난 캐릭터들이죠.
+  - 그런데 이 캐릭터들을 만든 회사, 시작은 게임이 아니었어요.
 - type: hf
   template: beforeafter
   chapter: 인트로
@@ -108,7 +134,7 @@ scenes:
   at_c: [3, 0.2]
   assets: [nin_hanafuda_old.jpg, nin_switch.jpg]
   narration:
-  - 이 화투, 누가 만들었을까요? 정답은 닌텐도예요. 130년 전, 닌텐도는 화투를 만들던 작은 가게였어요.
+  - 바로 이 화투예요. 130년 전, 닌텐도는 화투를 만들던 작은 가게였어요.
   - 그런데 지금은 전 세계에서 게임기를 가장 많이 판 회사 중 하나가 됐죠. 새 게임기는 나오자마자 나흘 만에 350만 대가 팔렸어요.
   - 이 회사는 망할 뻔한 순간이 세 번이나 있었어요. 그때마다 살아난 비밀은, 마지막에 알려 드릴게요.
 - type: hf
@@ -200,6 +226,7 @@ scenes:
   left:
     name: 비디오 게임기
     tag: 1985년 미국 가게
+    img: nin_atari.jpg
     lines:
     - 아타리 쇼크 뒤 '게임기 사절'
     - 아무도 들여놓지 않음
@@ -207,6 +234,7 @@ scenes:
   right:
     name: 엔터테인먼트 시스템
     tag: 닌텐도의 새 이름
+    img: nin_nes.jpg
     lines:
     - 이름부터 'NES'로 바꾸고
     - 로봇 장난감까지 함께
@@ -214,6 +242,7 @@ scenes:
   at_a: [1, 0.3]
   at_b: [2, 0.2]
   at_c: [3, 0.3]
+  assets: [nin_atari.jpg, nin_nes.jpg]
   narration:
   - 그래서 닌텐도는 꾀를 냈어요. 게임기를 게임기라고 부르지 않은 거예요.
   - 이름은 엔터테인먼트 시스템, 줄여서 NES. 게다가 로봇 장난감까지 함께 넣어서, 장난감처럼 보이게 했죠.
@@ -252,6 +281,41 @@ scenes:
   narration:
   - 마리오만이 아니에요. 닌텐도 게임 중 가장 많이 팔린 건 Wii 스포츠, 8,290만 장. 마리오 카트 8 디럭스는 6천만 장을 넘었어요.
   - 모여봐요 동물의 숲은 4,500만 장 넘게, 젤다의 전설 야생의 숨결도 3천만 장 넘게 팔렸어요. 여러분도 하나쯤은 해 보셨죠?
+# ── 피카츄 ──
+- type: hf
+  template: pokedex
+  chapter: 피카츄와 포켓몬
+  theme: paper
+  head: 포켓몬 도감 No.025
+  name: 피카츄
+  peek: chr_pikachu.png
+  peek_T: 1.2
+  rows:
+  - {label: 1996 · 닌텐도 게임보이, text: 포켓몬스터 첫 등장, img: pk_gbc.jpg, 'on': 1, offset: 2.4}
+  - {label: 포켓몬 게임 판매, text: 4억 8천만 장+, img: pk_center_sg.jpg, 'on': 2, offset: 0.3}
+  - {label: 포켓몬 카드, num: 640, unit: 억 장, plus: +, img: nin_pokecenter.jpg, 'on': 2, offset: 3.4}
+  - {label: 애니메이션 방송, text: 190여 개 나라, img: chr_pika_parade.jpg, 'on': 2, offset: 6.2}
+  assets: [chr_pikachu.png, pk_gbc.jpg, pk_center_sg.jpg, nin_pokecenter.jpg, chr_pika_parade.jpg]
+  narration:
+  - 피카츄도 닌텐도와 한 식구예요. 1996년 닌텐도 게임보이로 나온 포켓몬스터에서 처음 등장했고, 지금도 포켓몬 게임은 닌텐도가 직접 내요.
+  - 포켓몬 게임은 4억 8천만 장 넘게, 카드는 640억 장 넘게 팔렸어요. 애니메이션은 190여 개 나라에서 방송됐죠.
+  - 그래서 포켓몬은, 세계에서 돈을 가장 많이 번 캐릭터 브랜드로 꼽혀요. 마리오보다도 더요.
+- type: hf
+  template: worldpins
+  chapter: 피카츄와 포켓몬
+  theme: paper
+  title: 전 세계가 피카츄를 쫓는다
+  title_hl: 전 세계가
+  spots:
+  - {lon: 139.7, lat: 35.7, img: chr_pika_parade.jpg, place: 일본, head: 피카츄 퍼레이드, cx: 1560, cy: 170, 'on': 1, offset: 0.4}
+  - {lon: 9.18, lat: 48.78, img: chr_pika_big.jpg, place: 독일 슈투트가르트, head: 광장에 대형 피카츄, cx: 1000, cy: 170, 'on': 1, offset: 3.2}
+  - {lon: 103.8, lat: 1.35, img: pk_center_sg.jpg, place: 싱가포르, head: 포켓몬 공식 매장, cx: 1100, cy: 560, 'on': 2, offset: 0.3}
+  - {lon: -99.13, lat: 19.43, img: pk_go_mexico.jpg, place: 멕시코시티, head: 포켓몬 GO, cx: 120, cy: 520, 'on': 2, offset: 3.4}
+  - {lon: -0.37, lat: 43.3, img: pk_go_france.jpg, place: 프랑스, head: 공원마다 포켓몬 GO, cx: 420, cy: 170, 'on': 2, offset: 5.2}
+  assets: [chr_pika_parade.jpg, chr_pika_big.jpg, pk_center_sg.jpg, pk_go_mexico.jpg, pk_go_france.jpg]
+  narration:
+  - 일본에선 수십 마리 피카츄가 거리를 행진하는 축제가 열리고, 독일 광장엔 집채만 한 피카츄가 서요.
+  - 싱가포르엔 포켓몬 공식 매장이 있고, 2016년 포켓몬 GO가 나오자 멕시코에서 프랑스까지, 사람들이 스마트폰을 들고 거리로 쏟아져 나왔어요.
 # ── 사람들 ──
 - type: hf
   template: roster
@@ -344,7 +408,7 @@ scenes:
   narration:
   - 그럼 약속한 비밀을 알려 드릴게요. 첫째, 닌텐도는 늘 남들이 안 하는 놀이를 찾았어요. 화투에서 장난감으로, 장난감에서 게임기로요.
   - 둘째, 최신 기술보다 새로운 재미. 요코이 군페이는 이걸 오래된 기술을 새롭게 쓰는 생각이라고 불렀어요. 게임보이도 Wii도, 경쟁 게임기보다 성능은 낮았거든요.
-  - 셋째, 캐릭터는 늙지 않아요. 40년 넘은 마리오가 지금도 게임으로, 놀이공원으로, 영화로 계속 돈을 벌고 있잖아요.
+  - 셋째, 캐릭터는 늙지 않아요. 40년 넘은 마리오도, 서른 살 피카츄도 지금도 게임으로, 놀이공원으로, 영화로 계속 돈을 벌고 있잖아요.
 # ── 엔딩 ──
 - type: hf
   template: sciend

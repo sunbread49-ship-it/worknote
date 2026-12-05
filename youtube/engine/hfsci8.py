@@ -147,3 +147,121 @@ def t_achieve(v, th, dur):
 
 
 TEMPLATES.update({"levelup": t_levelup, "cartshelf": t_cartshelf, "ticketstack": t_ticketstack, "achieve": t_achieve})
+
+# ── charpop ────────────────────────────────────────────────
+def t_charpop(v, th, dur):
+    """대표 캐릭터 누끼를 크게: 벽돌 발판 뒤에서 하나씩 쑥 솟아오름 + 머리 위 말풍선 이름표 (12/5 사용자: '마리오 아시죠?')"""
+    chars = v["cards"]   # [{img, name, sub?, x, h, T, rot?}]
+    P = 820   # 발판 윗면 (아래 자막 자리 침범 안 함)
+    body = (f'<div id="cpk" class="abs">{_hl(v.get("kicker", ""), v.get("kicker_hl"), "ckm")}</div>'
+            f'<div id="plat" class="abs"></div>')
+    css = f"""#cpk{{left:0;right:0;top:150px;text-align:center;{FONT};font-size:{v.get("kicker_size", 84)}px;color:{INK};z-index:5}} #cpk span{{display:inline-block;margin:0 .12em}}
+#plat{{left:0;right:0;top:{P}px;height:70px;z-index:4;background:repeating-linear-gradient(90deg,#C86B2E 0 116px,#9A4E1E 116px 122px),#C86B2E;
+ box-shadow:inset 0 8px 0 rgba(255,255,255,.18),inset 0 -10px 0 rgba(0,0,0,.2),0 -6px 18px rgba(0,0,0,.15)}}
+.cp{{z-index:2;transform-origin:50% 100%;filter:drop-shadow(0 18px 24px rgba(40,20,0,.28))}} .cp img{{display:block;height:100%}}
+.cb{{z-index:6;{FONT};font-size:46px;color:#fff;background:{RED};border-radius:999px;padding:8px 30px;white-space:nowrap;box-shadow:0 10px 22px rgba(0,0,0,.25)}}
+.cb small{{font-size:30px;opacity:.9;margin-left:10px}}
+.cb:after{{content:"";position:absolute;left:50%;bottom:-16px;margin-left:-14px;border:14px solid transparent;border-top-color:{RED};border-bottom:0}}"""
+    js = ('tl.fromTo("#cpk span",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(2)",stagger:.07},0.1);\n'
+          'tl.fromTo("#ckm",{scaleX:0},{scaleX:1,duration:.45,ease:"expo.out"},0.6);\n'
+          'tl.fromTo("#plat",{y:80},{y:0,duration:.5,ease:"expo.out"},0.0);\n')
+    for j, c in enumerate(chars):
+        h = c.get("h", 640); top = P + c.get("sink", 40) - h
+        col = c.get("color", RED)
+        body += (f'<div id="cp{j}" class="abs cp" style="left:{c["x"]}px;top:{top}px;height:{h}px"><img src="assets/{c["img"]}"></div>'
+                 f'<div id="cb{j}" class="abs cb" style="left:{c.get("bx", c["x"])}px;top:{c.get("by", top - 40)}px;background:{col}">{_esc(c["name"])}'
+                 + (f'<small>{_esc(c["sub"])}</small>' if c.get("sub") else "") + f'<style>#cb{j}:after{{border-top-color:{col}}}</style></div>')
+        T = c["T"]; r = c.get("rot", 0)
+        js += (f'tl.fromTo("#cp{j}",{{y:{h + 60},rotation:{r - 6}}},{{y:0,rotation:{r},duration:.6,ease:"back.out(1.5)"}},{T:.3f});\n'
+               f'tl.to("#cp{j}",{{y:-14,duration:.9,ease:"sine.inOut",yoyo:true,repeat:{int(max(1, (dur - T) / 0.9))}}},{T + 0.6:.3f});\n'
+               f'tl.fromTo("#cb{j}",{{opacity:0,scale:.3}},{{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"}},{T + 0.35:.3f});\n')
+    return body, css, js
+
+
+TEMPLATES.update({"charpop": t_charpop})
+
+
+# ── pokedex ────────────────────────────────────────────────
+def t_pokedex(v, th, dur):
+    """빨간 도감 기계: 왼쪽 화면에 사진(항목마다 바뀜) · 오른쪽 기록 줄이 하나씩 켜지고 숫자가 굴러감 · 오른쪽 끝에서 캐릭터 누끼가 빼꼼 (12/5 피카츄)"""
+    rows = v["rows"]   # [{label, num?, unit?, plus?, text?, img?, T}]
+    body = (f'<div id="dev" class="abs"><div class="lens"></div><i class="led" style="left:170px;background:#FF5A4E"></i><i class="led" style="left:205px;background:#FFD23C"></i>'
+            f'<i class="led" style="left:240px;background:#3DDC97"></i><div id="dh">{_esc(v.get("head", ""))}</div><div id="scr">')
+    imgs = [r for r in rows if r.get("img")]
+    for j, r in enumerate(imgs):
+        body += f'<img id="dimg{j}" src="assets/{r["img"]}">'
+    body += f'</div><div id="dn">{_esc(v.get("name", ""))}</div></div><div id="dl" class="abs">'
+    for j, r in enumerate(rows):
+        val = (f'<b><span id="dv{j}">0</span>{_esc(r.get("unit", ""))}{_esc(r.get("plus", ""))}</b>' if r.get("num") is not None else f'<b>{_esc(r.get("text", ""))}</b>')
+        body += f'<div class="dr" id="dr{j}"><em>{_esc(r["label"])}</em>{val}</div>'
+    body += '</div>'
+    if v.get("peek"):
+        body += f'<img id="pk" class="abs" src="assets/{v["peek"]}">'
+    css = f"""#dev{{left:90px;top:180px;width:760px;height:640px;border-radius:40px 40px 40px 120px;background:linear-gradient(160deg,#E8473C,#B82A22);box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 30px 60px rgba(80,20,10,.35)}}
+.lens{{position:absolute;left:40px;top:30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#BFE8FF,#2F8BE0 55%,#174A8C);border:10px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}}
+.led{{position:absolute;top:46px;width:24px;height:24px;border-radius:50%;border:4px solid rgba(0,0,0,.25)}}
+#dh{{position:absolute;left:290px;top:44px;{FONT};font-size:40px;color:#fff;letter-spacing:.04em}}
+#scr{{position:absolute;left:70px;top:170px;width:620px;height:360px;border-radius:18px;background:#1B2033;border:14px solid #E9E4D8;overflow:hidden}}
+#scr img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
+#dn{{position:absolute;left:70px;top:560px;width:620px;{FONT};font-size:44px;color:#fff;text-align:center}}
+#dl{{left:900px;top:200px;width:{v.get("list_w", 640)}px}}
+.dr{{{FONT};padding:16px 26px;margin-bottom:20px;border-radius:20px;background:#FFFDF6;box-shadow:0 12px 26px rgba(60,40,20,.18);border-left:12px solid #E8473C;opacity:0}}
+.dr em{{display:block;font-style:normal;font-size:30px;color:{SUB}}} .dr b{{display:block;font-size:58px;font-weight:400;color:{INK};line-height:1.15}}
+#pk{{right:-170px;top:300px;height:560px;transform-origin:50% 50%}}"""
+    js = 'tl.fromTo("#dev",{opacity:0,x:-80,rotation:-4},{opacity:1,x:0,rotation:0,duration:.6,ease:"expo.out"},0.1);\n'
+    js += 'tl.fromTo(".led",{opacity:.3},{opacity:1,duration:.15,repeat:7,yoyo:true,stagger:.08},0.5);\n'
+    k = 0
+    for j, r in enumerate(rows):
+        T = r["T"]
+        js += f'tl.fromTo("#dr{j}",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},{T:.3f});\n'
+        if r.get("num") is not None:
+            js += _num(f"dv{j}", 0, int(r["num"]), T + 0.2, 1.2)
+        if r.get("img"):
+            if k > 0:
+                js += f'tl.to("#dimg{k - 1}",{{opacity:0,duration:.3}},{T:.3f});\n'
+            js += f'tl.fromTo("#dimg{k}",{{opacity:0,scale:1.15}},{{opacity:1,scale:1,duration:.5}},{T:.3f});\n'
+            k += 1
+    if v.get("peek"):
+        Tp = v.get("peek_T", rows[0]["T"] + 1.0)
+        js += (f'tl.fromTo("#pk",{{x:400,rotation:-90}},{{x:0,rotation:-78,duration:.6,ease:"back.out(1.6)"}},{Tp:.3f});\n'
+               f'tl.to("#pk",{{rotation:-72,duration:.8,ease:"sine.inOut",yoyo:true,repeat:{int(max(1, (dur - Tp) / 0.8))}}},{Tp + 0.6:.3f});\n')
+    return body, css, js
+
+
+# ── worldpins ──────────────────────────────────────────────
+def t_worldpins(v, th, dur):
+    """세계 지도(자연지구 110m) 위에 핀이 꽂히고, 핀마다 사진 카드가 튀어나옴 (12/5 '글로벌하게 인기')"""
+    import json as _j
+    from pathlib import Path as _P
+    t0, c0, j0 = _ttl(v, 50, 62)
+    world = _j.loads((_P(__file__).resolve().parents[1] / "assets/data/world110.json").read_text())
+    X0, Y0, S = 60, 150, 5.0
+    px = lambda lon, lat: (X0 + (lon + 180) * S, Y0 + (80 - lat) * S)
+    paths = []
+    for ring in world:
+        pts = [px(a, b) for a, b in ring if b > -60]
+        if len(pts) > 2:
+            paths.append("M" + "L".join(f"{x:.0f},{y:.0f}" for x, y in pts) + "Z")
+    body = t0 + f'<svg id="wm" class="abs" viewBox="0 0 1920 1080" style="inset:0"><path d="{" ".join(paths)}" fill="#E4D8BF" stroke="#CDBE9E" stroke-width="1.5"/></svg>'
+    css = c0 + f"""#wm{{opacity:0}}
+.pin{{width:34px;height:34px;margin:-34px 0 0 -17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:{RED};border:5px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.3)}}
+.pc{{width:330px;border-radius:18px;background:#FFFDF6;overflow:hidden;box-shadow:0 18px 36px rgba(60,40,20,.3);{FONT};color:{INK}}}
+.pc img{{width:100%;height:190px;object-fit:cover;display:block}} .pc em{{display:block;font-style:normal;font-size:26px;color:{ACC};margin:10px 18px 0}}
+.pc b{{display:block;font-size:36px;font-weight:400;margin:2px 18px 14px;line-height:1.15}}
+.ln{{stroke:{RED};stroke-width:4;stroke-dasharray:8 8}}"""
+    js = j0 + 'tl.fromTo("#wm",{opacity:0,scale:1.05},{opacity:1,scale:1,duration:.8,ease:"power2.out"},0.2);\n'
+    lines = ""
+    for j, p in enumerate(v["spots"]):
+        x, y = px(p["lon"], p["lat"]); cx, cy = p["cx"], p["cy"]
+        lines += f'<line id="ln{j}" class="ln" x1="{x:.0f}" y1="{y:.0f}" x2="{cx + 165}" y2="{cy + 120}"/>'
+        body += (f'<div id="pn{j}" class="abs pin" style="left:{x:.0f}px;top:{y:.0f}px"></div>'
+                 f'<div id="pc{j}" class="abs pc" style="left:{cx}px;top:{cy}px"><img src="assets/{p["img"]}"><em>{_esc(p.get("place", ""))}</em><b>{_esc(p["head"])}</b></div>')
+        T = p["T"]
+        js += (f'tl.fromTo("#pn{j}",{{opacity:0,y:-60}},{{opacity:1,y:0,duration:.4,ease:"bounce.out"}},{T:.3f});\n'
+               f'tl.fromTo("#ln{j}",{{opacity:0}},{{opacity:1,duration:.3}},{T + 0.3:.3f});\n'
+               f'tl.fromTo("#pc{j}",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.45,ease:"back.out(1.8)"}},{T + 0.35:.3f});\n')
+    body = body.replace('<svg id="wm"', f'<svg class="abs" viewBox="0 0 1920 1080" style="inset:0;z-index:1">{lines}</svg><svg id="wm"', 1)
+    return body, css.replace(".pin{{", ".pin{{z-index:2;") if False else css + "\n.pin,.pc{z-index:3}", js
+
+
+TEMPLATES.update({"pokedex": t_pokedex, "worldpins": t_worldpins})

@@ -65,6 +65,7 @@ def _page(th, dur, body, css, js):
 html,body{{margin:0;background:{th['bg']};}}
 #root{{position:relative;width:1920px;height:1080px;overflow:hidden;background:{th['bg']};font-family:"{th['font']}";color:{th['ink']};}}
 .abs{{position:absolute;}}
+#root *{{text-wrap:balance;word-break:keep-all;}}   /* 12/5 사용자: 두 줄일 때 한 단어만 넘어가는 어색한 줄바꿈 → 줄 길이 균형 */
 #grid{{inset:0;background-image:linear-gradient({th['grid']} 1px,transparent 1px),linear-gradient(90deg,{th['grid']} 1px,transparent 1px);background-size:60px 60px;}}
 .hlw{{font-weight:inherit;position:relative;color:inherit;}}
 .hlw i{{position:absolute;left:-6px;right:-6px;bottom:.08em;height:.32em;background:{th['mark']};z-index:-1;transform-origin:left center;}}

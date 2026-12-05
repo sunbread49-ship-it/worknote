@@ -699,7 +699,11 @@ def riso_header(f, sp, t, x=150, y=200):
 
 def riso_credit(f, sp):
     if sp.get("credit"):
-        G.blit(f, T(sp["credit"], 20, (110, 104, 92), "SemiBold"), (S.W - S.SAFE_X + 40, 128), 0.9, "rt")
+        im = T(sp["credit"], 20, (110, 104, 92), "SemiBold")
+        if im.width * 0.9 > 1100:   # 12/5 사용자: 위쪽 헤더(로고 · 시리즈 태그) 침범 금지 → 사진이 많아 길면 화면 맨 아래(자막 아래 여백)로
+            G.blit(f, im, (S.W - 40, S.H - 10), min(0.75, (S.W - 80) / im.width), "rb")
+        else:
+            G.blit(f, im, (S.W - S.SAFE_X + 40, 128), 0.9, "rt")
 
 
 class RisoPoster(Editorial):
