@@ -104,5 +104,306 @@
     "YT_OTHER_PAGE": 1
    }
   }
+ },
+ "final_2026-12-05": {
+  "per_long": {
+   "ep021_ent_ceo_pay": {
+    "ch": "STOCK",
+    "pub": "2026-11-21",
+    "days": 3,
+    "long3d": 102,
+    "from_shorts": 9,
+    "shorts_n": 2,
+    "shorts_avg": 1212
+   },
+   "ep022_chaebol_dividend": {
+    "ch": "STOCK",
+    "pub": "2026-11-22",
+    "days": 3,
+    "long3d": 692,
+    "from_shorts": 1,
+    "shorts_n": 9,
+    "shorts_avg": 1235
+   },
+   "ep023_nasdaq_minus20": {
+    "ch": "STOCK",
+    "pub": "2026-11-23",
+    "days": 3,
+    "long3d": 8701,
+    "from_shorts": 6,
+    "shorts_n": 9,
+    "shorts_avg": 1181
+   },
+   "ep024_google": {
+    "ch": "STOCK",
+    "pub": "2026-11-25",
+    "days": 3,
+    "long3d": 229,
+    "from_shorts": 2,
+    "shorts_n": 9,
+    "shorts_avg": 755
+   },
+   "ep025_kospi_fund": {
+    "ch": "STOCK",
+    "pub": "2026-11-26",
+    "days": 3,
+    "long3d": 238,
+    "from_shorts": 3,
+    "shorts_n": 9,
+    "shorts_avg": 789
+   },
+   "ep026_samsung_minus40": {
+    "ch": "STOCK",
+    "pub": "2026-11-27",
+    "days": 3,
+    "long3d": 218,
+    "from_shorts": 4,
+    "shorts_n": 9,
+    "shorts_avg": 927
+   },
+   "ep027_cisco_dotcom": {
+    "ch": "STOCK",
+    "pub": "2026-11-28",
+    "days": 3,
+    "long3d": 65,
+    "from_shorts": 1,
+    "shorts_n": 9,
+    "shorts_avg": 436
+   },
+   "ep028_samsung_dividend": {
+    "ch": "STOCK",
+    "pub": "2026-11-29",
+    "days": 3,
+    "long3d": 378,
+    "from_shorts": 0,
+    "shorts_n": 9,
+    "shorts_avg": 1032
+   },
+   "ep029_dividend_compare": {
+    "ch": "STOCK",
+    "pub": "2026-12-01",
+    "days": 3,
+    "long3d": 214,
+    "from_shorts": 0,
+    "shorts_n": 9,
+    "shorts_avg": 114
+   },
+   "ep030_soxl_sim": {
+    "ch": "STOCK",
+    "pub": "2026-12-01",
+    "days": 3,
+    "long3d": 755,
+    "from_shorts": 7,
+    "shorts_n": 9,
+    "shorts_avg": 589
+   },
+   "ep031_tqqq_vs_soxl": {
+    "ch": "STOCK",
+    "pub": "2026-12-02",
+    "days": 2,
+    "long3d": 57,
+    "from_shorts": 2,
+    "shorts_n": 9,
+    "shorts_avg": 229
+   },
+   "sci02_subway_colors": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-22",
+    "days": 3,
+    "long3d": 290,
+    "from_shorts": 6,
+    "shorts_n": 9,
+    "shorts_avg": 779
+   },
+   "sci03_banknotes": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-23",
+    "days": 3,
+    "long3d": 30,
+    "from_shorts": 0,
+    "shorts_n": 9,
+    "shorts_avg": 612
+   },
+   "sci04_mbti": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-25",
+    "days": 3,
+    "long3d": 157,
+    "from_shorts": 0,
+    "shorts_n": 9,
+    "shorts_avg": 274
+   },
+   "sci05_earth_tunnel": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-27",
+    "days": 3,
+    "long3d": 235,
+    "from_shorts": 7,
+    "shorts_n": 9,
+    "shorts_avg": 894
+   },
+   "sci06_seoul_names": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-28",
+    "days": 3,
+    "long3d": 11,
+    "from_shorts": 2,
+    "shorts_n": 9,
+    "shorts_avg": 826
+   },
+   "sci07_earth_stop": {
+    "ch": "SCIENCE",
+    "pub": "2026-11-29",
+    "days": 3,
+    "long3d": 88,
+    "from_shorts": 1,
+    "shorts_n": 9,
+    "shorts_avg": 397
+   },
+   "sci08_light_speed": {
+    "ch": "SCIENCE",
+    "pub": "2026-12-01",
+    "days": 3,
+    "long3d": 66,
+    "from_shorts": 3,
+    "shorts_n": 9,
+    "shorts_avg": 676
+   },
+   "sci09_jet_stream": {
+    "ch": "SCIENCE",
+    "pub": "2026-12-02",
+    "days": 2,
+    "long3d": 31,
+    "from_shorts": 0,
+    "shorts_n": 9,
+    "shorts_avg": 749
+   }
+  },
+  "subs": {
+   "STOCK": [
+    [
+     "2026-11-21",
+     3,
+     0
+    ],
+    [
+     "2026-11-22",
+     2,
+     0
+    ],
+    [
+     "2026-11-23",
+     5,
+     0
+    ],
+    [
+     "2026-11-24",
+     11,
+     0
+    ],
+    [
+     "2026-11-25",
+     6,
+     1
+    ],
+    [
+     "2026-11-26",
+     2,
+     0
+    ],
+    [
+     "2026-11-27",
+     2,
+     0
+    ],
+    [
+     "2026-11-28",
+     5,
+     0
+    ],
+    [
+     "2026-11-29",
+     1,
+     0
+    ],
+    [
+     "2026-11-30",
+     3,
+     0
+    ],
+    [
+     "2026-12-01",
+     1,
+     0
+    ],
+    [
+     "2026-12-02",
+     10,
+     0
+    ]
+   ],
+   "SCIENCE": [
+    [
+     "2026-11-21",
+     3,
+     0
+    ],
+    [
+     "2026-11-22",
+     2,
+     1
+    ],
+    [
+     "2026-11-23",
+     1,
+     0
+    ],
+    [
+     "2026-11-24",
+     1,
+     0
+    ],
+    [
+     "2026-11-25",
+     0,
+     0
+    ],
+    [
+     "2026-11-26",
+     0,
+     0
+    ],
+    [
+     "2026-11-27",
+     1,
+     0
+    ],
+    [
+     "2026-11-28",
+     8,
+     1
+    ],
+    [
+     "2026-11-29",
+     0,
+     0
+    ],
+    [
+     "2026-11-30",
+     0,
+     0
+    ],
+    [
+     "2026-12-01",
+     3,
+     1
+    ],
+    [
+     "2026-12-02",
+     2,
+     1
+    ]
+   ]
+  }
  }
 }
