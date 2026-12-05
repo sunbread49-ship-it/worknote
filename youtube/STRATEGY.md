@@ -98,3 +98,6 @@
 - 도구: `tools/imgsearch.py "<검색어>" <이름> 8` (빙, 영어 검색어) / `... --naver` (네이버 이미지, 한글 OK, 블로그 원본 크기).
   네이버 블로그 원본은 blogfiles.naver.net → blogfiles.pstatic.net 으로 받으면 된다.
 - 흰 배경 캐릭터는 `tools/cutout_white.py`, 그 외는 `tools/cutout.py` 로 누끼.
+
+### 효과음 (12/5 사용자 정정)
+- 기존 효과음 양은 많다고 보지 않음. BENCHMARK.md의 '분당 4~6개·볼륨 낮춤' 권고는 강제 아님 → 필요하면 적절히 사용(현행 유지 가능).
