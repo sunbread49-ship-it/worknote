@@ -378,7 +378,7 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     else:
         cache = out / "tts_cache"
         cache.mkdir(exist_ok=True)
-        gem = {"voice": "Umbriel", "speed": "빠르게", "tempo": 1.08}
+        gem = {"voice": "Umbriel", "speed": "빠르게", "tempo": 1.12}
         voice = K._gemini_line(say, gem, {}, cache)
         voice = np.concatenate([np.zeros(int(0.12 * 48000), np.float32), voice])
         words = [(w, s + 0.12, e + 0.12) for w, s, e in K.line_words(voice[int(0.12 * 48000):], cache)]

@@ -1999,98 +1999,98 @@
   "id": "e56IBSWYlZo",
   "at": "2026-12-06T21:50",
   "note": "ep038_kospi_sidecar 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "public (12/6 이미 공개됨)"
  },
  {
   "channel": "science",
   "id": "XXE34T35TS0",
   "at": "2026-12-06T21:50",
   "note": "sci16_china_rise 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "public (12/6 이미 공개됨)"
  },
  {
   "channel": "stock",
   "id": "LmP4Y-vbkic",
   "at": "2026-12-06T22:20",
   "note": "ep038_kospi_sidecar 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "public (12/6 이미 공개됨)"
  },
  {
   "channel": "science",
   "id": "XZEFfevbJdw",
   "at": "2026-12-06T22:20",
   "note": "sci16_china_rise 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "public (12/6 이미 공개됨)"
  },
  {
   "channel": "stock",
   "id": "t8oX768oHsU",
   "at": "2026-12-06T22:50",
   "note": "ep038_kospi_sidecar 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "euRFTlH1jDo",
   "at": "2026-12-06T22:50",
   "note": "sci16_china_rise 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "1-bsTG9bHKU",
   "at": "2026-12-07T06:50",
   "note": "sci13_lawmaker_pay 쇼츠6",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "-3db6OhtCyc",
   "at": "2026-12-07T06:50",
   "note": "ep035_santa_rally 쇼츠6",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "Dk7gffaCWQ4",
   "at": "2026-12-07T07:50",
   "note": "sci13_lawmaker_pay 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "v3eTN0tq-Oo",
   "at": "2026-12-07T07:50",
   "note": "ep035_santa_rally 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "VO_9d1ushTM",
   "at": "2026-12-07T08:50",
   "note": "sci13_lawmaker_pay 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "ZcJ47mXLyng",
   "at": "2026-12-07T08:50",
   "note": "ep035_santa_rally 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "aTxHbZ5nJvw",
   "at": "2026-12-07T09:50",
   "note": "sci13_lawmaker_pay 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "p565dYApa7g",
   "at": "2026-12-07T09:50",
   "note": "ep035_santa_rally 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
@@ -2118,14 +2118,14 @@
   "id": "Rg-_hX0le7k",
   "at": "2026-12-07T18:20",
   "note": "ep036_rate_hike 쇼츠2",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "oZ1a6UdIfmg",
   "at": "2026-12-07T18:20",
   "note": "sci17_quantum_bitcoin 쇼츠2",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
@@ -2139,49 +2139,49 @@
   "id": "KGeG68SYFGg",
   "at": "2026-12-07T18:50",
   "note": "ep036_rate_hike 쇼츠3",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "2y9kiwVpUGk",
   "at": "2026-12-07T18:50",
   "note": "sci17_quantum_bitcoin 쇼츠3",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "XdMqzYt8pGc",
   "at": "2026-12-07T19:50",
   "note": "ep036_rate_hike 쇼츠5",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "FZw_hs0IPyA",
   "at": "2026-12-07T19:50",
   "note": "sci17_quantum_bitcoin 쇼츠5",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "qDYySDtrk9s",
   "at": "2026-12-07T20:20",
   "note": "ep036_rate_hike 쇼츠6",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "OD7EU1YA_t8",
   "at": "2026-12-07T20:20",
   "note": "sci17_quantum_bitcoin 쇼츠6",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "Tz2mImRjN5Y",
   "at": "2026-12-07T20:50",
   "note": "sci17_quantum_bitcoin 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
@@ -2202,21 +2202,21 @@
   "id": "dROxwSNZH9s",
   "at": "2026-12-07T21:20",
   "note": "ep036_rate_hike 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "ODcZP5LR1d8",
   "at": "2026-12-07T21:20",
   "note": "sci17_quantum_bitcoin 쇼츠8",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "aIoW_Ews42U",
   "at": "2026-12-07T21:50",
   "note": "ep036_rate_hike 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
@@ -2244,21 +2244,21 @@
   "id": "KaSoqpXLorw",
   "at": "2026-12-08T17:50",
   "note": "ep039_nvidia_hearing 쇼츠1",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "9CuP4tnR1O8",
   "at": "2026-12-08T18:20",
   "note": "sci14_nintendo 쇼츠2",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "7x9JZ7a-Lmo",
   "at": "2026-12-08T18:20",
   "note": "ep039_nvidia_hearing 쇼츠2",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
@@ -2272,49 +2272,49 @@
   "id": "GrvKFmTtzTw",
   "at": "2026-12-08T18:50",
   "note": "sci14_nintendo 쇼츠3",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "YiVylSjQEnM",
   "at": "2026-12-08T18:50",
   "note": "ep039_nvidia_hearing 쇼츠3",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "HPBY7xBPUPk",
   "at": "2026-12-08T19:20",
   "note": "sci14_nintendo 쇼츠4",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "om0YuNUcv2E",
   "at": "2026-12-08T19:20",
   "note": "ep039_nvidia_hearing 쇼츠4",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "MCZ0vL58J0U",
   "at": "2026-12-08T19:50",
   "note": "sci14_nintendo 쇼츠5",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "science",
   "id": "Pfou9c6ocN4",
   "at": "2026-12-08T20:20",
   "note": "sci14_nintendo 쇼츠6",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "igA5ZGuZ-P8",
   "at": "2026-12-08T20:50",
   "note": "ep039_nvidia_hearing 쇼츠7",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
@@ -2328,14 +2328,14 @@
   "id": "tlZIPQGDEKs",
   "at": "2026-12-08T21:50",
   "note": "sci14_nintendo 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
   "id": "cu1KiCgNWeM",
   "at": "2026-12-08T21:50",
   "note": "ep039_nvidia_hearing 쇼츠9",
-  "done": "skip 12/6 주3회 개편"
+  "done": "deleted 12/6 (주3회 개편)"
  },
  {
   "channel": "stock",
