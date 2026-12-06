@@ -35,11 +35,11 @@ WHITE, YEL, RED, GRN, BLUE = (255, 255, 255), (255, 214, 0), (255, 64, 72), (60,
 INK = (14, 14, 18)
 import os
 # 12/6 사용자: 쇼츠 목소리 = 살짝 건방지고 깐족거리는 말투 (같은 1.12배) · 후보 Puck / Fenrir
-VOICE = os.environ.get("SHORTS_VOICE", "Umbriel")
+VOICE = os.environ.get("SHORTS_VOICE", "Puck")   # 12/6 사용자 확정: Puck · 깐족 말투
 STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그대로 읽어 줘. 살짝 건방지고 깐족거리는 20대 남자 말투로, "
                 "친구를 약 올리듯 '이것도 몰랐지?' 하는 능청스러운 느낌. 질문은 놀리듯이, 반전에선 피식 웃듯이 툭 던지고, "
                 "{speed} 숫자는 또렷하게. 톤과 목소리는 처음부터 끝까지 같은 사람으로 일정하게.")
-STYLE = os.environ.get("SHORTS_STYLE", "base")
+STYLE = os.environ.get("SHORTS_STYLE", "cheeky")
 
 
 def swish():
@@ -50,7 +50,20 @@ def swish():
     return x * np.sin(np.pi * t / 0.12) ** 3 * 0.35
 
 
+def click():
+    """마우스 클릭 '딸깍' — 눌림 + 떼기 두 번 (중요한 장면 전환)"""
+    out = np.zeros(int(0.09 * SFX.SR))
+    for at, amp in ((0.0, 1.0), (0.055, 0.6)):
+        n = int(0.012 * SFX.SR)
+        t = np.arange(n) / SFX.SR
+        tick = (SFX._noise(n, int(at * 1000) + 3) * 0.6 + np.sin(2 * np.pi * 3200 * t)) * np.exp(-t / 0.0018) * amp
+        s0 = int(at * SFX.SR)
+        out[s0:s0 + n] += tick
+    return out * 0.7
+
+
 SFX.BANK["swish"] = swish
+SFX.BANK["click"] = click
 FULL_CTA = [True]   # 12/6 사용자: 끝 장면에 '풀영상은 아래 클릭' + 화살표
 CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
 
@@ -474,6 +487,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
         w.writeframes((np.clip(voice, -1, 1) * 32767).astype("<i2").tobytes())
     ev = [(b["start"] - 0.03, "swish", 0.5) for b in beats[1:]]
+    # 12/6 사용자: 중요한 장면(숫자 공개 · key: true)은 마우스 클릭 소리도 같이
+    ev += [(b["start"] + 0.02, "click", 0.9) for b in beats[1:] if b.get("key", b["vis"]["kind"] == "num")]
     for i, b in enumerate(beats):
         for at, nm, vol in b.get("sfx", []):
             ev.append((b["start"] + at, nm, vol))
