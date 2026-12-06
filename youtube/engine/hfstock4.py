@@ -38,7 +38,7 @@ def t_splitfate(v, th, dur):
                 f'<div class="sb">{_esc(p.get("sub", ""))}</div></div>')
     body = (f'<div id="kk" class="abs">{_esc(v.get("kicker", ""))}</div>' + panel("l", L, 110) + panel("r", R, 1000) +
             f'<div id="vs" class="abs">VS</div>'
-            f'<div id="bt" class="abs">{_hl(v.get("bottom", ""), v.get("bottom_hl"), "mb")}</div>')
+            f'<div id="bt" class="abs" style="{'' if v.get("bottom") else 'display:none'}">{_hl(v.get("bottom", ""), v.get("bottom_hl"), "mb")}</div>')   # 12/6: bottom 없으면 빈 상자 안 보이게
     css = f"""#kk{{left:0;right:0;top:140px;text-align:center;font-family:Pretendard;font-size:70px;color:#fff}}
 .pn{{top:250px;width:810px;height:600px;background:rgba(7,11,24,.78);border:4px solid;border-radius:28px;text-align:center;font-family:Pretendard;opacity:0}}
 .yr{{margin-top:34px;font-size:96px;letter-spacing:2px}} .lb{{font-size:46px;color:#fff;margin-top:6px}}

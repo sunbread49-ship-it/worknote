@@ -53,3 +53,19 @@ if __name__ == "__main__":
         (ROOT / "uploads.json").write_text(json.dumps(log, ensure_ascii=False, indent=1))
         PQ.add(a.channel, vid, when, f"{a.ep} 전용쇼츠{n}")
         print("✔", key, vid, when)
+
+
+def fix_links(ep, channel, long_id):
+    """롱폼 업로드 뒤: 전용 쇼츠 설명란에 롱폼 링크 채우기"""
+    U.CHANNEL = "SCIENCE" if channel == "science" else ""
+    tok = U.access_token()
+    log = json.loads((ROOT / "uploads.json").read_text())
+    rec = log["science" if channel == "science" else ep]
+    pre = f"{ep}_s30_" if channel == "science" else "s30_"
+    for n in (1, 2, 3):
+        vid = rec[pre + str(n)]["id"]
+        sn = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={vid}", tok)["items"][0]["snippet"]
+        body = {"id": vid, "snippet": {"title": sn["title"], "description": desc(ep, n, long_id), "categoryId": sn["categoryId"],
+                                       "tags": sn.get("tags", []), "defaultLanguage": "ko", "defaultAudioLanguage": "ko"}}
+        U.call("PUT", f"{U.API}/youtube/v3/videos?part=snippet", tok, body)
+        print("링크 채움", vid)

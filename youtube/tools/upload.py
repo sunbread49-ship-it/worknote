@@ -133,7 +133,9 @@ def plan(ep_dir, want_long, want_shorts, publish_at, shorts_every):
             desc = desc.strip()
         else:
             title, desc = yt.get("title", ep.get("title", "")), yt.get("description", "")
-        thumb = out / "thumbnail_pick.png"
+        thumb = out / "thumbnail_pick.jpg"   # 12/6: 2MB 넘는 PNG 대신 JPG 우선
+        if not thumb.exists():
+            thumb = out / "thumbnail_pick.png"
         if not thumb.exists():
             thumb = out / "thumbnail.png"
         items.append({"key": "long", "file": out / "video.mp4", "title": title.strip(), "desc": desc,
@@ -262,8 +264,12 @@ def main():
                 print("    자막 OK")
             except RuntimeError as e:
                 print("    자막 실패:", e)
-        if it.get("playlist"):
-            add_to_playlist(tok, vid, it["playlist"])
+        if it.get("playlist"):   # 12/6: yaml엔 이름 → *_playlists.json 으로 ID 찾기 · 실패해도 업로드 기록은 남김(중복 업로드 방지)
+            try:
+                pm = json.loads((ROOT / ("science_playlists.json" if CHANNEL == "SCIENCE" else "stock_playlists.json")).read_text())
+                add_to_playlist(tok, vid, pm.get(it["playlist"], it["playlist"]))
+            except Exception as e:
+                print("    재생목록 실패:", str(e)[:120])
         log[it["key"]] = {"id": vid, "title": it["title"], "at": dt.datetime.now(KST).isoformat(),
                           "publish_at": it["publish_at"].isoformat() if it["publish_at"] else None}
         LOG_PATH.write_text(json.dumps(all_log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
