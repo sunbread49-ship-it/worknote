@@ -33,6 +33,7 @@ TOP, BOT = 300, 1130          # 그림 영역 (띠 아래 ~ 자막 위)
 SUB_Y = 1165                  # 자막 윗변
 WHITE, YEL, RED, GRN, BLUE = (255, 255, 255), (255, 214, 0), (255, 64, 72), (60, 214, 120), (80, 160, 255)
 INK = (14, 14, 18)
+FULL_CTA = [True]   # 12/6 사용자: 끝 장면에 '풀영상은 아래 클릭' + 화살표
 CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
 
 
@@ -319,6 +320,25 @@ def v_cta(f, lt, d, v):
         dr.rectangle((ax - 26, ay - 150, ax + 26, ay - 40), fill=YEL + (255,))
 
 
+def full_cta(f, lt):
+    """(12/6 사용자) 마지막 장면: 자막 아래 노란 글씨 '풀영상은 아래 클릭' + 아래로 흐르는 화살표 (소리 없이 글자만)"""
+    s, op = slam(lt, 0.0, 0.2)
+    if not op:
+        return
+    tx = T("풀영상은 아래 클릭", 80, YEL, stroke=9)
+    paste(f, tx, (W / 2, 1372), "mm", op, 1 + (s - 1) * 0.5)
+    lay = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(lay)
+    for k in range(3):   # 갈매기 3개가 위→아래로 차례로 켜짐 (반복)
+        ph = (lt * 2.6 - k * 0.33) % 1.0
+        a = int(255 * max(0.0, 1 - abs(ph - 0.5) * 2.2) * op)
+        if a <= 0:
+            continue
+        cy = 20 + k * 34
+        dr.line([(W / 2 - 46, cy), (W / 2, cy + 30), (W / 2 + 46, cy)], fill=YEL + (a,), width=12, joint="curve")
+    f.alpha_composite(lay, (0, 1408))
+
+
 VIS = {"photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
 
 
@@ -408,6 +428,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         cue = next((c for c in subs if c[0] <= t < c[1]), None)
         if cue and b["vis"]["kind"] != "cta":
             subtitle(f, cue[2], hl)
+        if b is beats[-1] and FULL_CTA[0]:
+            full_cta(f, lt)
         return f.convert("RGB")
 
     if a.draft:
