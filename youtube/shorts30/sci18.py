@@ -13,7 +13,7 @@ OUT = K.ROOT / "out" / "sci18_judge_impeach" / "shorts30"
 MINT = (110, 232, 140)
 
 S1 = [   # 퀴즈 + 미스터리
-    {"say": "탄핵으로 잘린 판사, 몇 명일까요?",
+    {"say": "탄핵으로 잘린 판사는, 몇 명일까요?",
      "vis": {"kind": "photo", "img": "supreme_bldg", "big": "몇 명?", "size": 240, "color": YEL, "tag": "탄핵으로 잘린 판사"}},
     {"say": "0명, 1명, 3명. 골라 보세요.",
      "vis": {"kind": "list", "title": "정답은?", "items": [
@@ -28,9 +28,9 @@ S1 = [   # 퀴즈 + 미스터리
          {"k": "경찰청장", "text": "2025년", "color": BLUE, "at": 1.4}][::2]}},
     {"say": "그런데 지금 국회가, 대법원장 탄핵을 추진하고 있어요.",
      "vis": {"kind": "photo", "img": "na_10", "big": "대법원장 탄핵?", "hl": "대법원장", "hlc": YEL}},
-    {"say": "무려 41년 만이에요.",
+    {"say": "41년 만이에요.",
      "vis": {"kind": "num", "img": "supreme_1983", "label": "1985년 이후", "big": "41년 만", "color": YEL, "size": 260}},
-    {"say": "역사상 첫 번째 탄핵된 판사가, 나올까요?",
+    {"say": "첫 번째가 나올지는 몰라도, 확실한 건 지금까지",
      "vis": {"kind": "photo", "img": "ccourt_bldg", "big": "첫 번째?", "size": 230, "color": YEL}},
 ]
 
@@ -43,11 +43,9 @@ S2 = [   # 추억 · 역사 미스터리: 판사 탄핵 3번의 결말
      "vis": {"kind": "photo", "img": "supreme_bldg", "tag": "2009년 · 대법관", "big": "투표도 못 함", "size": 160}},
     {"say": "그리고 2021년, 판사 한 명이 처음으로 국회 탄핵을 통과했어요.",
      "vis": {"kind": "photo", "img": "na_10", "tag": "2021년 · 부장판사", "big": "국회 통과!", "size": 190, "color": YEL}, "sfx": [(0.2, "stamp", 0.6)]},
-    {"say": "그런데 헌법재판소의 답은, 각하.",
-     "vis": {"kind": "num", "img": "ccourt_bldg2", "label": "헌법재판소", "big": "각하", "color": RED, "size": 300}},
-    {"say": "이미 임기가 끝나 퇴직했으니, 따질 필요도 없다는 거였죠.",
-     "vis": {"kind": "num", "img": "ccourt_bldg", "label": "이유", "big": "이미 퇴직", "color": WHITE, "size": 220, "sub": "따져 볼 필요도 없다"}},
-    {"say": "그리고 41년 만에, 다시 대법원장이에요.",
+    {"say": "그런데 헌법재판소의 답은 각하. 이미 퇴직했다는 이유였죠.",
+     "vis": {"kind": "num", "img": "ccourt_bldg2", "label": "헌법재판소", "big": "각하", "color": RED, "size": 300, "sub": "이미 퇴직 → 따질 필요 없다"}},
+    {"say": "그리고 41년 만에 다시 대법원장. 모든 게 시작된 건,",
      "vis": {"kind": "photo", "img": "supreme_bldg", "tag": "2026년", "big": "다시 대법원장", "hl": "대법원장", "hlc": YEL}},
 ]
 
@@ -66,7 +64,7 @@ S3 = [   # 선택: 당신이 헌법재판관이라면
          {"k": "1", "text": "국회의원 100명 서명", "hl": "100명", "color": YEL, "at": 0.5, "size": 76},
          {"k": "2", "text": "국회 151명 찬성", "hl": "151명", "color": YEL, "at": 1.2, "size": 76},
          {"k": "3", "text": "재판관 9명 중 6명", "hl": "6명", "color": RED, "at": 1.9, "size": 76}], "row_h": 200, "y0": 470}},
-    {"say": "견제냐, 독립이냐. 당신의 도장은 어느 쪽인가요?",
+    {"say": "견제냐, 독립이냐. 다시 물을게요.",
      "vis": {"kind": "photo", "img": "ccourt_bldg2", "big": "견제 vs 독립", "size": 170, "hl": "vs", "hlc": YEL}, "sfx": [(0.3, "stamp", 0.6)]},
 ]
 
