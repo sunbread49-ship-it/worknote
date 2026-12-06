@@ -139,6 +139,27 @@ SPECS = {
         "C": lambda: bleed("btc_coin_src", [L("양자컴퓨터가 오면", 110, YEL), L("내 비트코인"), L("털릴까?")]),
         "title": "우주 나이 걸릴 계산을 5분 만에? 양자컴퓨터 쉽게 정리",
     },
+    "sci14_nintendo": {
+        "A": lambda: bleed("nin_hanafuda", [L("1889년 닌텐도는", 110, YEL), L("화투"), L("가게였다", 160)]),
+        "B": lambda: solid((200, 16, 30), [("nin_hanafuda_old", 560, 380, -4, (1240, 50)), ("nin_switch", 560, 380, 4, (1260, 540))],
+                           [L("화투 가게가", 140), L("게임 왕이", 160), L("된 비결", 180, BLACK, YEL)], top=160),
+        "C": lambda: bleed("nin_famicom", [L("게임 왕 닌텐도", 110, YEL), L("망할 뻔한"), L("3번의 위기", 160)]),
+        "title": "닌텐도는 원래 화투 가게였다? 망할 뻔한 세 번의 위기",
+    },
+    "sci16_china_rise": {
+        "A": lambda: bleed("cn_sz", [L("일본을 이긴 한국", 110, YEL), L("중국에"), L("밀린다?")]),
+        "B": lambda: solid((24, 26, 34), [("cn_solar", 560, 380, -4, (1240, 50)), ("cn_hisense_tv", 560, 380, 4, (1260, 540))],
+                           [L("태양광 원료 95%", 120), L("배터리 73%", 150), L("전부 중국", 180, BLACK, YEL)], top=160),
+        "C": lambda: bleed("cn_robot", [L("무시하던 중국", 110, YEL), L("한국을"), L("앞질렀다")]),
+        "title": "일본을 이긴 한국, 무시하던 중국에 밀리는 진짜 이유",
+    },
+    "sci11_suwon": {
+        "A": lambda: bleed("sw_night_wall", [L("230년 전", 110, YEL), L("왕이 만든"), L("신도시")]),
+        "B": lambda: solid((28, 70, 52), [("sw_uigwe09", 560, 400, -4, (1240, 50)), ("sw_wall_day", 560, 380, 4, (1260, 560))],
+                           [L("무너진 성을", 140), L("살린", 160), L("설명서 한 권", 170, BLACK, YEL)], top=160),
+        "C": lambda: bleed("sw_jangan_sunset", [L("10년 걸릴 공사를", 100, YEL), L("3년", 300), L("만에", 170)], top=110),
+        "title": "10년 걸릴 성을 3년 만에, 정조가 만든 신도시 수원",
+    },
 }
 
 if __name__ == "__main__":
