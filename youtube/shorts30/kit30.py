@@ -1,0 +1,451 @@
+"""전용 쇼츠 30초 틀 (12/6 사용자 확정: 롱폼 구간 자르기 0 · 롱폼 1편당 전용 쇼츠 3개 · 전형적 쇼츠 스타일)
+  - 첫 1초에 가장 센 그림 + 숫자 · 인사/예고 금지 · 1~2.5초마다 컷 · 컷마다 휙 소리 · 사진은 계속 확대/이동
+  - 위 띠 = 고정 훅 문구(2줄) · 가운데 = 그림 · 그 아래 = 큰 한 줄 자막(2~4단어씩 빠르게) · 아래 y>1480 비움(유튜브 버튼)
+  - 목소리: 쇼츠 1편 = Gemini Flash 요청 1번(통째로 읽기) → 받아쓰기 단어 시각으로 컷 · 자막 맞춤
+  - (12/6 사용자) 끝은 그냥 끝낸다: 구독 · 좋아요 · 감사 인사 · '본편 보세요' 말 전부 없음. 마지막 줄 = 열린 질문 · 반전 한 줄 · 첫 장면으로 이어지는 루프
+  - (12/6 사용자) 빈 1초도 금지: 장면 사이 쉼 없음 · 꼬리 0.25초 · 한 장면 최대 2.5초
+  - (12/6 사용자) 미스터리 · 문제 해결 · 추억 · 선택 → 시청자가 직접 상상하게 (보기 고르기 · 숫자 맞히기)
+
+  python3 shorts30/<편>.py <번호> --draft   → TTS 없이 글자 수로 길이 어림 · 장면 스틸 + 한 장 모아 보기(초안 확인용)
+  python3 shorts30/<편>.py <번호>           → 녹음 + 렌더 → out/<ep>/shorts30/s<번호>/short.mp4
+"""
+import argparse
+import math
+import subprocess
+import sys
+import wave
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "science"))
+sys.path.insert(0, str(ROOT))
+import shortkit as K  # noqa: E402
+from engine import draw as G  # noqa: E402
+from engine import sfx as SFX  # noqa: E402
+from engine import bgm  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+TOP, BOT = 300, 1130          # 그림 영역 (띠 아래 ~ 자막 위)
+SUB_Y = 1165                  # 자막 윗변
+WHITE, YEL, RED, GRN, BLUE = (255, 255, 255), (255, 214, 0), (255, 64, 72), (60, 214, 120), (80, 160, 255)
+INK = (14, 14, 18)
+CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
+
+
+def T(text, size, color=WHITE, weight="Black", stroke=0, sf=(0, 0, 0), hl="", hlc=YEL, align="center"):
+    return G.text_img(str(text), weight, size, color, stroke=stroke, stroke_fill=sf, highlight=hl, hl_fill=hlc, align=align, line_gap=1.1)
+
+
+def fitw(im, maxw):
+    if im.width > maxw:
+        im = im.resize((maxw, max(1, int(im.height * maxw / im.width))), Image.LANCZOS)
+    return im
+
+
+def paste(f, im, xy, anchor="mm", op=1.0, scale=1.0, shadow=True):
+    if scale != 1.0:
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BILINEAR)
+    if shadow:
+        K.drop(f, im, xy, anchor, op, blur=18, alpha=0.65)
+    else:
+        G.blit(f, im, xy, op, anchor)
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def slam(lt, t0=0.0, d=0.22):
+    """1.7배 → 1.0 (살짝 튕김)"""
+    x = (lt - t0) / d
+    if x <= 0:
+        return 0.0, 0.0
+    if x >= 1:
+        return 1.0, 1.0
+    s = 1.7 - 0.7 * ease(x) + 0.06 * math.sin(x * math.pi)
+    return s, min(1.0, x * 2.5)
+
+
+@lru_cache(maxsize=48)
+def _photo(name, w, h, fx, fy, dark):
+    return K.photo(name, w, h, (fx, fy), dark)
+
+
+def bg_dark(f, top=(22, 24, 34), bot=(6, 6, 10)):
+    y = np.linspace(0, 1, H)[:, None, None]
+    a = np.array(top) * (1 - y) + np.array(bot) * y
+    f.alpha_composite(Image.fromarray(np.broadcast_to(a, (H, W, 3)).astype(np.uint8), "RGB").convert("RGBA"))
+
+
+def photo_full(f, name, lt, dur, focus=(0.5, 0.5), dark=0.35, zoom="in", y0=0, y1=H):
+    """화면 가득 사진 · 계속 확대(또는 축소) + 살짝 이동"""
+    hh = y1 - y0
+    z = 1.18
+    im = _photo(name, int(W * z), int(hh * z), focus[0], focus[1], dark)
+    k = ease(lt / max(dur, 0.1)) if zoom != "none" else 0
+    s = (1.0 + 0.16 * k) if zoom == "in" else (1.16 - 0.16 * k) if zoom == "out" else 1.0
+    cw, ch = int(W * z / s), int(hh * z / s)
+    ox = (im.width - cw) / 2 + (18 * k if zoom == "pan" else 0)
+    oy = (im.height - ch) / 2
+    crop = im.crop((int(ox), int(oy), int(ox) + cw, int(oy) + ch)).resize((W, hh), Image.BILINEAR)
+    f.alpha_composite(crop, (0, y0))
+
+
+def shake(lt, t0, amp=14, d=0.25):
+    x = (lt - t0) / d
+    if 0 < x < 1:
+        a = amp * (1 - x)
+        return int(a * math.sin(lt * 90)), int(a * math.cos(lt * 70))
+    return 0, 0
+
+
+def pill(f, text, xy, color=YEL, fg=INK, size=54, op=1.0, anchor="mm"):
+    t = T(text, size, fg)
+    b = Image.new("RGBA", (t.width + 48, t.height + 20), (0, 0, 0, 0))
+    ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 16, fill=color + (255,))
+    b.alpha_composite(t, (24, 10))
+    paste(f, b, xy, anchor, op)
+
+
+# ── 장면(그림) 종류 ────────────────────────────────────────────
+def v_photo(f, lt, d, v):
+    photo_full(f, v["img"], lt, d, tuple(v.get("focus", (0.5, 0.5))), v.get("dark", 0.3), v.get("zoom", "in"))
+    if v.get("tag"):
+        s, op = slam(lt, v.get("tag_at", 0.15))
+        if op:
+            pill(f, v["tag"], (W / 2, TOP + 90), v.get("tag_color", YEL), size=58, op=op)
+    if v.get("big"):
+        s, op = slam(lt, v.get("big_at", 0.1))
+        if op:
+            im = fitw(T(v["big"], v.get("size", 190), v.get("color", WHITE), stroke=12, hl=v.get("hl", ""), hlc=v.get("hlc", YEL)), W - 80)
+            dx, dy = shake(lt, v.get("big_at", 0.1) + 0.2)
+            paste(f, im, (W / 2 + dx, v.get("big_y", 760) + dy), "mm", op, s)
+
+
+def v_num(f, lt, d, v):
+    if v.get("img"):
+        photo_full(f, v["img"], lt, d, tuple(v.get("focus", (0.5, 0.5))), v.get("dark", 0.62), v.get("zoom", "in"))
+    else:
+        bg_dark(f)
+    if v.get("label"):
+        lb = fitw(T(v["label"], 70, WHITE, stroke=8), W - 100)
+        paste(f, lb, (W / 2, TOP + 120), "mm", min(1, lt / 0.12))
+    t0 = v.get("at", 0.25)
+    val = v["big"]
+    if v.get("count") and lt >= t0:   # 숫자 올라가기
+        tgt = float(v["count"])
+        k = ease((lt - t0) / v.get("count_d", 0.8))
+        n = tgt * k
+        val = v["fmt"].format(n) if v.get("fmt") else f"{n:.0f}"
+        s, op = 1.0, 1.0
+        if k >= 1:
+            s, op = slam(lt, t0 + v.get("count_d", 0.8), 0.18)
+            s = 1 + (s - 1) * 0.4
+    else:
+        s, op = slam(lt, t0)
+    if op:
+        im = fitw(T(val, v.get("size", 300), v.get("color", YEL), stroke=14), W - 60)
+        dx, dy = shake(lt, t0 + 0.2)
+        paste(f, im, (W / 2 + dx, v.get("y", 700) + dy), "mm", op, s)
+    if v.get("sub"):
+        s2, op2 = slam(lt, v.get("sub_at", t0 + 0.6))
+        if op2:
+            sb = fitw(T(v["sub"], 76, WHITE, stroke=9, hl=v.get("sub_hl", ""), hlc=v.get("sub_hlc", YEL)), W - 100)
+            paste(f, sb, (W / 2, v.get("y", 700) + 230), "mm", op2, s2)
+
+
+def v_vs(f, lt, d, v):
+    """위 · 아래 두 칸 (사진 또는 색) + 가운데 VS"""
+    bg_dark(f)
+    mid = (TOP + BOT) // 2
+    for i, side in enumerate((v["a"], v["b"])):
+        y0, y1 = (TOP, mid - 6) if i == 0 else (mid + 6, BOT)
+        t0 = 0.05 if i == 0 else v.get("b_at", 0.6)
+        if lt < t0:
+            continue
+        k = ease((lt - t0) / 0.2)
+        if side.get("img"):
+            sub = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            photo_full(sub, side["img"], lt, d, tuple(side.get("focus", (0.5, 0.5))), side.get("dark", 0.45), "in", 0, y1 - y0)
+            f.alpha_composite(sub.crop((0, 0, W, y1 - y0)), (int((1 - k) * (-W if i == 0 else W)), y0))
+        else:
+            ImageDraw.Draw(f).rectangle((int((1 - k) * (-W if i == 0 else W)), y0, W + int((1 - k) * (-W if i == 0 else W)), y1), fill=side.get("color", (40, 40, 60)) + (255,))
+        cy = (y0 + y1) / 2
+        if side.get("text"):
+            im = fitw(T(side["text"], side.get("size", 110), side.get("fg", WHITE), stroke=10, hl=side.get("hl", ""), hlc=side.get("hlc", YEL)), W - 80)
+            s, op = slam(lt, t0 + 0.15)
+            if op:
+                paste(f, im, (W / 2, cy + side.get("dy", 0)), "mm", op, s)
+        if side.get("small"):
+            sm = fitw(T(side["small"], 56, WHITE, stroke=7), W - 100)
+            paste(f, sm, (W / 2, y0 + 56 if i == 0 else y1 - 56), "mm", min(1, (lt - t0) / 0.2))
+    if lt > v.get("b_at", 0.6):
+        s, op = slam(lt, v.get("b_at", 0.6) + 0.05)
+        if op:
+            vs = T(v.get("mid", "VS"), 96, INK)
+            b = Image.new("RGBA", (vs.width + 50, vs.height + 20), (0, 0, 0, 0))
+            ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 24, fill=YEL + (255,))
+            b.alpha_composite(vs, (25, 10))
+            paste(f, b, (W / 2, mid), "mm", op, s)
+
+
+def v_dots(f, lt, d, v):
+    """N개 점이 하나씩 켜짐(초록/빨강) + 위 제목 · 아래 집계"""
+    bg_dark(f)
+    vals = v["vals"]     # 1 = 좋음(초록) / 0 = 나쁨(빨강)
+    n = len(vals)
+    per = v.get("per_row", 7)
+    rows = math.ceil(n / per)
+    r = v.get("r", 46)
+    gap = r * 2 + 18
+    x0 = W / 2 - (per - 1) * gap / 2
+    y0 = v.get("y0", TOP + 200)
+    if v.get("title"):
+        paste(f, fitw(T(v["title"], 66, WHITE, stroke=7, hl=v.get("title_hl", "")), W - 80), (W / 2, TOP + 80), "mm", min(1, lt / 0.12))
+    go, span = v.get("go", 0.3), v.get("span", 1.6)
+    dr = ImageDraw.Draw(f)
+    up = dn = 0
+    for i, val in enumerate(vals):
+        t_on = go + span * i / n
+        cx, cy = x0 + (i % per) * gap, y0 + (i // per) * gap
+        if lt < t_on:
+            dr.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(80, 80, 96), width=4)
+            continue
+        k = min(1, (lt - t_on) / 0.12)
+        rr = r * (1.35 - 0.35 * k)
+        c = GRN if val else RED
+        dr.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=c + (255,))
+        up += val
+        dn += 1 - val
+    yb = y0 + rows * gap + 30
+    if lt > go:
+        a = fitw(T(f"오름 {up}", 96, GRN, stroke=8), W // 2 - 40)
+        b = fitw(T(f"내림 {dn}", 96, RED, stroke=8), W // 2 - 40)
+        paste(f, a, (W * 0.27, yb), "mt")
+        paste(f, b, (W * 0.73, yb), "mt")
+
+
+def v_list(f, lt, d, v):
+    """순위 · 항목이 하나씩 쾅 (랭킹 · 진실/거짓)"""
+    if v.get("img"):
+        photo_full(f, v["img"], lt, d, tuple(v.get("focus", (0.5, 0.5))), v.get("dark", 0.7), "in")
+    else:
+        bg_dark(f)
+    if v.get("title"):
+        paste(f, fitw(T(v["title"], 72, YEL, stroke=8), W - 80), (W / 2, TOP + 70), "mm", min(1, lt / 0.12))
+    items = v["items"]
+    y = v.get("y0", TOP + 190)
+    hgt = v.get("row_h", 150)
+    for i, it in enumerate(items):
+        t0 = it.get("at", 0.2 + 0.5 * i)
+        s, op = slam(lt, t0, 0.18)
+        if not op:
+            y += hgt
+            continue
+        row = Image.new("RGBA", (W - 100, hgt - 22), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(row)
+        col = tuple(it.get("color", (255, 255, 255)))
+        dr.rounded_rectangle((0, 0, row.width - 1, row.height - 1), 22, fill=(20, 20, 28, 235), outline=col + (255,), width=5)
+        if it.get("k"):
+            kk = T(it["k"], 64, INK)
+            dr.rounded_rectangle((16, 14, 16 + kk.width + 30, row.height - 14), 16, fill=col + (255,))
+            row.alpha_composite(kk, (31, (row.height - kk.height) // 2))
+            xx = 16 + kk.width + 56
+        else:
+            xx = 34
+        tx = fitw(T(it["text"], it.get("size", 64), WHITE, hl=it.get("hl", ""), hlc=col, align="left"), row.width - xx - 24)
+        row.alpha_composite(tx, (xx, (row.height - tx.height) // 2))
+        paste(f, row, (W / 2, y + (hgt - 22) / 2), "mm", op, 1 + (s - 1) * 0.3)
+        y += hgt
+
+
+def v_cal(f, lt, d, v):
+    """큰 달력 한 장 + 스티커 2개 쾅"""
+    if v.get("img"):
+        photo_full(f, v["img"], lt, d, tuple(v.get("focus", (0.5, 0.5))), v.get("dark", 0.7), "in")
+    else:
+        bg_dark(f)
+    s, op = slam(lt, 0.05, 0.25)
+    card = Image.new("RGBA", (640, 560), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(card)
+    dr.rounded_rectangle((0, 0, 639, 559), 40, fill=(250, 250, 248, 255))
+    dr.rounded_rectangle((0, 0, 639, 150), 40, fill=RED + (255,))
+    dr.rectangle((0, 100, 639, 150), fill=RED + (255,))
+    m = T(v.get("month", "12월"), 92, WHITE)
+    card.alpha_composite(m, ((640 - m.width) // 2, 28))
+    dd = T(v.get("day", "10"), 300, INK)
+    card.alpha_composite(dd, ((640 - dd.width) // 2, 150))
+    wk = T(v.get("week", "목요일"), 64, (90, 90, 100))
+    card.alpha_composite(wk, ((640 - wk.width) // 2, 470))
+    if op:
+        paste(f, card, (W / 2, 690), "mm", op, s)
+    for i, st in enumerate(v.get("stickers", [])):
+        s2, op2 = slam(lt, st.get("at", 0.7 + 0.6 * i), 0.2)
+        if op2:
+            dx, dy = shake(lt, st.get("at", 0.7) + 0.2, 10)
+            im = T(st["text"], 66, INK if st.get("color", YEL) == YEL else WHITE)
+            b = Image.new("RGBA", (im.width + 50, im.height + 26), (0, 0, 0, 0))
+            ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 20, fill=tuple(st.get("color", YEL)) + (255,))
+            b.alpha_composite(im, (25, 13))
+            b = b.rotate(st.get("rot", -6), expand=True, resample=Image.BICUBIC)
+            paste(f, b, (st.get("x", 540) + dx, st.get("y", 420) + dy), "mm", op2, s2)
+
+
+def v_cta(f, lt, d, v):
+    """끝: 롱폼 썸네일 카드 + '결말은 본편에서' + 아래 화살표(관련 영상 링크 자리)"""
+    bg_dark(f, (30, 10, 14), (6, 4, 6))
+    th = v.get("thumb")
+    if th and Path(th).exists():
+        im = Image.open(th).convert("RGBA").resize((900, 506), Image.LANCZOS)
+        fr = Image.new("RGBA", (920, 526), YEL + (255,))
+        fr.alpha_composite(im, (10, 10))
+        s, op = slam(lt, 0.05, 0.25)
+        paste(f, fr, (W / 2, 640), "mm", op, s)
+    t1 = fitw(T(v.get("line1", "결말은 본편에서"), 104, YEL, stroke=10), W - 80)
+    s, op = slam(lt, 0.35)
+    if op:
+        paste(f, t1, (W / 2, 990), "mm", op, s)
+    # 화살표 (아래 '관련 동영상' 링크 쪽으로 통통)
+    bob = 18 * math.sin(lt * 9)
+    ax, ay = v.get("arrow_x", 300), 1360 + bob
+    dr = ImageDraw.Draw(f)
+    if lt > 0.5:
+        dr.polygon([(ax - 70, ay - 40), (ax + 70, ay - 40), (ax, ay + 60)], fill=YEL + (255,))
+        dr.rectangle((ax - 26, ay - 150, ax + 26, ay - 40), fill=YEL + (255,))
+
+
+VIS = {"photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
+
+
+# ── 위 띠 · 자막 ────────────────────────────────────────────────
+@lru_cache(maxsize=8)
+def banner(l1, l2, theme):
+    b = Image.new("RGBA", (W, TOP), (0, 0, 0, 255))
+    a = fitw(T(l1, 76, WHITE), W - 70)
+    G.blit(b, a, (W / 2, 48), 1, "mt")
+    c = fitw(T(l2, 96, YEL if theme == "stock" else (110, 232, 140)), W - 70)
+    G.blit(b, c, (W / 2, 48 + a.height + 18), 1, "mt")
+    return b
+
+
+_subc = {}
+
+
+def subtitle(f, text, hl):
+    if text not in _subc:
+        h = next((w for w in hl if w in text), "")
+        if not h:
+            import re
+            m = re.search(r"[0-9][0-9,.]*\s?(%p|%|배|만|억|조|원|개|년|초|분|번|명|일)?", text)
+            h = m.group(0).strip() if m else ""
+        _subc[text] = fitw(T(text, 112, WHITE, stroke=12, hl=h, hlc=YEL), W - 70)
+    K.drop(f, _subc[text], (W / 2, SUB_Y), "mt", 1, blur=14, alpha=0.8)
+
+
+def chunks_of(text, maxlen=11):
+    """자막: 2~4단어씩 짧게 (쇼츠식 빠른 전환)"""
+    out, cur = [], ""
+    for w in text.replace("\n", " ").split():
+        cand = (cur + " " + w).strip()
+        if cur and (len(cand.replace(" ", "")) > maxlen or cur.endswith((",", ".", "?", "!"))):
+            out.append(cur)
+            cur = w
+        else:
+            cur = cand
+    if cur:
+        out.append(cur)
+    return [c.rstrip(",.") if c.endswith(",") else c for c in out]
+
+
+# ── 실행 ─────────────────────────────────────────────────────
+def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "drive"), argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--draft", action="store_true")
+    a = ap.parse_args(argv)
+    out.mkdir(parents=True, exist_ok=True)
+    say = " ".join(b["say"] for b in beats)
+    if a.draft:
+        lens = [max(0.9, len(b["say"].replace(" ", "")) / CPS) for b in beats]
+        bounds = [0.0]
+        for L in lens:
+            bounds.append(bounds[-1] + L)
+        voice, words, total = None, [], bounds[-1] + 0.25
+    else:
+        cache = out / "tts_cache"
+        cache.mkdir(exist_ok=True)
+        gem = {"voice": "Umbriel", "speed": "빠르게", "tempo": 1.08}
+        voice = K._gemini_line(say, gem, {}, cache)
+        voice = np.concatenate([np.zeros(int(0.12 * 48000), np.float32), voice])
+        words = [(w, s + 0.12, e + 0.12) for w, s, e in K.line_words(voice[int(0.12 * 48000):], cache)]
+        total = len(voice) / 48000 + 0.25
+        bounds = K._bounds([b["say"] for b in beats], 0.12, total - 0.25, words)
+        bounds[0] = 0.0
+        bounds[-1] = total
+    for i, b in enumerate(beats):
+        b["start"], b["dur"] = bounds[i], bounds[i + 1] - bounds[i]
+    # 자막 조각 (장면 안에서 다시 받아쓰기 시각 비율로)
+    subs = []
+    for b in beats:
+        cs = chunks_of(b["say"])
+        bw = [w for w in words if b["start"] - 0.05 <= w[1] < b["start"] + b["dur"]] if words else []
+        bb = K._bounds(cs, b["start"], b["start"] + b["dur"], bw) if bw else [b["start"] + b["dur"] * k / len(cs) for k in range(len(cs) + 1)]
+        subs += [(bb[k], bb[k + 1], c) for k, c in enumerate(cs)]
+    print(f"길이 {total:.1f}초 · 장면 {len(beats)}개 · 글자 {len(say)}")
+
+    def frame(t):
+        b = next((x for x in beats if x["start"] <= t < x["start"] + x["dur"]), beats[-1])
+        lt = t - b["start"]
+        f = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        VIS[b["vis"]["kind"]](f, lt, b["dur"], b["vis"])
+        if lt < 0.07 and b is not beats[0]:   # 컷 번쩍
+            f.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - lt / 0.07)))))
+        f.alpha_composite(banner(banner_lines[0], banner_lines[1], theme), (0, 0))
+        cue = next((c for c in subs if c[0] <= t < c[1]), None)
+        if cue and b["vis"]["kind"] != "cta":
+            subtitle(f, cue[2], hl)
+        return f.convert("RGB")
+
+    if a.draft:
+        st = out / "draft"
+        st.mkdir(exist_ok=True)
+        ims = []
+        for i, b in enumerate(beats):
+            im = frame(b["start"] + min(b["dur"] - 0.05, max(0.9, b["dur"] * 0.7)))
+            im.save(st / f"{i + 1:02d}.jpg", quality=85)
+            ims.append(im)
+        cols = 6
+        rows = math.ceil(len(ims) / cols)
+        sh = Image.new("RGB", (cols * 270 + 10, rows * 490 + 10), (240, 240, 240))
+        for i, im in enumerate(ims):
+            sh.paste(im.resize((260, 462)), (10 + (i % cols) * 270, 10 + (i // cols) * 490))
+        sh.save(out / "draft_sheet.jpg", quality=86)
+        print("초안 →", out / "draft_sheet.jpg")
+        return out / "draft_sheet.jpg"
+    with wave.open(str(out / "voice.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
+        w.writeframes((np.clip(voice, -1, 1) * 32767).astype("<i2").tobytes())
+    ev = [(b["start"], "whoosh", 0.32) for b in beats[1:]]
+    for i, b in enumerate(beats):
+        for at, nm, vol in b.get("sfx", []):
+            ev.append((b["start"] + at, nm, vol))
+    ev += list(sfx)
+    SFX.build_track(ev, total, out / "sfx.wav")
+    cues = [(0.0, mood[0])] + ([(beats[len(beats) // 2]["start"], mood[1])] if len(mood) > 1 else [])
+    bgm.scored(total, out / "bgm.wav", cues)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-i", str(out / "voice.wav"), "-i", str(out / "sfx.wav"), "-i", str(out / "bgm.wav"),
+           "-filter_complex", "[3:a]volume=0.14[b];[1:a][2:a][b]amix=inputs=3:normalize=0,apad,loudnorm=I=-14:TP=-1.5[a]",
+           "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", str(out / "short.mp4")]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i in range(int(total * FPS)):
+        pr.stdin.write(frame(i / FPS).tobytes())
+    pr.stdin.close()
+    pr.wait()
+    print("완료 →", out / "short.mp4")
+    return out / "short.mp4"
