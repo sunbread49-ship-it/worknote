@@ -16,7 +16,7 @@ INK, ACC, BLUE, GREEN, GOLD, SUB = "#262834", "#E25C40", "#2F6BFF", "#2E9E6B", "
 
 
 def _ttl(v, top=60, size=66):
-    return (f'<div id="ttl" class="abs" style="left:0;right:0;top:{top}px;text-align:center;font-size:{size}px;font-family:Pretendard;color:{INK}">'
+    return (f'<div id="ttl" class="abs" style="left:0;right:0;top:{top}px;text-align:center;font-size:{size}px;font-family:Pretendard;color:{v.get("title_color", INK)}">'
             f'{_hl(v.get("title", ""), v.get("title_hl"), "mk")}</div>',
             '#ttl span{display:inline-block;margin:0 .12em}',
             'tl.fromTo("#ttl span",{opacity:0,y:24},{opacity:1,y:0,duration:.35,ease:"expo.out",stagger:.06},0.1);'

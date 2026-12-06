@@ -145,7 +145,7 @@ def t_achieve(v, th, dur):
     for j, p in enumerate(panels):
         x = gap + j * (cw + gap)
         body += (f'<div id="ap{j}" class="abs ap" style="left:{x:.0f}px"><img src="assets/{p["img"]}">'
-                 f'<div class="bd" id="bd{j}"><i>★</i><u>업적 달성<br>{_esc(p.get("badge", ""))}</u></div>'
+                 f'<div class="bd" id="bd{j}"><i>★</i><u>{_esc(v.get("badge_kicker", "업적 달성"))}<br>{_esc(p.get("badge", ""))}</u></div>'
                  f'<b>{_esc(p["head"])}</b><span>{_esc(p.get("sub", ""))}</span></div>')
         T = p["T"]
         js += (f'tl.fromTo("#ap{j}",{{opacity:0,y:60}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{T:.3f});\n'

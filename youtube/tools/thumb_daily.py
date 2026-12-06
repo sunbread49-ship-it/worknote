@@ -1,0 +1,130 @@
+"""새 규칙 썸네일 A/B/C (12/6 사용자 코칭 반영 · THUMB_PATTERNS.md 맨 위)
+  - 뜻 단위로 한 줄 · 강조 단어는 같은 줄 안에서 크기 · 색으로 (줄 쪼개기 금지)
+  - 2줄(+작은 머리말) · 글자 덩어리는 세로 가운데, 왼쪽 정렬
+  - 글자가 사진을 가리면 사진을 옮긴다(focus) · 사진/카드가 좌우 끝에 붙지 않게
+  - 사진 2장은 큰 것 + 작은 것 겹치기
+  python3 tools/thumb_daily.py ep040_fomc_witch sci18_judge_impeach → out/<ep>/thumbs_abc/A·B·C.png + 비교표.jpg
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thumb_rescue import photo, shade, card, finish, W, H, FONT, YEL, WHITE, BLACK, RED, ROOT  # noqa: E402
+
+NAVY = (14, 22, 48)
+NOSTICK = [False]   # 주식채널: 지식채널 스티커 쓰지 않음
+
+
+def fin(f):
+    return f.convert("RGB") if NOSTICK[0] else finish(f)
+
+
+def draw_line(f, segs, x, y):
+    """segs = [(글자, 크기, 색, 상자색|None)] → 한 줄에 이어 붙임 (아랫선 맞춤). 반환: 줄 높이"""
+    fts = [ImageFont.truetype(FONT, s) for _, s, _, _ in segs]
+    asc = max(ft.getmetrics()[0] for ft in fts)
+    d = ImageDraw.Draw(f)
+    # 그림자 먼저
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    cx = x
+    boxes = []
+    for (t, s, c, b), ft in zip(segs, fts):
+        if t.startswith("~") and boxes:   # '~' = 앞 조각에 붙여 쓰기 (띄어쓰기 없음)
+            cx -= int(segs[len(boxes) - 1][1] * 0.22) - 4
+        top = y + asc - ft.getmetrics()[0]
+        bb = d.textbbox((cx, top), t.lstrip("~"), font=ft)
+        if b is None:
+            sd.text((cx + 8, top + 10), t.lstrip("~"), font=ft, fill=(0, 0, 0, 210), stroke_width=4, stroke_fill=(0, 0, 0, 210))
+        boxes.append((cx, top, bb))
+        cx = bb[2] + int(s * 0.22)
+    f.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(f)
+    for (t, s, c, b), ft, (bx, top, bb) in zip(segs, fts, boxes):
+        if b:
+            pad = int(s * 0.12)
+            d.rounded_rectangle((bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad), int(s * 0.12), fill=b)
+        d.text((bx, top), t.lstrip("~"), font=ft, fill=c)
+    hgt = max(bb[3] for _, _, bb in boxes) - y
+    return hgt, cx
+
+
+def block(f, lines, x=96, gap=34):
+    """lines = [segs, ...] → 세로 가운데 · 왼쪽 정렬"""
+    tmp = Image.new("RGBA", (W, H))
+    hs = [draw_line(tmp, segs, x, 0)[0] for segs in lines]
+    total = sum(hs) + gap * (len(lines) - 1)
+    y = (H - total) // 2 - 10
+    for segs, h in zip(lines, hs):
+        draw_line(f, segs, x, y)
+        y += h + gap
+    return f
+
+
+S = lambda t, s=160, c=WHITE, b=None: (t, s, c, b)
+
+
+def bleed(img, lines, focus=(0.5, 0.5), x1=0.62):
+    f = photo(img, focus=focus)
+    shade(f, x1)
+    return fin(block(f, lines))
+
+
+def solid(bg, cards, lines):
+    """cards = [(사진, w, h, 기울기, (x, y))] — 첫 장 = 큰 주인공, 둘째 = 작은 보조(겹치게)"""
+    f = Image.new("RGBA", (W, H), bg + (255,))
+    for name, w, h, tilt, xy in cards:
+        f.alpha_composite(card(name, w, h, tilt), xy)
+    return fin(block(f, lines))
+
+
+SPECS = {
+    "ep040_fomc_witch": {
+        "A": lambda: bleed("fomc_powell_press", [
+            [S("12월 10일 목요일", 96, YEL)],
+            [S("금리 인상", 150), S("+ 네 마녀", 150, YEL)],
+            [S("같은 날 온다", 170)]], focus=(0.78, 0.4), x1=0.66),
+        "B": lambda: solid(NAVY, [("fomc_room", 720, 500, 3, (1100, 170)), ("krx_building", 400, 280, -5, (1000, 620))], [
+            [S("금리 올린 다음 날", 110, YEL)],
+            [S("코스피", 150), S("43번", 190, BLACK, YEL)],
+            [S("결과는?", 150)]]),
+        "C": lambda: bleed("fomc_room", [
+            [S("목요일 새벽 4시", 100, YEL)],
+            [S("이것", 190, YEL), S("~만 보세요", 150)]], focus=(0.6, 0.5), x1=0.7),
+        "title": "12월 10일 목요일, 금리 인상과 네 마녀가 같은 날 온다",
+    },
+    "sci18_judge_impeach": {
+        "A": lambda: bleed("supreme_bldg", [
+            [S("41년 만의 대법원장 탄핵", 92, YEL)],
+            [S("판사도", 170), S("잘릴까?", 190, YEL)]], focus=(0.72, 0.5), x1=0.68),
+        "B": lambda: solid((34, 30, 36), [("ccourt_bldg", 720, 500, 3, (1100, 170)), ("supreme_1983", 400, 280, -5, (1000, 620))], [
+            [S("탄핵으로 쫓겨난 판사", 100, YEL)],
+            [S("지금까지", 150), S("0명", 210, BLACK, YEL)]]),
+        "C": lambda: bleed("ccourt_bldg", [
+            [S("국회 151명이면", 120, YEL)],
+            [S("대법원장도", 150), S("멈춘다", 170, YEL)]], focus=(0.7, 0.5), x1=0.72),
+        "title": "판사도 잘릴 수 있을까? 41년 만의 대법원장 탄핵",
+    },
+}
+
+if __name__ == "__main__":
+    only = sys.argv[1:] or list(SPECS)
+    tiles = []
+    for ep in only:
+        d = ROOT / "out" / ep / "thumbs_abc"
+        d.mkdir(parents=True, exist_ok=True)
+        NOSTICK[0] = ep.startswith("ep")
+        for k in "ABC":
+            SPECS[ep][k]().save(d / f"{k}.png")
+            tiles.append((ep, k, d / f"{k}.png"))
+        sh = Image.new("RGB", (3 * 650 + 10, 410), (245, 245, 245))
+        dr = ImageDraw.Draw(sh)
+        ft = ImageFont.truetype(str(ROOT / "assets/fonts/Pretendard-Bold.otf"), 22)
+        for i, k in enumerate("ABC"):
+            x = 10 + i * 650
+            sh.paste(Image.open(d / f"{k}.png").resize((640, 360)), (x, 8))
+            dr.text((x + 4, 375), f"{k} · {SPECS[ep]['title']}" if i == 0 else k, fill=(20, 20, 20), font=ft)
+        sh.save(d / "비교표.jpg", quality=88)
+        print(d / "비교표.jpg")

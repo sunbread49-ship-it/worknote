@@ -622,3 +622,5 @@ from . import hfstock12  # noqa: E402,F401  ep039
 from . import hfsci10  # noqa: E402,F401  (지식채널 세트 10 · 중국의 추격)
 from . import hfsci11  # noqa: E402,F401  sci17
 from . import hfsci12  # noqa: E402,F401  sci17 v2
+from . import hfstock13  # noqa: E402,F401  ep040 FOMC × 네 마녀
+from . import hfsci13  # noqa: E402,F401  sci18 대법원장 탄핵
