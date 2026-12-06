@@ -1,6 +1,7 @@
 """HyperFrames 주식채널 세트 12 (ep039 엔비디아 -42% · 젠슨 황 청문회 · 2026-12-06)
   hotseat    청문회석: 왼쪽 증인 사진 카드(캡션 칩) · 가운데 질문 카드가 하나씩 날아와 꽂힘 · 오른쪽 시세판 숫자가 카드마다 한 계단씩 떨어짐 · 도장
   scarline   실제 주가 선(로그 눈금)이 그려지고 '-30% 폭락' 지점마다 빨간 흉터 점 + 연도 꼬리표 · 카운터 · 꼭대기 깃발 · 지금 점 맥박
+  holderpaths 주주 유형 3갈래 탭: 물린 주주(회복 게이지 · 회복 기간 막대) · 몰빵 주주(계좌 도넛 · 금액 쪼그라듦) · 새로 살 주주(점 6개 · 동전 3칸)
   cashstacks 지폐 더미 기둥: 1단계 '1년 뒤' 높이 → 2단계 눈금이 줌아웃되며 '3년 뒤'로 자람 · 원금 점선이 함께 내려감 · 원금 아래는 빨강
 """
 import math
@@ -184,5 +185,108 @@ background:repeating-linear-gradient(0deg,#1E8F5A 0 26px,#2EE38A 26px 30px);box-
     return body, css, FMT_JS + js
 
 
-TEMPLATES.update({k: _lux(f) for k, f in {"hotseat": t_hotseat, "scarline": t_scarline, "cashstacks": t_cashstacks}.items()})
-SFX.update({"hotseat": [], "scarline": [], "cashstacks": []})
+# ── holderpaths ───────────────────────────────────────────
+# 주주 유형 3갈래: 위 탭 3개(아이콘+이름)가 차례로 켜지고, 아래 무대가 갈래마다 통째로 바뀜
+#  a 물린 주주: 지금가 → 꼭대기 게이지가 차오르며 +72% · 오른쪽 '꼭대기 회복까지 걸린 시간' 막대 6개
+#  b 몰빵 주주: 계좌 도넛(엔비디아 조각) · 5천만 → 2,515만 카운트다운 · 막대 쪼그라듦
+#  c 새로 살 주주: 점 6개(바로 바닥 2 · 더 빠짐 4) → 동전 3개가 날짜 칸으로 하나씩 떨어짐
+#  각 갈래 아래 인사이트 띠(형광펜)
+def t_holderpaths(v, th, dur):
+    tabs = v["tabs"]           # [{icon, name, T, insight, insight_hl}]
+    a, b, c = (t["T"] for t in tabs)
+    tt, tc, tj = _ttl(v)
+    body, js = tt, tj
+    for k, t in enumerate(tabs):
+        body += (f'<div id="hb{k}" class="abs hbt" style="left:{250 + k * 480}px"><i>{_esc(t["icon"])}</i><b>{_esc(t["name"])}</b></div>'
+                 f'<div id="hi{k}" class="abs hin glass">{_hl(t["insight"], t.get("insight_hl"), f"him{k}")}</div>')
+    # a ─ 물린 주주
+    A = v["a"]
+    p0, p1 = float(A["now"]), float(A["peak"])
+    body += (f'<div id="pa" class="abs pnl"><div class="ga"><div class="gat">{_esc(A.get("gauge_label", "꼭대기까지"))}</div>'
+             f'<div class="gtube"><div id="gfill"></div><div class="gpk">${p1:.2f}</div><div class="gnw">지금 ${p0:.2f}</div></div>'
+             f'<div class="gpct">+<span id="gpv">0</span>%</div></div><div class="rc"><div class="rct">{_esc(A.get("bars_title", ""))}</div>')
+    mx = max(r["m"] for r in A["bars"]) ** 0.5
+    for k, r in enumerate(A["bars"]):
+        body += (f'<div class="rr"><span class="ry">{_esc(r["y"])}</span><div class="rtrk"><div id="rb{k}" class="rbar" style="width:{r["m"] ** 0.5 / mx * 640:.0f}px"></div></div>'
+                 f'<span id="rl{k}" class="rlb">{_esc(r["label"])}</span></div>')
+    body += '</div></div>'
+    # b ─ 몰빵 주주
+    B = v["b"]
+    sl = float(B.get("slice", 0.6))
+    body += (f'<div id="pb" class="abs pnl"><div class="dn"><svg viewBox="0 0 400 400" width="400" height="400">'
+             f'<circle cx="200" cy="200" r="150" fill="none" stroke="#2A3352" stroke-width="70"/>'
+             f'<circle id="dsl" cx="200" cy="200" r="150" fill="none" stroke="{YEL}" stroke-width="70" stroke-dasharray="{2 * math.pi * 150:.1f}" '
+             f'stroke-dashoffset="{2 * math.pi * 150:.1f}" transform="rotate(-90 200 200)"/></svg>'
+             f'<div class="dnc"><b>{_esc(B.get("donut_big", "60%"))}</b><small>{_esc(B.get("donut_sub", "엔비디아"))}</small></div></div>'
+             f'<div class="mb"><div class="mbt">{_esc(B.get("money_title", ""))}</div><div class="mbv"><span id="mbv">{wfmt(B["from"])}</span></div>'
+             f'<div class="mtrk"><div id="mbar"></div><div class="mbase"></div></div><div class="mbs">{_esc(B.get("money_sub", ""))}</div></div></div>')
+    # c ─ 새로 살 주주
+    C = v["c"]
+    body += f'<div id="pc" class="abs pnl"><div class="dt"><div class="dtt">{_esc(C.get("dots_title", ""))}</div><div class="dts">'
+    for k, d in enumerate(C["dots"]):
+        body += f'<div id="cd{k}" class="cdt {"ok" if d.get("ok") else ""}"><b>{_esc(d["y"])}</b><small>{_esc(d["s"])}</small></div>'
+    body += f'</div></div><div class="sl"><div class="slt">{_esc(C.get("slots_title", ""))}</div><div class="sls">'
+    for k, s_ in enumerate(C["slots"]):
+        body += f'<div class="slx"><div id="cn{k}" class="coin">₩</div><div class="slb"><b>{_esc(s_["d"])}</b><small>{_esc(s_["s"])}</small></div></div>'
+    body += '</div></div></div>'
+    css = tc + f""".hbt{{top:168px;width:420px;height:84px;border-radius:42px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);{FONT};color:{MUT};display:flex;align-items:center;justify-content:center;gap:14px;opacity:0}}
+.hbt i{{font-style:normal;font-size:44px}} .hbt b{{font-size:38px}} .hbt.on{{background:{YEL};color:#141824;border-color:{YEL};box-shadow:0 0 50px rgba(255,200,30,.45)}}
+.pnl{{left:150px;right:150px;top:290px;height:470px;opacity:0}}
+.hin{{left:300px;right:300px;top:784px;padding:18px 0;border-radius:26px;text-align:center;{FONT};font-size:44px;color:#fff;opacity:0}} .hin span{{display:inline-block;margin:0 .1em}}
+.ga{{position:absolute;left:40px;top:0;width:500px;height:470px;text-align:center;{FONT};color:#fff}} .gat{{font-size:36px;color:{MUT}}}
+.gtube{{position:absolute;left:170px;top:62px;width:110px;height:320px;border-radius:55px;background:#1B2238;border:3px solid rgba(255,255,255,.15);overflow:hidden}}
+#gfill{{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(0deg,{RED},{YEL});border-radius:0 0 55px 55px}}
+.gpk{{position:absolute;left:130px;top:-4px;font-size:34px;color:{YEL};white-space:nowrap}} .gnw{{position:absolute;left:130px;bottom:118px;font-size:30px;color:#fff;white-space:nowrap}}
+.gtube{{overflow:visible}} .gpct{{position:absolute;left:0;right:0;top:398px;font-size:72px;font-weight:800;color:{YEL}}}
+.rc{{position:absolute;left:600px;top:0;right:0;{FONT};color:#fff}} .rct{{font-size:38px;margin-bottom:22px}}
+.rr{{display:flex;align-items:center;height:62px}} .ry{{width:110px;font-size:34px;color:{MUT}}} .rtrk{{width:660px;height:38px}}
+.rbar{{height:38px;border-radius:19px;background:linear-gradient(90deg,#2EE38A,#1E8F5A);transform-origin:0 50%}} .rlb{{margin-left:18px;font-size:34px;font-weight:700;opacity:0;white-space:nowrap}}
+.dn{{position:absolute;left:80px;top:20px;width:400px;height:400px}} .dnc{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;{FONT};color:#fff}}
+.dnc b{{font-size:84px;color:{YEL}}} .dnc small{{font-size:34px;color:{MUT}}}
+.mb{{position:absolute;left:620px;right:40px;top:30px;{FONT};color:#fff}} .mbt{{font-size:40px;color:{MUT}}} .mbv{{font-size:110px;font-weight:800;margin-top:10px}}
+.mtrk{{position:relative;height:60px;margin-top:20px;background:#1B2238;border-radius:30px}} #mbar{{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:30px;background:linear-gradient(90deg,#2EE38A,#1E8F5A)}}
+.mbase{{position:absolute;left:0;right:0;top:-10px;bottom:-10px;border-right:5px dashed {YEL};border-radius:30px}} .mbs{{font-size:34px;color:{MUT};margin-top:26px;line-height:1.4}}
+.dt{{position:absolute;left:20px;top:0;width:760px;{FONT};color:#fff}} .dtt{{font-size:38px;margin-bottom:26px}} .dts{{display:grid;grid-template-columns:repeat(3,230px);gap:22px}}
+.cdt{{height:150px;border-radius:26px;background:rgba(255,71,87,.16);border:3px solid {RED};text-align:center;opacity:0}} .cdt b{{display:block;font-size:44px;margin-top:22px}} .cdt small{{display:block;font-size:28px;color:#FFB3BA;margin-top:8px}}
+.cdt.ok{{background:rgba(46,227,138,.16);border-color:#2EE38A}} .cdt.ok small{{color:#A6F5CB}}
+.sl{{position:absolute;left:860px;right:0;top:0;{FONT};color:#fff}} .slt{{font-size:38px;margin-bottom:26px}} .sls{{display:flex;gap:26px}}
+.slx{{width:240px;height:322px;border-radius:26px;background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.25);position:relative;text-align:center}}
+.coin{{position:absolute;left:70px;top:40px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE58A,{YEL} 60%,#C99700);color:#6B4E00;font-size:52px;font-weight:800;line-height:100px;opacity:0;box-shadow:0 10px 30px rgba(255,200,30,.4)}}
+.slb{{position:absolute;left:0;right:0;bottom:24px}} .slb b{{display:block;font-size:38px}} .slb small{{display:block;font-size:26px;color:{MUT};margin-top:6px;line-height:1.3;padding:0 10px}}"""
+    # 탭 등장
+    js += 'tl.fromTo(".hbt",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"power3.out",stagger:.08},0.5);\n'
+    ends = [b, c, dur]
+    for k, (T, E) in enumerate(zip((a, b, c), ends)):
+        pid = "#p" + "abc"[k]
+        js += (f'tl.call(()=>{{document.querySelectorAll(".hbt").forEach((e,i)=>e.classList.toggle("on",i=={k}));}},null,{T:.3f});\n'
+               f'tl.fromTo("#hb{k}",{{scale:1}},{{scale:1.08,duration:.18,yoyo:true,repeat:1}},{T:.3f});\n'
+               f'tl.fromTo("{pid}",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.45,ease:"power3.out"}},{T:.3f});\n')
+        if k < 2:
+            js += f'tl.to("{pid}",{{opacity:0,x:-80,duration:.3}},{E - 0.05:.3f});\ntl.to("#hi{k}",{{opacity:0,duration:.25}},{E - 0.05:.3f});\n'
+        ti = tabs[k].get("insight_at", T + (E - T) * 0.62)
+        js += f'tl.fromTo("#hi{k}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.4,ease:"power3.out"}},{ti:.3f});\ntl.fromTo("#him{k}",{{scaleX:0}},{{scaleX:1,duration:.4,ease:"expo.out"}},{ti + 0.3:.3f});\n'
+    # a 모션
+    pct = (p1 / p0 - 1) * 100
+    js += (f'tl.fromTo("#gfill",{{height:"58%"}},{{height:"100%",duration:1.6,ease:"power2.inOut"}},{a + 0.6:.3f});\n'
+           f'{{const o={{v:0}};tl.to(o,{{v:{pct:.0f},duration:1.6,ease:"power2.inOut",onUpdate:()=>document.getElementById("gpv").textContent=Math.round(o.v)}},{a + 0.6:.3f});}}\n')
+    for k, r in enumerate(A["bars"]):
+        T = v.get("bars_at", a + 1.6) + k * 0.35
+        js += (f'tl.fromTo("#rb{k}",{{scaleX:0}},{{scaleX:1,duration:.55,ease:"power3.out"}},{T:.3f});\n'
+               f'tl.fromTo("#rl{k}",{{opacity:0,x:-10}},{{opacity:1,x:0,duration:.3}},{T + 0.4:.3f});\n')
+    # b 모션
+    js += (f'tl.to("#dsl",{{attr:{{"stroke-dashoffset":{2 * math.pi * 150 * (1 - sl):.1f}}},duration:1.0,ease:"power2.out"}},{b + 0.5:.3f});\n'
+           f'tl.fromTo("#mbar",{{width:"100%"}},{{width:"{B["to"] / B["from"] * 100:.1f}%",background:"linear-gradient(90deg,{RED},#9A2733)",duration:1.6,ease:"power2.in"}},{v.get("drop_at", b + 1.8):.3f});\n'
+           + _cnt("mbv", B["from"], B["to"], v.get("drop_at", b + 1.8), 1.6)
+           + f'tl.to("#mbv",{{color:"{RED}",duration:.3}},{v.get("drop_at", b + 1.8) + 1.3:.3f});\n'
+           f'tl.fromTo("#pb .dn",{{rotation:0}},{{rotation:-6,duration:.07,yoyo:true,repeat:5}},{v.get("drop_at", b + 1.8) + 1.5:.3f});\n')
+    # c 모션
+    for k, _ in enumerate(C["dots"]):
+        js += f'tl.fromTo("#cd{k}",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.3,ease:"back.out(2)"}},{c + 0.5 + k * 0.22:.3f});\n'
+    for k, s_ in enumerate(C["slots"]):
+        T = s_.get("T", v.get("slots_at", c + 2.5) + k * 0.7)
+        js += f'tl.fromTo("#cn{k}",{{opacity:0,y:-160,rotation:-180}},{{opacity:1,y:0,rotation:0,duration:.6,ease:"bounce.out"}},{T:.3f});\n'
+    return body, css, FMT_JS + js
+
+
+TEMPLATES.update({k: _lux(f) for k, f in {"hotseat": t_hotseat, "scarline": t_scarline, "cashstacks": t_cashstacks, "holderpaths": t_holderpaths}.items()})
+SFX.update({"hotseat": [], "scarline": [], "cashstacks": [], "holderpaths": []})

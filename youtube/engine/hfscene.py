@@ -452,7 +452,7 @@ class HFScene(Editorial):
         if isinstance(sp.get("items"), list):   # 11/28 divcal 등
             v["items"] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp["items"]]
         for k_ in ("cols", "lines", "stops", "stages", "panels", "segs", "steps", "cards", "spots", "routes", "shots", "cands", "circles", "push", "lanes", "months", "flags", "people",
-               "cycles", "rewards", "pins", "coins", "chips", "series", "floors", "marks", "events", "bands", "notes", "results", "bounces", "zones", "blocks", "logos", "fronts", "tvs", "gears", "outputs", "tiles"):   # 11/28 ep029 세트: 목록 항목의 on → T
+               "cycles", "rewards", "pins", "coins", "chips", "series", "floors", "marks", "events", "bands", "notes", "results", "bounces", "zones", "blocks", "logos", "fronts", "tvs", "gears", "outputs", "tiles", "tabs", "hits"):   # 11/28 ep029 세트: 목록 항목의 on → T
             if isinstance(sp.get(k_), list) and tpl != "headline" and sp[k_] and isinstance(sp[k_][0], dict) and "on" in sp[k_][0]:
                 v[k_] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp[k_]]
         for k_ in ("left", "right", "total", "line", "count", "seal", "center", "vs", "team", "stamp", "news"):   # 11/28 tower 등: {on, offset} → T
@@ -621,3 +621,4 @@ from . import hfstock11  # noqa: E402,F401  (주식채널 세트 11 · ep038 v2 
 from . import hfstock12  # noqa: E402,F401  ep039
 from . import hfsci10  # noqa: E402,F401  (지식채널 세트 10 · 중국의 추격)
 from . import hfsci11  # noqa: E402,F401  sci17
+from . import hfsci12  # noqa: E402,F401  sci17 v2
