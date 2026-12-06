@@ -22,21 +22,21 @@ def t_breaking(v, th, dur):
             f'<div id="bkk" class="abs">{_esc(v.get("kicker", ""))}</div>'
             f'<div id="bh" class="abs">{_hl(v.get("head", ""), v.get("head_hl"), "bhm")}</div><div id="bhl" class="abs"></div>')
     for k, it in enumerate(items):
-        body += (f'<div id="ch{k}" class="abs chy" style="top:{420 + k * 108}px"><i>{_esc(it.get("k", ""))}</i>'
+        body += (f'<div id="ch{k}" class="abs chy" style="top:{460 + k * 100}px"><i>{_esc(it.get("k", ""))}</i>'
                  f'<span>{_esc(it["text"])}</span></div>')
     if v.get("stamp"):
         body += f'<div id="bs" class="abs">{_esc(v["stamp"])}</div>'
-    css = f"""#bk{{left:150px;top:110px;{FONT};opacity:0;display:flex;align-items:center;gap:22px}}
+    css = f"""#bk{{left:150px;top:160px;{FONT};opacity:0;display:flex;align-items:center;gap:22px}}
 #bk b{{background:{RED};color:#fff;font-size:44px;padding:6px 26px;border-radius:10px;letter-spacing:4px;box-shadow:0 0 40px {RED}88}}
 #bk span{{color:#fff;font-size:34px;opacity:.85}}
-#bd{{right:150px;top:124px;{FONT};font-size:32px;color:{MUT};opacity:0}}
-#bkk{{left:150px;top:190px;{FONT};font-size:36px;color:{YEL};opacity:0}}
-#bh{{left:150px;right:150px;top:240px;{FONT};font-size:72px;font-weight:800;color:#fff;white-space:nowrap}} #bh span{{display:inline-block;margin:0 .1em}}
-#bhl{{left:150px;width:1620px;top:348px;height:8px;background:{RED};transform:scaleX(0);transform-origin:left;border-radius:4px}}
+#bd{{right:150px;top:172px;{FONT};font-size:32px;color:{MUT};opacity:0}}
+#bkk{{left:150px;top:238px;{FONT};font-size:36px;color:{YEL};opacity:0}}
+#bh{{left:150px;right:150px;top:285px;{FONT};font-size:72px;font-weight:800;color:#fff;white-space:nowrap}} #bh span{{display:inline-block;margin:0 .1em}}
+#bhl{{left:150px;width:1620px;top:392px;height:8px;background:{RED};transform:scaleX(0);transform-origin:left;border-radius:4px}}
 .chy{{left:150px;width:1620px;height:92px;{FONT};display:flex;align-items:center;clip-path:inset(0 100% 0 0);background:rgba(8,12,28,.86);border-left:10px solid {RED};border-radius:0 18px 18px 0;box-shadow:0 20px 50px rgba(0,0,0,.45)}}
 .chy i{{font-style:normal;min-width:210px;height:100%;display:flex;align-items:center;justify-content:center;background:{YEL};color:#141B33;font-size:36px;font-weight:900}}
 .chy span{{padding-left:34px;font-size:40px;color:#fff;white-space:nowrap}}
-#bs{{right:150px;top:770px;{FONT};font-size:44px;font-weight:900;color:{RED};border:6px solid {RED};border-radius:14px;padding:6px 26px;background:rgba(10,12,24,.9);opacity:0;transform:rotate(-4deg)}}
+#bs{{right:150px;top:790px;{FONT};font-size:44px;font-weight:900;color:{RED};border:6px solid {RED};border-radius:14px;padding:6px 26px;background:rgba(10,12,24,.9);opacity:0;transform:rotate(-4deg)}}
 #bc{{left:150px;top:860px;{FONT};font-size:22px;color:{MUT};opacity:0}}"""
     js = ('tl.fromTo("#bk",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,ease:"expo.out"},0.1);\n'
           'tl.to("#bk b",{opacity:.55,duration:.45,yoyo:true,repeat:7,ease:"sine.inOut"},0.6);\n'
