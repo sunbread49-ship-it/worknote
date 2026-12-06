@@ -232,7 +232,9 @@ def main():
         when = dt.datetime.fromisoformat(a.publish_at).replace(tzinfo=KST) if a.publish_at else None
     items, out = plan(ep_dir, a.long, shorts, when, parse_every(a.shorts_every))
     log = all_log.setdefault(ep_dir.name, {})
-    for it in items:
+    for it in items:  # 12/6: 빈 제목('unknown') · 빈 설명 업로드 방지
+        if not it["title"].strip() or (it["key"] == "long" and len(it["desc"].strip()) < 200):
+            raise SystemExit(f"[{it['key']}] 제목 또는 설명란이 비어 있습니다 → out/<ep>/설명란.txt 먼저 채우기 (tools/fill_desc.py)")
         mark = " (이미 올림)" if it["key"] in log and not a.force else ""
         print(f"[{it['key']}] {it['title']}{mark}")
         print(f"    파일 {it['file'].name} · 공개 {it['publish_at'].strftime('%m/%d %H:%M KST') if it['publish_at'] else '비공개(수동 공개)'}"

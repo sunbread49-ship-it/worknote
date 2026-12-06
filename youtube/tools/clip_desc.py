@@ -7,6 +7,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ep, lid, tags = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "")
+if tags and "#" not in tags:  # 12/6: 쉼표 목록이 그대로 제목에 들어간 사고 방지 → '#a #b'로 변환
+    tags = " ".join("#" + t.strip().replace(" ", "") for t in tags.replace(",", " ").split() if t.strip())
 d = yaml.safe_load((ROOT / "episodes" / ep / "episode.yaml").read_text())
 lt = (d.get("youtube") or {}).get("title") or d["title"]
 sci = d.get("clip_theme") == "science"
