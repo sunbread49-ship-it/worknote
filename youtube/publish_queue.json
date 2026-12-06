@@ -1883,6 +1883,27 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "WIMNspbzNcg",
+  "at": "2026-12-06T18:50",
+  "note": "ep038_kospi_sidecar long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "yBOwV91EXpY",
+  "at": "2026-12-06T18:50",
+  "note": "ep038_kospi_sidecar 쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "RYIOWPPmfhA",
+  "at": "2026-12-06T19:20",
+  "note": "ep038_kospi_sidecar 쇼츠2",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "b010Fk1I_cg",
   "at": "2026-12-06T19:50",
@@ -1894,6 +1915,55 @@
   "id": "aVmSB145_Jo",
   "at": "2026-12-06T19:50",
   "note": "ep035_santa_rally 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "gpRch3a16k0",
+  "at": "2026-12-06T19:50",
+  "note": "ep038_kospi_sidecar 쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "tap2hh_KOnA",
+  "at": "2026-12-06T20:20",
+  "note": "ep038_kospi_sidecar 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "veAIrfr3WjA",
+  "at": "2026-12-06T20:50",
+  "note": "ep038_kospi_sidecar 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "LkSKJ8XmJ8w",
+  "at": "2026-12-06T21:20",
+  "note": "ep038_kospi_sidecar 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "e56IBSWYlZo",
+  "at": "2026-12-06T21:50",
+  "note": "ep038_kospi_sidecar 쇼츠7",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "LmP4Y-vbkic",
+  "at": "2026-12-06T22:20",
+  "note": "ep038_kospi_sidecar 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "t8oX768oHsU",
+  "at": "2026-12-06T22:50",
+  "note": "ep038_kospi_sidecar 쇼츠9",
   "done": null
  },
  {

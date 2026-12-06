@@ -2202,5 +2202,58 @@
    "at": "2026-12-05T21:42:08.566916+09:00",
    "publish_at": null
   }
+ },
+ "ep038_kospi_sidecar": {
+  "long": {
+   "id": "WIMNspbzNcg",
+   "title": "코스피 -42%, 더 사? 다 팔고 도망쳐? | 바닥 신호 6개 점검",
+   "at": "2026-12-06T10:44:14.411732+09:00",
+   "publish_at": "2026-12-06T18:50:00+09:00"
+  },
+  "clip1": {
+   "id": "yBOwV91EXpY",
+   "title": "코스피 하루 -5% 더 살까, 팔까? #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T18:50:00+09:00"
+  },
+  "clip2": {
+   "id": "RYIOWPPmfhA",
+   "title": "코스피 -40% 폭락 몇 번이나 있었나 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T19:20:00+09:00"
+  },
+  "clip3": {
+   "id": "gpRch3a16k0",
+   "title": "이번 폭락은 도미노처럼 왔다 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T19:50:00+09:00"
+  },
+  "clip4": {
+   "id": "tap2hh_KOnA",
+   "title": "과거 대폭락 바닥은 어디였나 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T20:20:00+09:00"
+  },
+  "clip5": {
+   "id": "veAIrfr3WjA",
+   "title": "지금 5천만 원 넣으면 3가지 길 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T20:50:00+09:00"
+  },
+  "clip6": {
+   "id": "LkSKJ8XmJ8w",
+   "title": "바닥 신호 4개 지금 몇 개 켜졌나 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T21:20:00+09:00"
+  },
+  "clip7": {
+   "id": "e56IBSWYlZo",
+   "title": "PER 5.8배 싼데 왜 더 빠질까 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T21:50:00+09:00"
+  },
+  "clip8": {
+   "id": "LmP4Y-vbkic",
+   "title": "신호 6개 중 4개 마지막 전구는 언제? #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T22:20:00+09:00"
+  },
+  "clip9": {
+   "id": "t8oX768oHsU",
+   "title": "폭락 날 39번 산 사람 3년 뒤 결과 #코스피 #코스피폭락 #주식 #shorts #shorts",
+   "publish_at": "2026-12-06T22:50:00+09:00"
+  }
  }
 }
