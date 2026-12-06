@@ -2353,6 +2353,13 @@
  },
  {
   "channel": "stock",
+  "id": "hL_8Go1VFyE",
+  "at": "2026-12-09T17:50",
+  "note": "ep040_fomc_witch long",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "eJ7linXCaMo",
   "at": "2026-12-09T18:20",
   "note": "ep040_fomc_witch 전용쇼츠1",
