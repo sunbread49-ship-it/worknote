@@ -2205,6 +2205,20 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "WtVyaVFXsIY",
+  "at": "2026-12-07T18:50",
+  "note": "ep039_nvidia_hearing long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "KaSoqpXLorw",
+  "at": "2026-12-07T18:50",
+  "note": "ep039_nvidia_hearing 쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "gh53ZQVNs-8",
   "at": "2026-12-07T19:20",
@@ -2219,6 +2233,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "7x9JZ7a-Lmo",
+  "at": "2026-12-07T19:20",
+  "note": "ep039_nvidia_hearing 쇼츠2",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "tlZIPQGDEKs",
   "at": "2026-12-07T19:50",
@@ -2230,6 +2251,55 @@
   "id": "aIoW_Ews42U",
   "at": "2026-12-07T19:50",
   "note": "ep036_rate_hike 쇼츠9",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "YiVylSjQEnM",
+  "at": "2026-12-07T19:50",
+  "note": "ep039_nvidia_hearing 쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "om0YuNUcv2E",
+  "at": "2026-12-07T20:20",
+  "note": "ep039_nvidia_hearing 쇼츠4",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "1iu92wVpe9I",
+  "at": "2026-12-07T20:50",
+  "note": "ep039_nvidia_hearing 쇼츠5",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "oaN-mRJ_VOY",
+  "at": "2026-12-07T21:20",
+  "note": "ep039_nvidia_hearing 쇼츠6",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "igA5ZGuZ-P8",
+  "at": "2026-12-07T21:50",
+  "note": "ep039_nvidia_hearing 쇼츠7",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "636A7AKj6dA",
+  "at": "2026-12-07T22:20",
+  "note": "ep039_nvidia_hearing 쇼츠8",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "cu1KiCgNWeM",
+  "at": "2026-12-07T22:50",
+  "note": "ep039_nvidia_hearing 쇼츠9",
   "done": null
  }
 ]
