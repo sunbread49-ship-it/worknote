@@ -29,8 +29,9 @@ from engine import sfx as SFX  # noqa: E402
 from engine import bgm  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-TOP, BOT = 300, 1130          # 그림 영역 (띠 아래 ~ 자막 위)
-SUB_Y = 1165                  # 자막 윗변
+BAN_Y = 150                   # 띠 첫 줄 윗변 (유튜브 상단 버튼 아래)
+TOP, BOT = 400, 1180          # 그림 영역 (띠 아래 ~ 자막 위) · 12/6 사용자: 위 띠 글자가 유튜브 상단 버튼(돋보기 등)과 겹침 → 띠 글자를 아래로
+SUB_Y = 1205                  # 자막 윗변
 WHITE, YEL, RED, GRN, BLUE = (255, 255, 255), (255, 214, 0), (255, 64, 72), (60, 214, 120), (80, 160, 255)
 INK = (14, 14, 18)
 import os
@@ -177,7 +178,7 @@ def v_photo(f, lt, d, v):
         if op:
             im = fitw(T(v["big"], v.get("size", 190), v.get("color", WHITE), stroke=12, hl=v.get("hl", ""), hlc=v.get("hlc", YEL)), W - 80)
             dx, dy = shake(lt, v.get("big_at", 0.1) + 0.2)
-            paste(f, im, (W / 2 + dx, v.get("big_y", 760) + dy), "mm", op, s)
+            paste(f, im, (W / 2 + dx, v.get("big_y", 800) + dy), "mm", op, s)
 
 
 def v_num(f, lt, d, v):
@@ -204,12 +205,12 @@ def v_num(f, lt, d, v):
     if op:
         im = fitw(T(val, v.get("size", 300), v.get("color", YEL), stroke=14), W - 60)
         dx, dy = shake(lt, t0 + 0.2)
-        paste(f, im, (W / 2 + dx, v.get("y", 700) + dy), "mm", op, s)
+        paste(f, im, (W / 2 + dx, v.get("y", 760) + dy), "mm", op, s)
     if v.get("sub"):
         s2, op2 = slam(lt, v.get("sub_at", t0 + 0.6))
         if op2:
             sb = fitw(T(v["sub"], 76, WHITE, stroke=9, hl=v.get("sub_hl", ""), hlc=v.get("sub_hlc", YEL)), W - 100)
-            paste(f, sb, (W / 2, v.get("y", 700) + 230), "mm", op2, s2)
+            paste(f, sb, (W / 2, v.get("y", 760) + 230), "mm", op2, s2)
 
 
 def v_vs(f, lt, d, v):
@@ -336,7 +337,7 @@ def v_cal(f, lt, d, v):
     wk = T(v.get("week", "목요일"), 64, (90, 90, 100))
     card.alpha_composite(wk, ((640 - wk.width) // 2, 470))
     if op:
-        paste(f, card, (W / 2, 690), "mm", op, s)
+        paste(f, card, (W / 2, 760), "mm", op, s)
     for i, st in enumerate(v.get("stickers", [])):
         s2, op2 = slam(lt, st.get("at", 0.7 + 0.6 * i), 0.2)
         if op2:
@@ -378,7 +379,7 @@ def full_cta(f, lt):
     if not op:
         return
     tx = T("풀영상은 아래 클릭", 80, YEL, stroke=9)
-    paste(f, tx, (W / 2, 1372), "mm", op, 1 + (s - 1) * 0.5)
+    paste(f, tx, (W / 2, 1400), "mm", op, 1 + (s - 1) * 0.5)
     lay = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
     dr = ImageDraw.Draw(lay)
     for k in range(3):   # 갈매기 3개가 위→아래로 차례로 켜짐 (반복)
@@ -386,9 +387,9 @@ def full_cta(f, lt):
         a = int(255 * max(0.0, 1 - abs(ph - 0.5) * 2.2) * op)
         if a <= 0:
             continue
-        cy = 20 + k * 34
+        cy = 14 + k * 28
         dr.line([(W / 2 - 46, cy), (W / 2, cy + 30), (W / 2 + 46, cy)], fill=YEL + (a,), width=12, joint="curve")
-    f.alpha_composite(lay, (0, 1408))
+    f.alpha_composite(lay, (0, 1434))
 
 
 VIS = {"photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
@@ -399,9 +400,9 @@ VIS = {"photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_lis
 def banner(l1, l2, theme):
     b = Image.new("RGBA", (W, TOP), (0, 0, 0, 255))
     a = fitw(T(l1, 76, WHITE), W - 70)
-    G.blit(b, a, (W / 2, 48), 1, "mt")
+    G.blit(b, a, (W / 2, BAN_Y), 1, "mt")
     c = fitw(T(l2, 96, YEL if theme == "stock" else (110, 232, 140)), W - 70)
-    G.blit(b, c, (W / 2, 48 + a.height + 18), 1, "mt")
+    G.blit(b, c, (W / 2, BAN_Y + a.height + 18), 1, "mt")
     return b
 
 
