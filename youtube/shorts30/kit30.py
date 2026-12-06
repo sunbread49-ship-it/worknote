@@ -42,6 +42,27 @@ STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그�
 STYLE = os.environ.get("SHORTS_STYLE", "cheeky")
 
 
+def tighten(a, sr=48000, thr=0.012, keep=0.09, minlen=0.16):
+    """(12/6 사용자: 1초도 늘어지면 안 됨) 문장 사이 쉼(0.16초 이상 조용한 구간)을 0.09초로 줄임"""
+    win = int(sr * 0.01)
+    n = len(a) // win
+    rms = np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(axis=1))
+    quiet = rms < thr
+    out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j] == quiet[i]:
+            j += 1
+        seg = a[i * win:j * win]
+        if quiet[i] and (j - i) * 0.01 >= minlen and i > 0 and j < n:
+            k = int(keep * sr) // 2
+            seg = np.concatenate([seg[:k], seg[-k:]])
+        out.append(seg)
+        i = j
+    out.append(a[n * win:])
+    return np.concatenate(out)
+
+
 def swish():
     """장면 전환 '슥' — 짧고 작게 (0.12초 · 높은 대역 바람 소리)"""
     t = SFX._t(0.12)
@@ -435,6 +456,7 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         if STYLE == "cheeky":
             K.TTS.GEMINI_STYLE = STYLE_CHEEKY
         voice = K._gemini_line(say, gem, {}, cache)
+        voice = tighten(voice)
         voice = np.concatenate([np.zeros(int(0.12 * 48000), np.float32), voice])
         words = [(w, s + 0.12, e + 0.12) for w, s, e in K.line_words(voice[int(0.12 * 48000):], cache)]
         total = len(voice) / 48000 + 0.25
