@@ -33,6 +33,24 @@ TOP, BOT = 300, 1130          # 그림 영역 (띠 아래 ~ 자막 위)
 SUB_Y = 1165                  # 자막 윗변
 WHITE, YEL, RED, GRN, BLUE = (255, 255, 255), (255, 214, 0), (255, 64, 72), (60, 214, 120), (80, 160, 255)
 INK = (14, 14, 18)
+import os
+# 12/6 사용자: 쇼츠 목소리 = 살짝 건방지고 깐족거리는 말투 (같은 1.12배) · 후보 Puck / Fenrir
+VOICE = os.environ.get("SHORTS_VOICE", "Umbriel")
+STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그대로 읽어 줘. 살짝 건방지고 깐족거리는 20대 남자 말투로, "
+                "친구를 약 올리듯 '이것도 몰랐지?' 하는 능청스러운 느낌. 질문은 놀리듯이, 반전에선 피식 웃듯이 툭 던지고, "
+                "{speed} 숫자는 또렷하게. 톤과 목소리는 처음부터 끝까지 같은 사람으로 일정하게.")
+STYLE = os.environ.get("SHORTS_STYLE", "base")
+
+
+def swish():
+    """장면 전환 '슥' — 짧고 작게 (0.12초 · 높은 대역 바람 소리)"""
+    t = SFX._t(0.12)
+    n = SFX._noise(len(t), 7)
+    x = n - SFX._lp(n, 3)
+    return x * np.sin(np.pi * t / 0.12) ** 3 * 0.35
+
+
+SFX.BANK["swish"] = swish
 FULL_CTA = [True]   # 12/6 사용자: 끝 장면에 '풀영상은 아래 클릭' + 화살표
 CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
 
@@ -387,6 +405,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", action="store_true")
     a = ap.parse_args(argv)
+    if os.environ.get("SHORTS_OUT_SUFFIX"):
+        out = out.parent / (out.name + os.environ["SHORTS_OUT_SUFFIX"])
     out.mkdir(parents=True, exist_ok=True)
     say = " ".join(b["say"] for b in beats)
     if a.draft:
@@ -398,7 +418,9 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     else:
         cache = out / "tts_cache"
         cache.mkdir(exist_ok=True)
-        gem = {"voice": "Umbriel", "speed": "빠르게", "tempo": 1.12}
+        gem = {"voice": VOICE, "speed": "빠르게", "tempo": 1.12}
+        if STYLE == "cheeky":
+            K.TTS.GEMINI_STYLE = STYLE_CHEEKY
         voice = K._gemini_line(say, gem, {}, cache)
         voice = np.concatenate([np.zeros(int(0.12 * 48000), np.float32), voice])
         words = [(w, s + 0.12, e + 0.12) for w, s, e in K.line_words(voice[int(0.12 * 48000):], cache)]
@@ -451,7 +473,7 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     with wave.open(str(out / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
         w.writeframes((np.clip(voice, -1, 1) * 32767).astype("<i2").tobytes())
-    ev = [(b["start"], "whoosh", 0.32) for b in beats[1:]]
+    ev = [(b["start"] - 0.03, "swish", 0.5) for b in beats[1:]]
     for i, b in enumerate(beats):
         for at, nm, vol in b.get("sfx", []):
             ev.append((b["start"] + at, nm, vol))
