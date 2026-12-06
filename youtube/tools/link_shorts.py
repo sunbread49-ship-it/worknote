@@ -51,9 +51,15 @@ LOG = ROOT / "link_shorts.json"  # git에 커밋 (댓글 중복 방지)
 def main(dry=False):
     t = U.access_token()
     done = json.loads(LOG.read_text()) if LOG.exists() else {}
-    longs = U.call("GET", U.API + "/youtube/v3/videos?part=snippet,contentDetails&id=" + ",".join(MAP), t)["items"]
-    meta = {i["id"]: i for i in longs}
+    ids = list(MAP)
+    meta = {}
+    for i in range(0, len(ids), 50):   # videos API 는 한 번에 50개까지 (12/6 KeyError)
+        for it in U.call("GET", U.API + "/youtube/v3/videos?part=snippet,contentDetails&id=" + ",".join(ids[i:i + 50]), t)["items"]:
+            meta[it["id"]] = it
     for lid, sids in MAP.items():
+        if lid not in meta:
+            print(f"롱폼 없음(삭제?) {lid}")
+            continue
         lt = meta[lid]["snippet"]["title"]
         dur = meta[lid]["contentDetails"]["duration"].replace("PT", "").split("M")[0]
         line = f"{MARK}({dur}분): {lt}\nhttps://youtu.be/{lid}" if dur.isdigit() else f"{MARK}: {lt}\nhttps://youtu.be/{lid}"   # 업로드 직후엔 길이가 'P0D' (2026-11-18)
@@ -74,12 +80,22 @@ def main(dry=False):
                 if st != "public":
                     print(f"댓글 보류(공개 전) {sid}")
                     continue
+                try:   # 로그 유실 대비: 이미 단 댓글 있으면 기록만 (12/6)
+                    ex = U.call("GET", U.API + f"/youtube/v3/commentThreads?part=snippet&videoId={sid}&searchTerms=" + "%E2%96%B6", t).get("items", [])
+                    hit = [x for x in ex if MARK in x["snippet"]["topLevelComment"]["snippet"].get("textOriginal", "")]
+                except Exception:  # noqa: BLE001
+                    hit = []
+                if hit:
+                    rec["comment"] = hit[0]["id"]
+                    print(f"댓글 이미 있음 {sid}")
+                    continue
                 c = {"snippet": {"videoId": sid, "topLevelComment": {"snippet": {"textOriginal": line}}}}
                 if not dry:
                     try:
                         r = U.call("POST", U.API + "/youtube/v3/commentThreads?part=snippet", t, c)
                         rec["comment"] = r["id"]
                         print(f"댓글 ✔ {sid}")
+                        LOG.write_text(json.dumps(done, ensure_ascii=False, indent=1))
                     except Exception as e:  # noqa: BLE001
                         print(f"댓글 실패 {sid}: {str(e)[:160]}")
     if not dry:
