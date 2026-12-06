@@ -77,6 +77,7 @@ scenes:
   before: {img: solarcity_van.jpg, label: "2016 · 솔라시티"}
   after: {img: starship_ift5.jpg, label: "2026 · 스페이스X"}
   split: 0
+  inset: true
   film: true
   at_a: [1, 0.2]
   at_b: [2, 0.2]
@@ -107,10 +108,11 @@ scenes:
   - 정답은 본전. 3년 뒤 5,051만 원. 그 사이 한때 8,570만 원까지 갔다가, 4,075만 원까지 떨어졌어요. 3년을 버텼는데 제자리였던 거죠.
 # ── 무슨 일? ──
 - type: hf
-  template: newsboard
+  template: breaking
   chapter: 무슨 일?
   theme: navy
-  mast: 주식악어새 뉴스 체크
+  badge: 속보
+  mast: 주식악어새 뉴스
   date: 2026.12.3 ~ 12.4
   kicker: 테슬라 · 스페이스X 합병 협상
   head: "테슬라 \"아직 합의 못 해\" · 성탄절 전 발표설"
@@ -226,22 +228,33 @@ scenes:
   - 머스크의 힘도 달라요. 솔라시티 지분은 22%였지만, 스페이스X에선 의결권의 약 85%를 쥐고 있어요. 대신 테슬라 주주 투표는 그때처럼 넘어야 하고, 이번엔 전체 주식의 절반이 찬성해야 해요.
 # ── 내 5천만 원 ──
 - type: hf
-  template: splitfate
+  template: swapmeter
   chapter: 내 5천만 원
   theme: navy
-  kicker: 테슬라 5천만 원 · 스페이스X 주식으로 바뀐다면
-  left: {year: 웃돈 0%, label: 지금 주가 그대로 교환, start: 5000, end: 5000, sub: 테슬라 1주 = 3.11주, color: red}
-  right: {year: 웃돈 20%, label: 시장이 기대하는 조건, start: 5000, end: 6000, sub: 테슬라 1주 = 약 3.7주, color: green}
-  at_a: [1, 3.0]
-  at_b: [2, 0.2]
-  at_c: [3, 0.4]
+  kicker: 테슬라 1주, 스페이스X 몇 주로 바뀔까
+  coin_a: TSLA
+  coin_b: 스페이스X (SPCX)
+  ratio_from: 3.11
+  ratio_to: 3.73
+  rmin: 3.0
+  rmax: 4.0
+  money_from: 5000
+  money_to: 6000
+  money_label: "테슬라 5천만 원 →"
+  tag_a: "웃돈 0% · 지금 주가 그대로"
+  tag_b: "웃돈 20% · 시장 기대"
+  memo: "웃돈 = 머스크 견제권을 내주는 값 (머스크 의결권 20% → 약 56%, 추정)"
+  memo_hl: 견제권
+  at_a: [1, 0.4]
+  at_b: [2, 0.6]
+  at_n: [3, 0.6]
   narration:
   - 그럼 지금 테슬라 5천만 원어치를 가진 사람은요? 지금 주가 그대로 바꿔 주면, 5천만 원어치 스페이스X 주식을 받아요. 달라지는 게 없죠.
   - 그런데 시장은 웃돈 20에서 25%를 기대해요. 20%면 6천만 원어치. 테슬라 1주에 스페이스X를 약 3.7주 주는 셈이에요.
   - 왜 웃돈이냐고요? 테슬라에선 머스크 지분이 20%라 주주들이 견제할 수 있지만, 합치면 머스크 의결권이 56%쯤 된다는 추정이 나와요. 그 견제권을 내주는 값이에요.
 # ── 찬성 vs 반대 ──
 - type: hf
-  template: twinbox
+  template: tugwar
   chapter: 찬성 vs 반대
   theme: navy
   title: 같은 합병, 정반대의 계산
@@ -256,26 +269,24 @@ scenes:
     tag: 반대 쪽 주장
     lines: ["머스크 의결권 56% · 견제 불가", "스페이스X 주가, 공모가 아래", "솔라시티 때도 3년 고생"]
     verdict: 머스크 리스크
-  lines_gap: 46
   at_a: [1, 0.3]
   at_b: [2, 0.2]
   at_c: [3, 0.3]
-  assets: [starship_ift5.jpg, solarcity_van.jpg]
   narration:
   - 찬성하는 쪽은 말해요. 테슬라 1주로 전기차에 로켓, 스타링크, 인공지능까지 한 바구니에 담을 수 있고, 웃돈까지 받을 기회라고요.
   - 반대하는 쪽은 달라요. 머스크를 견제할 방법이 사라지고, 스페이스X 주가는 지금 132달러로 공모가 135달러보다도 낮다는 거예요. 솔라시티 때도 3년을 고생했다고요.
   - 같은 합병을 두고 한쪽은 더 큰 꿈이라 부르고, 다른 쪽은 머스크 리스크라고 불러요.
 # ── 체크포인트 ──
 - type: hf
-  template: threepath
+  template: launch3
   chapter: 체크포인트
   theme: navy
   title: 합병 발표 날, 이 3개만 보세요
   title_hl: 3개
   cards:
-  - {icon: 🔢, head: ① 교환 비율, text: "1주에 3.11주보다 많이? 적게?", 'on': 1, offset: 0.5}
-  - {icon: 🎁, head: ② 웃돈, text: "20%면 기대대로 · 0%면 실망", 'on': 2, offset: 0.2}
-  - {icon: 🗳️, head: ③ 주주 투표, text: 전체 주식 절반이 찬성할까, 'on': 3, offset: 0.2}
+  - {icon: 🔢, head: ① 교환 비율, text: "테슬라 1주에 스페이스X 3.11주보다 많이? 적게?", 'on': 1, offset: 0.5}
+  - {icon: 🎁, head: ② 웃돈, text: "20% 언저리면 기대대로 · 0%면 실망", 'on': 2, offset: 0.2}
+  - {icon: 🗳️, head: ③ 주주 투표, text: "전체 주식 절반이 찬성할까 (기권 = 반대)", 'on': 3, offset: 0.2}
   narration:
   - 그래서 합병 발표가 나오면, 딱 세 개만 보세요. 첫째, 교환 비율. 테슬라 1주에 스페이스X를 3.11주보다 많이 주는지, 적게 주는지예요.
   - 둘째, 웃돈. 20% 언저리면 시장 기대대로, 거의 없다면 실망 매물이 나올 수 있어요.

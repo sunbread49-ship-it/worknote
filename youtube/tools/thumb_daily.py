@@ -82,10 +82,10 @@ def solid(bg, cards, lines):
 
 SPECS = {
     "ep040_fomc_witch": {
-        "A": lambda: bleed("fomc_powell_press", [
+        "A": lambda: solid((12, 14, 26), [("warsh_wide", 640, 400, 3, (1240, 170)), ("krx_building", 380, 250, -5, (1260, 650))], [
             [S("12월 10일 목요일", 96, YEL)],
             [S("금리 인상", 150), S("+ 네 마녀", 150, YEL)],
-            [S("같은 날 온다", 170)]], focus=(0.78, 0.4), x1=0.66),
+            [S("같은 날 온다", 170)]]),
         "B": lambda: solid(NAVY, [("fomc_room", 720, 500, 3, (1100, 170)), ("krx_building", 400, 280, -5, (1000, 620))], [
             [S("금리 올린 다음 날", 110, YEL)],
             [S("코스피", 150), S("44번", 190, BLACK, YEL)],

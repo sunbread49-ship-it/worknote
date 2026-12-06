@@ -255,25 +255,28 @@ def t_beforeafter(v, th, dur):
     """같은 자리 전 · 후: 화면 가득 '후' 사진 위로 '전' 사진이 덮여 있다가 가운데 칼선이 왼쪽으로 쓸려가며 드러남 (12/1 다변화)"""
     A, B = v.get("a", 0.6), v.get("b", 4.0)
     bf, af = v["before"], v["after"]   # {img, label, ai?}
-    body = f"""<div class="abs ba"><img src="assets/{af['img']}"></div>
+    ins = v.get("inset")   # 12/7 사용자: 사진을 화면 꽉 채우지 말고 조금 줄여서(액자) · '후'가 나오면 '전' 글자는 지움
+    wrap = ('<div id="baw" class="abs" style="left:150px;right:150px;top:120px;bottom:150px;border-radius:30px;overflow:hidden;'
+            'box-shadow:0 40px 90px rgba(0,0,0,.45);border:8px solid rgba(255,255,255,.9)">') if ins else '<div id="baw" class="abs" style="inset:0">'
+    body = wrap + f"""<div class="abs ba"><img src="assets/{af['img']}"></div>
 <div id="bb" class="abs ba bb"><img src="assets/{bf['img']}"></div>
 <div id="cut" class="abs cut"></div>""" + (_film("#film", 0.0, B + 1.6)[0] if v.get("film") else "") + f"""
 <div id="lb1" class="abs lbl lb1">{_esc(bf['label'])}{'<small>AI 재현 그림</small>' if bf.get('ai') else ''}</div>
-<div id="lb2" class="abs lbl lb2">{_esc(af['label'])}</div>"""
+<div id="lb2" class="abs lbl lb2">{_esc(af['label'])}</div></div>"""
     cb, cc, cj = _center(v, top=430)
     body += cb
     css = f"""
 .ba{{inset:0;overflow:hidden}} .ba img{{width:100%;height:100%;object-fit:cover}}
 .bb{{clip-path:inset(0 0 0 0)}} .bb img{{filter:sepia(.25)}}
 .cut{{top:0;bottom:0;width:10px;margin-left:-5px;background:#fff;box-shadow:0 0 30px rgba(0,0,0,.4);left:100%}}
-.lbl{{top:150px;font-family:Pretendard;font-size:64px;color:#fff;background:rgba(20,22,30,.72);border-radius:16px;padding:8px 28px}}
-.lbl small{{display:block;font-size:24px;color:#ddd}} .lb1{{left:60px}} .lb2{{right:60px;opacity:0}}
+.lbl{{top:{40 if ins else 150}px;font-family:Pretendard;font-size:64px;color:#fff;background:rgba(20,22,30,.72);border-radius:16px;padding:8px 28px}}
+.lbl small{{display:block;font-size:24px;color:#ddd}} .lb1{{left:{40 if ins else 60}px}} .lb2{{right:{40 if ins else 60}px;opacity:0}}
 {cc}"""
     js = f"""tl.fromTo("#bb img",{{scale:1.08}},{{scale:1,duration:{max(3, B):.2f},ease:"none"}},0);
 tl.fromTo("#lb1",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.4}},{A:.3f});
 const C={{p:100}};tl.to(C,{{p:{v.get('split', 50)},duration:1.6,ease:"power3.inOut",onUpdate:()=>{{document.getElementById('bb').style.clipPath='inset(0 '+(100-C.p)+'% 0 0)';document.getElementById('cut').style.left=C.p+'%';}}}},{B:.3f});
 tl.fromTo("#lb2",{{opacity:0,x:30}},{{opacity:1,x:0,duration:.4}},{B + 1.2:.3f});
-""" + (_film("#film", 0.0, B + 1.6)[1] + f'tl.to(["#film","#filmlk"],{{opacity:0,duration:.6}},{B + 0.4:.3f});\n' if v.get("film") else "") + cj
+""" + (f'tl.to("#lb1",{{opacity:0,x:-30,duration:.35}},{B + 0.5:.3f});\n' if v.get("hide_before", ins) else "") + (_film("#film", 0.0, B + 1.6)[1] + f'tl.to(["#film","#filmlk"],{{opacity:0,duration:.6}},{B + 0.4:.3f});\n' if v.get("film") else "") + cj
     return body, css, js
 
 

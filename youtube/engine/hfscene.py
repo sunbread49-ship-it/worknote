@@ -624,3 +624,5 @@ from . import hfsci11  # noqa: E402,F401  sci17
 from . import hfsci12  # noqa: E402,F401  sci17 v2
 from . import hfstock13  # noqa: E402,F401  ep040 FOMC × 네 마녀
 from . import hfsci13  # noqa: E402,F401  sci18 대법원장 탄핵
+from . import hfstock14  # noqa: E402,F401  ep041 테슬라 · 스페이스X (12/7 새 도안)
+from . import hfsci14  # noqa: E402,F401  sci19 인사청문회 (12/7 새 도안)

@@ -25,8 +25,8 @@ S1 = [   # 선택 + 미스터리: 금리 올린 다음 날 코스피는?
      "vis": {"kind": "num", "label": "다음 날 오른 날 : 내린 날", "big": "26 : 18", "color": GRN, "sub": "10번 중 6번은 올랐다", "sub_hl": "6번"}},
     {"say": "그런데 9% 무너진 주도 있었죠.",
      "vis": {"kind": "num", "img": "krx_building", "label": "2000년 5월 · 일주일", "big": "-9%", "color": RED}, "sfx": [(0.25, "boom", 0.5)]},
-    {"say": "범인은 금리가 아니라, 위원 19명이 몰래 찍는 점 몇 개. 그 점이 찍히는 날이 바로,",
-     "vis": {"kind": "num", "img": "fomc_room", "label": "진짜 범인", "big": "● ● ●", "color": YEL, "sub": "위원 19명이 찍는 점 몇 개", "sub_hl": "점 몇 개"}},
+    {"say": "범인은 금리가 아니라, 위원들이 찍는 점 몇 개. 그 점이 찍히는 날이 바로,",
+     "vis": {"kind": "num", "img": "fomc_room", "label": "진짜 범인", "big": "● ● ●", "color": YEL, "sub": "위원들이 찍는 점 몇 개", "sub_hl": "점 몇 개"}},
 ]
 
 S2 = [   # 미스터리: 주식시장에 마녀 4명
@@ -48,14 +48,14 @@ S2 = [   # 미스터리: 주식시장에 마녀 4명
     {"say": "금리 인상과 겹친 그 주, 코스피는 5.2% 빠졌어요.",
      "vis": {"kind": "num", "img": "krx_building", "label": "2018년 6월 · 그 주 최저", "big": "-5.2%", "color": RED}, "sfx": [(0.25, "boom", 0.5)]},
     {"say": "그리고 이번 목요일, 금리 인상까지 데리고",
-     "vis": {"kind": "cal", "img": "fomc_powell_press", "month": "2026년 12월", "day": "10", "week": "이번 목요일",
+     "vis": {"kind": "cal", "img": "warsh_wide", "month": "2026년 12월", "day": "10", "week": "이번 목요일",
              "stickers": [{"text": "금리 인상", "color": RED, "at": 0.4, "x": 760, "y": 1030, "rot": -5}, {"text": "+ 네 마녀", "color": YEL, "at": 0.8, "x": 330, "y": 1030, "rot": 5}]},
      "sfx": [(0.4, "stamp", 0.6), (0.8, "stamp", 0.6)]},
 ]
 
 S3 = [   # 문제 해결: 발표 전에 팔까, 버틸까
     {"say": "5천만 원, 금리 발표 전에 팔아야 할까요?",
-     "vis": {"kind": "num", "img": "fomc_powell_press", "label": "금리 발표 하루 전", "big": "5,000만 원", "color": YEL, "size": 230}},
+     "vis": {"kind": "num", "img": "warsh_wide", "label": "금리 발표 하루 전", "big": "5,000만 원", "color": YEL, "size": 230}},
     {"say": "금리 인상 44번, 매번 피한 사람과 그냥 버틴 사람.",
      "vis": {"kind": "vs", "a": {"color": (30, 70, 150), "small": "A", "text": "매번 팔고 피한 사람", "size": 96}, "b": {"color": (70, 70, 80), "small": "B", "text": "그냥 버틴 사람", "size": 96}, "b_at": 0.6}},
     {"say": "결과는, 피한 사람 5천만 원. 버틴 사람 5,269만 원.",
