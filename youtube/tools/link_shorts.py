@@ -24,15 +24,15 @@ MAP = {
 for ep, v in json.loads((ROOT / "uploads.json").read_text()).items():
     if not isinstance(v, dict) or not v.get("long", {}).get("id") or ep.startswith("ep009"):
         continue
-    shorts = [v[k]["id"] for k in sorted(v) if k.startswith(("short", "clip")) and v[k].get("id")]
+    shorts = [v[k]["id"] for k in sorted(v) if k.startswith(("short", "clip", "s30_")) and not v[k].get("deleted") and v[k].get("id")]
     if shorts:
         MAP[v["long"]["id"]] = shorts
 
 # 지식채널 쇼츠는 uploads.json["science"]["<ep>_clipN"] 에 따로 기록됨 → 같은 ep 의 롱폼과 묶기 (11/27)
 _up = json.loads((ROOT / "uploads.json").read_text())
 for k, rec in ((_up.get("science") or {}) if U.CHANNEL == "SCIENCE" else {}).items():   # 지식채널 토큰일 때만(주식 계정이 지식 영상에 댓글 다는 일 방지)
-    if "_clip" in k and rec.get("id"):
-        ep = k.rsplit("_clip", 1)[0]
+    if ("_clip" in k or "_s30_" in k) and rec.get("id") and not rec.get("deleted"):   # 12/7: 전용 쇼츠(shorts30)도
+        ep = k.rsplit("_clip", 1)[0] if "_clip" in k else k.rsplit("_s30_", 1)[0]
         lid = (_up.get(ep) or {}).get("long", {}).get("id")
         if lid:
             MAP.setdefault(lid, [])

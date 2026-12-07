@@ -44,41 +44,6 @@ def publish(tok, vid):
     return "public"
 
 
-def _ep(note):
-    return note.split()[0] if note else ""
-
-
-def link_shorts(q, now):
-    """12/7 사용자: 롱폼이 공개되면 즉시 연관 쇼츠 3개 설명란 · 댓글에 롱폼 링크 (고정 · 관련 동영상은 사용자가 Studio에서)
-    쇼츠가 아직 비공개라 댓글이 실패하면 다음 실행(30분마다)에 다시 시도"""
-    longs = {(_ep(x["note"]), x["channel"]): x for x in q if x["note"].split()[1:2] == ["long"] and x["done"] and not str(x["done"]).startswith(("replaced", "deleted"))}
-    for x in q:
-        if "쇼츠" not in x["note"] or x.get("linked") or str(x.get("done") or "").startswith(("replaced", "deleted")):
-            continue
-        L = longs.get((_ep(x["note"]), x["channel"]))
-        if not L:
-            continue
-        U.CHANNEL = "SCIENCE" if x["channel"] == "science" else ""
-        tok = U.access_token()
-        url = f"https://youtu.be/{L['id']}"
-        try:
-            lt = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={L['id']}", tok)["items"][0]["snippet"]["title"]
-            sn = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={x['id']}", tok)["items"][0]["snippet"]
-            if url not in sn.get("description", ""):
-                body = {"id": x["id"], "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "tags": sn.get("tags", []),
-                                                    "description": f"▶ 풀영상: {lt}\n{url}\n\n" + sn.get("description", ""),
-                                                    "defaultLanguage": sn.get("defaultLanguage", "ko")}}
-                U.call("PUT", f"{U.API}/youtube/v3/videos?part=snippet", tok, body)
-            if not x.get("comment_id"):
-                r = U.call("POST", f"{U.API}/youtube/v3/commentThreads?part=snippet", tok,
-                           {"snippet": {"videoId": x["id"], "topLevelComment": {"snippet": {"textOriginal": f"▶ 풀영상: {lt}\n👉 {url}"}}}})
-                x["comment_id"] = r.get("id")
-            x["linked"] = now.isoformat(timespec="minutes")
-            print(f"🔗 {x['id']} {x['note'][:30]} → 설명란 · 댓글에 {url}")
-        except Exception as e:
-            print(f"🔗✘ {x['id']} {x['note'][:30]} → {str(e)[:160]} (다음 실행에 재시도)")
-
-
 def due():
     q = load()
     now = dt.datetime.now(KST)
@@ -93,8 +58,6 @@ def due():
                 print(f"✔ {ch} {x['id']} {x['note']} → {r}")
             except Exception as e:
                 print(f"✘ {ch} {x['id']} {x['note']} → {str(e)[:160]}")
-    save(q)
-    link_shorts(q, now)
     save(q)
     left = [x for x in q if not x["done"]]
     print(f"남은 공개 대기 {len(left)}개" + (f" · 다음 {left[0]['at']} {left[0]['note']}" if left else ""))
