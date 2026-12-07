@@ -12,7 +12,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[1]
 STOCK_NOTE = ("※ 계산은 배당 · 세금 · 수수료 제외. 과거 수익률이 미래 수익을 보장하지 않습니다.\n"
-              "※ 본 영상은 투자 교육 목적이며 매수 · 매도 추천이 아닙니다.")
+              "※ 본 영상은 투자 교육 목적이며 매수 · 매도 추천이 아닙니다.\n"
+              "※ 내레이션은 AI 음성이며, 특정 전문가의 조언이 아니라 공개된 과거 데이터를 계산한 결과입니다.")
 
 
 def srt(ep):
