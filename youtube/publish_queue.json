@@ -2387,13 +2387,6 @@
   "done": "replaced 12/7 워시 수정"
  },
  {
-  "channel": "stock",
-  "id": "JsU_JHFPk_8",
-  "at": "2026-12-09T17:50",
-  "note": "ep041_tesla_spacex long",
-  "done": null
- },
- {
   "channel": "science",
   "id": "AWC-ydC5JxY",
   "at": "2026-12-09T18:20",
@@ -2406,13 +2399,6 @@
   "at": "2026-12-09T18:20",
   "note": "ep040_fomc_witch 전용쇼츠1",
   "done": "replaced 12/7 워시 수정"
- },
- {
-  "channel": "stock",
-  "id": "866SQBOdzG8",
-  "at": "2026-12-09T18:20",
-  "note": "ep041_tesla_spacex 전용쇼츠1",
-  "done": null
  },
  {
   "channel": "science",
@@ -2436,13 +2422,6 @@
   "done": "deleted 12/7 전용쇼츠로 교체"
  },
  {
-  "channel": "stock",
-  "id": "_TmSJJFiKYA",
-  "at": "2026-12-09T21:20",
-  "note": "ep041_tesla_spacex 전용쇼츠2",
-  "done": null
- },
- {
   "channel": "science",
   "id": "FL24rohkuPQ",
   "at": "2026-12-09T21:20",
@@ -2462,13 +2441,6 @@
   "at": "2026-12-10T12:20",
   "note": "sci17_quantum_bitcoin 쇼츠③ (원래 쇼츠4) · 12/7 사용자: sci19와 스위치 · 12/7 조정",
   "done": "deleted 12/7 전용쇼츠로 교체"
- },
- {
-  "channel": "stock",
-  "id": "GLR8hMG6yQM",
-  "at": "2026-12-10T12:20",
-  "note": "ep041_tesla_spacex 전용쇼츠3",
-  "done": null
  },
  {
   "channel": "science",
@@ -2552,6 +2524,76 @@
   "id": "RaUPgbYUyDM",
   "at": "2026-12-12T12:20",
   "note": "sci14_nintendo 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "0U6iZU4xe6A",
+  "at": "2026-12-14T18:20",
+  "note": "ep042_ma200 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "PmKvrfY_E14",
+  "at": "2026-12-14T21:20",
+  "note": "ep042_ma200 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "_JU7bZhGFPc",
+  "at": "2026-12-15T12:20",
+  "note": "ep042_ma200 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "JsU_JHFPk_8",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex long · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T17:50)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "866SQBOdzG8",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠1 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T18:20)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "_TmSJJFiKYA",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠2 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T21:20)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "GLR8hMG6yQM",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-10T12:20)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "m-uBSETSKfk",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠1 · v2 보류(롱 승인 후 일정 지정)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "0Bt1_lhPGEI",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠2 · v2 보류(롱 승인 후 일정 지정)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "TwbdoB2LOFo",
+  "at": "2099-12-31T00:00",
+  "note": "ep041_tesla_spacex 전용쇼츠3 · v2 보류(롱 승인 후 일정 지정)",
   "done": null
  }
 ]

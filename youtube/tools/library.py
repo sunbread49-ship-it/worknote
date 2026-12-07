@@ -21,7 +21,10 @@ EPS = [
      "12/10 FOMC 결과 반영해 일부 재녹음 · 재업로드 예정(예약 작업 12/10 09:07)"),
     ("sci14_nintendo", "지식", "닌텐도, 화투 가게가 게임 왕이 되기까지",
      {k: f"{M}/썸네일교체/sci14_{k}.png" for k in "ABC"}, ""),
-    ("ep041_tesla_spacex", "주식", "테슬라가 스페이스X에 먹히면, 내 주식은?", abc("ep041_tesla_spacex"), ""),
+    ("ep042_ma200", "주식", "200일선 깨진 지금, 팔까? 100년 백테스트의 반전", abc("ep042_ma200"), "12/14 초안 · 승인 대기"),
+    ("sci20_geminids", "지식", "쌍둥이자리 유성우 (12/14 초안)", abc("sci20_geminids"), "12/14 초안 · 승인 대기"),
+    ("ep041_tesla_spacex", "주식", "테슬라 -10%, 지금 5천만 원 넣으면? 과거 31번의 결말", abc("ep041_tesla_spacex"),
+     "12/8 합병 결렬 → v2 초안 · v1(롱 JsU_JHFPk_8 · 쇼츠 3) 비공개 보류 · 승인 시 12/9 공개"),
     ("sci17_quantum_bitcoin", "지식", "우주 나이 걸릴 계산을 5분 만에? 양자컴퓨터 쉽게 정리",
      {k: f"{M}/썸네일교체/sci17_{k}.png" for k in "ABC"}, ""),
     ("ep039_nvidia_hearing", "주식", "엔비디아 -42%, 사장님 청문회까지… 과거 6번 폭락 때 산 사람들의 결말",
@@ -96,7 +99,7 @@ def main():
                 jpg(s, F / n, 1600)
                 d["sheets"].append("files/" + n)
         pdf = ROOT / f"out/{ep}/draft.pdf"
-        if pdf.exists() and long.get("at"):
+        if pdf.exists() and (long.get("at") or "초안" in memo):   # 12/8 큐 등록 전 초안도 PDF 포함
             shutil.copy(pdf, F / f"{short}_draft.pdf")
             d["pdf"] = f"files/{short}_draft.pdf"
         eps.append(d)

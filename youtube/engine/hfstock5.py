@@ -112,7 +112,7 @@ def t_splitcharts(v, th, dur):
         return "M" + " L".join(f"{CX + i * CW / (n - 1):.1f},{CY + CH - (p - clo) / (chi - clo) * CH:.1f}" for i, p in enumerate(lv))
     yrs = [d.year for d in idx]
     ticks = ""
-    for yv in range(2012, 2027, 2):
+    for yv in v.get("year_ticks", range(2012, 2027, 2)):   # 12/8: 기간이 16년이 아닐 때 눈금 지정
         k = next((i for i, y in enumerate(yrs) if y >= yv), None)
         if k is not None:
             ticks += f'<div class="abs ytk" style="left:{CX + k * CW / (len(yrs) - 1) - 40:.0f}px;top:{CY + CH + 12}px">{yv}</div>'
