@@ -1,0 +1,106 @@
+"""자료실(claude.ai 비공개 페이지) 빌드: 편별 썸네일 A/B/C · 드래프트 PDF · 쇼츠 시트 · 압축파일을 한곳에.
+  python3 tools/library.py  → /home/user/worknote/morning_1206/자료실/ (index.html + files/)
+새 편이 생기면 EPS에 한 줄 추가 후 다시 실행 → Artifact 같은 file_path로 재배포.
+"""
+import json, shutil, zipfile, datetime
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = Path("/home/user/worknote/morning_1206/자료실")
+M = Path("/home/user/worknote/morning_1206")
+Q = json.load(open(ROOT / "publish_queue.json"))
+
+# (ep, 채널, 표시 제목, 썸네일 {A,B,C: 경로} 또는 None, 메모)
+def abc(ep):
+    return {k: f"out/{ep}/thumbs_abc/{k}.png" for k in "ABC"}
+
+EPS = [
+    ("ep036_rate_hike", "주식", "금리 올린 날, 오히려 주식을 산 사람들의 결말",
+     {"A": "out/ep036_rate_hike/thumbnail_pick.png", "B": "out/ep036_rate_hike/thumbs/2.png", "C": "out/ep036_rate_hike/thumbs/3.png"},
+     "12/10 FOMC 결과 반영해 일부 재녹음 · 재업로드 예정(예약 작업 12/10 09:07)"),
+    ("sci14_nintendo", "지식", "닌텐도, 화투 가게가 게임 왕이 되기까지",
+     {k: f"{M}/썸네일교체/sci14_{k}.png" for k in "ABC"}, ""),
+    ("ep041_tesla_spacex", "주식", "테슬라가 스페이스X에 먹히면, 내 주식은?", abc("ep041_tesla_spacex"), ""),
+    ("sci17_quantum_bitcoin", "지식", "우주 나이 걸릴 계산을 5분 만에? 양자컴퓨터 쉽게 정리",
+     {k: f"{M}/썸네일교체/sci17_{k}.png" for k in "ABC"}, ""),
+    ("ep039_nvidia_hearing", "주식", "엔비디아 -42%, 사장님 청문회까지… 과거 6번 폭락 때 산 사람들의 결말",
+     {"A": "out/ep039_nvidia_hearing/thumbnail_pick.png", "B": "out/ep039_nvidia_hearing/thumbs/N2.png", "C": "out/ep039_nvidia_hearing/thumbs/N3.png"}, ""),
+    ("sci18_judge_impeach", "지식", "판사도 잘릴 수 있을까? 41년 만의 대법원장 탄핵", abc("sci18_judge_impeach"), ""),
+    ("ep040_fomc_witch", "주식", "12월 10일 목요일, 금리 인상과 네 마녀가 같은 날 온다", abc("ep040_fomc_witch"), ""),
+    ("sci19_hearing_pass", "지식", "청문회 떨어져도 장관 된다? 90명 넘게 그랬다", abc("sci19_hearing_pass"), ""),
+    ("ep038_kospi_sidecar", "주식", "코스피 -42%, 더 사? 다 팔고 도망쳐?",
+     {"A": "out/ep038_kospi_sidecar/thumbs/T4.png", "B": "out/ep038_kospi_sidecar/thumbs/T5.png", "C": "out/ep038_kospi_sidecar/thumbs/T6.png"},
+     "공개됨 · A/B/C 테스트용"),
+    ("ep035_santa_rally", "주식", "1년에 딱 7일 산타랠리 구간에만 투자했다면?",
+     {"A": "out/ep035_santa_rally/thumbs/pick.png", "B": "out/ep035_santa_rally/thumbs/2.png", "C": "out/ep035_santa_rally/thumbs/5.png"},
+     "공개됨 · A/B/C 테스트용"),
+]
+EXTRA = [  # (표시 이름, 경로)
+    ("업로드 일정표 12/7~12/14", f"{M}/업로드일정_1207_1214.png"),
+]
+UPCOMING_PDF = True  # 공개 전 편만 PDF 포함(용량 64MB 제한)
+
+
+def P(p):
+    p = Path(p)
+    return p if p.is_absolute() else ROOT / p
+
+
+def jpg(src, dst, w=1280):
+    im = Image.open(src).convert("RGB")
+    im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(dst, quality=86, optimize=True)
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    F = OUT / "files"
+    F.mkdir(parents=True)
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
+    eps = []
+    zipf = M / "썸네일_ABC_전체.zip"  # zip은 자료실 페이지에 못 올림(로컬·채팅용)
+    z = zipfile.ZipFile(zipf, "w", zipfile.ZIP_STORED)
+    for ep, ch, title, th, memo in EPS:
+        rows = [q for q in Q if q.get("note", "").startswith(ep) and not q.get("done")]
+        long = next((q for q in rows if " long" in q["note"]), None)
+        shorts = sorted([q for q in rows if "쇼츠" in q["note"]], key=lambda q: q["at"])
+        if not long:  # 이미 공개된 편
+            u = json.load(open(ROOT / "uploads.json")).get(ep, {})
+            long = {"id": u.get("long", {}).get("id"), "at": ""}
+        short = ep.split("_")[0]
+        d = {"ep": ep, "ch": ch, "title": title, "memo": memo, "id": long["id"], "at": long["at"],
+             "shorts": [{"id": s["id"], "at": s["at"]} for s in shorts], "thumbs": {}, "sheets": [], "pdf": None}
+        for k, src in (th or {}).items():
+            if P(src).exists():
+                n = f"{short}_{k}.jpg"
+                jpg(P(src), F / n)
+                z.write(F / n, f"{ch}_{short}_{title[:14].strip()}_{k}.jpg")
+                d["thumbs"][k] = "files/" + n
+        for i in (1, 2, 3):
+            s = ROOT / f"out/{ep}/shorts30/s{i}/draft_sheet.jpg"
+            if s.exists():
+                n = f"{short}_shorts{i}.jpg"
+                jpg(s, F / n, 1600)
+                d["sheets"].append("files/" + n)
+        pdf = ROOT / f"out/{ep}/draft.pdf"
+        if pdf.exists() and long.get("at"):
+            shutil.copy(pdf, F / f"{short}_draft.pdf")
+            d["pdf"] = f"files/{short}_draft.pdf"
+        eps.append(d)
+    z.close()
+    extra = []
+    for name, p in EXTRA:
+        if Path(p).exists():
+            n = Path(p).name
+            shutil.copy(p, F / n)
+            extra.append({"name": name, "href": "files/" + n})
+    data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "eps": eps, "extra": extra}
+    tpl = (ROOT / "tools/library_tpl.html").read_text()
+    (OUT / "index.html").write_text(tpl.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)))
+    tot = sum(f.stat().st_size for f in F.iterdir())
+    print(OUT / "index.html", f"{len(list(F.iterdir()))} files, {tot/1e6:.1f}MB")
+
+
+if __name__ == "__main__":
+    main()

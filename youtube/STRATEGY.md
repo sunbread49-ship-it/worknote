@@ -144,3 +144,7 @@ ep036에서 나온 피드백 6건을 다시 안 받도록, 본 렌더 전에 드
   Claude는 업로드 때마다: ① 롱폼을 쇼츠보다 먼저 올림 ② 쇼츠 설명란에 롱폼 링크(fix_links) ③ 보고에 "쇼츠 ID → 롱폼 링크" 연결표를 꼭 붙임.
 - (12/7 사용자 정정) 롱폼이 공개되면 즉시 연관 쇼츠 3개 **설명란 + 댓글**에 롱폼 링크 → 예약 공개 작업(:21 · :51)이 due 직후 tools/link_shorts.py 실행: 설명란은 업로드 때 · 댓글은 쇼츠가 공개되는 그 회차에 바로(비공개 영상엔 API로 댓글 불가). **고정 · 관련 동영상 연결은 사용자**.
 - (12/7 사용자) **롱폼은 렌더 완료되면 항상 mp4 파일을 대화에 바로 올린다**(SendUserFile · /home/user/worknote/morning_1206/롱폼영상/<공개일>_<채널>_<ep>.mp4).
+
+- (12/7 사용자) 파일이 채팅에서 묻히지 않게 **자료실 페이지**에 모은다: https://claude.ai/artifact/MZt7sAGK4sxD3qhUBPxwFB (비공개 · 사이드바 고정).
+  새 초안 · 썸네일 · 쇼츠 시트 · 렌더가 생기면 tools/library.py 의 EPS 에 편을 추가/수정 → `python3 tools/library.py` → Artifact 를 같은 file_path(/home/user/worknote/morning_1206/자료실/index.html, root 자료실, files/* 전부)로 재배포(다른 세션이면 url 지정).
+  zip · 롱폼 mp4(15MB 초과)는 페이지에 못 올림 → mp4는 채팅 SendUserFile + 페이지의 Studio 링크. 채팅 전송도 계속한다.
