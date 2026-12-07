@@ -59,6 +59,16 @@ h2{font-size:24px;letter-spacing:-.01em;margin:0 0 16px;line-height:1.2}
 footer{font-size:14px;color:var(--mut)}
 @media(max-width:820px){.cell{grid-template-columns:110px minmax(0,1fr)}.row{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr)}.day b{font-size:24px}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row.head{display:none}.day{padding:14px 0 6px;display:flex;gap:10px;align-items:baseline}.cell,.empty{border-left:0;padding:8px 0}.empty{display:none}.abc{gap:6px}.ep{padding:14px}}
+.th{position:relative}
+.pv{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.dl{position:absolute;right:6px;bottom:6px;min-height:34px;padding:0 10px;border:0;border-radius:2px;background:var(--acc);color:#fff;font:500 13px/1 inherit;font-family:inherit;cursor:pointer}
+.dl:hover{filter:brightness(1.1)}
+.nodl .dl,.nodl [data-zip],.nodl #allzip{display:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));z-index:9}
+#lb img{max-width:min(1280px,100%);max-height:78vh;object-fit:contain}
+#lb .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#lb .btn{color:#fff;border-color:#fff}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;border-radius:2px;z-index:10;max-width:90vw}
 </style>
 
 <header class="band"><div class="wrap">
@@ -70,6 +80,7 @@ footer{font-size:14px;color:var(--mut)}
     <button class="btn on" data-f="전체">전체</button>
     <button class="btn" data-f="주식">주식</button>
     <button class="btn" data-f="지식">지식</button>
+    <button class="btn solid" id="allzip">썸네일 전체 ZIP</button>
   </div>
 </div></header>
 
@@ -87,6 +98,9 @@ footer{font-size:14px;color:var(--mut)}
   롱폼 mp4는 파일이 커서(70MB 안팎) 여기 못 올려요. 렌더 끝날 때마다 채팅으로 보내고, 각 편의 ‘Studio’ 버튼으로 비공개 원본을 바로 재생할 수 있어요.
 </div></footer>
 
+<div id="lb" hidden><img id="lbi" alt=""><div class="row2"><button class="btn" id="lbdl">⬇ 이 이미지 받기</button><button class="btn" id="lbx">닫기</button></div></div>
+<div id="msg" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 const D=/*DATA*/null;
@@ -112,18 +126,75 @@ function draw(){
   document.getElementById('grid').innerHTML=g||'<p class="meta">예약된 편이 없어요.</p>';
   const order=[...up].sort((a,b)=>a.at<b.at?-1:1).concat(vis.filter(e=>!e.at));
   document.getElementById('eps').innerHTML=order.map(e=>{
-    const th=['A','B','C'].filter(k=>e.thumbs[k]).map(k=>`<a href="${esc(e.thumbs[k])}" target="_blank" rel="noopener"><img src="${esc(e.thumbs[k])}" alt="${k}안" loading="lazy"><i>${k}</i></a>`).join('');
+    const th=['A','B','C'].filter(k=>e.thumbs[k]).map(k=>`<div class="th"><button class="pv" data-pv="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k+'.jpg'))}"><img src="${esc(e.thumbs[k])}" alt="${k}안" loading="lazy"><i>${k}</i></button><button class="dl" data-dl="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k+'.jpg'))}">⬇ 받기</button></div>`).join('');
     const ln=[];
-    if(e.pdf)ln.push(`<a class="btn" href="${esc(e.pdf)}" target="_blank" rel="noopener">드래프트 PDF</a>`);
-    e.sheets.forEach((s,i)=>ln.push(`<a class="btn" href="${esc(s)}" target="_blank" rel="noopener">쇼츠${i+1} 시트</a>`));
+    if(Object.keys(e.thumbs).length)ln.push(`<button class="btn solid" data-zip="${esc(e.ep)}">⬇ A·B·C 한번에</button>`);
+    if(e.pdf)ln.push(`<button class="btn" data-dl="${esc(e.pdf)}" data-n="${esc(nm(e,'드래프트.pdf'))}">⬇ 드래프트 PDF</button>`);
+    e.sheets.forEach((s,i)=>ln.push(`<button class="btn" data-pv="${esc(s)}" data-n="${esc(nm(e,'쇼츠'+(i+1)+'_시트.jpg'))}">쇼츠${i+1} 시트</button>`));
     if(e.id){ln.push(`<a class="btn" href="${studio(e.id)}" target="_blank" rel="noopener">Studio</a>`);ln.push(`<a class="btn" href="${watch(e.id)}" target="_blank" rel="noopener">youtu.be/${esc(e.id)}</a>`)}
     const sh=e.shorts.length?`<div class="sh"><table>${e.shorts.map((s,i)=>`<tr><td>쇼츠 ${'①②③④'[i]||i+1}</td><td class="num">${esc(fmt(s.at))}</td><td><a href="${watch(s.id)}" target="_blank" rel="noopener" class="num">${esc(s.id)}</a></td></tr>`).join('')}</table></div>`:'';
     return `<article class="ep" id="${esc(e.ep)}"><div class="meta"><span class="tag ${esc(e.ch)}">${esc(e.ch)}</span><span class="num">${e.at?esc(fmt(e.at))+' 공개':'공개됨'}</span> · ${esc(e.ep)}</div><h3>${esc(e.title)}</h3>${e.memo?`<div class="note">${esc(e.memo)}</div>`:''}<div class="abc">${th}</div><div class="links">${ln.join('')}</div>${sh}</article>`;
   }).join('');
-  if(D.extra.length)document.getElementById('foot').insertAdjacentHTML('afterbegin',`<p class="links" style="margin:0 0 12px">${D.extra.map(x=>`<a class="btn" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('')}</p>`);
+  if(D.extra.length)document.getElementById('foot').insertAdjacentHTML('afterbegin',`<p class="links" style="margin:0 0 12px">${D.extra.map(x=>`<button class="btn" data-pv="${esc(x.href)}" data-n="${esc(x.href.split('/').pop())}">${esc(x.name)}</button>`).join('')}</p>`);
   D.extra=[];
 }
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()}));
+const nm=(e,suf)=>`${e.ch}_${e.ep.split('_')[0]}_${e.title.replace(/[^0-9A-Za-z가-힣 ]/g,'').trim().slice(0,14).trim().replace(/ +/g,'_')}_${suf}`;
+let DL=null;
+const msgEl=document.getElementById('msg');let mt;
+const say=s=>{msgEl.textContent=s;msgEl.hidden=false;clearTimeout(mt);mt=setTimeout(()=>msgEl.hidden=true,3500)};
+const why=c=>c==='declined'?'저장을 취소했어요':c==='rate_limited'?'잠시 뒤 다시 눌러 주세요':c==='host_unavailable'?'이 앱에선 저장이 안 돼요. 브라우저에서 열어 주세요':'저장할 수 없어요 ('+c+')';
+async function save(name,data){if(!DL){say('여기선 저장이 안 돼요. 이미지를 길게 눌러 저장해 주세요');return}
+  try{await DL.save({filename:name,data});say('저장했어요: '+name)}catch(err){say(why(err&&err.code||'unavailable'))}}
+const blob=async src=>{const r=await fetch(src);if(!r.ok)throw new Error(src);return r.blob()};
+async function zipOf(list,name){if(!window.JSZip){say('ZIP 도구를 못 불러왔어요');return}
+  say('ZIP 만드는 중…');const z=new JSZip();
+  for(const [n,src] of list)z.file(n,await blob(src));
+  await save(name,await z.generateAsync({type:'blob'}))}
+const thumbsOf=e=>['A','B','C'].filter(k=>e.thumbs[k]).map(k=>[nm(e,k+'.jpg'),e.thumbs[k]]);
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=null;
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-dl],[data-pv],[data-zip],#allzip,#lbdl,#lbx');if(!b)return;
+  if(b.id==='lbx'){lb.hidden=true;return}
+  if(b.id==='lbdl'){if(cur)save(cur.n,await blob(cur.src));return}
+  if(b.id==='allzip'){zipOf(D.eps.flatMap(thumbsOf),'악어새_썸네일_ABC_전체.zip');return}
+  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);zipOf(thumbsOf(e),nm(e,'썸네일ABC.zip'));return}
+  if(b.dataset.dl){try{save(b.dataset.n,await blob(b.dataset.dl))}catch(_){say('파일을 못 불러왔어요')}return}
+  if(b.dataset.pv){cur={src:b.dataset.pv,n:b.dataset.n};lbi.src=cur.src;lb.hidden=false}
+});
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.hidden=true});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.hidden=true});
+document.body.classList.add('nodl');
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(_){DL=null}
+  if(DL)document.body.classList.remove('nodl');else document.getElementById('lbdl').hidden=true})();
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;const nm=(e,suf)=>`${e.ch}_${e.ep.split('_')[0]}_${e.title.replace(/[^0-9A-Za-z가-힣 ]/g,'').trim().slice(0,14).trim().replace(/ +/g,'_')}_${suf}`;
+let DL=null;
+const msgEl=document.getElementById('msg');let mt;
+const say=s=>{msgEl.textContent=s;msgEl.hidden=false;clearTimeout(mt);mt=setTimeout(()=>msgEl.hidden=true,3500)};
+const why=c=>c==='declined'?'저장을 취소했어요':c==='rate_limited'?'잠시 뒤 다시 눌러 주세요':c==='host_unavailable'?'이 앱에선 저장이 안 돼요. 브라우저에서 열어 주세요':'저장할 수 없어요 ('+c+')';
+async function save(name,data){if(!DL){say('여기선 저장이 안 돼요. 이미지를 길게 눌러 저장해 주세요');return}
+  try{await DL.save({filename:name,data});say('저장했어요: '+name)}catch(err){say(why(err&&err.code||'unavailable'))}}
+const blob=async src=>{const r=await fetch(src);if(!r.ok)throw new Error(src);return r.blob()};
+async function zipOf(list,name){if(!window.JSZip){say('ZIP 도구를 못 불러왔어요');return}
+  say('ZIP 만드는 중…');const z=new JSZip();
+  for(const [n,src] of list)z.file(n,await blob(src));
+  await save(name,await z.generateAsync({type:'blob'}))}
+const thumbsOf=e=>['A','B','C'].filter(k=>e.thumbs[k]).map(k=>[nm(e,k+'.jpg'),e.thumbs[k]]);
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=null;
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-dl],[data-pv],[data-zip],#allzip,#lbdl,#lbx');if(!b)return;
+  if(b.id==='lbx'){lb.hidden=true;return}
+  if(b.id==='lbdl'){if(cur)save(cur.n,await blob(cur.src));return}
+  if(b.id==='allzip'){zipOf(D.eps.flatMap(thumbsOf),'악어새_썸네일_ABC_전체.zip');return}
+  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);zipOf(thumbsOf(e),nm(e,'썸네일ABC.zip'));return}
+  if(b.dataset.dl){try{save(b.dataset.n,await blob(b.dataset.dl))}catch(_){say('파일을 못 불러왔어요')}return}
+  if(b.dataset.pv){cur={src:b.dataset.pv,n:b.dataset.n};lbi.src=cur.src;lb.hidden=false}
+});
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.hidden=true});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.hidden=true});
+document.body.classList.add('nodl');
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(_){DL=null}
+  if(DL)document.body.classList.remove('nodl');else document.getElementById('lbdl').hidden=true})();
+document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()}));
 draw();
 }
 </script>
