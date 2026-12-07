@@ -2186,8 +2186,8 @@
  {
   "channel": "stock",
   "id": "RNl2d-u17M0",
-  "at": "2026-12-07T20:50",
-  "note": "ep040_fomc_witch long",
+  "at": "2026-12-07T17:50",
+  "note": "ep040_fomc_witch long · 12/7 조정",
   "done": null
  },
  {
@@ -2228,15 +2228,15 @@
  {
   "channel": "stock",
   "id": "lhPNTQMD4C0",
-  "at": "2026-12-07T22:20",
-  "note": "ep040_fomc_witch 전용쇼츠1",
+  "at": "2026-12-07T18:20",
+  "note": "ep040_fomc_witch 전용쇼츠1 · 12/7 조정",
   "done": null
  },
  {
   "channel": "stock",
   "id": "E0dN_R9uopA",
-  "at": "2026-12-08T08:20",
-  "note": "ep040_fomc_witch 전용쇼츠2",
+  "at": "2026-12-07T21:20",
+  "note": "ep040_fomc_witch 전용쇼츠2 · 12/7 조정",
   "done": null
  },
  {
@@ -2256,15 +2256,15 @@
  {
   "channel": "stock",
   "id": "OIDykU05Dk0",
-  "at": "2026-12-08T14:50",
-  "note": "ep040_fomc_witch 전용쇼츠3",
+  "at": "2026-12-08T12:20",
+  "note": "ep040_fomc_witch 전용쇼츠3 · 12/7 조정",
   "done": null
  },
  {
   "channel": "science",
   "id": "6_sWdS521P4",
-  "at": "2026-12-08T17:50",
-  "note": "sci17_quantum_bitcoin long · 12/7 사용자: sci19와 스위치",
+  "at": "2026-12-09T17:50",
+  "note": "sci17_quantum_bitcoin long · 12/7 사용자: sci19와 스위치 · 12/7 조정",
   "done": null
  },
  {
@@ -2284,8 +2284,8 @@
  {
   "channel": "science",
   "id": "AWC-ydC5JxY",
-  "at": "2026-12-08T18:20",
-  "note": "sci17_quantum_bitcoin 쇼츠① (원래 쇼츠9) · 12/7 사용자: sci19와 스위치",
+  "at": "2026-12-09T18:20",
+  "note": "sci17_quantum_bitcoin 쇼츠① (원래 쇼츠9) · 12/7 사용자: sci19와 스위치 · 12/7 조정",
   "done": null
  },
  {
@@ -2361,8 +2361,8 @@
  {
   "channel": "science",
   "id": "SG6tjJDm8Ho",
-  "at": "2026-12-08T21:20",
-  "note": "sci17_quantum_bitcoin 쇼츠② (원래 쇼츠1) · 12/7 사용자: sci19와 스위치",
+  "at": "2026-12-09T21:20",
+  "note": "sci17_quantum_bitcoin 쇼츠② (원래 쇼츠1) · 12/7 사용자: sci19와 스위치 · 12/7 조정",
   "done": null
  },
  {
@@ -2389,8 +2389,8 @@
  {
   "channel": "science",
   "id": "MCvv9jCuiXk",
-  "at": "2026-12-09T12:20",
-  "note": "sci17_quantum_bitcoin 쇼츠③ (원래 쇼츠4) · 12/7 사용자: sci19와 스위치",
+  "at": "2026-12-10T12:20",
+  "note": "sci17_quantum_bitcoin 쇼츠③ (원래 쇼츠4) · 12/7 사용자: sci19와 스위치 · 12/7 조정",
   "done": null
  },
  {
@@ -2403,8 +2403,8 @@
  {
   "channel": "science",
   "id": "Ui4l13EqrHU",
-  "at": "2026-12-09T17:50",
-  "note": "sci18_judge_impeach long",
+  "at": "2026-12-08T17:50",
+  "note": "sci18_judge_impeach long · 12/7 조정",
   "done": null
  },
  {
@@ -2424,8 +2424,8 @@
  {
   "channel": "science",
   "id": "1oaCelHFHv4",
-  "at": "2026-12-09T18:20",
-  "note": "sci18_judge_impeach 전용쇼츠1",
+  "at": "2026-12-08T18:20",
+  "note": "sci18_judge_impeach 전용쇼츠1 · 12/7 조정",
   "done": null
  },
  {
@@ -2438,8 +2438,8 @@
  {
   "channel": "science",
   "id": "cSVs4nR0ol0",
-  "at": "2026-12-09T21:20",
-  "note": "sci18_judge_impeach 전용쇼츠2",
+  "at": "2026-12-08T21:20",
+  "note": "sci18_judge_impeach 전용쇼츠2 · 12/7 조정",
   "done": null
  },
  {
@@ -2452,8 +2452,8 @@
  {
   "channel": "science",
   "id": "EPk233FRcH4",
-  "at": "2026-12-10T12:20",
-  "note": "sci18_judge_impeach 전용쇼츠3",
+  "at": "2026-12-09T12:20",
+  "note": "sci18_judge_impeach 전용쇼츠3 · 12/7 조정",
   "done": null
  },
  {
