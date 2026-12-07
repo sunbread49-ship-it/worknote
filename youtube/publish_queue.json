@@ -2415,6 +2415,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "A3nXpYeqlck",
+  "at": "2026-12-09T18:20",
+  "note": "sci17_quantum_bitcoin 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "WMPx9kobG_U",
   "at": "2026-12-09T20:50",
@@ -2436,6 +2443,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "FL24rohkuPQ",
+  "at": "2026-12-09T21:20",
+  "note": "sci17_quantum_bitcoin 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "JtsuQFnGqsw",
   "at": "2026-12-09T23:20",
@@ -2454,6 +2468,13 @@
   "id": "GLR8hMG6yQM",
   "at": "2026-12-10T12:20",
   "note": "ep041_tesla_spacex 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "1Lm85pvYjR0",
+  "at": "2026-12-10T12:20",
+  "note": "sci17_quantum_bitcoin 전용쇼츠3",
   "done": null
  },
  {
@@ -2485,6 +2506,13 @@
   "done": "deleted 12/7 전용쇼츠로 교체"
  },
  {
+  "channel": "science",
+  "id": "K0N78spGIJY",
+  "at": "2026-12-11T18:20",
+  "note": "sci14_nintendo 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "DSRruZ1-C3g",
   "at": "2026-12-11T21:20",
@@ -2499,6 +2527,13 @@
   "done": "deleted 12/7 전용쇼츠로 교체"
  },
  {
+  "channel": "science",
+  "id": "pGtEo1YJdLs",
+  "at": "2026-12-11T21:20",
+  "note": "sci14_nintendo 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "FiyA-vIJe1E",
   "at": "2026-12-12T12:20",
@@ -2511,5 +2546,12 @@
   "at": "2026-12-12T12:20",
   "note": "sci14_nintendo 쇼츠③ (원래 쇼츠8)",
   "done": "deleted 12/7 전용쇼츠로 교체"
+ },
+ {
+  "channel": "science",
+  "id": "RaUPgbYUyDM",
+  "at": "2026-12-12T12:20",
+  "note": "sci14_nintendo 전용쇼츠3",
+  "done": null
  }
 ]
