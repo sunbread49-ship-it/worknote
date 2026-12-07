@@ -1,0 +1,333 @@
+# SCI20 · 쉬운 과학 원리 + 상상실험 — 모래알 하나의 마지막 1초 (쌍둥이자리 유성우 · 12/7 작업 · 12/14(월) 17:50 공개 = 그날 밤 극대)
+# ※ 주인공: '모래알 하나' — 소행성 3200 파에톤에서 떨어져 나온 알갱이가 태양 둘레를 돌다 12/14 밤 서울 하늘 약 100km에서 초속 35km로 부딪혀 1초 만에 빛나고 사라짐
+#   (문제: 어디서 왔고 왜 빛날까 → 과정: 파에톤 → 띠 → 진입 · 공기 압축 → 결과: 1초의 빛 · 오늘 밤 관측)
+# ※ 반전(25~40% 지점, 장면 05): '마찰로 탄다'가 아니라 '앞 공기가 꽉 눌려 달궈짐' · 빛나는 건 주위 공기와 증발한 알갱이 · 별똥별은 별이 아니라 모래알
+# ※ 엔딩 형식: 오늘 밤 체크리스트 + 댓글로 '몇 개 봤는지' 인증(참여형) — 직전 sci17(기대/무서움 질문) · sci18(투표형) · sci19(반전 한 줄 + 열린 질문)과 다름
+# ※ 템플릿: 새 도안 9종(engine/hfsci15.py: streakhook · dustorbit · speedrace · shockglow · altitude · energy · skyhour · nightdial · skycheck)
+#   + quiz(퀴즈 예외) · docu(sci12 이후 처음) — 직전 sci17 · sci18 · sci19 의 틀은 quiz 말고 안 씀 · 상상실험 = 어두운 'space' 톤
+# 사실 근거 (12/7 웹 검색 · 일부 사이트(nasa.gov · imo.net · earthsky.org · amsmeteors.org)는 이 작업 환경에서 열리지 않아 검색 결과 요약으로 확인)
+#   속도 약 35km/s(약 22마일/초, 다른 유성우 대비 중간 속도 · IMO 값 인용) https://en.wikipedia.org/wiki/Geminids
+#     약 8만 마일/시(=약 12만 9천 km/h) Universe Today https://www.universetoday.com/47611/phaeton-place-inside-the-geminid-meteor-shower/
+#     → 우리 계산: 35km/s × 3,600 = 시속 126,000km
+#   크기: 대부분 모래알~콩알 크기(NASA meteors facts) https://science.nasa.gov/solar-system/meteors-meteorites/facts/ · Geminid 알갱이 밀도 2~3g/cm³(Wikipedia)
+#   높이: 약 76~100km에서 빛남(Wikipedia Meteor) · 100~115km에서 타기 시작해 약 70km까지 다 증발(Encyclopedia.com) · AMS 80~120km → 화면은 '약 70~100km'
+#   시간당 수: 이론상 최대 약 120(EarthSky)~150(IMO · Star Walk 인용) · 천정 출현율(아주 어두운 하늘 · 복사점 머리 위 기준) · 빛 공해 지역은 훨씬 적음(RMG)
+#     https://starwalk.space/ko/news/66D7B9E5-6774-F3A1-8478-732832D52E24 · https://www.rmg.co.uk/stories/space-astronomy/geminid-meteor-shower-uk-dates-how-to-see
+#   2026 극대: IMO 12/14 14:00 UTC(= 23:00 KST, Star Walk · IGN 스페인 인용) · EarthSky 12/14 05:44 UTC(= 14:44 KST) → "기관마다 14일 오후~밤"
+#     https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/ · https://astronomia.ign.es/en/web/guest/geminidas
+#     달: 초승달(약 20% · IGN) · 저녁에 일찍 짐(RMG: 영국 기준 21:20) → 화면 · 대본엔 시각 숫자 없이 '초승달 · 저녁에 일찍 짐'
+#   복사점: 쌍둥이자리 카스토르 근처 적경 7h28m · 적위 +32° · 북반구에선 해 질 무렵 떠오름(Wikipedia Geminids)
+#     → 우리 계산: 12/14 자정 지방항성시 약 5.5h → 남중 약 02시(지방시) · 서울 경도 보정 +32분 ≈ 02:30 KST → 대본 '새벽 2시 무렵 가장 높이'
+#   어미 천체 3200 파에톤: 1983.10.11 적외선 천문위성 IRAS가 발견 · 프레드 휘플이 쌍둥이자리 유성우의 어미로 지목(NASA Geminids 페이지 검색 요약)
+#     https://science.nasa.gov/solar-system/meteors-meteorites/geminids/
+#     근일점 0.14AU(이름 붙은 소행성 중 태양에 가장 가까움) · 근일점 표면 약 1,025K(약 750℃) · 평균 지름 5.8km(추정 5~6km) https://en.wikipedia.org/wiki/3200_Phaethon
+#     지름 추정 차이: Li & Jewitt 약 5km https://arxiv.org/pdf/1304.1430 · MacLennan & Marshall 5.4km https://arxiv.org/pdf/2203.08865
+#     부스러기가 나오는 원리는 아직 완전히 밝혀지지 않음(arXiv 1605.05205) → 대본 '과학자들은 ~라고 봐요'
+#     0.14AU × 1억 4,960만 km ≈ 2,094만 km → '약 2,100만 km' · 1/0.14 ≈ 7 → '지구 · 태양 거리의 7분의 1'
+#   빛나는 원리: 마찰이 아니라 램 압력(앞 공기 압축)으로 공기가 달궈짐 Space.com https://www.space.com/3113-meteors-meteor-showers-science.html
+#     (아주 작은 알갱이는 공기 분자와 직접 부딪혀 달궈짐 — 어느 쪽이든 '문지르는 마찰'이 주인공은 아님) · 빛 = 들뜬 공기 · 증발한 금속 원자
+#   비교 속도: KTX 약 시속 300km · 여객기 순항 약 시속 900km · 국제우주정거장 약 시속 2만 8천 km(약 7.7km/s · 약 90분에 한 바퀴)
+#   서울~부산 직선 약 325km(sci08과 같은 값) ÷ 35km/s ≈ 9.3초 → '10초도 안 걸려요'
+#   상상실험(우리 계산): ½ × 0.001kg × (35,000m/s)² = 612,500J ≈ 61만 J · TNT 1g = 4,184J → 612,500 ÷ 4,184 ≈ 146g('TNT 폭약 약 150g')
+#     자동차 1.5톤 · 시속 100km(27.8m/s): ½ × 1,500 × 27.8² ≈ 578,700J ≈ 58만 J → '비슷' · 1g 돌 알갱이 지름 약 9mm(밀도 2.5) = 콩알
+#     진짜 모래알(지름 1mm · 약 1~2mg)이면 그 1,000분의 1 수준 → 대본에서 '콩알만 한 1g'으로 구분
+#   관측 팁: 맨눈 · 누워서 넓게 · 눈 적응 20~30분 · 불빛 적은 곳 · 따뜻하게
+#   사진: 키트피크(KPNO/NOIRLab/NSF/AURA/R. Sparks CC BY 4.0) · 2015(Mike Peel CC BY-SA 4.0) · ALMA 화구(ESO/C. Malin CC BY 4.0) · 여의도 야경(Bryan Dorrough CC BY 2.0)
+slide_font: NanumSquareRoundEB.ttf
+title: "별똥별 1g이 TNT 150g? 쌍둥이자리 유성우 오늘 밤"
+series_tag: 상상 실험
+clip_theme: science
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  pron:
+    퀴즈: "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X)."
+  say:
+    12월 14일: 십이월 십사일
+    14일: 십사일
+    13일: 십삼일
+    12만 6천 km: 십이만 육천 킬로미터
+    100km: 백 킬로미터
+    1초: 일 초
+    3번: 삼 번
+    3200: 삼천이백
+    5~6km: 오에서 육 킬로미터
+    1983년: 천구백팔십삼 년
+    IRAS: 아이라스
+    2,100만 km: 이천백만 킬로미터
+    7분의 1: 칠분의 일
+    750도: 칠백오십 도
+    300km: 삼백 킬로미터
+    900km: 구백 킬로미터
+    90분: 구십 분
+    2만 8천 km: 이만 팔천 킬로미터
+    35km: 삼십오 킬로미터
+    10초: 십 초
+    10km: 십 킬로미터
+    400km: 사백 킬로미터
+    70~100km: 칠십에서 백 킬로미터
+    1그램: 일 그램
+    2분의 1: 이분의 일
+    61만 줄: 육십일만 줄
+    1.5톤: 일쩜오 톤
+    시속 100km: 시속 백 킬로미터
+    150그램: 백오십 그램
+    1,000분의 1: 천분의 일
+    TNT: 티엔티
+    120~150개: 백이십에서 백오십 개
+    2024년: 이천이십사 년
+    밤 11시: 밤 열한 시
+    새벽 2시: 새벽 두 시
+    20~30분: 이십에서 삼십 분
+    0개: 영 개
+youtube:
+  title: "별똥별 1g이 TNT 150g? 쌍둥이자리 유성우 오늘 밤"
+  description: |-
+    12월 14일 밤, 서울 하늘 100km 위로 모래알 하나가 시속 12만 6천 km로 들어옵니다. 그리고 딱 1초 만에 빛나고 사라지죠.
+    오늘 밤 극대를 맞는 쌍둥이자리 유성우, 그 모래알의 고향부터 마지막 1초까지 따라가 봤어요.
+
+    ✔ 별똥별 하나의 진짜 크기 (퀴즈)
+    ✔ 어미는 혜성이 아니라 소행성 '3200 파에톤' · 태양에 2,100만 km까지 다가가 약 750℃
+    ✔ 시속 12만 6천 km = 서울에서 부산까지 10초도 안 걸림
+    ✔ 반전: 별똥별은 '마찰'로 타는 게 아니다
+    ✔ 상상실험: 콩알만 한 1g 알갱이 = TNT 폭약 약 150g의 에너지 (우리 계산)
+    ✔ 오늘 밤 언제 · 어디를 · 어떻게 볼까 (체크리스트)
+
+    보고 나서 몇 개 봤는지 댓글로 인증해 주세요!
+
+    자료: NASA · 국제유성기구(IMO) · EarthSky · Wikipedia(3200 Phaethon) · Space.com · 계산은 채널 자체 계산(근삿값)
+    사진: KPNO/NOIRLab/NSF/AURA/R. Sparks(CC BY 4.0) · Mike Peel(CC BY-SA 4.0) · ESO/C. Malin(CC BY 4.0) · Bryan Dorrough(CC BY 2.0) · NASA
+  tags: [쌍둥이자리유성우, 별똥별, 유성우, 파에톤, 유성우시간, 12월유성우, 별똥별원리, 천문현상, 과학상식, 상상실험, 악어새지식창고]
+  playlist: "🌍 지구 · 우주 상상실험"
+scenes:
+# ── 인트로 (0~10초: 썸네일 숫자 + 주인공 상황) ──
+- type: hf
+  template: streakhook
+  chapter: 인트로
+  theme: space
+  img: gem_kittpeak.jpg
+  pos: 50% 40%
+  kicker: 12월 14일 밤 · 서울 하늘 100km
+  hero: 주인공 · 모래알 하나
+  count: {label: 지금 들어오는 속도, prefix: 시속, to: 126000, unit: km, 'on': 1, offset: 2.0}
+  seal: {text: '1초 뒤, 사라진다', 'on': 2, offset: 2.2}
+  at_s: [1, 0.6]
+  assets: [gem_kittpeak.jpg]
+  narration:
+  - 12월 14일 밤, 서울 하늘 100km 위. 모래알 하나가 시속 12만 6천 km로 날아들어요.
+  - 총알보다 수십 배 빠른 속도. 그리고 딱 1초 만에, 번쩍 빛나고 사라져요.
+  - 우리가 별똥별이라고 부르는 바로 그 빛이에요. 이 모래알은 대체 어디서 왔고, 왜 빛이 될까요?
+- type: hf
+  template: quiz
+  chapter: 인트로
+  theme: space
+  kicker: 퀴즈
+  question: 별똥별 하나, 실제 크기는?
+  highlight: 크기는?
+  choices: [축구공, 주먹, 모래알]
+  answer: 2
+  hint: 힌트 · 생각보다 훨씬 작아요
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 퀴즈 하나. 밤하늘을 가르는 별똥별 하나, 실제 크기는 얼마나 될까요?
+  - 정답은 3번, 모래알이에요. 대부분 모래알에서 콩알 크기예요. 이렇게 작은 알갱이가, 100km 밖에서도 보일 만큼 빛나는 거죠.
+# ── 모래알의 고향 ──
+- type: hf
+  template: dustorbit
+  chapter: 모래알의 고향
+  theme: space
+  title: 모래알의 고향, 소행성 '파에톤'
+  title_hl: 파에톤
+  rock_label: 3200 파에톤
+  temp: 750
+  cross_label: 12월 중순 · 지구가 띠를 통과
+  steps:
+  - {head: 혜성이 아니라 소행성, sub: '지름 약 5~6km · 1983년 IRAS 위성이 발견', 'on': 1, offset: 0.4}
+  - {head: '태양에 2,100만 km까지', sub: '지구 · 태양 거리의 7분의 1 · 표면 약 750℃', 'on': 2, offset: 0.2}
+  - {head: 부스러기가 길을 따라 띠로, sub: '뜨거웠다 식기를 반복 · 갈라짐(추정)', 'on': 3, offset: 0.2}
+  - {head: 지구가 해마다 띠를 지나감, sub: 그날이 쌍둥이자리 유성우, 'on': 4, offset: 0.2}
+  assets: [pl_sun_cut.png, sn_earth_cut.png]
+  narration:
+  - 이 모래알의 고향은 혜성이 아니라 소행성이에요. 이름은 3200 파에톤. 지름 약 5~6km, 1983년 적외선 천문위성 IRAS가 처음 찾아냈어요.
+  - 파에톤은 태양에 2,100만 km까지 바짝 다가가요. 지구와 태양 거리의 7분의 1이에요. 그때 표면이 약 750도까지 달궈져요.
+  - 뜨거워졌다 식기를 되풀이하며 겉이 갈라지고, 부스러기가 떨어져 나와 파에톤이 지나간 길을 따라 띠를 만들었다고 과학자들은 봐요. 우리 모래알도 그 부스러기 중 하나예요.
+  - 그리고 지구는 해마다 12월 중순, 이 띠를 지나가요. 그날이 바로 쌍둥이자리 유성우예요. 파에톤이라는 이름은, 그리스 신화에서 태양 마차를 몰다 떨어진 소년에게서 따왔어요.
+# ── 진입 속도 ──
+- type: hf
+  template: speedrace
+  chapter: 시속 12만 6천 km
+  theme: space
+  title: 시속 12만 6천 km, 얼마나 빠를까
+  title_hl: 얼마나
+  lanes:
+  - {icon: 🚄, name: KTX, val: 300, label: 시속 약 300km, 'on': 1, offset: 0.8}
+  - {icon: ✈️, name: 여객기, val: 900, label: 시속 약 900km, 'on': 1, offset: 2.4}
+  - {icon: 🛰️, name: 우주정거장, val: 28000, label: '시속 약 2만 8천 km', 'on': 2, offset: 0.3}
+  - {icon: ☄️, name: 별똥별, val: 126000, label: '시속 12만 6천 km', hl: true, 'on': 3, offset: 0.2}
+  bottom: 서울 → 부산, 10초도 안 걸려요
+  bottom_hl: 10초도
+  at_c: [3, 3.4]
+  narration:
+  - 얼마나 빠른지 경주를 붙여 볼게요. KTX가 시속 300km, 여객기가 시속 900km 정도예요.
+  - 지구를 90분에 한 바퀴 도는 국제우주정거장이 시속 약 2만 8천 km.
+  - 그리고 쌍둥이자리 별똥별은 시속 12만 6천 km. 1초에 35km, 서울에서 부산까지 10초도 안 걸려요.
+  - 이 속도로 공기에 부딪히면 무슨 일이 생길까요? 여기서 많은 사람이 오해하는 게 있어요.
+# ── 반전 ──
+- type: hf
+  template: shockglow
+  chapter: 반전
+  theme: space
+  title: 그런데 여기서 반전
+  title_hl: 반전
+  myth_kicker: 우리가 배운 것
+  myth: 별똥별은 공기와 마찰해서 탄다?
+  temp: 수천 ℃
+  pump: 자전거 펌프를 빠르게 꾹 누르면 뜨거워지듯
+  glow1: ① 뜨거워진 공기
+  glow2: ② 증발한 알갱이
+  bottom: "별똥별은 '별'이 아니라 모래알"
+  bottom_hl: 모래알
+  at_a: [1, 3.0]
+  at_b: [2, 0.2]
+  at_g: [3, 0.2]
+  at_c: [4, 0.2]
+  narration:
+  - 그런데 여기서 반전. 별똥별이 공기와 '마찰'해서 탄다고 배웠죠? 사실 마찰이 주인공이 아니에요.
+  - 너무 빨라서, 앞의 공기가 비켜날 틈도 없이 꽉 눌려요. 자전거 펌프를 빠르게 꾹 누르면 뜨거워지듯, 눌린 공기가 순식간에 수천 도로 달궈져요.
+  - 그래서 우리가 보는 빛은 돌 자체보다, 그 주위의 뜨거워진 공기와 증발한 알갱이가 내는 빛이에요.
+  - 결국 별똥별은 '별'이 아니에요. 모래알 하나가 하늘을 달구며 내는 빛이죠.
+# ── 마지막 1초 ──
+- type: hf
+  template: altitude
+  chapter: 마지막 1초
+  theme: space
+  title: 모래알의 마지막 1초
+  title_hl: 1초
+  band: [100, 70]
+  band_label: 별똥별이 빛나는 높이
+  plane: 여객기 약 10km
+  iss: 국제우주정거장 약 400km
+  ground: 서울
+  img: gem_fireball_alma.jpg
+  pos: 25% 60%
+  img_head: 실제 별똥별(아주 밝은 화구) 사진
+  img_sub: 칠레 ALMA 천문대 위 · ESO
+  at_a: [1, 0.6]
+  at_b: [2, 0.2]
+  at_p: [1, 3.0]
+  assets: [gem_fireball_alma.jpg]
+  narration:
+  - 모래알의 마지막 1초를 높이로 따라가 볼게요. 여객기는 10km, 국제우주정거장은 약 400km 높이에서 날아요.
+  - 모래알은 그 사이, 약 70~100km 하늘에서 빛나기 시작해서 순식간에 다 타 버려요.
+  - 땅에는 한 톨도 닿지 않아요. 우리가 보는 1초짜리 빛줄기는, 오랫동안 태양 둘레를 돌던 모래알 여행의 마지막 장면이에요.
+# ── 상상실험 ──
+- type: hf
+  template: energy
+  chapter: 상상실험
+  theme: space
+  kicker: 상상실험
+  title: 콩알만 한 1g이 초속 35km로 달리면?
+  title_hl: 1g이
+  tiles:
+  - {text: ½, sub: 2분의 1, 'on': 2, offset: 0.2}
+  - {text: 0.001kg, sub: 무게 1g, 'on': 2, offset: 0.9}
+  - {text: '35,000²', sub: 초속 35km의 제곱, 'on': 2, offset: 1.6}
+  result: {to: 61, unit: 만 J, sub: 움직이는 에너지, 'on': 2, offset: 3.2}
+  cards:
+  - {icon: 🚗, head: 1.5톤 자동차, sub: 시속 100km로 달릴 때, val: 약 58만 J, 'on': 3, offset: 0.2}
+  - {icon: 🧨, head: TNT 폭약 약 150g, sub: 'TNT 1g ≈ 4,184 J', val: 약 61만 J, 'on': 3, offset: 2.6}
+  bottom: 콩알 1g = TNT 약 150g의 에너지
+  bottom_hl: 150g의
+  at_c: [4, 0.2]
+  narration:
+  - 이제 상상실험. 콩알만 한 1그램짜리 알갱이가 초속 35km로 달리면, 에너지가 얼마나 될까요?
+  - 움직이는 에너지는 2분의 1 곱하기 무게 곱하기 속도의 제곱. 계산하면 약 61만 줄이에요.
+  - 1.5톤 자동차가 시속 100km로 달릴 때와 비슷하고, TNT 폭약 약 150그램이 터질 때와 맞먹는 에너지예요.
+  - 진짜 모래알이면 그 1,000분의 1쯤이지만, 이 에너지가 전부 100km 하늘에서 공기를 달구는 데 쓰이니까, 우리는 안전하게 빛만 보는 거예요.
+# ── 이름의 비밀 ──
+- type: hf
+  template: docu
+  chapter: 이름의 비밀
+  theme: space
+  shots:
+  - {img: gem_kittpeak.jpg, kicker: '미국 키트피크 천문대 · 쌍둥이자리 유성우', head: 한 점에서 쏟아지는 것처럼, sub: 그 점이 쌍둥이자리 쪽 = '복사점', 'on': 1, offset: 0.0}
+  - {img: gem_kittpeak.jpg, kicker: '복사점의 원리', head: 멀리서 보면 한 점에서 퍼져요, sub: 눈 오는 밤 차 앞유리의 눈송이처럼, 'on': 2, offset: 0.2}
+  assets: [gem_kittpeak.jpg]
+  narration:
+  - 실제 사진을 보면, 별똥별들이 한 점에서 사방으로 쏟아지는 것처럼 보여요. 이 점이 쌍둥이자리 쪽이라서, 이름이 쌍둥이자리 유성우예요.
+  - 눈 오는 밤 차를 타고 달리면, 눈송이가 앞의 한 점에서 쏟아져 나오는 것처럼 보이죠? 같은 원리예요. 모래알들은 나란히 날아오는데, 멀리서 보면 한 점에서 퍼져 보이는 거예요.
+# ── 몇 개나? ──
+- type: hf
+  template: skyhour
+  chapter: 몇 개나 보일까
+  theme: space
+  title: 한 시간에 몇 개나 보일까
+  title_hl: 몇 개나
+  left: {img: gem_2015.jpg, tag: 아주 어두운 하늘, big: '최대 120~150개', sub: 극대 무렵 · 이론상 최대(천정 출현율), streaks: 14, 'on': 1, offset: 0.4}
+  right: {img: yeouido_night.jpg, tag: 서울 같은 도시, big: 훨씬 적게, sub: 불빛에 어두운 별똥별은 묻혀요, streaks: 2, 'on': 2, offset: 0.2}
+  bottom: 그래도 밝은 별똥별은 도시에서도
+  bottom_hl: 밝은
+  at_c: [3, 0.2]
+  assets: [gem_2015.jpg, yeouido_night.jpg]
+  narration:
+  - 그럼 몇 개나 보일까요? 아주 어두운 하늘에서, 극대 무렵에는 한 시간에 최대 120~150개까지 셀 수 있다고 해요.
+  - 하지만 이건 별이 쏟아지는 산골 하늘 기준이에요. 서울처럼 불빛이 밝은 도시에선 훨씬 적게 보여요.
+  - 그래도 쌍둥이자리 유성우는 밝은 별똥별이 많기로 유명해서, 운이 좋으면 도시에서도 몇 개는 만날 수 있어요.
+# ── 언제 볼까 ──
+- type: hf
+  template: nightdial
+  chapter: 언제 볼까
+  theme: space
+  title: 12월 14일 밤 하늘 시간표
+  title_hl: 시간표
+  rise_h: 18.3
+  moon_h: 21
+  marks:
+  - {h: 18.6, time: 저녁, text: 쌍둥이자리가 동쪽에서 떠올라요, 'on': 1, offset: 0.4}
+  - {h: 23, time: 밤 11시 무렵, text: '극대 예측(국제유성기구)', 'on': 2, offset: 2.6}
+  - {h: 2, time: 새벽 2시 무렵, text: 쌍둥이자리가 가장 높이, 'on': 3, offset: 0.2}
+  bottom: 초승달은 일찍 져요 · 달빛 방해 적음
+  bottom_hl: 초승달은
+  at_m: [3, 1.6]
+  at_c: [3, 2.6]
+  narration:
+  - 언제 보면 좋을까요? 쌍둥이자리는 해가 진 뒤 저녁, 동쪽 하늘에서 떠올라요. 그래서 다른 유성우와 달리 저녁부터 볼 수 있어요.
+  - 극대 시각은 기관마다 조금 달라서, 14일 오후부터 밤 사이로 예측해요. 국제유성기구는 밤 11시 무렵을 꼽았어요.
+  - 쌍둥이자리는 새벽 2시 무렵 가장 높이 떠요. 올해는 초승달이라 저녁에 일찍 지니까, 달빛 방해도 적어요.
+# ── 엔딩 (참여형: 체크리스트 + 댓글 인증) ──
+- type: hf
+  template: skycheck
+  chapter: 엔딩
+  theme: space
+  head: 오늘 밤 체크리스트 · 12/14
+  items:
+  - {text: 14일 밤 (13일 밤도 좋아요), sub: 극대 무렵 앞뒤 밤이 명당, 'on': 1, offset: 0.4}
+  - {text: 불빛 적은 곳 · 하늘을 넓게, sub: 망원경 필요 없음 · 맨눈이 최고, 'on': 1, offset: 3.0}
+  - {text: 돗자리에 눕기, sub: 목도 편하고 더 넓게 보여요, 'on': 2, offset: 0.2}
+  - {text: 휴대폰 끄고 20~30분, sub: 눈이 어둠에 익을 때까지, 'on': 2, offset: 2.4}
+  - {text: 따뜻하게!, sub: 12월 밤은 생각보다 추워요, 'on': 2, offset: 5.0}
+  ask_kicker: 보고 나서 댓글로 인증!
+  ask: 나는 ○개 봤다 🌠
+  ask_sub: 0개도 괜찮아요 · 어디서 봤는지도 같이
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  at_cm: [3, 0.2]
+  at_s: [4, 0.4]
+  assets: [sci_sticker.png]
+  narration:
+  - 오늘 밤 체크리스트. 14일 밤, 불빛 적은 곳에서 하늘을 넓게 보세요. 망원경은 필요 없어요. 맨눈이 제일이에요.
+  - 누워서 보면 목도 편하고 더 넓게 보여요. 휴대폰은 끄고, 눈이 어둠에 익을 때까지 20~30분 기다려 주세요. 12월 밤이니 따뜻하게 입는 것도 잊지 마시고요.
+  - 그리고 보고 나면, 몇 개 봤는지 댓글로 인증해 주세요. 0개여도 괜찮아요. 어디서 봤는지도 같이요.
+  - 오랫동안 우주를 여행한 모래알의 마지막 1초, 오늘 밤 함께 봐요. 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 하늘 이야기도 놓치지 않아요.
+  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.

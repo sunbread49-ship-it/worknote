@@ -2534,6 +2534,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "o4p8lEpcpYs",
+  "at": "2026-12-14T18:20",
+  "note": "sci20_geminids 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "PmKvrfY_E14",
   "at": "2026-12-14T21:20",
@@ -2541,10 +2548,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "V3ZEANleenE",
+  "at": "2026-12-14T21:20",
+  "note": "sci20_geminids 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "_JU7bZhGFPc",
   "at": "2026-12-15T12:20",
   "note": "ep042_ma200 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "5D5UDu2A66w",
+  "at": "2026-12-15T12:20",
+  "note": "sci20_geminids 전용쇼츠3",
   "done": null
  },
  {

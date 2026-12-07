@@ -71,7 +71,7 @@ def t_streakhook(v, th, dur):
           + f'tl.to("#st",{{strokeDashoffset:0,duration:.45,ease:"power2.in"}},{S:.3f});\n'
           f'tl.fromTo("#sh",{{opacity:0,scale:.3,transformOrigin:"{x1}px {y1}px"}},{{opacity:1,scale:1.4,duration:.25,ease:"power2.out"}},{S + 0.4:.3f});\n'
           f'tl.to("#sh",{{opacity:0,scale:.2,duration:.6,ease:"power2.in"}},{S + 0.75:.3f});\n'
-          f'tl.to("#st",{{opacity:0,duration:.7,ease:"power2.in"}},{S + 0.6:.3f});\n'
+          f'tl.to("#st",{{opacity:.35,duration:.7,ease:"power2.in"}},{S + 0.6:.3f});\n'
           + _fade("#hero", S + 0.5))
     T = cnt.get("T", 0.8)
     js += _fade("#cl", T - 0.2) + f'tl.fromTo("#cv",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.4,ease:"expo.out"}},{T:.3f});\n' + _count("cn", cnt.get("to", 126000), T, 1.6)
@@ -96,13 +96,14 @@ def _kepler_pts(a, e, om, SX, SY, AU, n=160):
 
 
 def t_dustorbit(v, th, dur):
-    SX, SY, AU = 690, 590, 235
+    SX, SY, AU = 860, 610, 235
     a, e = 1.271, 0.890
-    om = math.radians(200)
+    omd = v.get("om", 330)
+    om = math.radians(omd)
     pts = _kepler_pts(a, e, om, SX, SY, AU)
     d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
     fx = math.degrees(math.acos((a * (1 - e * e) - 1) / e))
-    cross = math.radians(200 - fx)   # 지구 궤도와 만나는 점(위쪽)
+    cross = max((math.radians(omd - fx), math.radians(omd + fx)), key=lambda q: math.sin(q))   # 지구 궤도와 만나는 점(위쪽)
     CX, CY = SX + AU * math.cos(cross), SY - AU * math.sin(cross)
     steps = v["steps"]
     tt, tc, tj = _ttl(v, th, 56, 62)
@@ -119,17 +120,17 @@ def t_dustorbit(v, th, dur):
 {dust}
 <circle id="cx" cx="{CX:.1f}" cy="{CY:.1f}" r="30" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>
 </svg>
-<img id="sun" class="abs" src="assets/pl_sun_cut.png" style="left:{SX - 62}px;top:{SY - 62}px;width:124px">
+<img id="sun" class="abs" src="assets/pl_sun_cut.png" style="left:{SX - 40}px;top:{SY - 40}px;width:80px">
 <div id="eo" class="abs" style="left:{SX - 90}px;top:{SY + AU + 8}px">지구 궤도</div>
 <div id="ph" class="abs"><svg viewBox="-30 -30 60 60" width="60" height="60"><defs><radialGradient id="rk" cx=".35" cy=".35"><stop offset="0" stop-color="#C9C2B8"/><stop offset="1" stop-color="#5C5650"/></radialGradient></defs>
 <path id="rock" d="M-18,-8 L-10,-19 L6,-20 L18,-10 L21,5 L12,17 L-4,20 L-17,12 L-22,0 Z" fill="url(#rk)"/></svg><span>{_esc(v.get("rock_label", "3200 파에톤"))}</span></div>
-<div id="tp" class="abs" style="left:{SX - 300}px;top:{SY + 40}px"><b id="tpv">0</b>℃</div>
+<div id="tp" class="abs" style="left:{SX - 330}px;top:{SY - 40}px"><b id="tpv">0</b>℃</div>
 <img id="ea" class="abs" src="assets/sn_earth_cut.png">
-<div id="cxl" class="abs" style="left:{CX + 40:.0f}px;top:{CY - 92:.0f}px">{_esc(v.get("cross_label", "12월 14일 · 지구가 띠를 통과"))}</div>
+<div id="cxl" class="abs" style="left:{CX + 34:.0f}px;top:{CY + 26:.0f}px">{_esc(v.get("cross_label", "12월 14일 · 지구가 띠를 통과"))}</div>
 <div id="note" class="abs">{_esc(v.get("note", "크기는 잘 보이게 키움 · 거리 비율은 실제"))}</div>"""
-    X0 = 1330
+    X0 = 1240
     for k, s in enumerate(steps):
-        body += (f'<div id="sc{k}" class="abs scard" style="left:{X0}px;top:{180 + k * 168}px"><i>{k + 1}</i><b>{_esc(s["head"])}</b>'
+        body += (f'<div id="sc{k}" class="abs scard" style="left:{X0}px;top:{175 + k * 172}px"><i>{k + 1}</i><b>{_esc(s["head"])}</b>'
                  f'<span>{_esc(s.get("sub", ""))}</span></div>')
     css = tc + f"""
 #eo{{width:180px;text-align:center;{FONT};font-size:26px;color:#7F9BFF}}
@@ -140,7 +141,7 @@ def t_dustorbit(v, th, dur):
 #cxl{{{FONT};font-size:34px;color:#0B0F1C;background:{th['acc']};border-radius:12px;padding:6px 18px;white-space:nowrap;opacity:0}}
 #note{{left:120px;top:850px;{FONT};font-size:22px;color:{th['sub']}}}
 .du{{opacity:0}}
-.scard{{width:480px;min-height:146px;box-sizing:border-box;padding:18px 24px 16px 84px;background:{th['card']};border:2px solid rgba(255,255,255,.12);border-radius:22px;{FONT};opacity:0}}
+.scard{{width:600px;min-height:150px;box-sizing:border-box;padding:18px 24px 16px 84px;background:{th['card']};border:2px solid rgba(255,255,255,.12);border-radius:22px;{FONT};opacity:0}}
 .scard i{{position:absolute;left:22px;top:22px;width:46px;height:46px;border-radius:50%;background:{th['acc']};color:#0B0F1C;font-style:normal;font-size:28px;line-height:46px;text-align:center}}
 .scard b{{display:block;font-size:36px;color:#fff;line-height:1.2}} .scard span{{display:block;font-size:26px;color:{th['sub']};margin-top:6px;line-height:1.3}}"""
     P = "[" + ",".join(f"[{x:.1f},{y:.1f}]" for x, y in pts) + "]"
@@ -163,6 +164,7 @@ tl.to("#ph",{{filter:"drop-shadow(0 0 18px {HOT}) drop-shadow(0 0 36px #FFB070)"
 tl.fromTo("#tp",{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{T1 + 0.2:.3f});
 {_count("tpv", int(v.get("temp", 750)), T1 + 0.2, 1.2)}
 tl.to("#tp",{{opacity:0,duration:.3}},{T2 - 0.1:.3f});
+tl.to("#ph span",{{opacity:0,duration:.3}},{T1 - 0.6:.3f});tl.to("#ph span",{{opacity:1,duration:.3}},{T2 + 1.0:.3f});
 tl.to(R,{{p:1,duration:{max(1.5, T3 - T2 - 0.2):.2f},ease:"power2.out",onUpdate:()=>setp(R.p)}},{T2:.3f});
 tl.to("#ph",{{filter:"drop-shadow(0 0 0px #000)",duration:1.2}},{T2 + 0.4:.3f});
 tl.to("#rock",{{fill:"url(#rk)",duration:.1}},{T2 + 1.2:.3f});
@@ -173,6 +175,7 @@ tl.fromTo("#ea",{{opacity:0}},{{opacity:1,duration:.4}},0.4);
 tl.to(E,{{a:{e1:.4f},duration:2.2,ease:"power1.inOut",onUpdate:sete}},{T3:.3f});
 tl.fromTo("#cx",{{opacity:0,scale:.4,transformOrigin:"{CX:.0f}px {CY:.0f}px"}},{{opacity:1,scale:1.6,duration:.5,ease:"expo.out"}},{T3 + 2.1:.3f});
 tl.to("#cx",{{opacity:0,duration:.5}},{T3 + 2.7:.3f});
+tl.to("#ph span",{{opacity:0,duration:.3}},{T3:.3f});
 tl.fromTo("#cxl",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},{T3 + 2.2:.3f});
 """
     for k, s in enumerate(steps):
@@ -185,13 +188,13 @@ def t_speedrace(v, th, dur):
     lanes = v["lanes"]
     vmax = max(float(l["val"]) for l in lanes)
     tt, tc, tj = _ttl(v, th, 60, 64)
-    X0, W = 470, 1330
+    X0, W = 470, 1340
     n = len(lanes)
-    gap = min(150, 560 / max(1, n - 1)) if n > 1 else 0
+    gap = min(150, 450 / max(1, n - 1)) if n > 1 else 0
     body = tt
     js = tj
     for k, l in enumerate(lanes):
-        y = 220 + k * gap
+        y = 200 + k * gap
         w = max(10, float(l["val"]) / vmax * W)
         hl = l.get("hl")
         col = th["acc"] if hl else "#7F9BFF"
@@ -199,27 +202,27 @@ def t_speedrace(v, th, dur):
         body += (f'<div id="ln{k}" class="abs lname" style="top:{y}px"><em>{_esc(l.get("icon", ""))}</em>{_esc(l["name"])}</div>'
                  f'<div class="abs ltrack" style="top:{y + 22}px;left:{X0}px;width:{W}px"></div>'
                  f'<div id="lb{k}" class="abs lbar{" hot" if hl else ""}" style="top:{y + 12}px;left:{X0}px;width:{w:.0f}px;background:{col}"></div>'
-                 f'<div id="lv{k}" class="abs lval{" in" if lab_in else ""}" style="top:{y - 2 if not lab_in else y + 92}px;left:{(X0 + w + 24) if not lab_in else X0 + w - 560:.0f}px">{_esc(l.get("label", ""))}</div>')
+                 f'<div id="lv{k}" class="abs lval{" in" if lab_in else ""}" style="top:{y + 2 if not lab_in else y - 52}px;left:{(X0 + w + 24) if not lab_in else X0 + w - 560:.0f}px">{_esc(l.get("label", ""))}</div>')
         T = l.get("T", 1 + k * 1.5)
         js += (_fade(f"#ln{k}", T - 0.3)
                + f'tl.fromTo("#lb{k}",{{width:0}},{{width:{w:.0f},duration:{1.6 if hl else 0.7},ease:"{"power2.in" if hl else "power2.out"}"}},{T:.3f});\n'
                + f'tl.fromTo("#lv{k}",{{opacity:0,x:-10}},{{opacity:1,x:0,duration:.35,ease:"expo.out"}},{T + (1.5 if hl else 0.6):.3f});\n')
         if hl:
             js += f'tl.to("#lb{k}",{{boxShadow:"0 0 50px {th["acc"]}",duration:.35,yoyo:true,repeat:3}},{T + 1.6:.3f});\n'
-    cb, cc, cj = _center(v, top=v.get("band_top", 740), size=58)
+    cb, cc, cj = _center(v, top=v.get("band_top", 720), size=58)
     body += cb
     css = tc + cc + f"""
-.lname{{left:110px;width:340px;{FONT};font-size:40px;color:#fff;white-space:nowrap;opacity:0}} .lname em{{font-style:normal;margin-right:12px}}
+.lname{{left:110px;width:340px;{FONT};font-size:48px;color:#fff;white-space:nowrap;opacity:0}} .lname em{{font-style:normal;margin-right:12px}}
 .ltrack{{height:12px;border-radius:6px;background:rgba(255,255,255,.08)}}
-.lbar{{height:32px;border-radius:16px}} .lbar.hot{{background:linear-gradient(90deg,#FFE9A8,{th['acc']} 60%,#FFFFFF)!important}}
-.lval{{{FONT};font-size:40px;color:#fff;white-space:nowrap;opacity:0}} .lval.in{{width:560px;text-align:right;color:{th['acc']};font-size:46px}}"""
+.lbar{{height:40px;border-radius:20px}} .lbar.hot{{background:linear-gradient(90deg,#FFE9A8,{th['acc']} 60%,#FFFFFF)!important}}
+.lval{{{FONT};font-size:44px;color:#fff;white-space:nowrap;opacity:0}} .lval.in{{width:560px;text-align:right;color:{th['acc']};font-size:46px}}"""
     return body, css, js + cj
 
 
 # ── shockglow ─────────────────────────────────────────────
 def t_shockglow(v, th, dur):
     A, B, C = v.get("a", 1.0), v.get("b", 4.0), v.get("g", 8.0)
-    GX, GY = 1230, 560
+    GX, GY = 1150, 540
     tt, tc, tj = _ttl(v, th, 60, 66)
     rnd = random.Random(11)
     dots, djs = "", ""
@@ -247,19 +250,19 @@ def t_shockglow(v, th, dur):
 #fx{{position:absolute;right:-30px;top:-40px;font-size:170px;color:{RED};line-height:1;opacity:0;text-shadow:0 6px 20px rgba(0,0,0,.5)}}
 .ad{{position:absolute;width:12px;height:12px;border-radius:50%;background:{ICE};box-shadow:0 0 8px rgba(156,200,255,.6);opacity:0}}
 #gr{{left:{GX - 20}px;top:{GY - 20}px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8E2D8,#8C857B);opacity:0}}
-#gk{{left:{GX - 60}px;top:{GY + 34}px;width:120px;text-align:center;{FONT};font-size:28px;color:#DDE3F2;opacity:0}}
-#dir{{left:{GX - 100}px;top:{GY - 110}px;{FONT};font-size:32px;color:{th['acc']};opacity:0;white-space:nowrap}}
+#gk{{left:{GX - 60}px;top:{GY + 52}px;width:120px;text-align:center;{FONT};font-size:28px;color:#DDE3F2;opacity:0}}
+#dir{{left:{GX - 40}px;top:{GY - 210}px;{FONT};font-size:32px;color:{th['acc']};opacity:0;white-space:nowrap}}
 #bw{{left:{GX - 120}px;top:{GY - 140}px;width:220px;height:280px;border-radius:50%;background:radial-gradient(ellipse at 70% 50%,rgba(255,255,255,0) 38%,rgba(255,170,90,.95) 52%,rgba(255,240,200,.9) 60%,rgba(255,120,60,0) 74%);opacity:0;filter:blur(2px)}}
 #gl{{left:{GX - 260}px;top:{GY - 260}px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.85),rgba(255,140,70,.35) 35%,rgba(255,120,60,0) 65%);opacity:0}}
 #tr{{left:{GX}px;top:{GY - 34}px;width:{1880 - GX}px;height:68px;border-radius:34px;background:linear-gradient(90deg,rgba(255,250,230,1),rgba(255,190,110,.85) 30%,rgba(160,255,210,.35) 70%,rgba(0,0,0,0));transform-origin:left center;filter:blur(3px);opacity:0}}
 #tmp{{left:{GX - 520}px;top:{GY - 230}px;{FONT};font-size:76px;color:{HOT};opacity:0;white-space:nowrap}}
-#pump{{left:620px;top:820px;{FONT};font-size:34px;color:#DDE3F2;opacity:0;white-space:nowrap}}
+#pump{{left:0;right:0;text-align:center;top:800px;{FONT};font-size:40px;color:#DDE3F2;opacity:0;white-space:nowrap}}
 .lb{{{FONT};font-size:38px;color:#0B0F1C;background:#FFE2B0;border-radius:12px;padding:6px 18px;white-space:nowrap;opacity:0}}
-#lb1{{left:{GX + 80}px;top:{GY - 150}px}} #lb2{{left:{GX + 140}px;top:{GY + 70}px}}"""
+#lb1{{left:{GX + 90}px;top:{GY - 150}px}} #lb2{{left:{GX + 160}px;top:{GY + 80}px}}"""
     js = tj + (f'tl.fromTo("#fr",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.45,ease:"expo.out"}},0.4);\n'
                + f'tl.fromTo("#fx",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:.28,ease:"power4.in"}},{A:.3f});\n'
-               + f'tl.fromTo(["#gr","#gk"],{{opacity:0}},{{opacity:1,duration:.4}},{B - 0.6:.3f});\n'
-               + _fade("#dir", B - 0.4)
+               + f'tl.fromTo(["#gr","#gk"],{{opacity:0}},{{opacity:1,duration:.4}},0.6);\n'
+               + _fade("#dir", 0.9)
                + f'tl.fromTo(".ad",{{opacity:0}},{{opacity:.9,duration:.3,stagger:.01}},{B - 0.5:.3f});\n'
                + djs
                + f'tl.to(".ad",{{background:"#FFD08A",boxShadow:"0 0 14px #FFB060",duration:.6}},{B + 1.5:.3f});\n'
@@ -294,8 +297,8 @@ def t_altitude(v, th, dur):
 <line id="trl" x1="{RX + 330}" y1="{yk(hi):.0f}" x2="{RX + 250}" y2="{yk(lo + 4):.0f}" stroke="url(#tg)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FFFD0" stop-opacity=".2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
 </svg>
-<div id="bl" class="abs" style="left:{RX + 360}px;top:{yk(hi) + 8:.0f}px">{_esc(v.get("band_label", "별똥별이 빛나는 높이"))}<small>{hi}~{lo}km</small></div>
-<div id="iss" class="abs" style="left:{RX + 20}px;top:{yk(120) - 52:.0f}px">↑ {_esc(v.get("iss", "국제우주정거장 약 400km"))}</div>
+<div id="bl" class="abs" style="left:{RX + 360}px;top:{yk(hi) + 8:.0f}px">{_esc(v.get("band_label", "별똥별이 빛나는 높이"))}<small>약 {lo}~{hi}km</small></div>
+<div id="iss" class="abs" style="left:{RX + 24}px;top:{yk(120) - 20:.0f}px">↑ {_esc(v.get("iss", "국제우주정거장 약 400km"))}</div>
 <div id="pl" class="abs" style="left:{RX + 30}px;top:{yk(10) - 52:.0f}px">✈️ {_esc(v.get("plane", "여객기 약 10km"))}</div>
 <div id="city" class="abs" style="left:{RX + 20}px;top:{Y0 + 6}px">{_esc(v.get("ground", "서울"))}</div>
 <div id="gn" class="abs" style="left:{RX + 410}px;top:{yk(118):.0f}px"></div>
@@ -322,7 +325,7 @@ def t_altitude(v, th, dur):
                + f'tl.to("#trl",{{strokeDashoffset:0,duration:1.0,ease:"none"}},{B + 1.0:.3f});\n'
                + f'tl.to("#gn",{{left:{RX + 250 - 8},top:{yk(lo + 4) - 8:.0f},duration:1.0,ease:"none"}},{B + 1.0:.3f});\n'
                + f'tl.to("#gn",{{opacity:0,scale:.2,duration:.25}},{B + 2.0:.3f});\n'
-               + f'tl.to("#trl",{{opacity:0,duration:.9}},{B + 2.1:.3f});\n'
+               + f'tl.to("#trl",{{opacity:.35,duration:.9}},{B + 2.1:.3f});\n'
                + f'tl.fromTo("#clk",{{opacity:0}},{{opacity:1,duration:.2}},{B + 1.0:.3f});\n'
                + _count("clv", 1.0, B + 1.0, 1.0, fmt="f1").replace('ease:"power2.out"', 'ease:"none"'))
     if v.get("img"):
@@ -356,8 +359,8 @@ def t_energy(v, th, dur):
 .et small{{position:absolute;left:0;right:0;bottom:6px;font-size:24px;color:{th['sub']}}}
 .et.res{{background:{th['acc']};border-color:{th['acc']};color:#0B0F1C}} .et.res small{{color:#3A3018}}
 .op{{font-size:56px;color:{th['sub']};opacity:0}}
-.ecard{{top:450px;width:680px;height:270px;box-sizing:border-box;padding:24px 30px 20px 170px;background:{th['card']};border:2px solid rgba(255,255,255,.14);border-radius:26px;{FONT};opacity:0}}
-.ecard em{{position:absolute;left:34px;top:60px;font-style:normal;font-size:110px}}
+.ecard{{top:450px;width:680px;height:270px;box-sizing:border-box;padding:28px 30px 20px 200px;background:{th['card']};border:2px solid rgba(255,255,255,.14);border-radius:26px;{FONT};opacity:0}}
+.ecard em{{position:absolute;left:24px;top:70px;width:160px;text-align:center;font-style:normal;font-size:96px;line-height:1}}
 .ecard b{{display:block;font-size:42px;color:#fff;line-height:1.2}} .ecard span{{display:block;font-size:28px;color:{th['sub']};margin-top:6px}}
 .ecard strong{{display:block;font-size:66px;color:{th['acc']};margin-top:12px;font-weight:400}}
 #eqs{{left:{170 + 680}px;width:220px;top:520px;text-align:center;{FONT};font-size:120px;color:#fff;opacity:0}}"""
@@ -425,7 +428,7 @@ def t_skyhour(v, th, dur):
 
 # ── nightdial ─────────────────────────────────────────────
 def t_nightdial(v, th, dur):
-    CX, CY, R = 960, 790, 560
+    CX, CY, R = 960, 790, 500
     tt, tc, tj = _ttl(v, th, 50, 62)
     ang = lambda h: math.radians(180 - ((h - 18) % 24) / 12 * 180)   # 18시 = 왼쪽(180°) · 0시 = 위(90°) · 6시 = 오른쪽(0°)
     P = lambda h, r=R: (CX + r * math.cos(ang(h)), CY - r * math.sin(ang(h)))
@@ -458,7 +461,7 @@ def t_nightdial(v, th, dur):
 #hz{{left:{CX - 100}px;width:200px;top:{CY + 10}px;text-align:center;{FONT};font-size:26px;color:#8E9AB8}}
 #gm{{left:0;top:0;{FONT};font-size:44px;color:{th['acc']};text-shadow:0 0 20px {th['acc']};opacity:0;letter-spacing:-6px}}
 #mo{{left:0;top:0;font-size:60px;opacity:0}}
-.dm{{{FONT};opacity:0;max-width:420px}} .dm b{{display:block;font-size:36px;color:{th['acc']}}} .dm span{{display:block;font-size:30px;color:#fff;line-height:1.25;margin-top:4px}}
+.dm{{{FONT};opacity:0;max-width:340px}} .dm b{{display:block;font-size:36px;color:{th['acc']}}} .dm span{{display:block;font-size:30px;color:#fff;line-height:1.25;margin-top:4px}}
 .dot{{width:28px;height:28px;border-radius:50%;background:{th['acc']};box-shadow:0 0 18px {th['acc']};opacity:0}}"""
     h0 = v.get("rise_h", 18.5)
     hs = [m["h"] for m in marks]
@@ -466,7 +469,7 @@ def t_nightdial(v, th, dur):
     js = tj + f"""const ANG=(h)=>Math.PI*(180-(((h-18)%24+24)%24)/12*180)/180;
 const GM=document.getElementById("gm"),MO=document.getElementById("mo");
 const G={{h:{h0}}};const setg=()=>{{const a=ANG(G.h);GM.style.left=({CX}+{R - 70}*Math.cos(a)-28)+"px";GM.style.top=({CY}-{R - 70}*Math.sin(a)-30)+"px";}};setg();
-const M={{h:{v.get("moon_start", 18.0)}}};const setm=()=>{{const a=ANG(M.h);MO.style.left=({CX}+{R - 150}*Math.cos(a)-30)+"px";MO.style.top=({CY}-{R - 150}*Math.sin(a)-36)+"px";}};setm();
+const M={{h:{v.get("moon_start", 18.8)}}};const setm=()=>{{const a=ANG(M.h);MO.style.left=({CX}+{R - 150}*Math.cos(a)-30)+"px";MO.style.top=({CY}-{R - 150}*Math.sin(a)-36)+"px";}};setm();
 tl.fromTo("#mo",{{opacity:0}},{{opacity:1,duration:.4}},0.4);
 tl.to(M,{{h:{mh},duration:2.4,ease:"power1.in",onUpdate:setm}},{v.get("m", 1.0):.3f});
 tl.to("#mo",{{opacity:0,duration:.5}},{v.get("m", 1.0) + 2.2:.3f});
@@ -484,8 +487,8 @@ tl.to("#mo",{{opacity:0,duration:.5}},{v.get("m", 1.0) + 2.2:.3f});
             prev = hh
         frac = (hh - 18) / 12
         js += f'tl.to("#arcp",{{strokeDashoffset:{1 - frac:.3f},duration:1.0,ease:"power1.inOut"}},{T - 0.4 if k else T:.3f});\n'
-    cb, cc, cj = _center(v, top=v.get("band_top", 820), size=48)
-    css += "\n#cn{padding:14px 0!important}"
+    cb, cc, cj = _center(v, top=v.get("band_top", 560), size=44)
+    css += "\n#cn{padding:14px 0!important;left:500px!important;right:500px!important}"
     return body + cb, css + cc, js + cj
 
 
@@ -502,7 +505,7 @@ def t_skycheck(v, th, dur):
             f'<div id="sbp" class="abs">구독 · 좋아요 · 알림 설정</div>'
             f'<img id="st" class="abs" src="assets/{v.get("mascot", "sci_sticker.png")}">'
             f'<div id="sig" class="abs">{_esc(v.get("signature", ""))}</div>')
-    css = f"""#cb{{left:110px;top:150px;width:900px;height:720px;box-sizing:border-box;padding:70px 50px 30px;background:#F4F1EA;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.6);{FONT};color:#1B1E28;opacity:0}}
+    css = f"""#cb{{left:140px;top:175px;width:880px;height:700px;box-sizing:border-box;padding:70px 50px 30px;background:#F4F1EA;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.6);{FONT};color:#1B1E28;opacity:0}}
 #cb .clip{{position:absolute;left:330px;top:-26px;width:240px;height:56px;border-radius:14px;background:#7F8696;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}}
 #cb h2{{margin:0 0 24px;font-size:52px;font-weight:400;color:#1B1E28}}
 .ci{{position:relative;padding:12px 0 14px 86px;border-bottom:2px dashed rgba(0,0,0,.12)}}
@@ -513,7 +516,7 @@ def t_skycheck(v, th, dur):
 #bub::after{{content:"";position:absolute;left:80px;bottom:-34px;border:18px solid transparent;border-top:18px solid {th['acc']}}}
 #bub small{{display:block;font-size:34px;color:{th['acc']};margin-bottom:8px}} #bub span{{display:block;font-size:30px;color:{th['sub']};margin-top:10px}}
 #sbp{{left:1090px;top:560px;{FONT};font-size:42px;color:#fff;background:#E5322D;border-radius:60px;padding:16px 40px;box-shadow:0 14px 30px rgba(229,50,45,.4)}}
-#st{{left:1580px;top:600px;width:230px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));opacity:0}}
+#st{{left:1610px;top:640px;width:210px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));opacity:0}}
 #sig{{left:1090px;top:690px;width:480px;{FONT};font-size:38px;line-height:1.35;color:{th['acc']};opacity:0}}"""
     js = ('tl.fromTo("#cb",{opacity:0,y:40,rotation:-2},{opacity:1,y:0,rotation:0,duration:.6,ease:"expo.out"},0.1);\n'
           'tl.fromTo("#sbp",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.45,ease:"back.out(2.5)"},0.3);\n'   # 12/3 사용자: 구독 버튼 처음부터

@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "photos"
-UA = {"User-Agent": "JusikAkeosaeVideoTool/1.0 (https://github.com/sunbread49-ship-it/worknote) python-urllib"}
+UA = {"User-Agent": "ImageFetcher/1.0 (educational video research) python-urllib"}   # 12/8: 사용자 정보 제외 일반 UA
 OK = ("kogl type 1", "public domain", "cc0", "cc by ", "cc by-sa", "cc-by", "pd", "cc by 2", "cc by 3", "cc by 4")
 
 
