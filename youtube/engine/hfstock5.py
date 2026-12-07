@@ -38,6 +38,12 @@ def _center(v, key="bottom", hl="bottom_hl", mid="mcn", top=460, size=86):
     if not v.get(key):
         return "", "", ""
     C = v.get("c", 6.0)
+    if os.environ.get("HF_CALM") == "1":   # 12/8 사용자 '여백의 미': 결론 문장은 상자 없이 · 나머지는 흐리게 물러나고 빈 화면 가운데에
+        return (f'<div id="cn" class="abs">{_hl(v[key], v.get(hl), mid)}</div>',
+                f'#cn{{left:200px;right:200px;top:430px;text-align:center;font-family:Pretendard;font-size:{size}px;color:#fff;opacity:0}} #cn span{{display:inline-block;margin:0 .12em}}',
+                f'tl.to("#stage>*:not(#cn):not(#ttl)",{{opacity:.08,duration:.5,ease:"power2.out"}},{C - 0.1:.3f});\n'
+                f'tl.fromTo("#cn",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{C:.3f});\n'
+                f'tl.fromTo("#{mid}",{{scaleX:0}},{{scaleX:1,duration:.45,ease:"expo.out"}},{C + 0.5:.3f});\n')
     return (f'<div id="cn" class="abs">{_hl(v[key], v.get(hl), mid)}</div>',
             f'#cn{{{CEN_CSS.format(l=220, t=top, s=size)}}} #cn span{{display:inline-block;margin:0 .12em}}',
             f'tl.fromTo("#cn",{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.4,ease:"expo.out"}},{C:.3f});\n'

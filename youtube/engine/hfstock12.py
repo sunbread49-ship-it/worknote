@@ -106,7 +106,8 @@ def t_scarline(v, th, dur):
                  f'<circle id="nw" cx="{X(n - 1):.1f}" cy="{L(s.values[-1]):.1f}" r="16" fill="{RED}" opacity="0"/></svg>'
                  f'{tags}<div id="pkl" class="abs stg2" style="left:{X(ip) - v.get("pk_dx", 400):.0f}px;top:{L(s.values[ip]) - v.get("pk_dy", 70):.0f}px;border-color:{YEL}">{_esc(v.get("peak_label", ""))}</div>'
                  f'<div id="nwl" class="abs stg2" style="left:{X(n - 1) - v.get("now_dx", 360):.0f}px;top:{L(s.values[-1]) + v.get("now_dy", 36):.0f}px;border-color:{RED}">{_esc(v.get("now_label", ""))}</div>'
-                 f'<div id="cc" class="abs glass"><small>{_esc(v.get("count_label", "-30% 폭락"))}</small><b><span id="ccv">0</span>번</b></div>')
+                 + (f'<div id="cc" class="abs glass" style="display:none"><span id="ccv"></span></div>' if v.get("no_count") else   # 12/8 여백: 카운터 끄기
+                    f'<div id="cc" class="abs glass"><small>{_esc(v.get("count_label", "-30% 폭락"))}</small><b><span id="ccv">0</span>번</b></div>'))
     css = tc + f""".stg{{width:220px;text-align:center;{FONT};color:#fff;opacity:0}} .stg b{{display:block;font-size:34px;padding:6px 0;border-radius:14px;background:{RED}}}
 .stg small{{display:block;font-size:26px;color:#D7DDF0;margin-top:6px;white-space:nowrap}}
 .stg2{{{FONT};font-size:34px;color:#fff;padding:10px 22px;border:3px solid;border-radius:16px;background:rgba(7,11,24,.88);opacity:0;white-space:nowrap}}

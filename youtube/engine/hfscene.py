@@ -369,9 +369,17 @@ def build(template, v, theme, dur):
     body, css, js = TEMPLATES[template](v, th, dur)
     if v.get("tone") == "muted":
         css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
-    if calm:
-        body = f'<div id="stage" class="abs" style="inset:0;transform:scale(.92);transform-origin:50% 46%;">{body}</div>'
-        css += "\n#stage{filter:saturate(.72);}"
+    if calm:   # 12/8: 템플릿 자체 결론 상자(#bt)도 같은 방식 — 나머지 흐리게 · 상자 없이 가운데
+        import re as _re
+        m = _re.search(r'tl\.fromTo\("#bt",\{[^}]*\},\{[^}]*\},([\d.]+)\);', js)
+        if m and 'id="bt"' in body:
+            js += f'tl.to("#stage>*:not(#bt):not(#ttl)",{{opacity:.08,duration:.5,ease:"power2.out"}},{float(m.group(1)) - 0.1:.3f});\n'
+            css += "\n#bt{background:none !important;border:0 !important;}"
+        body = f'<div id="stage" class="abs" style="inset:0;transform:scale(.88);transform-origin:50% 46%;">{body}</div>'
+        # 12/8 사용자 '톤보다 여백의 미': 빛 번짐 · 그림자 · 색 테두리 · 유리 상자 걷어내고 글자 위계와 간격으로만 구분
+        css += ("\n#stage{filter:saturate(.85);}"
+                "\n#stage *{box-shadow:none !important;text-shadow:none !important;backdrop-filter:none !important;}"
+                "\n#stage .glass,#stage .card,#stage [class*=card],#stage [class*=box]{background:rgba(255,255,255,.035) !important;border-color:rgba(255,255,255,.07) !important;}")
     return _page(th, dur, body, css, js)
 
 

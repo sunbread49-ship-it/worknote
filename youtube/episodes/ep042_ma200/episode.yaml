@@ -105,8 +105,8 @@ scenes:
   theme: navy
   title: 200일선 = 최근 약 10달 종가 평균
   title_hl: 약 10달
-  left: {name: 형, tag: 200일선 규칙, img: crash_screen.jpg, lines: ['종가가 평균 아래 → 다음 날 전부 판다', '다시 위로 → 다음 날 다시 산다'], verdict: 피한다}
-  right: {name: 동생, tag: 버티기, img: ev_wallst.jpg, lines: ['무슨 일이 있어도 안 판다', '지금 코스피는 평균보다 -20%'], verdict: 버틴다}
+  left: {name: 형, tag: 200일선 규칙, img: crash_screen.jpg, lines: ['평균 아래면 팔고, 위면 산다'], verdict: 피한다}
+  right: {name: 동생, tag: 버티기, img: ev_wallst.jpg, lines: ['무슨 일이 있어도 버틴다'], verdict: 버틴다}
   assets: [crash_screen.jpg, ev_wallst.jpg]
   at_a: [1, 0.3]
   at_b: [2, 0.2]
@@ -222,7 +222,6 @@ scenes:
   end_a: 5천만 원 → 4억 427만
   end_b: 5천만 원 → 2억 8,216만
   chips:
-  - {k: 연평균, a: 5.8%, b: 4.8%}
   - {k: 최악의 낙폭, a: '-43%', b: '-75%'}
   - {k: 2010년에 시작했다면, a: '9,064만', b: '1억 5,451만'}
   at_a: [1, 0.3]
@@ -242,9 +241,9 @@ scenes:
   title_hl: 공통점
   title_size: 64
   rows:
-  - {head: 200일선 아래 1년 넘게, sub: '대공황 741 · 닷컴 620 · 금융위기 389 · IMF 335', 'on': 1, offset: 0.4}
-  - {head: 코로나는 62일, sub: '빨리 빠지고 빨리 회복 → 늦게 팔고 늦게 다시 삼', 'on': 2, offset: 0.2}
-  - {head: '지금은?', sub: '코스피 10월 13일부터 약 두 달 · S&P500은 11월 중순부터', 'on': 3, offset: 0.2}
+  - {head: 200일선 아래 1년 넘게, sub: '대공황 · 닷컴 · 금융위기 · IMF', 'on': 1, offset: 0.4}
+  - {head: 코로나는 62일, sub: '빨리 빠지고 빨리 회복', 'on': 2, offset: 0.2}
+  - {head: '지금은?', sub: '코스피 두 달째 · S&P500 3주째', 'on': 3, offset: 0.2}
   bottom: 오래 머물수록 형 쪽, 짧을수록 동생 쪽
   bottom_hl: 오래 머물수록
   at_c: [3, 4.2]

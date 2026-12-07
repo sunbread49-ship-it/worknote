@@ -2573,48 +2573,48 @@
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex long · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T17:50)",
-  "done": null
+  "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
  },
  {
   "channel": "stock",
   "id": "866SQBOdzG8",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex 전용쇼츠1 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T18:20)",
-  "done": null
+  "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
  },
  {
   "channel": "stock",
   "id": "_TmSJJFiKYA",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex 전용쇼츠2 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T21:20)",
-  "done": null
+  "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
  },
  {
   "channel": "stock",
   "id": "GLR8hMG6yQM",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-10T12:20)",
-  "done": null
+  "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
  },
  {
   "channel": "stock",
   "id": "m-uBSETSKfk",
-  "at": "2099-12-31T00:00",
-  "note": "ep041_tesla_spacex 전용쇼츠1 · v2 보류(롱 승인 후 일정 지정)",
+  "at": "2026-12-09T18:20",
+  "note": "ep041_tesla_spacex 전용쇼츠1 · 12/8 사용자: 12/9(수) 공개 확정",
   "done": null
  },
  {
   "channel": "stock",
   "id": "0Bt1_lhPGEI",
-  "at": "2099-12-31T00:00",
-  "note": "ep041_tesla_spacex 전용쇼츠2 · v2 보류(롱 승인 후 일정 지정)",
+  "at": "2026-12-09T21:20",
+  "note": "ep041_tesla_spacex 전용쇼츠2 · 12/8 사용자: 12/9(수) 공개 확정",
   "done": null
  },
  {
   "channel": "stock",
   "id": "TwbdoB2LOFo",
-  "at": "2099-12-31T00:00",
-  "note": "ep041_tesla_spacex 전용쇼츠3 · v2 보류(롱 승인 후 일정 지정)",
+  "at": "2026-12-10T12:20",
+  "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 사용자: 12/9(수) 공개 확정",
   "done": null
  }
 ]
