@@ -9,6 +9,7 @@ import json
 import math
 import random
 
+import os
 from .hfscene import TEMPLATES, _esc, _hl
 from .hfstock import GOLD, GREEN, RED, BLUE, _ttl, _fmt_js, _series_pts, SFX
 
@@ -284,7 +285,7 @@ def t_twinpits(v, th, dur):
     w = (X1 - X0) / n
     t0, c0, j0 = _ttl(v, 70, v.get("title_size", 64))
     body = t0 + (f'<div class="abs gr" style="left:{X0 - 40}px;width:{X1 - X0 + 80}px;top:{TOP - 3}px"></div>'
-                 f'<div class="abs lg2" style="left:{X0}px;top:{TOP - 90}px"><i style="background:{BLU}"></i>{_esc(v.get("name_a", "TQQQ"))}'
+                 f'<div class="abs lg2" style="{"right:150px;left:auto;top:170px" if os.environ.get("HF_CALM") == "1" else f"left:{X0}px;top:{TOP - 90}px"}"><i style="background:{BLU}"></i>{_esc(v.get("name_a", "TQQQ"))}'
                  f'<i style="background:{SRD};margin-left:34px"></i>{_esc(v.get("name_b", "SOXL"))}</div>')
     js = j0
     for i, c in enumerate(cols):
@@ -293,7 +294,7 @@ def t_twinpits(v, th, dur):
             h = abs(val) / 100 * H
             body += (f'<div id="p{i}{k}" class="abs pit" style="left:{cx + dx - 52:.0f}px;top:{TOP}px;height:{h:.0f}px;'
                      f'background:linear-gradient(180deg,{col}22,{col}cc);box-shadow:0 0 30px {col}44"></div>'
-                     f'<div id="n{i}{k}" class="abs pn2" style="left:{cx + dx - 80:.0f}px;top:{TOP + h + 10:.0f}px;color:{col}">{val:.0f}%</div>')
+                     f'<div id="n{i}{k}" class="abs pn2" style="left:{cx + dx - 80:.0f}px;top:{TOP + h + 10 + (46 if k == 1 and abs(abs(c["a"]) - abs(c["b"])) < 9 else 0):.0f}px;color:{col}">{val:.0f}%</div>')
             js += (f'tl.fromTo("#p{i}{k}",{{scaleY:0}},{{scaleY:1,duration:1.0,ease:"power3.in"}},{c["T"] + k * 0.25:.3f});\n'
                    f'tl.fromTo("#n{i}{k}",{{opacity:0,y:-10}},{{opacity:1,y:0,duration:.3}},{c["T"] + k * 0.25 + 1.0:.3f});\n')
         body += f'<div id="cl{i}" class="abs cl2" style="left:{cx - 160:.0f}px;top:{TOP - 56}px">{_esc(c["label"])}</div>'
@@ -301,7 +302,7 @@ def t_twinpits(v, th, dur):
     cb, cc, cj = _center(v, top=470)
     body += cb
     css = c0 + f"""
-.gr{{height:6px;background:linear-gradient(90deg,rgba(61,220,151,0),{GREEN},rgba(61,220,151,0));box-shadow:0 0 18px {GREEN}}}
+.gr{{height:{3 if os.environ.get("HF_CALM") == "1" else 6}px;background:{"rgba(255,255,255,.28)" if os.environ.get("HF_CALM") == "1" else f"linear-gradient(90deg,rgba(61,220,151,0),{GREEN},rgba(61,220,151,0));box-shadow:0 0 18px {GREEN}"}}}
 .lg2{{font-family:Pretendard;font-size:36px;color:#fff}} .lg2 i{{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:10px;vertical-align:-3px}}
 .pit{{width:104px;transform-origin:top;border-radius:0 0 18px 18px}}
 .pn2{{width:160px;text-align:center;font-family:Pretendard;font-size:48px;opacity:0}}

@@ -3,6 +3,7 @@ decadeboard  10년 구간 대결판: 구간마다 버핏(금) vs 지수(파랑) 
 stormcards   폭풍 속 성적표: 어두운 하늘 · 번개 · 카드 N장이 물에 잠기듯 내려가고(하락률) 한 장만 우산 쓰고 떠오름
 reversal     뒤집기: 1막(1999 · '버핏은 끝났다' 신문 도장 · 막대 대결) → 카드가 3D로 뒤집히며 2막(3년 뒤 성적)
 """
+import os
 from .hfscene import TEMPLATES, _esc, _hl
 from .hfstock import GOLD, GREEN, RED, BLUE, _ttl, SFX
 from .hfstock5 import _lux, _center
@@ -20,6 +21,9 @@ def t_decadeboard(v, th, dur):
     unit = (BASE - TOP) / vmax
     cw = (X1 - X0) / n
     bw = min(70, cw * 0.32)
+    calm = os.environ.get("HF_CALM") == "1"   # 12/8: 왕관 빼고 · 진 쪽 숫자는 흐리게 작게 · 소수점 없음
+    fmt = v.get("fmt", "{:+.0f}%" if calm else "{:+.1f}%")
+    LBY = BASE + 58 + ((max(0, -min(min(c["a"], c["b"]) for c in cols)) * unit + 36) if calm else 0)   # 12/8: 마이너스 막대와 연대 글자 안 겹치게
     t0, c0, j0 = _ttl(v, 70, 66)
     body = t0 + f'<div class="abs zl" style="top:{BASE}px"></div>'
     body += (f'<div class="abs lg"><i style="background:linear-gradient(180deg,#FFE08A,{GD2})"></i>{_esc(v.get("name_a", "버핏"))}'
@@ -27,6 +31,7 @@ def t_decadeboard(v, th, dur):
     js = j0 + 'tl.fromTo(".lg",{opacity:0},{opacity:1,duration:.4},0.4);\n'
     for i, c in enumerate(cols):
         cx = X0 + cw * (i + 0.5)
+        win = "a" if c["a"] >= c["b"] else "b"
         for side, key, grad in (("a", "a", f"#FFE08A,{GD2}"), ("b", "b", f"#8FB8FF,{BLUE}")):
             val = c[key]
             h = abs(val) * unit
@@ -35,12 +40,12 @@ def t_decadeboard(v, th, dur):
             neg = val < 0
             body += (f'<div id="b{side}{i}" class="abs br" style="left:{x:.0f}px;width:{bw:.0f}px;top:{top:.0f}px;height:{max(4, h):.0f}px;'
                      f'background:linear-gradient({"0deg" if neg else "180deg"},{grad if not neg else "#FF8A8A," + RED});transform-origin:50% {"0%" if neg else "100%"}"></div>'
-                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{"#FFD36B" if side == "a" else "#9CC0FF"}">{v.get("fmt", "{:+.1f}%").format(val)}</div>')
+                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{("#7C828C" if calm and side != win else "#FFD36B" if side == "a" else "#9CC0FF")};{"font-size:26px;" if calm and side != win else ""}{"display:none;" if calm and side != win and abs(c["a"] - c["b"]) * unit < 56 else ""}">{fmt.format(val)}</div>')
         win = "a" if c["a"] >= c["b"] else "b"
         wx = cx - bw / 2 - 6 if win == "a" else cx + 6 + bw / 2
         wtop = BASE - max(c[win], 0) * unit - 120
-        body += (f'<div id="cr{i}" class="abs crw" style="left:{wx - 30:.0f}px;top:{wtop:.0f}px">👑</div>'
-                 f'<div id="lb{i}" class="abs dl" style="left:{cx - cw / 2:.0f}px;width:{cw:.0f}px;top:{BASE + 58}px">{_esc(c["label"])}'
+        body += ((f'<div id="cr{i}" class="abs crw" style="left:{wx - 30:.0f}px;top:{wtop:.0f}px">👑</div>' if not calm else f'<div id="cr{i}" class="abs crw"></div>')
+                 + f'<div id="lb{i}" class="abs dl" style="left:{cx - cw / 2:.0f}px;width:{cw:.0f}px;top:{LBY:.0f}px">{_esc(c["label"])}'
                  + (f'<small>{_esc(c.get("note", ""))}</small>' if c.get("note") else "") + '</div>')
         T = c["T"]
         js += (f'tl.fromTo("#lb{i}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35}},{T:.3f});\n'
@@ -56,7 +61,7 @@ def t_decadeboard(v, th, dur):
 .br{{border-radius:12px 12px 4px 4px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}}
 .bt{{text-align:center;font-family:Pretendard;font-size:34px;opacity:0}}
 .crw{{width:60px;text-align:center;font-size:56px;opacity:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}}
-.dl{{text-align:center;font-family:Pretendard;font-size:40px;color:#fff;opacity:0}} .dl small{{display:block;font-size:24px;color:#9AA6C4}}
+.dl{{text-align:center;font-family:Pretendard;font-size:{32 if calm else 40}px;color:#fff;opacity:0}} .dl small{{display:block;font-size:24px;color:#9AA6C4}}
 .lg{{right:150px;top:170px;font-family:Pretendard;font-size:34px;color:#DDE3F2;display:flex;align-items:center;gap:14px;opacity:0}}
 .lg i{{width:30px;height:30px;border-radius:8px;margin-left:24px}}
 {cc}"""

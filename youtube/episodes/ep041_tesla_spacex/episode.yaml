@@ -21,6 +21,7 @@ slide_font: NanumSquareRoundEB.ttf
 title: "테슬라 -10%, 지금 5천만 원 넣으면? 과거 31번의 결말"
 series_tag: 그때 산 사람들의 결말
 theme: 08
+calm: true   # 12/8 사용자: 색 · 장식 덜고 여백
 pace: punchy
 clip_theme: stock
 tts:

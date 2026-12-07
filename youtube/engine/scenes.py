@@ -867,16 +867,18 @@ def make(spec, idx, channel):
 def chrome(f, scene, t_global, total, channel):
     lg = _logo(channel.get("name", "채널명"))
     G.blit(f, lg, (34, 26), 0.95)
-    if channel.get("_series_tag") and scene.spec["type"] not in ("chart", "bars", "yearbars", "versus"):  # 로고 옆 주제 태그 (상단 제목 있는 장면 제외)
+    if channel.get("_series_tag") and not S.CALM and scene.spec["type"] not in ("chart", "bars", "yearbars", "versus"):  # 로고 옆 주제 태그 (상단 제목 있는 장면 제외)
         G.blit(f, G.pill(channel["_series_tag"], "SemiBold", 28, *((S.GREEN08, S.WHITE08) if S.THEME == "08" else (S.FG, (40, 46, 62))), pad=(20, 8)),
                (34 + lg.width + 18, 26 + lg.height / 2 - 20), 0.85, "lt")
     ch = scene.spec.get("chapter")
-    if ch:
+    if ch and S.CALM:   # 12/8 차분한 모드: 챕터는 색 상자 없이 흐린 글자
+        G.blit(f, G.text_img(ch, "SemiBold", 26, S.MUTED), (S.W - S.SAFE_X + 40, 50), 0.9, "rt")
+    elif ch:
         G.blit(f, G.pill(ch, "Bold", 26, S.FG, S.GREEN08 if S.THEME == "08" else S.PANEL, pad=(22, 9)), (S.W - S.SAFE_X + 40, 44), 0.95, "rt")
     if channel.get("disclaimer_corner"):
         G.blit(f, G.text_img(channel["disclaimer_corner"], "Regular", 20, S.MUTED), (S.W - S.SAFE_X + 40, 96), 0.7, "rt")
     p = t_global / max(total, 1e-6)
-    bar = Image.new("RGBA", (max(1, int(S.W * p)), 6), (S.RED08 if S.THEME == "08" else S.GOLD) + (230,))
+    bar = Image.new("RGBA", (max(1, int(S.W * p)), 4 if S.CALM else 6), ((150, 156, 166) if S.CALM else S.RED08 if S.THEME == "08" else S.GOLD) + ((150,) if S.CALM else (230,)))
     G.blit(f, bar, (0, S.H - 6))
 
 
@@ -916,14 +918,18 @@ def _sub_img(text):
         d = ImageDraw.Draw(tx)
         x = 2
         for t_, c in segs:
-            if S.THEME == "08" and c != S.FG:   # 08: 핵심 단어 = 딥레드 형광펜 상자 + 흰 글자
+            if S.CALM and c != S.FG:   # 12/8 차분한 모드: 핵심 단어 = 금색 글자만 (상자 없음)
+                c = S.GOLD
+            elif S.THEME == "08" and c != S.FG:   # 08: 핵심 단어 = 딥레드 형광펜 상자 + 흰 글자
                 wd = fnt.getlength(t_)
                 d.rounded_rectangle((x - 6, 4, x + wd + 6, asc + desc), radius=8, fill=S.RED08 + (255,))
                 c = S.WHITE08
             d.text((x, 2), t_, font=fnt, fill=c)
             x += fnt.getlength(t_)
         pad = (34, 14)
-        if S.THEME == "08":   # 진초록 상자 + 아래 딥레드 선
+        if S.CALM:   # 12/8: 무채색 반투명 상자
+            bg = G.panel(tx.width + pad[0] * 2, tx.height + pad[1] * 2, (14, 16, 20), 14, alpha=200)
+        elif S.THEME == "08":   # 진초록 상자 + 아래 딥레드 선
             bg = G.panel(tx.width + pad[0] * 2, tx.height + pad[1] * 2, S.GREEN08, 14, alpha=236)
             ImageDraw.Draw(bg).rectangle((14, bg.height - 6, bg.width - 14, bg.height), fill=S.RED08 + (255,))
         else:

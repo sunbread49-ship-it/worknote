@@ -30,6 +30,8 @@ for _a in sys.argv[1:]:   # 에피소드 YAML의 theme: 08 → 엔진 import 전
         _m = _re.search(r"^theme:\s*'?(\w+)", _p.read_text(), _re.M)
         if _m:
             _os.environ.setdefault("CH_THEME", _m.group(1))
+        if _re.search(r"^calm:\s*true", _p.read_text(), _re.M):   # 12/8 사용자: 주식 슬라이드 '살짝 어지럽다' → 색 · 장식 덜고 여백
+            _os.environ.setdefault("HF_CALM", "1")
         _f = _re.search(r"^slide_font:\s*'?([\w.\-]+)", _p.read_text(), _re.M)   # 12/5 사용자: 슬라이드 폰트 바꾸기 (예: NanumSquareRoundEB.ttf)
         if _f:
             _os.environ.setdefault("HF_FONT", _f.group(1))

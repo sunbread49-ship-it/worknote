@@ -22,6 +22,7 @@ slide_font: NanumSquareRoundEB.ttf
 title: "200일선 깨진 지금, 팔까? 100년 백테스트의 반전"
 series_tag: 그때 산 사람들의 결말
 theme: 08
+calm: true   # 12/8 사용자: 색 · 장식 덜고 여백
 pace: punchy
 clip_theme: stock
 tts:

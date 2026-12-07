@@ -33,6 +33,8 @@ THEMES = {
               "card": "#FFFDF6", "font": "Myeongjo"},
     "space": {"bg": "#05070F", "grid": "rgba(255,255,255,.035)", "ink": "#F2F4FA", "acc": "#FFC93C", "mark": "#3D6BFF", "sub": "#8E9AB8",
               "card": "#111933", "font": "Pretendard"},
+    "calm": {"bg": "#121418", "grid": "rgba(255,255,255,0)", "ink": "#EEF0F2", "acc": "#E2BA60", "mark": "#5C4A26", "sub": "#9298A2",
+             "card": "#1B1E24", "font": "Pretendard"},   # 12/8 주식 차분한 모드 (navy 대체)
     "navy": {"bg": "#0E1630", "grid": "rgba(255,255,255,.05)", "ink": "#F4F6FB", "acc": "#FFC93C", "mark": "#E8453C", "sub": "#9AA6C4",
              "card": "#17213F", "font": "Pretendard"},
 }
@@ -361,9 +363,15 @@ def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
     if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
         th = dict(th, mark="#B8955A")
+    calm = os.environ.get("HF_CALM") == "1" and theme == "navy"
+    if calm:   # 12/8 사용자: 색이 강하고 꽉 차서 살짝 어지럽다 → 무채색 바탕 · 채도 낮춤 · 전체 92%로 줄여 여백
+        th = THEMES["calm"]
     body, css, js = TEMPLATES[template](v, th, dur)
     if v.get("tone") == "muted":
         css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
+    if calm:
+        body = f'<div id="stage" class="abs" style="inset:0;transform:scale(.92);transform-origin:50% 46%;">{body}</div>'
+        css += "\n#stage{filter:saturate(.72);}"
     return _page(th, dur, body, css, js)
 
 

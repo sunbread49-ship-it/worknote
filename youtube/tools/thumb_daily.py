@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thumb_rescue import photo, shade, card, finish, W, H, FONT, YEL, WHITE, BLACK, RED, ROOT  # noqa: E402
 
 NAVY = (14, 22, 48)
-NOSTICK = [False]   # 주식채널: 지식채널 스티커 쓰지 않음
+NOSTICK = [False]
+LIGHT = [False]   # 12/8 밝은 바탕 썸네일: 글자 그림자 끔   # 주식채널: 지식채널 스티커 쓰지 않음
 
 
 def fin(f):
@@ -36,7 +37,7 @@ def draw_line(f, segs, x, y):
             cx -= int(segs[len(boxes) - 1][1] * 0.22) - 4
         top = y + asc - ft.getmetrics()[0]
         bb = d.textbbox((cx, top), t.lstrip("~"), font=ft)
-        if b is None:
+        if b is None and not LIGHT[0]:
             sd.text((cx + 8, top + 10), t.lstrip("~"), font=ft, fill=(0, 0, 0, 210), stroke_width=4, stroke_fill=(0, 0, 0, 210))
         boxes.append((cx, top, bb))
         cx = bb[2] + int(s * 0.22)
@@ -64,6 +65,28 @@ def block(f, lines, x=96, gap=34):
 
 
 S = lambda t, s=160, c=WHITE, b=None: (t, s, c, b)
+
+
+def window(bg, img, lines, cx=1430, cy=360, r=330, focus=(0.5, 0.5), ring=(30, 34, 46)):
+    """12/8 사용자: A~C가 비슷 → 밝은 바탕 + 동그란 '하늘 창문' 사진 (어두운 A · B와 다른 결)"""
+    f = Image.new("RGBA", (W, H), bg + (255,))
+    ph = photo(img, focus=focus).convert("RGBA").resize((W, H))
+    k = 2 * r / H
+    ph = ph.resize((int(W * k), int(H * k)))
+    ph = ph.crop(((ph.width - 2 * r) // 2, 0, (ph.width - 2 * r) // 2 + 2 * r, 2 * r))
+    m = Image.new("L", (2 * r, 2 * r), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((cx - r + 10, cy - r + 22, cx + r + 10, cy + r + 22), fill=(0, 0, 0, 90))
+    f.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24)))
+    ImageDraw.Draw(f).ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=ring)
+    f.paste(ph, (cx - r, cy - r), m)
+    LIGHT[0] = True
+    try:
+        out = block(f, lines)
+    finally:
+        LIGHT[0] = False
+    return fin(out)
 
 
 def bleed(img, lines, focus=(0.5, 0.5), x1=0.62):
@@ -156,9 +179,10 @@ SPECS = {
         "B": lambda: solid((10, 12, 24), [("gem_kittpeak", 600, 420, 3, (1230, 170)), ("gem_fireball_alma", 380, 260, -5, (1180, 650))], [
             [S("별똥별 1개, 진짜 크기는", 84, YEL)],
             [S("축구공?", 130), S("모래알?", 160, BLACK, YEL)]]),
-        "C": lambda: solid((10, 12, 24), [("gem_fireball_alma", 700, 470, 3, (1130, 200)), ("gem_kittpeak", 340, 230, -5, (1120, 680))], [
-            [S("콩알만 한 돌 1g이면", 92, YEL)],
-            [S("TNT", 150), S("150g", 200, BLACK, YEL)]]),
+        "C": lambda: window((246, 240, 226), "gem_kittpeak", [   # 12/8 사용자: TNT 어려움 → 검색 의도(시간 · 방향 · 날짜) · 밝은 바탕으로 A · B와 다르게
+            [S("12월 14일 유성우", 96, (180, 60, 40))],
+            [S("몇 시에", 170, (28, 30, 40))],
+            [S("어느 쪽?", 170, (28, 30, 40), YEL)]], focus=(0.72, 0.4)),
         "title": "별똥별 1g이 TNT 150g? 쌍둥이자리 유성우 오늘 밤",
     },
 }
