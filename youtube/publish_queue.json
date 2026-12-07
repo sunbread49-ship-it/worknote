@@ -2100,13 +2100,6 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "6_sWdS521P4",
-  "at": "2026-12-07T17:50",
-  "note": "sci17_quantum_bitcoin long",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "k8mYdodF-Cc",
   "at": "2026-12-07T18:20",
@@ -2129,9 +2122,9 @@
  },
  {
   "channel": "science",
-  "id": "AWC-ydC5JxY",
+  "id": "laL133EgDhc",
   "at": "2026-12-07T18:20",
-  "note": "sci17_quantum_bitcoin 쇼츠① (원래 쇼츠9)",
+  "note": "sci19_hearing_pass 전용쇼츠1",
   "done": null
  },
  {
@@ -2191,13 +2184,6 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "SG6tjJDm8Ho",
-  "at": "2026-12-07T21:20",
-  "note": "sci17_quantum_bitcoin 쇼츠② (원래 쇼츠1)",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "DSRruZ1-C3g",
   "at": "2026-12-07T21:20",
@@ -2217,6 +2203,13 @@
   "at": "2026-12-07T21:20",
   "note": "sci17_quantum_bitcoin 쇼츠8",
   "done": "deleted 12/6 (주3회 개편)"
+ },
+ {
+  "channel": "science",
+  "id": "kyBiTVwY_Jo",
+  "at": "2026-12-07T21:20",
+  "note": "sci19_hearing_pass 전용쇼츠2",
+  "done": null
  },
  {
   "channel": "stock",
@@ -2240,13 +2233,6 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "MCvv9jCuiXk",
-  "at": "2026-12-08T12:20",
-  "note": "sci17_quantum_bitcoin 쇼츠③ (원래 쇼츠4)",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "FiyA-vIJe1E",
   "at": "2026-12-08T12:20",
@@ -2254,10 +2240,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "6i4M7NagwaQ",
+  "at": "2026-12-08T12:20",
+  "note": "sci19_hearing_pass 전용쇼츠3",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "OIDykU05Dk0",
   "at": "2026-12-08T14:50",
   "note": "ep040_fomc_witch 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "6_sWdS521P4",
+  "at": "2026-12-08T17:50",
+  "note": "sci17_quantum_bitcoin long · 12/7 사용자: sci19와 스위치",
   "done": null
  },
  {
@@ -2273,6 +2273,13 @@
   "at": "2026-12-08T17:50",
   "note": "ep039_nvidia_hearing 쇼츠1",
   "done": "deleted 12/6 (주3회 개편)"
+ },
+ {
+  "channel": "science",
+  "id": "AWC-ydC5JxY",
+  "at": "2026-12-08T18:20",
+  "note": "sci17_quantum_bitcoin 쇼츠① (원래 쇼츠9) · 12/7 사용자: sci19와 스위치",
+  "done": null
  },
  {
   "channel": "science",
@@ -2345,6 +2352,13 @@
   "done": "deleted 12/6 (주3회 개편)"
  },
  {
+  "channel": "science",
+  "id": "SG6tjJDm8Ho",
+  "at": "2026-12-08T21:20",
+  "note": "sci17_quantum_bitcoin 쇼츠② (원래 쇼츠1) · 12/7 사용자: sci19와 스위치",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "636A7AKj6dA",
   "at": "2026-12-08T21:20",
@@ -2364,6 +2378,13 @@
   "at": "2026-12-08T21:50",
   "note": "ep039_nvidia_hearing 쇼츠9",
   "done": "deleted 12/6 (주3회 개편)"
+ },
+ {
+  "channel": "science",
+  "id": "MCvv9jCuiXk",
+  "at": "2026-12-09T12:20",
+  "note": "sci17_quantum_bitcoin 쇼츠③ (원래 쇼츠4) · 12/7 사용자: sci19와 스위치",
+  "done": null
  },
  {
   "channel": "stock",

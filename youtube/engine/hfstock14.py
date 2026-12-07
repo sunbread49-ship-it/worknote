@@ -82,7 +82,8 @@ def t_swapmeter(v, th, dur):
             f'<div id="ta" class="abs tg" style="left:{X(r0) - 230:.0f}px">{_esc(v.get("tag_a", ""))}</div>'
             f'<div id="tb" class="abs tg" style="left:{X(r1) - 230:.0f}px;color:{GREEN};border-color:{GREEN}">{_esc(v.get("tag_b", ""))}</div>')
     if v.get("memo"):
-        body += f'<div id="nt" class="abs">{_hl(v["memo"], v.get("memo_hl"), "ntm")}</div>'
+        mav = f'<img class="mav" src="assets/{v["memo_img"]}">' if v.get("memo_img") else ''
+        body += f'<div id="nt" class="abs">{mav}{_hl(v["memo"], v.get("memo_hl"), "ntm")}</div>'
     css = f"""#sk{{left:0;right:0;top:66px;text-align:center;{FONT};font-size:52px;color:#fff;opacity:0}}
 #tc{{left:300px;top:170px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,{RED} 60%,#8a1020);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 -14px 0 rgba(0,0,0,.2);{FONT};color:#fff;text-align:center;opacity:0}}
 #tc b{{display:block;font-size:62px;margin-top:70px;letter-spacing:2px}} #tc span{{display:block;font-size:80px;font-weight:900}}
@@ -94,7 +95,7 @@ def t_swapmeter(v, th, dur):
 #mv small{{display:inline-block;font-size:36px;color:{MUT};margin:38px 18px 0 0;vertical-align:top}} #mv b{{display:inline-block;font-size:64px;margin-top:22px;color:{YEL}}}
 #pt{{top:{TY - 70}px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:36px solid {YEL};opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}}
 .tg{{top:{TY + 78}px;width:460px;text-align:center;{FONT};font-size:32px;color:#fff;border:3px solid {MUT};border-radius:16px;padding:8px 0;background:rgba(7,11,24,.8);opacity:0;white-space:nowrap}}
-#nt{{left:200px;right:200px;top:{TY + 160}px;text-align:center;{FONT};font-size:34px;color:#fff;opacity:0}} #nt span{{display:inline-block;margin:0 .1em}}"""
+#nt{{left:200px;right:200px;top:{TY + 160}px;text-align:center;{FONT};font-size:34px;color:#fff;opacity:0}} #nt span{{display:inline-block;margin:0 .1em}} .mav{{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;vertical-align:middle;margin-right:16px;border:3px solid {YEL}}}"""
     js = (_fadeup("#sk", 0.2)
           + f'tl.fromTo("#tc",{{opacity:0,scale:.4,rotation:-90}},{{opacity:1,scale:1,rotation:0,duration:.6,ease:"back.out(1.6)"}},{A:.3f});\n'
           + f'tl.fromTo("#ar",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},{A + 0.4:.3f});\n'
@@ -130,8 +131,10 @@ def t_tugwar(v, th, dur):
             h += f'<div id="tv{k}" class="abs tvd" style="left:{x + 460}px;color:{col};border-color:{col}">{_esc(s["verdict"])}</div>'
         return h
     body = tt + (f'<svg class="abs" style="inset:0" viewBox="0 0 1920 1080"><path id="rope" d="M140 440 Q960 470 1780 440" stroke="#D9B97A" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/></svg>'
-                 f'<div id="knot" class="abs">?</div>' + side("l", L, 150, GREEN) + side("r", R, 1010, RED))
+                 + (f'<div id="knot" class="abs kimg"><img src="assets/{v["knot_img"]}" style="object-position:{v.get("knot_pos", "50% 25%")}"><em>{_esc(v.get("knot_label", ""))}</em></div>' if v.get("knot_img") else '<div id="knot" class="abs">?</div>') + side("l", L, 150, GREEN) + side("r", R, 1010, RED))
     css = tc + f"""#knot{{left:900px;top:380px;width:120px;height:120px;border-radius:50%;background:{YEL};color:#141B33;{FONT};font-size:80px;font-weight:900;text-align:center;line-height:120px;box-shadow:0 0 50px {YEL}aa;opacity:0}}
+#knot.kimg{{left:875px;top:355px;width:170px;height:170px;border:7px solid {YEL};box-sizing:border-box;overflow:visible;background:#222}} #knot.kimg img{{width:100%;height:100%;border-radius:50%;object-fit:cover}}
+#knot.kimg em{{position:absolute;left:-40px;right:-40px;top:168px;font-style:normal;font-size:34px;line-height:1.3;color:{YEL}}}
 .tnm{{top:200px;width:760px;{FONT};font-size:60px;font-weight:800;color:#fff;border-bottom:6px solid;padding-bottom:12px;opacity:0}} .tnm small{{display:block;font-size:30px;font-weight:700;margin-bottom:6px}}
 .tln{{width:720px;height:76px;line-height:76px;{FONT};font-size:36px;color:#fff;background:rgba(8,12,28,.8);border-radius:0 16px 16px 0;padding-left:26px;box-sizing:border-box;opacity:0;white-space:nowrap}}
 .tvd{{top:210px;{FONT};font-size:44px;font-weight:900;border:6px solid;border-radius:14px;padding:4px 22px;background:rgba(10,12,24,.92);opacity:0;transform:rotate(-5deg)}}"""

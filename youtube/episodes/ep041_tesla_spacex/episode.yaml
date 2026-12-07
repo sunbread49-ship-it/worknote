@@ -245,6 +245,8 @@ scenes:
   tag_b: "웃돈 20% · 시장 기대"
   memo: "웃돈 = 머스크 견제권을 내주는 값 (머스크 의결권 20% → 약 56%, 추정)"
   memo_hl: 견제권
+  memo_img: musk.jpg
+  assets: [musk.jpg]
   at_a: [1, 0.4]
   at_b: [2, 0.6]
   at_n: [3, 0.6]
@@ -258,6 +260,9 @@ scenes:
   chapter: 찬성 vs 반대
   theme: navy
   title: 같은 합병, 정반대의 계산
+  knot_img: musk.jpg
+  knot_label: 일론 머스크
+  assets: [musk.jpg]
   title_hl: 정반대의
   left:
     name: 합치면 좋다

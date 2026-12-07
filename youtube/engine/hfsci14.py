@@ -41,8 +41,13 @@ def t_weekplan(v, th, dur):
         cnt[i] += 1
         rot = (-3, 2, -1.5, 3)[k % 4]
         bd = f"border:6px solid {ACC};" if nt.get("hl") else ""
-        body += (f'<div id="nt{k}" class="abs note" style="left:{X0 + i * cw + 28:.0f}px;width:{cw - 56:.0f}px;top:{y}px;background:{nt.get("color", cols[k % 4])};{bd}--r:{rot}deg">'
-                 f'<b>{_esc(nt["head"])}</b><span>{_esc(nt.get("sub", ""))}</span></div>')
+        av = ""
+        if nt.get("img"):   # 12/7 사용자: 후보자 얼굴 사진
+            av = f'<img class="nav" src="assets/{nt["img"]}" style="object-position:{nt.get("pos", "50% 20%")}">'
+        elif any(x.get("img") for x in notes):   # 사진 없는 사람은 이름 첫 글자 동그라미
+            av = f'<i class="nav">{_esc(nt["head"][:1])}</i>'
+        body += (f'<div id="nt{k}" class="abs note{" hasav" if av else ""}" style="left:{X0 + i * cw + 28:.0f}px;width:{cw - 56:.0f}px;top:{y}px;background:{nt.get("color", cols[k % 4])};{bd}--r:{rot}deg">'
+                 f'{av}<b>{_esc(nt["head"])}</b><span>{_esc(nt.get("sub", ""))}</span></div>')
     if v.get("stamp"):
         body += f'<div id="ws" class="abs">{_esc(v["stamp"])}</div>'
     css = f"""#wp{{left:120px;right:120px;top:160px;height:720px;background:{PAPER};border-radius:26px;box-shadow:0 30px 70px rgba(60,40,10,.22);
@@ -52,6 +57,8 @@ background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 54px,rgba(47,1
 .dcol{{top:325px;height:545px;border-left:3px dashed rgba(120,110,94,.35);box-sizing:border-box;text-align:center;{FONT};opacity:0}}
 .dcol b{{display:inline-block;margin-top:14px;font-size:40px;color:#fff;background:{INK};border-radius:14px;padding:6px 26px}}
 .note{{min-height:150px;box-sizing:border-box;padding:18px 22px;{FONT};box-shadow:0 14px 26px rgba(60,40,10,.25);transform:rotate(var(--r));opacity:0}}
+.note.hasav{{padding-left:142px}} .nav{{position:absolute;left:16px;top:14px;width:110px;height:122px;border-radius:12px;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);box-sizing:border-box}}
+i.nav{{font-style:normal;background:#8C8270;color:#fff;font-size:56px;font-weight:900;text-align:center;line-height:114px}}
 .note b{{display:block;font-size:38px;color:{INK};line-height:1.2}} .note span{{display:block;font-size:27px;color:#4A4336;margin-top:8px;line-height:1.3}}
 #ws{{right:180px;top:800px;{FONT};font-size:40px;font-weight:900;color:{ACC};border:6px solid {ACC};border-radius:14px;padding:6px 24px;background:{PAPER};opacity:0;transform:rotate(-4deg)}}
 #wc{{left:170px;top:842px;{FONT};font-size:21px;color:{SUB};opacity:0}}"""
