@@ -136,13 +136,41 @@ def bg_dark(f, top=(22, 24, 34), bot=(6, 6, 10)):
     f.alpha_composite(Image.fromarray(np.broadcast_to(a, (H, W, 3)).astype(np.uint8), "RGB").convert("RGBA"))
 
 
-def photo_full(f, name, lt, dur, focus=(0.5, 0.5), dark=0.35, zoom="in", y0=0, y1=H):
-    """화면 가득 사진 · 계속 확대(또는 축소) + 살짝 이동"""
+@lru_cache(maxsize=16)
+def _fit_layers(name, dark, hh):
+    """(12/7 사용자: 배경 사진이 너무 확대돼 안 보임) 가로 사진은 잘라 채우지 않고
+    통째로 보여 줌: 뒤는 같은 사진을 흐리고 어둡게 채움 + 앞에 사진 전체(가로폭 맞춤)"""
+    meta = K._json.loads((K.PHOTOS / f"{name}.json").read_text())
+    src = Image.open(K.PHOTOS / meta["file"]).convert("RGB")
+    if meta.get("trim"):   # [왼, 위, 오른, 아래] 비율 — 워터마크 · 테두리 잘라내기
+        l, tp, r, bt = meta["trim"]
+        src = src.crop((int(src.width * l), int(src.height * tp), int(src.width * (1 - r)), int(src.height * (1 - bt))))
+    back = K.photo(name, W, hh, (0.5, 0.5), min(0.85, dark + 0.45), blur=28)
+    sc = W / src.width
+    fg = src.resize((W, max(1, int(src.height * sc))), Image.LANCZOS)
+    if dark:
+        from PIL import ImageEnhance
+        fg = ImageEnhance.Brightness(fg).enhance(1 - dark * 0.6)
+    return back, fg.convert("RGBA"), src.width / src.height
+
+
+def photo_full(f, name, lt, dur, focus=(0.5, 0.5), dark=0.35, zoom="in", y0=0, y1=H, fit="auto"):
+    """화면 가득 사진 · 천천히 확대(또는 축소) + 살짝 이동.
+    fit='auto': 가로가 긴 사진(가로/세로 > 0.8)은 통째로 보여 주기(_fit_layers) · 세로 사진만 꽉 채워 자르기"""
     hh = y1 - y0
-    z = 1.18
-    im = _photo(name, int(W * z), int(hh * z), focus[0], focus[1], dark)
+    back, fg, ar = _fit_layers(name, round(dark, 2), hh)
     k = ease(lt / max(dur, 0.1)) if zoom != "none" else 0
-    s = (1.0 + 0.16 * k) if zoom == "in" else (1.16 - 0.16 * k) if zoom == "out" else 1.0
+    if fit is True or (fit == "auto" and ar > 0.8):
+        f.alpha_composite(back, (0, y0))
+        s = (1.0 + 0.06 * k) if zoom == "in" else (1.06 - 0.06 * k) if zoom == "out" else 1.0
+        im = fg.resize((int(fg.width * s), int(fg.height * s)), Image.BILINEAR)
+        cy = (TOP + BOT) / 2 - 40          # 그림 영역 가운데 (위 띠 · 자막 사이)
+        x = int((W - im.width) / 2 + (14 * k if zoom == "pan" else 0))
+        f.alpha_composite(im, (x, int(cy - im.height / 2)))
+        return
+    z = 1.06
+    im = _photo(name, int(W * z), int(hh * z), focus[0], focus[1], dark)
+    s = (1.0 + 0.05 * k) if zoom == "in" else (1.05 - 0.05 * k) if zoom == "out" else 1.0
     cw, ch = int(W * z / s), int(hh * z / s)
     ox = (im.width - cw) / 2 + (18 * k if zoom == "pan" else 0)
     oy = (im.height - ch) / 2
