@@ -147,4 +147,5 @@ ep036에서 나온 피드백 6건을 다시 안 받도록, 본 렌더 전에 드
 
 - (12/7 사용자) 파일이 채팅에서 묻히지 않게 **자료실 페이지**에 모은다: https://claude.ai/artifact/MZt7sAGK4sxD3qhUBPxwFB (비공개 · 사이드바 고정).
   새 초안 · 썸네일 · 쇼츠 시트 · 렌더가 생기면 tools/library.py 의 EPS 에 편을 추가/수정 → `python3 tools/library.py` → Artifact 를 같은 file_path(/home/user/worknote/morning_1206/자료실/index.html, root 자료실, files/* 전부)로 재배포(다른 세션이면 url 지정).
+  쇼츠 mp4(15MB 미만)도 자동 포함 · 재배포 1회 최대 64MB라 바뀐/새 파일만 files 에 나눠 보낸다(빠진 파일은 유지됨).
   zip · 롱폼 mp4(15MB 초과)는 페이지에 못 올림 → mp4는 채팅 SendUserFile + 페이지의 Studio 링크. 채팅 전송도 계속한다.

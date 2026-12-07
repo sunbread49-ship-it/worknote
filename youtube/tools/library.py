@@ -70,7 +70,19 @@ def main():
             long = {"id": u.get("long", {}).get("id"), "at": ""}
         short = ep.split("_")[0]
         d = {"ep": ep, "ch": ch, "title": title, "memo": memo, "id": long["id"], "at": long["at"],
-             "shorts": [{"id": s["id"], "at": s["at"]} for s in shorts], "thumbs": {}, "sheets": [], "pdf": None}
+             "shorts": [], "thumbs": {}, "sheets": [], "pdf": None}
+        U = json.load(open(ROOT / "uploads.json"))
+        recs = {**{k: v for k, v in U.get(ep, {}).items() if isinstance(v, dict)},
+                **{k[len(ep) + 1:]: v for k, v in U.get("science", {}).items() if k.startswith(ep + "_")}}
+        for i, s in enumerate(shorts, 1):
+            key = next((k for k, v in recs.items() if v.get("id") == s["id"]), "")
+            src = (ROOT / f"out/{ep}/shorts30/s{key[4:]}/short.mp4" if key.startswith("s30_") else
+                   ROOT / f"out/{ep}/clips/c{key[4:]}.mp4" if key.startswith("clip") else None)
+            mp4 = None
+            if src and src.exists() and src.stat().st_size < 15e6:
+                shutil.copy(src, F / f"{short}_short{i}.mp4")
+                mp4 = f"files/{short}_short{i}.mp4"
+            d["shorts"].append({"id": s["id"], "at": s["at"], "mp4": mp4})
         for k, src in (th or {}).items():
             if P(src).exists():
                 n = f"{short}_{k}.jpg"
