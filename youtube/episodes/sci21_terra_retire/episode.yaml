@@ -1,0 +1,266 @@
+# SCI21 · 6년 계약직 위성이 27년 일하고 은퇴 — NASA 테라 (12/8 작업 · 12/14(월) 17:50 공개 · 지식 · 해외 클립편 첫 회)
+# ※ 주인공: 위성 '테라' — 1999.12.18 발사 · 설계 6년 · 2026.12.1 과학 관측 종료 · 2027.1 전원 끔 (NASA 테라 공식 사이트 2026.11.19 공지 'Terra Science Ends on December 1, 2026')
+#   ※ science.nasa.gov 'Terra: The End of An Era'(2026.3 갱신)의 '2027년 2월'은 옛 계획 → 최신 공지 기준
+# ※ 반전(약 35%): 여러분은 이미 테라 사진을 수천 번 봤다 — 2002 블루 마블(테라 MODIS 4개월치) → 2007 첫 아이폰 기본 배경화면
+#   근거: NASA 테라 25주년 행사(2024.12.18 고다드) 발표 슬라이드 원문 "This composite Blue Marble became one of the most iconic Earth images of the new century when Apple selected it as their default background for the iPhone in 2007."
+# ※ 엔딩 형식: '퇴임 편지' 낭독 + 댓글로 테라에게 한마디 — 직전 sci17(기대/무서움) · sci18(투표) · sci19(열린 질문) · sci20(체크리스트 인증)과 다름
+# ※ 템플릿: 새 도안 8종(engine/hfsci16.py: contract · odometer · sensors5 · wallpaper · satpin · swipe · fueltime · letter) + quiz(예외) · 직전 sci20 도안 안 씀
+# ※ 인용(원음): NASA 테라 25주년 행사 녹화(terra.nasa.gov · 미국 정부 저작물) 4구간 약 45초 · 20주년/궤도 영상은 유료 배경음악이라 사용 안 함
+# 우리 계산: 1999.12.18~2026.12.1 = 9,845일(26.95년 · 설계 6년의 4.5배) · 공전 주기 약 98.9분 → 약 14만 3천 바퀴
+#   고도 705km 원궤도 둘레 2π×7,076km ≈ 4만 4,460km × 143,345 ≈ 63억 7천만 km · 지구-달 38만 4,400km 왕복 기준 약 8,290번
+#   아랄해 남쪽 큰 바다 범위(북위 43.5~46.2° · 동경 58.0~61.8°) Worldview 테라 MODIS 실사 사진에서 물 색 픽셀: 2000.8.25 389,628 → 2026.8.20 33,276 = 약 8.5% (대략 · 사진 판독)
+#   경북 산불: 2025.3.25 테라 MODIS 실사(연기가 동해까지) — 산불 3.22 의성 발생 · 25일 안동 · 청송 · 영양 · 영덕으로 번짐
+title: "6년 일하라던 위성이 27년 일하고 은퇴했다"
+series_tag: 해외 클립 · 우주에서 본 지구
+clip_theme: science
+slide_font: NanumSquareRoundEB.ttf
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  pron:
+    퀴즈: "'퀴즈'는 끝소리 '즈'를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X)."
+  say:
+    27년: 이십칠 년
+    6년: 육 년
+    12월 1일: 십이월 일일
+    14만 3천: 십사만 삼천
+    63억: 육십삼억
+    8천: 팔천
+    99분: 구십구 분
+    2000년: 이천 년
+    2002년: 이천이 년
+    2007년: 이천칠 년
+    2020년: 이천이십 년
+    2025년: 이천이십오 년
+    3월 25일: 삼월 이십오일
+    9%: 구 퍼센트
+    17년: 십칠 년
+    25살: 스물다섯 살
+    MODIS: 모디스
+youtube:
+  title: "6년 일하라던 위성이 27년 일하고 은퇴했다"
+  tags: [테라위성, NASA, 인공위성, 블루마블, 아이폰배경화면, 아랄해, 경북산불, 위성사진, 지구관측, 과학상식, 악어새지식창고]
+  playlist: "🌍 지구 · 우주 상상실험"
+scenes:
+# ── 인트로 ──
+- type: hf
+  template: contract
+  chapter: 인트로
+  theme: space
+  img: terra_model.png
+  bg: terra_bluemarble.jpg
+  kicker: NASA 지구 관측 위성
+  doc: 근무 계약서 · 1999
+  name: 테라 (Terra)
+  start: 1999년 12월 18일
+  plan: 6년
+  real: 27
+  seal: '2026.12.1 은퇴'
+  at_x: [1, 1.6]
+  at_n: [1, 2.6]
+  at_s: [2, 1.0]
+  assets: [terra_model.png, terra_bluemarble.jpg]
+  narration:
+  - 6년만 일하라고 우주로 보낸 위성이 있어요. 그런데 이 위성, 27년을 일했어요.
+  - 그리고 이번 달 12월 1일, 드디어 은퇴했어요. NASA의 지구 관측 위성, 테라예요.
+- type: quote
+  chapter: 인트로
+  file: assets/foreign_raw/terra/Terra25th-GSFC-VC-12182024_cc.mp4
+  start: 527.8
+  end: 537.6
+  source: "NASA · 테라 25주년 행사 (2024.12)"
+  who: "캐나다 우주국(CSA) 축사"
+  subs:
+  - [0.0, 3.2, "우리 중 누구도 예상 못 했어요."]
+  - [3.2, 9.8, "**5년짜리**였던 임무가 이렇게 **오래** 갈 줄은요."]
+  narration:
+  - 25주년 행사 때, 함께 센서를 만든 캐나다 우주국은 이렇게 말했어요.
+# ── 이력서 ──
+- type: hf
+  template: odometer
+  chapter: 27년 근무 기록
+  theme: space
+  title: 테라의 27년 근무 기록
+  title_hl: 27년
+  items:
+  - {label: 일한 날, to: 9845, unit: 일, sub: 설계 6년의 4.5배, 'on': 1, offset: 0.3}
+  - {label: 99분에 한 바퀴 · 지구를 돈 횟수, to: 143345, unit: 바퀴, sub: '', 'on': 1, offset: 3.4}
+  - {label: 달린 거리, to: 63, unit: 억 km, sub: '지구-달 왕복 약 8,300번', 'on': 2, offset: 0.4}
+  narration:
+  - 테라가 일한 날은 9,845일. 99분마다 지구를 한 바퀴씩, 모두 14만 3천 바퀴를 돌았어요.
+  - 달린 거리는 63억 km가 넘어요. 지구에서 달까지 8천 번 넘게 왕복한 거리예요.
+- type: hf
+  template: sensors5
+  chapter: 27년 근무 기록
+  theme: space
+  title: 눈이 다섯 개인 위성
+  title_hl: 다섯 개
+  img: terra_model.png
+  img_x: 760
+  img_y: 210
+  img_w: 400
+  items:
+  - {name: MODIS, flag: 🇺🇸, role: '1~2일마다 지구 전체 · 구름 · 불 · 바다', x: 150, y: 240, ax: 900, ay: 420, 'on': 1, offset: 2.2}
+  - {name: ASTER, flag: 🇯🇵, role: '줌 렌즈 · 땅 높이 지도', x: 150, y: 470, ax: 880, ay: 560, 'on': 1, offset: 3.0}
+  - {name: MOPITT, flag: 🇨🇦, role: '공기 속 일산화탄소', x: 150, y: 700, ax: 920, ay: 700, 'on': 1, offset: 3.8}
+  - {name: MISR, flag: 🇺🇸, role: '9개 각도 · 구름 높이 · 미세먼지', x: 1410, y: 300, ax: 1020, ay: 460, 'on': 2, offset: 0.2}
+  - {name: CERES, flag: 🇺🇸, role: '지구가 받는 햇빛 · 내보내는 열', x: 1410, y: 590, ax: 1040, ay: 640, 'on': 2, offset: 1.0}
+  band: 다섯 눈을 한 위성에 모은 첫 지구 관측 위성
+  at_b: [2, 3.6]
+  assets: [terra_model.png]
+  narration:
+  - 테라의 눈은 다섯 개예요. 미국, 일본, 캐나다가 함께 만든 센서들이죠.
+  - 땅과 구름, 공기, 그리고 지구가 받는 햇빛과 내보내는 열까지, 다섯 눈이 같은 순간에 같은 곳을 봤어요. 이런 위성은 테라가 처음이었어요.
+# ── 반전: 이미 본 사진 ──
+- type: hf
+  template: quiz
+  chapter: 이미 본 사진
+  theme: space
+  kicker: 퀴즈
+  question: 테라 사진, 여러분도 이미 봤다? 어디서?
+  highlight: 어디서?
+  choices: [교과서, 아이폰 배경화면, 지도 앱]
+  answer: 1
+  hint: 힌트 · 하루에도 몇 번씩 보던 화면
+  silent_countdown: 3
+  reveal_on: 2
+  narration:
+  - 그런데 여러분, 이 위성이 찍은 지구 사진을 이미 수천 번 봤을 수도 있어요. 어디서일까요? 교과서, 아이폰 배경화면, 지도 앱.
+  - 정답은 2번, 아이폰 배경화면이에요.
+- type: hf
+  template: wallpaper
+  chapter: 이미 본 사진
+  theme: space
+  img: terra_bluemarble.jpg
+  kicker: 블루 마블 · NASA
+  lock_date: 1월 9일 화요일
+  items:
+  - {year: '2002', text: '테라 MODIS가 넉 달 동안 찍은 사진을 이어 붙인 지구 한 장', 'on': 1, offset: 0.6}
+  - {year: '2007', text: '애플이 첫 아이폰 기본 배경화면으로 선택', 'on': 2, offset: 0.4}
+  at_r: [1, 0.3]
+  assets: [terra_bluemarble.jpg]
+  narration:
+  - 2002년 NASA는 테라가 넉 달 동안 찍은 사진을 이어 붙여 지구 한 장을 만들었어요. 이름은 블루 마블.
+  - 그리고 2007년, 애플이 이 사진을 첫 아이폰의 기본 배경화면으로 골랐어요. 수많은 사람이 매일 테라의 사진을 보고 있었던 거죠.
+- type: quote
+  chapter: 이미 본 사진
+  file: assets/foreign_raw/terra/Terra25th-GSFC-VC-12182024_cc.mp4
+  start: 1552.8
+  end: 1562.7
+  source: "NASA · 테라 25주년 행사 (2024.12)"
+  who: "커트 톰 · NASA 테라 책임 과학자"
+  subs:
+  - [0.0, 4.6, "**블루 마블**은 2002년에 다시 만들어졌는데,"]
+  - [4.6, 9.9, "2007년 애플이 **아이폰** 배경화면으로 넣었죠."]
+  narration: []
+# ── 우리 곁의 테라 ──
+- type: hf
+  template: satpin
+  chapter: 우리 곁의 테라
+  theme: space
+  img: terra_kr_fire_2025.jpg
+  pos: 50% 50%
+  focus: [1150, 560]
+  zoom: 1.35
+  date: 2025.3.25
+  cap: 테라가 우주에서 본 한반도 · NASA
+  items:
+  - {x: 1090, y: 560, label: 경북 산불 연기, 'on': 1, offset: 2.4}
+  - {x: 1500, y: 520, label: 동해까지 뻗은 연기, 'on': 1, offset: 4.4}
+  assets: [terra_kr_fire_2025.jpg]
+  narration:
+  - 테라는 우리 곁에도 있었어요. 2025년 3월 25일, 경북 산불. 테라가 우주에서 찍은 사진이에요. 연기가 동해 바다까지 뻗어 있죠.
+  - 테라의 센서는 매일 전 세계에서 불을 찾아내요. 산불과 싸우는 사람들이 가장 많이 찾는 지도 가운데 하나가 바로 이 불 지도였어요.
+- type: hf
+  template: swipe
+  chapter: 우리 곁의 테라
+  theme: space
+  a_img: terra_aral_2000.jpg
+  b_img: terra_aral_2026.jpg
+  a_label: 2000년 8월
+  b_label: 2026년 8월
+  kicker: 중앙아시아 아랄해 · 같은 위성 · 같은 자리
+  stat: {label: '남쪽 바다에서 물이 보이는 면적', to: 9, unit: '%', sub: '2000년 대비 · 사진으로 센 대략값'}
+  at_st: [2, 1.6]
+  at_w: [1, 3.0]
+  assets: [terra_aral_2000.jpg, terra_aral_2026.jpg]
+  narration:
+  - 27년을 지켜보면, 이런 것도 보여요. 중앙아시아의 아랄해. 2000년 8월, 그리고 올해 8월. 같은 위성이 같은 자리를 찍은 사진이에요.
+  - 남쪽 바다에서 물이 보이는 면적을 사진으로 세어 보니, 2000년의 약 9%만 남았어요. 한 위성이 오래 버텼기에 볼 수 있는 변화예요.
+- type: quote
+  chapter: 우리 곁의 테라
+  file: assets/foreign_raw/terra/Terra25th-GSFC-VC-12182024_cc.mp4
+  start: 456.2
+  end: 472.1
+  source: "NASA · 테라 25주년 행사 (2024.12)"
+  subs:
+  - [0.0, 4.2, "**16살** 땐 운전면허를 따 줬고,"]
+  - [4.2, 9.5, "18살엔 투표 등록, 21살엔… 부모님이 모르셨으면 하는 그것도요."]
+  - [9.5, 15.9, "**25살**엔 더 해 줄 게 없더라고요. (웃음)"]
+  narration:
+  - 이렇게 오래 일하다 보니, 25주년 행사장에선 이런 농담도 나왔어요.
+# ── 은퇴 ──
+- type: hf
+  template: fueltime
+  chapter: 은퇴
+  theme: space
+  title: 위성도 나이를 먹는다
+  title_hl: 나이
+  items:
+  - {year: '2020', text: 마지막 궤도 수정 · 연료 아끼기, 'on': 1, offset: 1.6}
+  - {year: '2025.4', text: 캐나다 센서 끔 · 전력 아끼기, 'on': 2, offset: 0.3}
+  - {year: '2026.12.1', text: 과학 관측 끝, 'on': 2, offset: 3.0}
+  - {year: '2027.1', text: 전원 끔, 'on': 2, offset: 4.4}
+  narration:
+  - 하지만 위성도 나이를 먹어요. 2020년, 남은 연료로 마지막 궤도 수정을 한 뒤 테라는 조금씩 제자리를 벗어났어요.
+  - 2025년엔 전력을 아끼려고 캐나다 센서를 껐고, 올해 12월 1일 관측을 마쳤어요. 내년 1월엔 전원도 꺼요.
+- type: quote
+  chapter: 은퇴
+  file: assets/foreign_raw/terra/Terra25th-GSFC-VC-12182024_cc.mp4
+  start: 753.0
+  end: 761.9
+  source: "NASA · 테라 25주년 행사 (2024.12)"
+  who: "잭 케이 · NASA 본부 지구과학 연구 부국장"
+  crop_bottom: 0.24
+  subs:
+  - [0.0, 3.2, "17년이면 뭐가 대단하냐고요?"]
+  - [3.2, 8.9, "발사 **17년**이 지나도 사람들은 **새로운 걸** 찾아내요."]
+  narration:
+  - 그래도 끝은 아니에요.
+# ── 엔딩 ──
+- type: hf
+  template: letter
+  chapter: 엔딩
+  theme: space
+  head: 테라에게
+  items:
+  - {text: 6년만 일하라고 보냈는데, 'on': 2, offset: 0.2}
+  - {text: 27년이나 일해 줘서 고마워., 'on': 2, offset: 1.8}
+  - {text: 네가 찍은 지구는, 'on': 3, offset: 0.2}
+  - {text: 아직도 우리 손 안에 있어., 'on': 3, offset: 1.6}
+  - {text: 이제 푹 쉬어., 'on': 3, offset: 3.4}
+  from: — 지구에서, 악어새 지식창고
+  ask_kicker: 댓글로 한마디!
+  ask: 테라에게 하고 싶은 말
+  ask_sub: 첫 아이폰 추억도 좋아요
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  at_cm: [4, 0.2]
+  at_s: [5, 0.4]
+  assets: [sci_sticker.png]
+  narration:
+  - 테라가 27년 동안 모은 사진은 앞으로도 누구나 공짜로 볼 수 있어요. 뒤를 이을 위성들도 이미 하늘에 있고요.
+  - 그래서 저희도 테라에게 편지 한 장 써 봤어요. 6년만 일하라고 보냈는데, 27년이나 일해 줘서 고마워.
+  - 네가 찍은 지구는 아직도 우리 손 안에 있어. 이제 푹 쉬어.
+  - 여러분도 테라에게 한마디 남겨 주세요. 첫 아이폰 추억도 좋아요.
+  - 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 지식도 놓치지 않아요. 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
