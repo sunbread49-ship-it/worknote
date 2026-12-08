@@ -2387,6 +2387,13 @@
   "done": "replaced 12/7 워시 수정"
  },
  {
+  "channel": "stock",
+  "id": "XVzqkaJclXw",
+  "at": "2026-12-09T17:50",
+  "note": "ep041_tesla_spacex long · v2 위즈덤 스타일 · 12/8 업로드(publishAt 예약)",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "AWC-ydC5JxY",
   "at": "2026-12-09T18:20",
@@ -2405,6 +2412,13 @@
   "id": "A3nXpYeqlck",
   "at": "2026-12-09T18:20",
   "note": "sci17_quantum_bitcoin 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "m-uBSETSKfk",
+  "at": "2026-12-09T18:20",
+  "note": "ep041_tesla_spacex 전용쇼츠1 · 12/8 사용자: 12/9(수) 공개 확정",
   "done": null
  },
  {
@@ -2430,6 +2444,13 @@
  },
  {
   "channel": "stock",
+  "id": "0Bt1_lhPGEI",
+  "at": "2026-12-09T21:20",
+  "note": "ep041_tesla_spacex 전용쇼츠2 · 12/8 사용자: 12/9(수) 공개 확정",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "JtsuQFnGqsw",
   "at": "2026-12-09T23:20",
   "note": "ep040_fomc_witch 전용쇼츠3",
@@ -2447,6 +2468,13 @@
   "id": "1Lm85pvYjR0",
   "at": "2026-12-10T12:20",
   "note": "sci17_quantum_bitcoin 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "TwbdoB2LOFo",
+  "at": "2026-12-10T12:20",
+  "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 사용자: 12/9(수) 공개 확정",
   "done": null
  },
  {
@@ -2527,10 +2555,10 @@
   "done": null
  },
  {
-  "channel": "stock",
-  "id": "0U6iZU4xe6A",
-  "at": "2026-12-14T18:20",
-  "note": "ep042_ma200 전용쇼츠1",
+  "channel": "science",
+  "id": "zpK_iUMjcYc",
+  "at": "2026-12-12T17:50",
+  "note": "sci20_geminids long · 12/8 사용자: 토요일로 당김(14일 밤 극대) · 구 vzPhegKGOBM 삭제",
   "done": null
  },
  {
@@ -2541,17 +2569,38 @@
   "done": null
  },
  {
-  "channel": "stock",
-  "id": "PmKvrfY_E14",
-  "at": "2026-12-14T21:20",
-  "note": "ep042_ma200 전용쇼츠2",
-  "done": null
- },
- {
   "channel": "science",
   "id": "V3ZEANleenE",
   "at": "2026-12-12T21:20",
   "note": "sci20_geminids 전용쇼츠2 · 12/8 사용자: 토요일로 당김",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "5D5UDu2A66w",
+  "at": "2026-12-13T12:20",
+  "note": "sci20_geminids 전용쇼츠3 · 12/8 사용자: 토요일로 당김",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "RpyXEKpqcB8",
+  "at": "2026-12-14T17:50",
+  "note": "ep042_ma200 long · 위즈덤 스타일 · 12/8 업로드(publishAt 예약)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "0U6iZU4xe6A",
+  "at": "2026-12-14T18:20",
+  "note": "ep042_ma200 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "PmKvrfY_E14",
+  "at": "2026-12-14T21:20",
+  "note": "ep042_ma200 전용쇼츠2",
   "done": null
  },
  {
@@ -2562,10 +2611,31 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "5D5UDu2A66w",
-  "at": "2026-12-13T12:20",
-  "note": "sci20_geminids 전용쇼츠3 · 12/8 사용자: 토요일로 당김",
+  "channel": "stock",
+  "id": "hFLzv9lkza8",
+  "at": "2026-12-17T17:50",
+  "note": "ep043_zeberg_sequence long · 위즈덤 변주 · 12/8 업로드(publishAt 예약)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "6fzNqlWK22E",
+  "at": "2026-12-17T18:20",
+  "note": "ep043_zeberg_sequence 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "UMflpmB6ZhA",
+  "at": "2026-12-17T21:20",
+  "note": "ep043_zeberg_sequence 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "pzFiNEPFa6E",
+  "at": "2026-12-18T12:20",
+  "note": "ep043_zeberg_sequence 전용쇼츠3",
   "done": null
  },
  {
@@ -2595,47 +2665,5 @@
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-10T12:20)",
   "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
- },
- {
-  "channel": "stock",
-  "id": "XVzqkaJclXw",
-  "at": "2026-12-09T17:50",
-  "note": "ep041_tesla_spacex long · v2 위즈덤 스타일 · 12/8 업로드(publishAt 예약)",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "m-uBSETSKfk",
-  "at": "2026-12-09T18:20",
-  "note": "ep041_tesla_spacex 전용쇼츠1 · 12/8 사용자: 12/9(수) 공개 확정",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "0Bt1_lhPGEI",
-  "at": "2026-12-09T21:20",
-  "note": "ep041_tesla_spacex 전용쇼츠2 · 12/8 사용자: 12/9(수) 공개 확정",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "TwbdoB2LOFo",
-  "at": "2026-12-10T12:20",
-  "note": "ep041_tesla_spacex 전용쇼츠3 · 12/8 사용자: 12/9(수) 공개 확정",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "RpyXEKpqcB8",
-  "at": "2026-12-14T17:50",
-  "note": "ep042_ma200 long · 위즈덤 스타일 · 12/8 업로드(publishAt 예약)",
-  "done": null
- },
- {
-  "channel": "science",
-  "id": "zpK_iUMjcYc",
-  "at": "2026-12-12T17:50",
-  "note": "sci20_geminids long · 12/8 사용자: 토요일로 당김(14일 밤 극대) · 구 vzPhegKGOBM 삭제",
-  "done": null
  }
 ]

@@ -16,6 +16,7 @@ def abc(ep):
     return {k: f"out/{ep}/thumbs_abc/{k}.png" for k in "ABC"}
 
 EPS = [
+    ("ep043_zeberg_sequence", "주식", "1929년 이후 최악 폭락 온다는 그 사람, 지금은 오른다?", abc("ep043_zeberg_sequence"), "해외 클립편 첫 회 · 위즈덤 변주 템플릿 8종 · 12/8 업로드 · 12/17 17:50 공개 예약 · 썸네일 A · 음높이 25% 2곳"),
     ("ep036_rate_hike", "주식", "금리 올린 날, 오히려 주식을 산 사람들의 결말",
      {"A": "out/ep036_rate_hike/thumbnail_pick.png", "B": "out/ep036_rate_hike/thumbs/2.png", "C": "out/ep036_rate_hike/thumbs/3.png"},
      "12/10 FOMC 결과 반영해 일부 재녹음 · 재업로드 예정(예약 작업 12/10 09:07)"),
