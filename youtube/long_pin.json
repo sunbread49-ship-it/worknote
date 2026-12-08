@@ -6,5 +6,189 @@
  "X9X8ZIj98NM": {
   "ep": "sci19_hearing_pass",
   "comment": "UgyxnTrjRWXaS-uIRpJ4AaABAg"
+ },
+ "Ui4l13EqrHU": {
+  "ep": "sci18_judge_impeach",
+  "comment": "Ugzw_nqQQhDZIt0hTDx4AaABAg"
+ },
+ "WtVyaVFXsIY": {
+  "ep": "ep039_nvidia_hearing",
+  "comment": "UgyigBZh990vmXh14jp4AaABAg"
+ },
+ "aNpRLkol8LQ": {
+  "ep": "ep006_lameduck_gridlock",
+  "comment": "Ugz1smKwe0tKAOXGbux4AaABAg"
+ },
+ "tcQvg1c15F0": {
+  "ep": "ep007_halloween",
+  "comment": "UgwSF5wDvwdaEmlXACp4AaABAg"
+ },
+ "2erL2xkbvFk": {
+  "ep": "ep008_lump_vs_dca",
+  "comment": "UgzgAAkpf9jPC7k9IlV4AaABAg"
+ },
+ "gGp7apOKjUo": {
+  "ep": "ep010_korea_us",
+  "comment": "Ugwb4xHaGHXGM8ozXEF4AaABAg"
+ },
+ "Blomyp9dPeE": {
+  "ep": "ep012_chip_crash",
+  "comment": "UgzhsyRe1QJswlxINrJ4AaABAg"
+ },
+ "_qCrPvN0RLw": {
+  "ep": "ep013_battery_lev",
+  "comment": "Ugw4FX7J0SlmkB9qNKp4AaABAg"
+ },
+ "E9iyOeVENB8": {
+  "ep": "ep014_pension_kjh",
+  "comment": "Ugw0IcYQ1UBrZRK136h4AaABAg"
+ },
+ "TInoIij0V8Y": {
+  "ep": "ep015_shipbuilding",
+  "comment": "UgzBWsQeTV5HQfepsol4AaABAg"
+ },
+ "aIgNBazE-y4": {
+  "ep": "ep016_ceo_ousted",
+  "comment": "UgxiSzj4avDGkRE6p3Z4AaABAg"
+ },
+ "OdBwhdC6JI0": {
+  "ep": "ep017_covered_call",
+  "comment": "UgytB4IFHQ6wdvd0A_14AaABAg"
+ },
+ "s395qQjzRno": {
+  "ep": "ep018_soxl",
+  "comment": "UgwhYzW411P_v8k6NsV4AaABAg"
+ },
+ "z2syailOzHc": {
+  "ep": "ep019_game_stocks",
+  "comment": "UgyULoODGEE6SZzY-nx4AaABAg"
+ },
+ "_oMgr4Dknxk": {
+  "ep": "ep020_year_end_tax",
+  "comment": "UgxdBQRIU4BwgWbbCJp4AaABAg"
+ },
+ "fPhIarxaCjA": {
+  "ep": "ep021_ent_ceo_pay",
+  "comment": "UgybVGn0z7IbGOhhy1J4AaABAg"
+ },
+ "Gn5jD61JbZo": {
+  "ep": "ep022_chaebol_dividend",
+  "comment": "Ugw5lbjtAEIMS8FelzZ4AaABAg"
+ },
+ "mKgNwz--Qe8": {
+  "ep": "ep023_nasdaq_minus20",
+  "comment": "UgzJSNyH65KCF5PUbW94AaABAg"
+ },
+ "Wj-MzTkDgf4": {
+  "ep": "ep024_google",
+  "comment": "Ugzf1Tvwytmeu6Y2WgV4AaABAg"
+ },
+ "P4gT3Rd0npk": {
+  "ep": "ep025_kospi_fund",
+  "comment": "UgzKA9B0MUmQBuDX6B94AaABAg"
+ },
+ "VLYcgWN-vOY": {
+  "ep": "ep026_samsung_minus40",
+  "comment": "UgwV4iDdup7hZG-OCCZ4AaABAg"
+ },
+ "tAJeJzNHmtg": {
+  "ep": "ep027_cisco_dotcom",
+  "comment": "UgwRVhj_zRQbmMwXd354AaABAg"
+ },
+ "yycMKaswBVc": {
+  "ep": "ep028_samsung_dividend",
+  "comment": "Ugx_CdyW807mmw6jIPt4AaABAg"
+ },
+ "U1KiGH5BfwY": {
+  "ep": "ep029_dividend_compare",
+  "comment": "UgwqEod05qDfv3Al0ip4AaABAg"
+ },
+ "qAVLsmwwEso": {
+  "ep": "ep030_soxl_sim",
+  "comment": "Ugy6Cqw3Gzu_SXUZFOt4AaABAg"
+ },
+ "uaNY5DggOtQ": {
+  "ep": "ep031_tqqq_vs_soxl",
+  "comment": "UgxhGifrRmtGHhqoGuB4AaABAg"
+ },
+ "j1iTfJvm9bA": {
+  "ep": "ep032_buffett_legacy",
+  "comment": "UgwNYuRusIjGt9iLcOB4AaABAg"
+ },
+ "nwKyAFYSwvE": {
+  "ep": "ep033_monthly_dca",
+  "comment": "UgxprgRVaqtZJsHKCph4AaABAg"
+ },
+ "SSHpmMJSl_w": {
+  "ep": "ep034_etf_inside",
+  "comment": "Ugyynxmi8e-MjKFnSfB4AaABAg"
+ },
+ "HqQAmnIakFs": {
+  "ep": "ep035_santa_rally",
+  "comment": "UgxXy8H5Lro41P5t9o54AaABAg"
+ },
+ "hNz1KKLIswY": {
+  "ep": "ep037_crypto_crash",
+  "comment": "UgzX6jMefn6tg6i-05x4AaABAg"
+ },
+ "WIMNspbzNcg": {
+  "ep": "ep038_kospi_sidecar",
+  "comment": "UgzjXCg1XFHi3iCE7j14AaABAg"
+ },
+ "BjP5snu6Ia8": {
+  "ep": "sci02_subway_colors",
+  "comment": "Ugxn9tlZ1KYMiqC5y194AaABAg"
+ },
+ "_5eUELO1SVE": {
+  "ep": "sci03_banknotes",
+  "comment": "UgzX4VXokV_yyQfPUGt4AaABAg"
+ },
+ "0VgPvPFeD7k": {
+  "ep": "sci04_mbti",
+  "comment": "UgwZy7YRkwY2FBojqBp4AaABAg"
+ },
+ "bBsz04filjU": {
+  "ep": "sci05_earth_tunnel",
+  "comment": "Ugxoc4ZjPPCfd1xreWN4AaABAg"
+ },
+ "p9ddWhdkkfI": {
+  "ep": "sci06_seoul_names",
+  "comment": "Ugwte5YciDvYxsJdHcp4AaABAg"
+ },
+ "G3I10LsEGyk": {
+  "ep": "sci07_earth_stop",
+  "comment": "Ugy_cYnaanFSQYI-Fdl4AaABAg"
+ },
+ "AoQ50wH_7BU": {
+  "ep": "sci08_light_speed",
+  "comment": "UgzORWJqethaLUrn4Vl4AaABAg"
+ },
+ "KYlrwF1_BzM": {
+  "ep": "sci09_jet_stream",
+  "comment": "UgxBlxuo9cPX3h9HXBh4AaABAg"
+ },
+ "3J0Nh_RYqcs": {
+  "ep": "sci10_seongnam",
+  "comment": "UgwaSqfRdBmjChXvqFZ4AaABAg"
+ },
+ "3MiN5kkFIrU": {
+  "ep": "sci12_cloud_weight",
+  "comment": "UgweeH9uhtI_hCjJf3B4AaABAg"
+ },
+ "b3i5gUeZdIM": {
+  "ep": "sci11_suwon",
+  "comment": "Ugy58hk87ctj39hP0xJ4AaABAg"
+ },
+ "LkzXRctuTSE": {
+  "ep": "sci13_lawmaker_pay",
+  "comment": "UgwgptcgY85Itk3kCo94AaABAg"
+ },
+ "IWyHf7yJjgc": {
+  "ep": "sci15_jeongwan",
+  "comment": "UgxQNfuNPaAUc3FspGZ4AaABAg"
+ },
+ "kM2cdJfvs4o": {
+  "ep": "sci16_china_rise",
+  "comment": "UgwPQuC5OqetNxBL3lp4AaABAg"
  }
 }
