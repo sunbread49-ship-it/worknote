@@ -33,9 +33,12 @@ if THEME == "08":   # 2026-11-16 사용자 확정: 08 (흰 #FBFBF9 · 진초록 
     GOLD, UP, DOWN = RED_L, GREEN_L, RED_L   # 빨강 = 손해 · 경고 · 핵심 / 초록 = 기준 · 정답 (사용자 11.16)
     ON_ACCENT = WHITE08
 
+WIS = __import__("os").environ.get("HF_WIS") == "1"   # 12/8 wisdom: 상자 없는 자막 · 진행바/챕터 없음
 CALM = __import__("os").environ.get("HF_CALM") == "1"   # 12/8 차분한 모드: 무채색 바탕 · 강조색 하나 · 장식 최소
 if CALM:
     GOLD = (226, 186, 96)
+if WIS:
+    GOLD = (245, 197, 66)
 SAFE_X = 120          # 좌우 여백
 SUB_Y = 1032          # 자막 기준선(하단)
 

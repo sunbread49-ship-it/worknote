@@ -35,6 +35,8 @@ THEMES = {
               "card": "#111933", "font": "Pretendard"},
     "calm": {"bg": "#121418", "grid": "rgba(255,255,255,0)", "ink": "#EEF0F2", "acc": "#E2BA60", "mark": "#5C4A26", "sub": "#9298A2",
              "card": "#1B1E24", "font": "Pretendard"},   # 12/8 주식 차분한 모드 (navy 대체)
+    "wis": {"bg": "#0F1012", "grid": "rgba(255,255,255,0)", "ink": "#F4F2EE", "acc": "#F5C542", "mark": "rgba(245,197,66,.55)", "sub": "#A3A6AD",
+            "card": "#1A1B1E", "font": "Pretendard"},   # 12/8 wisdom: 흐린 사진 배경 · 노랑 하나
     "navy": {"bg": "#0E1630", "grid": "rgba(255,255,255,.05)", "ink": "#F4F6FB", "acc": "#FFC93C", "mark": "#E8453C", "sub": "#9AA6C4",
              "card": "#17213F", "font": "Pretendard"},
 }
@@ -363,7 +365,10 @@ def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
     if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
         th = dict(th, mark="#B8955A")
-    calm = os.environ.get("HF_CALM") == "1" and theme == "navy"
+    wis = os.environ.get("HF_WIS") == "1"
+    calm = os.environ.get("HF_CALM") == "1" and theme == "navy" and not wis
+    if wis:
+        th = THEMES["wis"]
     if calm:   # 12/8 사용자: 색이 강하고 꽉 차서 살짝 어지럽다 → 무채색 바탕 · 채도 낮춤 · 전체 92%로 줄여 여백
         th = THEMES["calm"]
     body, css, js = TEMPLATES[template](v, th, dur)
@@ -373,6 +378,14 @@ def build(template, v, theme, dur):
         body = f'<div id="stage" class="abs" style="inset:0;">{body}</div>'
         css += ("\n#stage{filter:saturate(.9);}"
                 "\n#stage *{box-shadow:none !important;text-shadow:none !important;}")
+    if wis:   # 12/8 사용자 벤치마킹(위즈덤투스): 배경 = 관련 사진을 크게 흐리고 어둡게 · 격자 · 빛 번짐 없음
+        bg = v.get("bg")
+        layer = (f'<div id="wbg" class="abs" style="inset:-70px;background:url(assets/{bg}) center/cover;filter:blur(26px) brightness(.36) saturate(.45)"></div>'
+                 '<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))"></div>') if bg else ""
+        body = layer + f'<div id="stage" class="abs" style="inset:0;">{body}</div>'
+        css += "\n#grid{display:none;}\n#stage *{box-shadow:none !important;}"
+        if bg:
+            js += f'tl.fromTo("#wbg",{{scale:1.0}},{{scale:1.08,duration:{dur:.2f},ease:"none"}},0);\n'
     return _page(th, dur, body, css, js)
 
 
@@ -503,6 +516,8 @@ class HFScene(Editorial):
         return v
 
     def _prep_photos(self, v):
+        if self.spec.get("bg") and self.spec["bg"] not in self.spec.get("assets", []):   # 12/8 wisdom 배경 사진도 복사 · 출처 표기
+            self.spec["assets"] = list(self.spec.get("assets", [])) + [self.spec["bg"]]
         if self.spec.get("assets"):   # 오려낸 실물 재료(assets/photos/<파일>) 그대로 복사
             root = ROOT / "assets/photos"
             files = [root / a for a in self.spec["assets"]]
@@ -636,3 +651,4 @@ from . import hfsci13  # noqa: E402,F401  sci18 대법원장 탄핵
 from . import hfstock14  # noqa: E402,F401  ep041 테슬라 · 스페이스X (12/7 새 도안)
 from . import hfsci14  # noqa: E402,F401  sci19 인사청문회 (12/7 새 도안)
 from . import hfsci15  # noqa: E402,F401  sci20 쌍둥이자리 유성우 (12/7 새 도안)
+from . import hfwis  # noqa: E402,F401  12/8 wisdom 스타일 (여백의 미 벤치마킹)

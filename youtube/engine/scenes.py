@@ -867,6 +867,11 @@ def make(spec, idx, channel):
 def chrome(f, scene, t_global, total, channel):
     lg = _logo(channel.get("name", "채널명"))
     G.blit(f, lg, (34, 26), 0.95)
+    if S.WIS:   # 12/8 wisdom: 로고 + 주제 알약(작고 어둡게)만 · 챕터 · 진행바 없음
+        if channel.get("_series_tag"):
+            G.blit(f, G.pill(channel["_series_tag"], "SemiBold", 26, (226, 228, 232), (40, 42, 48), pad=(16, 6)),
+                   (34 + lg.width + 16, 26 + lg.height / 2 - 18), 0.85, "lt")
+        return
     if channel.get("_series_tag") and not S.CALM and scene.spec["type"] not in ("chart", "bars", "yearbars", "versus"):  # 로고 옆 주제 태그 (상단 제목 있는 장면 제외)
         G.blit(f, G.pill(channel["_series_tag"], "SemiBold", 28, *((S.GREEN08, S.WHITE08) if S.THEME == "08" else (S.FG, (40, 46, 62))), pad=(20, 8)),
                (34 + lg.width + 18, 26 + lg.height / 2 - 20), 0.85, "lt")
@@ -911,6 +916,18 @@ def _sub_segments(text):
 def _sub_img(text):
     if text not in _subs:
         segs = _sub_segments(text)
+        if S.WIS:   # 12/8 wisdom: 상자 없이 흰 글자 + 얇은 검은 테두리 · 핵심 단어만 노랑
+            fnt = S.font("Bold", 54)
+            w = int(sum(fnt.getlength(t) for t, _ in segs)) + 16
+            asc, desc = fnt.getmetrics()
+            tx = Image.new("RGBA", (w, asc + desc + 16), (0, 0, 0, 0))
+            d = ImageDraw.Draw(tx)
+            x = 8
+            for t_, c in segs:
+                d.text((x, 6), t_, font=fnt, fill=(S.GOLD if c != S.FG else (255, 255, 255)), stroke_width=4, stroke_fill=(0, 0, 0, 220))
+                x += fnt.getlength(t_)
+            _subs[text] = tx
+            return tx
         fnt = S.font("Bold", 62)   # 자막 크게 (EP012 피드백)
         w = int(sum(fnt.getlength(t) for t, _ in segs)) + 4
         asc, desc = fnt.getmetrics()

@@ -17,11 +17,10 @@
 #   솔라시티: 머스크 사촌 창업 · 머스크 지분 약 22% · 2016.11.17 주주 승인(머스크 쪽 뺀 85%+) · 2023.6 대법원 머스크 승소 · 인수 뒤 설치량 급감(2017 3분기 109MW, 전년 187MW)
 #   서학개미 테슬라 보관액 2026.11.30 234억 달러(약 35조 원 · 해외주식 1위 · 메트로서울 12/2)
 #   12/5 사용자 규칙: 기본 5천만 원 · 12/6 규칙 8~12 · 12/7 2-3 도입(0~10초 숫자 · 주인공) · 반전 25~40%
-slide_font: NanumSquareRoundEB.ttf
 title: "테슬라 -10%, 지금 5천만 원 넣으면? 과거 31번의 결말"
-series_tag: 그때 산 사람들의 결말
+series_tag: 테슬라 -10%, 그 후
 theme: 08
-calm: true   # 12/8 사용자: 색 · 장식 덜고 여백
+style: wisdom   # 12/8 사용자 벤치마킹(위즈덤투스): 흐린 사진 배경 + 가운데 물건 하나 · 노랑 하나
 pace: punchy
 clip_theme: stock
 tts:
@@ -76,38 +75,32 @@ youtube:
   tags: [테슬라, 테슬라주가, 테슬라폭락, 테슬라스페이스X합병, 합병결렬, 일론머스크, 서학개미, 미국주식, 폭락그후, 주식악어새]
   playlist: "📉 폭락장 · 하락장 대응법"
 scenes:
-# ── 인트로 (0~10초: -10% · 주인공) ──
+# ── 인트로 ──
 - type: hf
-  template: beforeafter
+  template: wphoto
   chapter: 인트로
-  theme: navy
-  before: {img: starship_ift5.jpg, label: "2026 · 합병 결렬 -10%"}
-  after: {img: solarcity_van.jpg, label: "2016 · 합병 발표 -10%"}
-  split: 0
-  inset: true
-  film: true
-  at_a: [1, 0.2]
-  at_b: [2, 0.2]
-  bottom: 같은 -10%, 결말도 같을까?
-  bottom_hl: 결말도 같을까?
-  at_c: [3, 0.4]
-  assets: [solarcity_van.jpg, starship_ift5.jpg]
+  bg: starship_ift5.jpg
+  shots:
+  - {img: starship_ift5.jpg, year: '2026', label: '합병 결렬 · 하루 -10.36%', pos: 50% 35%, 'on': 1, offset: 0.1}
+  - {img: solarcity_van.jpg, year: '2016', label: '합병 발표 · 하루 -10.45%', 'on': 2, offset: 0.4}
+  assets: [starship_ift5.jpg, solarcity_van.jpg]
   narration:
   - 테슬라, 하루 만에 마이너스 10.36%. 머스크의 스페이스X 합병이 깨진 날이에요.
   - 그런데 10년 전에도 테슬라는 하루에 10% 넘게 빠졌어요. 그땐 반대로, 합병을 발표한 다음 날이었죠.
   - 그날 테슬라에 5천만 원을 넣은 사람이 있었다면, 이 사람의 돈은 어떻게 됐을까요?
 - type: hf
-  template: quizorder
+  template: wchips
   chapter: 인트로
-  theme: navy
+  bg: solarcity_van.jpg
   kicker: 퀴즈 · 3초 안에 맞혀 보세요
-  question: 합병 발표 날 테슬라에 넣은 5천만 원, 3년 뒤엔?
-  highlight: 3년 뒤엔?
-  q_line: true
-  q_size: 58
-  choices: [반 토막, 본전, 2억]
+  title: 합병 발표 날 넣은 5천만 원, 3년 뒤엔?
+  chips:
+  - {num: '①', text: 반 토막, 'on': 1, offset: 3.0}
+  - {num: '②', text: 본전, 'on': 1, offset: 3.6}
+  - {num: '③', text: 2억, 'on': 1, offset: 4.2}
   answer: 1
-  hint: 힌트 · 3년 동안 롤러코스터
+  at_hot: [2, 0.2]
+  at_cd: [2, -3.4]
   silent_countdown: 3
   reveal_on: 2
   narration:
@@ -115,20 +108,16 @@ scenes:
   - 정답은 본전. 3년 뒤 5,051만 원. 그 사이 한때 8,570만 원까지 갔다가, 4,075만 원까지 떨어졌어요. 3년을 버텼는데 제자리였던 거죠.
 # ── 무슨 일? ──
 - type: hf
-  template: bigstat
+  template: wnum
   chapter: 무슨 일?
-  theme: navy
-  title: 테슬라 · 스페이스X 합병 결렬 (12.7)
-  title_color: '#FFFFFF'
-  title_hl: 합병 결렬
-  photo: starship_ift5.jpg
-  photo_pos: 50% 40%
-  cards:
-  - {num: -10.36, dec: 2, unit: '%', label: 하루 만에, 'on': 2, offset: 0.2}
-  - {num: -25, unit: '%', label: 작년 12월 꼭대기 대비, 'on': 2, offset: 3.0}
-  - {num: 35, unit: 조 원, label: 우리 투자자가 가진 테슬라, 'on': 3, offset: 0.2}
-  source: '자료: Reuters · AP · CNBC 2026.12.7 · 네이버 해외주식(종가) · 메트로서울 12.2'
-  assets: [starship_ift5.jpg]
+  bg: starship_ift5.jpg
+  kicker: 2026.12.7 · 테슬라 × 스페이스X
+  title: 합병 협상 결렬
+  items:
+  - {label: 테슬라 하루, num: '-10.36%', sub: 410 → 368달러, color: red, 'on': 2, offset: 0.3}
+  - {label: 작년 12월 꼭대기 490달러 대비, num: '-25%', color: white, 'on': 2, offset: 4.2}
+  - {label: 우리 투자자가 가진 테슬라, num: 35조 원, sub: 해외 주식 1위, 'on': 3, offset: 0.3}
+  credit: '자료: Reuters · AP · CNBC 2026.12.7 · 네이버 해외주식(종가) · 메트로서울 12.2'
   narration:
   - 무슨 일인지 볼게요. 테슬라와 스페이스X가 합병 협상을 멈췄어요. 두 회사의 몸값을 얼마로 칠지, 끝내 합의하지 못했대요.
   - 테슬라는 하루 만에 410달러에서 368달러로, 10.36% 빠졌어요. 작년 12월 꼭대기 490달러보다 25% 아래예요.
@@ -137,7 +126,7 @@ scenes:
 - type: hf
   template: hitgrid
   chapter: 과거 29번
-  theme: navy
+  bg: nyse_floor.jpg
   title: 테슬라 하루 -10%, 그날 사서 1년 뒤
   title_hl: 1년 뒤
   vals: [12, 46, 99, 60, 112, 32, 95, -9, 81, 519, 478, 397, 454, 519, 660, 804, 388, 128, 98, -48, -36, -47, 140, 121, 123, 41, 80, 47, 37]
@@ -158,125 +147,110 @@ scenes:
   - 코로나 폭락 때는 1년 만에 아홉 배까지 갔어요. 다만 2020년 봄처럼, 같은 폭락장에 여러 날이 몰려 있다는 건 기억해 두세요.
 # ── 반전 ──
 - type: hf
-  template: reversal
+  template: wbars
   chapter: 그런데 반전
-  theme: navy
-  front:
-    title: 29번의 가운데값
-    title_hl: 가운데값
-    rows:
-    - {name: 1달 뒤, pct: 13}
-    - {name: 1년 뒤, pct: 98}
-    stamp: '"떨어지면 무조건 줍줍"?'
-  back:
-    title: 1년 뒤 크게 물린 3번
-    title_hl: 크게 물린
-    rows:
-    - {name: 2021.11, pct: -48}
-    - {name: 2022.4, pct: -47}
-    - {name: 2022.1, pct: -36}
-  bottom: 셋 다 '꼭대기 근처'에서 온 -10%
-  bottom_hl: 꼭대기 근처
-  at_a: [1, 0.4]
-  at_flip: [2, 0.2]
-  at_c: [3, 0.2]
+  bg: stock_monitor.jpg
+  titles: [29번의 가운데값, 1년 뒤 크게 물린 3번]
+  items:
+  - {grp: 0, name: 1달 뒤, pct: 13, 'on': 1, offset: 2.4}
+  - {grp: 0, name: 1년 뒤, pct: 98, 'on': 1, offset: 3.2}
+  - {grp: 1, name: 2021.11, pct: -48, 'on': 2, offset: 3.0}
+  - {grp: 1, name: 2022.4, pct: -47, 'on': 2, offset: 4.6}
+  - {grp: 1, name: 2022.1, pct: -36, 'on': 2, offset: 6.2}
+  concl: 셋 다 '꼭대기 근처'에서 맞은 -10%
+  at_n: [3, 1.0]
   narration:
   - 그럼 떨어질 때마다 무조건 사면 될까요? 1달 뒤 가운데값 13%, 1년 뒤 98%. 숫자만 보면 그래 보여요.
   - 그런데 여기서 반전. 1년 뒤에 크게 물린 세 번이 있어요. 2021년 11월은 마이너스 48%, 2022년 4월은 마이너스 47%. 5천만 원이 2,600만 원, 반토막이 됐어요.
   - 이 세 번엔 공통점이 있어요. 전부, 꼭대기에서 얼마 안 내려왔을 때 맞은 마이너스 10%였다는 거예요.
 # ── 갈림길 ──
 - type: hf
-  template: splitfate
+  template: wnum
   chapter: 갈림길
-  theme: navy
-  kicker: 같은 -10%, 5천만 원의 '최악'은?
-  left: {year: 꼭대기 근처 19번, label: 고점에서 40%도 안 빠졌을 때, start: 5000, end: 2600, sub: 4번 마이너스 · 최악 -48%, color: red}
-  right: {year: 깊이 빠진 뒤 10번, label: 고점에서 40% 넘게 빠진 뒤, start: 5000, end: 6850, sub: 10번 모두 플러스 · 최악도 +37%, color: green}
-  at_a: [1, 3.0]
-  at_b: [2, 0.2]
-  at_c: [2, 6.0]
+  bg: nyse_floor.jpg
+  title: 같은 -10%, 5천만 원의 '최악'은?
+  pair: true
+  items:
+  - {label: 꼭대기 근처 19번, num: '2,600만', sub: '고점 -40% 안쪽 · 4번 마이너스', color: red, 'on': 1, offset: 3.0}
+  - {label: 깊이 빠진 뒤 10번, num: '6,850만', sub: '고점 -40% 넘게 빠진 뒤 · 10번 모두 플러스', 'on': 2, offset: 0.2}
   narration:
   - 그래서 29번을 둘로 나눠 봤어요. 꼭대기에서 40%도 안 빠졌을 때 맞은 마이너스 10%는 19번. 이미 40% 넘게 빠진 뒤에 또 맞은 마이너스 10%는 10번이에요.
   - 깊이 빠진 뒤의 10번은, 10번 모두 1년 뒤 플러스였어요. 가장 나빴던 것도 37%. 반면 꼭대기 근처 19번에선 4번이 마이너스였고, 최악은 반토막이었죠.
 - type: hf
-  template: docu
+  template: wline
   chapter: 갈림길
-  theme: navy
-  shots:
-  - {img: starship_ift5.jpg, kicker: '지금 테슬라는?', head: 꼭대기보다 25% 아래, sub: "'꼭대기 근처' 쪽 · -40% 선은 294달러", 'on': 1, offset: 1.0}
-  assets: [starship_ift5.jpg]
+  bg: starship_ift5.jpg
+  title: 지금 테슬라는 어디쯤?
+  series: ep041_tsla
+  start: '2025-01-02'
+  end: '2026-12-07'
+  grid: [300, 400, 500]
+  years: [2025, 2026]
+  draw: 0.2
+  draw_end: 2.2
+  hlines:
+  - {y: 294, label: '-40% 선 · 294달러'}
+  at_hl: [1, 3.8]
+  marks:
+  - {date: '2025-12-16', label: 꼭대기 490달러, 'on': 1, offset: 2.4, dx: -60}
+  - {date: '2026-12-07', label: 지금 368달러, sub: 꼭대기 -25%, 'on': 1, offset: 3.4, dx: -190, dy: -30}
   narration:
   - 지금 테슬라는요? 꼭대기보다 25% 아래. 꼭대기 근처 쪽이에요. 확률은 여전히 좋지만, 반토막 시나리오도 이쪽에서 나왔어요.
 # ── 10년 전 그 사람 ──
 - type: hf
-  template: docu
+  template: wphoto
   chapter: 10년 전 그 사람
-  theme: navy
+  bg: solarcity_van.jpg
   shots:
-  - {img: solarcity_van.jpg, kicker: '2016년 6월 21일 · 장 마감 뒤', head: 솔라시티 인수 발표, sub: 머스크 사촌들이 세운 태양광 회사, 'on': 1, offset: 1.0}
-  - {img: solarcity_van.jpg, kicker: 다음 날, head: 테슬라 하루 -10.45%, sub: 그래도 11월 주주 85% 찬성, 'on': 2, offset: 0.2}
-  - {img: solarcity_van.jpg, kicker: 그 뒤, head: 소송은 머스크 승소, sub: 태양광 설치는 이듬해 반 토막, 'on': 3, offset: 0.2}
-  assets: [solarcity_van.jpg]
+  - {img: solarcity_van.jpg, year: '2016.6', label: 솔라시티 인수 발표, stamp: 다음 날 -10%, stamp_at: 4.0, 'on': 1, offset: 0.2}
+  - {img: musk.jpg, year: '2016.11', label: '주주 85% 찬성', pos: 50% 22%, 'on': 2, offset: 4.0}
+  - {img: solarcity_van.jpg, year: '2017', label: 태양광 설치량, pos: 30% 60%, stamp: 반 토막, stamp_at: 3.0, 'on': 3, offset: 0.2}
+  assets: [solarcity_van.jpg, musk.jpg]
   narration:
   - 다시 10년 전 그 사람으로 가 볼게요. 2016년 6월 21일, 장이 끝나자 테슬라가 솔라시티를 사겠다고 발표했어요. 머스크의 사촌들이 세운 태양광 회사였죠.
   - 다음 날 테슬라는 10.45% 빠졌어요. 적자 난 사촌 회사를 구해 주는 것 아니냐는 비판이 쏟아졌거든요. 그래도 그해 11월, 머스크 쪽을 뺀 주주 85%가 찬성했어요.
   - 주주들은 소송까지 걸었지만 2023년 대법원은 머스크 손을 들어줬어요. 그리고 솔라시티의 태양광 설치는, 인수 다음 해에 반 토막이 났어요.
 # ── 그 뒤 10년 ──
 - type: hf
-  template: scarline
+  template: wline
   chapter: 그 뒤 10년
-  theme: navy
+  bg: giga_texas.jpg
   title: 발표 날 5천만 원, 그 뒤 10년
-  title_hl: 5천만 원
   series: ep041_tsla
   start: '2016-01-01'
   end: '2026-12-07'
-  grid: [10, 100, 1000]
+  log: true
+  grid: [10, 100]
   years: [2016, 2018, 2020, 2022, 2024, 2026]
-  no_count: true   # 12/8 여백
-  peak_label: 2025.12 꼭대기 $490
-  pk_dx: 420
-  pk_dy: 90
-  now_label: 지금 12억 5,700만
-  now_dx: 260
-  now_dy: 40
-  cc_x: 230
-  cc_y: 240
+  draw: 0.3
+  at_draw_end: [2, 3.5]
   marks:
-  - {date: '2016-06-22', label: '-10%', sub: 합병 발표 다음 날, up: true, dy: -40, 'on': 1, offset: 0.6}
-  - {date: '2019-06-03', label: '4,075만', sub: 3년 안 최저, up: false, dy: -45, 'on': 1, offset: 5.0}
-  - {date: '2022-12-27', label: '-65%', sub: 또 한 번 폭락, up: false, 'on': 2, offset: 1.6}
-  pk: 2.0
-  at_pk: [2, 3.8]
-  at_now: [3, 0.4]
+  - {date: '2016-06-22', label: 5천만 원, sub: 발표 다음 날, 'on': 1, offset: 0.4}
+  - {date: '2019-06-03', label: '4,075만', sub: 3년 안 최저, color: red, up: false, 'on': 1, offset: 5.0}
+  - {date: '2022-12-27', label: '-65%', sub: 또 한 번 폭락, color: red, up: false, 'on': 2, offset: 1.6}
+  - {date: '2026-12-07', label: '12억 5,700만', sub: 지금 · 25배, 'on': 3, offset: 0.4, dx: -150}
   narration:
   - 이 사람의 5천만 원을 따라가 볼게요. 발표 다음 날 마이너스 10%. 1년 뒤엔 8,570만 원까지 올랐지만, 3년 안에 4,075만 원까지 떨어졌어요.
   - 2020년부터는 전기차가 날개를 달면서 폭등했고, 2022년엔 다시 65% 넘게 폭락했죠. 그리고 작년 12월, 꼭대기를 찍었어요.
   - 합병 결렬로 빠진 지금도 12억 5,700만 원. 25배예요. 그런데 이걸 만든 건 합병이 아니라, 전기차였어요.
 # ── 그때 vs 지금 ──
 - type: hf
-  template: mirror
+  template: wcompare
   chapter: 그때 vs 지금
-  theme: navy
-  logo_a: solarcity_van.jpg
-  logo_b: starship_ift5.jpg
-  year_a: 2016년 합병 발표
-  year_b: 2026년 합병 결렬
-  assets: [solarcity_van.jpg, starship_ift5.jpg]
+  bg: solarcity_van.jpg
+  head_a: 2016 합병 발표
+  head_b: 2026 합병 결렬
   rows:
   - {a: '하루 -10.45%', b: '하루 -10.36%', same: true, 'on': 1, offset: 0.4}
-  - {a: '꼭대기보다 31% 아래', b: '꼭대기보다 25% 아래', same: true, 'on': 1, offset: 3.2}
+  - {a: '꼭대기보다 31% 아래', b: '꼭대기보다 25% 아래', same: true, 'on': 1, offset: 3.4}
   narration:
   - 그때와 지금을 나란히 놓아 볼게요. 하루 낙폭은 10.45%와 10.36%로 거의 같고, 꼭대기에서 내려온 거리도 31%와 25%로 비슷해요.
 - type: hf
-  template: mirror
+  template: wcompare
   chapter: 그때 vs 지금
-  theme: navy
-  logo_a: solarcity_van.jpg
-  logo_b: starship_ift5.jpg
-  year_a: 2016년 합병 발표
-  year_b: 2026년 합병 결렬
-  assets: [solarcity_van.jpg, starship_ift5.jpg]
+  bg: starship_ift5.jpg
+  head_a: 2016 합병 발표
+  head_b: 2026 합병 결렬
   rows:
   - {a: '1년 안에 한 번 더 -8%', b: '?', same: false, 'on': 1, offset: 2.0}
   - {a: '본업(전기차)이 끌어올림', b: '본업은?', same: false, 'on': 1, offset: 5.0}
@@ -284,16 +258,16 @@ scenes:
   - 다른 건 그다음이에요. 10년 전 그 사람을 부자로 만든 건 합병이 아니라 본업, 전기차였어요. 이번에도 결국 합병 뉴스보다 본업 숫자가 답을 낼 거예요.
 # ── 체크포인트 ──
 - type: hf
-  template: lifecards
+  template: wchips
   chapter: 체크포인트
-  theme: navy
+  bg: tesla_chargers.jpg
   title: 지금 테슬라, 이 3개만 보세요
-  title_color: '#FFFFFF'
-  title_hl: 3개
-  cards:
-  - {icon: 📏, head: ① 294달러, text: 꼭대기 -40% 선 · 지금 368달러, 'on': 1, offset: 0.5}
-  - {icon: 🎢, head: ② 한 번 더 -30%, text: 29번 중 9번은 1년 안에 더 빠졌다, 'on': 2, offset: 0.2}
-  - {icon: 🚗, head: ③ 본업 숫자, text: 합병 뉴스보다 판매 · 실적, 'on': 3, offset: 0.2}
+  ch: 280
+  fs: 56
+  chips:
+  - {num: '①', text: 294달러, sub: '꼭대기 -40% 선 · 지금 368달러', 'on': 1, offset: 0.5}
+  - {num: '②', text: 한 번 더 -30%, sub: 29번 중 9번은 1년 안에 더 빠졌다, 'on': 2, offset: 0.2}
+  - {num: '③', text: 본업 숫자, sub: '합병 뉴스보다 판매 · 실적', 'on': 3, offset: 0.2}
   narration:
   - 그래서 지금 테슬라를 본다면, 딱 세 개만 보세요. 첫째, 꼭대기에서의 거리. 마이너스 40% 선은 294달러, 지금은 368달러예요.
   - 둘째, 한 번 더 떨어질 각오. 29번 중 9번은, 산 다음 1년 안에 30% 넘게 더 빠졌어요. 그걸 견딜 돈으로만 들어가야 해요.
