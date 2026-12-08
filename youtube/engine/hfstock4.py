@@ -33,7 +33,7 @@ def t_splitfate(v, th, dur):
         return (f'<div id="p{k}" class="abs pn" style="left:{x}px;border-color:{col}55">'
                 f'<div class="yr" style="color:{col}">{_esc(p["year"])}</div>'
                 f'<div class="lb">{_esc(p["label"])}</div>'
-                f'<div class="st">{_krw(p["start"])} 원</div><div class="ar" style="color:{col}">▼</div>'
+                f'<div class="st">{_krw(p["start"])} 원</div><div class="ar" style="color:{col}">{"▲" if p["end"] > p["start"] else "▼"}</div>'
                 f'<div class="vv" style="color:{col}"><span id="v{k}">{_krw(p["start"])}</span><small> 원</small></div>'
                 f'<div class="sb">{_esc(p.get("sub", ""))}</div></div>')
     body = (f'<div id="kk" class="abs">{_esc(v.get("kicker", ""))}</div>' + panel("l", L, 110) + panel("r", R, 1000) +

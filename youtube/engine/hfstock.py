@@ -411,12 +411,13 @@ def t_mirror(v, th, dur):
     js = ('tl.fromTo("#la",{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:"expo.out"},0.1);\n'
           'tl.fromTo("#lb",{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:"expo.out"},0.25);\n')
     for i, r in enumerate(rows):
-        top = 380 + i * 128
+        few = len(rows) <= 2   # 12/8: 2줄이면 줄을 크게 · 간격 넓게
+        top = (400 + i * 210) if few else (380 + i * 128)
         col = RED if r.get("same") else GREEN
         body += (f'<div id="ra{i}" class="abs ca" style="top:{top}px">{_esc(r["a"])}</div>'
                  f'<div id="rb{i}" class="abs cb" style="top:{top}px">{_esc(r["b"])}</div>'
-                 f'<div id="rl{i}" class="abs lk" style="top:{top + 44}px;background:{col}"></div>'
-                 f'<div id="rs{i}" class="abs sg" style="top:{top + 4}px;background:{col}">{"=" if r.get("same") else "≠"}</div>')
+                 f'<div id="rl{i}" class="abs lk" style="top:{top + (61 if few else 44)}px;background:{col}"></div>'
+                 f'<div id="rs{i}" class="abs sg" style="top:{top + (21 if few else 4)}px;background:{col}">{"=" if r.get("same") else "≠"}</div>')
         T = r["T"]
         js += (f'tl.fromTo("#ra{i}",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},{T:.3f});\n'
                f'tl.fromTo("#rb{i}",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},{T + 0.15:.3f});\n'
@@ -428,6 +429,8 @@ def t_mirror(v, th, dur):
 .ca{{left:110px}} .cb{{left:1210px}}
 .lk{{left:710px;width:500px;height:8px;transform-origin:center;opacity:.8}}
 .sg{{left:908px;width:104px;height:88px;border-radius:44px;color:#fff;font-family:Pretendard;font-size:64px;line-height:86px;text-align:center}}"""
+    if len(rows) <= 2:
+        css += "\n.ca,.cb{height:130px !important;font-size:58px !important}"
     return body, css, js
 
 

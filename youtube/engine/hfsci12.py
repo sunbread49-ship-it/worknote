@@ -286,15 +286,16 @@ def t_lifecards(v, th, dur):
     tt, tc, tj = _ttl(v)
     bb, bc, bj = _bottom(v, dur)
     n = len(cards)
-    W = 370
+    W = {1: 700, 2: 640, 3: 500}.get(n, 370)   # 12/8: 3장 이하는 카드를 넓고 글자를 크게 (여백 = 큼직하게)
     gap = (1600 - n * W) / max(1, n - 1)
+    big = n <= 3
     body = tt
     for k, c in enumerate(cards):
         body += (f'<div id="lc{k}" class="abs lc" style="left:{160 + k * (W + gap):.0f}px"><i id="li{k}">{_esc(c["icon"])}</i>'
                  f'<b>{_esc(c["head"])}</b><span>{_esc(c["text"])}</span></div>')
     css = tc + bc + f""".lc{{top:200px;width:{W}px;height:540px;border-radius:34px;{CARD};text-align:center;{FONT};opacity:0;transform-style:preserve-3d}}
-.lc i{{display:block;font-style:normal;font-size:130px;margin-top:50px}} .lc b{{display:block;font-size:52px;color:{INK};margin-top:24px}}
-.lc span{{display:block;font-size:34px;color:{SUB};margin:20px 30px 0;line-height:1.45}}"""
+.lc i{{display:block;font-style:normal;font-size:130px;margin-top:50px}} .lc b{{display:block;font-size:{64 if big else 52}px;color:{INK};margin-top:24px}}
+.lc span{{display:block;font-size:{42 if big else 34}px;color:{SUB};margin:20px 30px 0;line-height:1.45}}"""
     js = tj
     for k, c in enumerate(cards):
         T = c["T"]

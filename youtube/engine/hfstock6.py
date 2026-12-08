@@ -15,7 +15,7 @@ GD2 = "#FFB020"
 def t_decadeboard(v, th, dur):
     cols = v["cols"]   # [{label, a, b, T, note?}] a = 버핏 연평균 %, b = 지수 연평균 %
     n = len(cols)
-    X0, X1, BASE, TOP = 150, 1770, 760, 290
+    X0, X1, BASE, TOP = 150, 1770, int(v.get("base", 760)), 290
     vmax = float(v.get("vmax", max(max(c["a"], c["b"]) for c in cols) * 1.12))
     vmin = float(v.get("vmin", min(0, min(min(c["a"], c["b"]) for c in cols))))
     unit = (BASE - TOP) / vmax
@@ -40,7 +40,7 @@ def t_decadeboard(v, th, dur):
             neg = val < 0
             body += (f'<div id="b{side}{i}" class="abs br" style="left:{x:.0f}px;width:{bw:.0f}px;top:{top:.0f}px;height:{max(4, h):.0f}px;'
                      f'background:linear-gradient({"0deg" if neg else "180deg"},{grad if not neg else "#FF8A8A," + RED});transform-origin:50% {"0%" if neg else "100%"}"></div>'
-                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{("#7C828C" if calm and side != win else "#FFD36B" if side == "a" else "#9CC0FF")};{"font-size:26px;" if calm and side != win else ""}{"display:none;" if calm and side != win and abs(c["a"] - c["b"]) * unit < 56 else ""}">{fmt.format(val)}</div>')
+                     f'<div id="t{side}{i}" class="abs bt" style="left:{x - 30:.0f}px;width:{bw + 60:.0f}px;top:{(top - 50) if not neg else (BASE + h + 6):.0f}px;color:{("#7C828C" if calm and side != win else "#FFD36B" if side == "a" else "#9CC0FF")};{"display:none;" if calm and side != win and abs(c["a"] - c["b"]) * unit < 56 else ""}">{fmt.format(val)}</div>')
         win = "a" if c["a"] >= c["b"] else "b"
         wx = cx - bw / 2 - 6 if win == "a" else cx + 6 + bw / 2
         wtop = BASE - max(c[win], 0) * unit - 120
@@ -61,7 +61,7 @@ def t_decadeboard(v, th, dur):
 .br{{border-radius:12px 12px 4px 4px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}}
 .bt{{text-align:center;font-family:Pretendard;font-size:34px;opacity:0}}
 .crw{{width:60px;text-align:center;font-size:56px;opacity:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}}
-.dl{{text-align:center;font-family:Pretendard;font-size:{32 if calm else 40}px;color:#fff;opacity:0}} .dl small{{display:block;font-size:24px;color:#9AA6C4}}
+.dl{{text-align:center;font-family:Pretendard;font-size:40px;color:#fff;opacity:0}} .dl small{{display:block;font-size:24px;color:#9AA6C4}}
 .lg{{right:150px;top:170px;font-family:Pretendard;font-size:34px;color:#DDE3F2;display:flex;align-items:center;gap:14px;opacity:0}}
 .lg i{{width:30px;height:30px;border-radius:8px;margin-left:24px}}
 {cc}"""

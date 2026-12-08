@@ -223,6 +223,8 @@ def t_tiltscale(v, th, dur):
 .bbar{{position:absolute;left:0;right:0;top:12px;height:16px;border-radius:8px;background:linear-gradient(90deg,{LC["g"]},#fff,{LC["r"]})}}
 .pan{{position:absolute;top:40px;width:620px;{FONT};color:#fff}} .pan b{{display:block;text-align:center;font-size:44px;margin:14px 0 18px}}
 .pl{{display:flex;flex-direction:column;gap:16px}} .ti{{white-space:pre-line;padding:20px 26px;border-radius:20px;background:rgba(14,19,38,.92);border:1px solid rgba(255,255,255,.14);font-size:34px;line-height:1.35;opacity:0}}"""
+    if len(v["items"]) <= 2:   # 12/8: 2개면 크게
+        css += "\n.ti{font-size:50px !important;padding:30px 34px !important} .pan b{font-size:56px !important}"
     return body, css, js
 
 

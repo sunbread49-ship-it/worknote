@@ -217,14 +217,16 @@ def t_yearline(v, th, dur):
 def t_bigstat(v, th, dur):
     cards = v["cards"]   # [{num, unit, label, dec?, T}]
     n = len(cards)
-    w = 500
+    w = 520 if n >= 3 else 600
     gap = (1920 - n * w) / (n + 1)
     t0, c0, j0 = _ttl(v)
     body, js = t0, j0 + "const fmt=(x,d)=>x.toFixed(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');\n"
     for i, c in enumerate(cards):
         x = gap + i * (w + gap)
         dec = int(c.get("dec", 0))
-        body += (f'<div id="bc{i}" class="abs bc" style="left:{x:.0f}px"><div class="bn"><span id="bn{i}">0</span><small>{_esc(c.get("unit", ""))}</small></div>'
+        txt = f"{c['num']:,.{dec}f}" if isinstance(c["num"], (int, float)) else str(c["num"])
+        fs = min(140, int((w - 50 - 50 * len(str(c.get("unit", "")))) / (0.6 * max(1, len(txt)))))   # 12/8: 긴 숫자(-10.36)가 카드 밖으로 나가지 않게
+        body += (f'<div id="bc{i}" class="abs bc" style="left:{x:.0f}px"><div class="bn" style="font-size:{fs}px"><span id="bn{i}">0</span><small>{_esc(c.get("unit", ""))}</small></div>'
                  f'<div class="bl">{_esc(c["label"])}</div></div>')
         T = c["T"]
         js += (f'tl.fromTo("#bc{i}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.5,ease:"expo.out"}},{T:.3f});\n'

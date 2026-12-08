@@ -89,14 +89,20 @@ scenes:
   kicker: 1929년 · 같은 5천만 원 · 대공황 바닥까지
   left: {year: 형, label: '200일선 깨지면 판다', start: 5000, end: 4050, sub: '-19%', color: green}
   right: {year: 동생, label: '끝까지 버틴다', start: 5000, end: 700, sub: '-86%', color: red}
-  bottom: 그리고 지금, 셋 다 200일선 아래
-  bottom_hl: 200일선 아래
   at_a: [1, 0.2]
   at_b: [2, 0.2]
-  at_c: [3, 0.2]
+  at_c: [2, 99]
   narration:
   - 1929년 대공황 직전, 형제가 똑같이 5천만 원을 넣었어요. 형은 규칙 하나만 지켰어요. 200일선이 깨지면 판다.
   - 동생은 끝까지 버텼죠. 3년 뒤 동생은 700만 원, 마이너스 86%. 형은 4,050만 원, 마이너스 19%로 끝났어요.
+- type: hf
+  template: docu
+  chapter: 인트로
+  theme: navy
+  shots:
+  - {img: crash_screen.jpg, kicker: 'S&P500 · 나스닥 · 코스피', head: 지금, 셋 다 200일선 아래, sub: '형처럼 팔아야 할까?', 'on': 1, offset: 0.3}
+  assets: [crash_screen.jpg]
+  narration:
   - 그리고 지금, S&P500과 나스닥, 코스피가 셋 다 200일선 아래에 있어요. 형처럼 팔아야 할까요?
 # ── 200일선이 뭐길래 ──
 - type: hf
@@ -110,10 +116,24 @@ scenes:
   assets: [crash_screen.jpg, ev_wallst.jpg]
   at_a: [1, 0.3]
   at_b: [2, 0.2]
-  at_c: [3, 0.3]
+  at_c: [2, 2.2]
   narration:
   - 200일선은 최근 200거래일, 그러니까 약 10달 동안 종가의 평균이에요. 형의 규칙은 간단해요. 종가가 이 평균 아래로 내려가면 다음 날 전부 팔고, 다시 위로 올라오면 다음 날 다시 사요.
-  - 동생은 무슨 일이 있어도 안 팔아요. 지금 S&P500은 200일선보다 6%, 나스닥은 7%, 코스피는 20% 아래예요.
+  - 동생은 무슨 일이 있어도 안 팔아요.
+- type: hf
+  template: bigstat
+  chapter: 200일선이 뭐길래
+  theme: navy
+  title: 지금, 200일선보다 얼마나 아래?
+  title_color: '#FFFFFF'
+  title_hl: 200일선
+  cards:
+  - {num: -6, unit: '%', label: S&P500, 'on': 1, offset: 0.6}
+  - {num: -7, unit: '%', label: 나스닥, 'on': 1, offset: 2.0}
+  - {num: -20, unit: '%', label: 코스피, 'on': 1, offset: 3.4}
+  source: '종가 기준 · 12월 첫 주'
+  narration:
+  - 지금 S&P500은 200일선보다 6%, 나스닥은 7%, 코스피는 20% 아래예요.
   - 이 두 사람을 100년 동안 그대로 돌려 봤어요. 배당, 세금, 수수료는 둘 다 빼고요. 누가 이겼을까요? 형일까요, 동생일까요?
 - type: hf
   template: quiz
@@ -138,6 +158,7 @@ scenes:
   title: S&P500 · 10년씩 잘라 본 수익률
   title_hl: 10년씩
   vmin: -80
+  base: 680
   name_a: 형 · 200일선
   name_b: 동생 · 버팀
   cols:
@@ -146,17 +167,38 @@ scenes:
   - {label: 50년대, a: 232, b: 259, 'on': 1, offset: 2.8}
   - {label: 60년대, a: 79, b: 54, 'on': 1, offset: 4.0}
   - {label: 70년대, a: 37, b: 16, 'on': 1, offset: 5.2}
-  - {label: 80년대, a: 229, b: 234, 'on': 2, offset: 0.2}
-  - {label: 90년대, a: 199, b: 308, 'on': 2, offset: 1.4}
-  - {label: 2000년대, a: 8, b: -23, 'on': 2, offset: 2.6}
-  - {label: 2010년대, a: 71, b: 185, 'on': 2, offset: 3.8}
-  - {label: 2020년대, note: '~2026.11', a: 77, b: 112, 'on': 2, offset: 5.0}
-  bottom: 10년씩 세면 5 대 5
-  bottom_hl: 5 대 5
-  at_c: [3, 0.2]
   narration:
-  - 그런데 100년을 10년씩 잘라 보면 얘기가 달라져요. 30년대 대공황엔 동생이 마이너스 41%, 형은 플러스 21%. 70년대와 2000년대처럼 폭락이 길었던 10년은 형이 이겼어요.
+  - 그런데 100년을 10년씩 잘라 보면 얘기가 달라져요. 30년대 대공황엔 동생이 마이너스 41%, 형은 플러스 21%. 70년대처럼 폭락이 길었던 10년은 형이 이겼어요.
+- type: hf
+  template: decadeboard
+  chapter: 10년씩 잘라 보면
+  theme: navy
+  title: S&P500 · 1980년대부터
+  title_hl: 10년씩
+  vmin: -80
+  base: 680
+  name_a: 형 · 200일선
+  name_b: 동생 · 버팀
+  cols:
+  - {label: 80년대, a: 229, b: 234, 'on': 1, offset: 0.2}
+  - {label: 90년대, a: 199, b: 308, 'on': 1, offset: 1.4}
+  - {label: 2000년대, a: 8, b: -23, 'on': 1, offset: 2.6}
+  - {label: 2010년대, a: 71, b: 185, 'on': 1, offset: 3.8}
+  - {label: 2020년대, note: '~2026.11', a: 77, b: 112, 'on': 1, offset: 5.0}
+  narration:
   - 반대로 90년대와 2010년대처럼 쭉 오른 10년은 동생이 압승이에요. 2010년대엔 동생 185%, 형은 71%.
+  - 2000년대처럼 길게 빠진 10년은, 또 형이 이겼고요.
+- type: hf
+  template: bigstat
+  chapter: 10년씩 잘라 보면
+  theme: navy
+  title: 10년씩 세면?
+  title_color: '#FFFFFF'
+  title_hl: 10년씩
+  cards:
+  - {num: 5, unit: 번, label: 형이 이긴 10년, 'on': 1, offset: 0.3}
+  - {num: 5, unit: 번, label: 동생이 이긴 10년, 'on': 1, offset: 1.2}
+  narration:
   - 10년씩 세면 5 대 5. 형의 100년 승리는, 사실상 대공황 한 번을 피한 덕이었던 거예요.
 # ── 반전 ──
 - type: hf
@@ -195,13 +237,25 @@ scenes:
   - {label: "'08 금융위기", a: -57, b: -9, 'on': 1, offset: 3.8}
   - {label: "'97 IMF", a: -65, b: -11, 'on': 1, offset: 5.4}
   - {label: "'20 코로나", a: -34, b: -17, 'on': 2, offset: 0.2}
-  - {label: 올해 코스피, a: -42, b: -43, 'on': 3, offset: 0.4}
-  bottom: 올해는 형도 못 피했다
-  bottom_hl: 못 피했다
-  at_c: [3, 6.0]
   narration:
   - 폭락 하나하나를 볼게요. 대공황, 닷컴, 금융위기, 그리고 코스피 IMF까지. 형은 늘 훨씬 얕게 빠졌어요. 금융위기 땐 동생 마이너스 57%, 형은 9%.
   - 코로나 땐 반만 피했어요. 너무 빨리 떨어져서 신호가 늦었거든요. 다시 살 땐 더 늦어서, 그해 말엔 오히려 동생이 이겼죠.
+- type: hf
+  template: bigstat
+  chapter: 폭락마다
+  theme: navy
+  title: 그런데 올해 코스피는?
+  title_color: '#FFFFFF'
+  title_hl: 올해 코스피
+  photo: crash_screen.jpg
+  assets: [crash_screen.jpg]
+  cards:
+  - {num: -42, unit: '%', label: 동생 · 버팀, 'on': 1, offset: 3.0}
+  - {num: -43, unit: '%', label: 형 · 200일선, 'on': 1, offset: 4.5}
+  bottom: 올해는 형도 못 피했다
+  bottom_hl: 못 피했다
+  c: 0
+  narration:
   - 그리고 올해 코스피. 6월 꼭대기 9,114에서 7월 말 5,663까지, 이미 38% 빠진 뒤에야 200일선이 깨졌어요. 형도 마이너스 43%. 동생과 똑같이 맞았어요.
 # ── 코스피는 ──
 - type: hf
@@ -221,32 +275,41 @@ scenes:
   merge_title: 고점에서 몇 % 빠져 있었나 · 36년
   end_a: 5천만 원 → 4억 427만
   end_b: 5천만 원 → 2억 8,216만
-  chips:
-  - {k: 최악의 낙폭, a: '-43%', b: '-75%'}
-  - {k: 2010년에 시작했다면, a: '9,064만', b: '1억 5,451만'}
+  chips: []
   at_a: [1, 0.3]
-  at_b: [2, 0.2]
-  at_c: [3, 0.0]
-  at_d: [3, 4.5]
+  at_b: [1, 3.5]
+  at_c: [2, 0.2]
+  at_d: [2, 99]
   narration:
   - 우리 코스피는 어떨까요? 1990년부터 계산하면 형이 이겨요. 5천만 원이 형은 4억, 동생은 2억 8천만 원.
   - IMF 때 동생은 75%까지 빠졌지만, 형은 일찍 빠져나왔거든요. 최악의 낙폭이 형은 43%, 동생은 75%였어요.
+- type: hf
+  template: splitfate
+  chapter: 코스피는
+  theme: navy
+  kicker: 코스피 · 2010년에 넣은 5천만 원
+  left: {year: 형, label: 200일선 규칙, start: 5000, end: 9064, sub: 박스권에서 들락날락, color: green}
+  right: {year: 동생, label: 버팀, start: 5000, end: 15451, sub: 그냥 들고 있었다, color: red}
+  at_a: [1, 2.4]
+  at_b: [1, 0.8]
+  at_c: [1, 99]
+  narration:
   - 그런데 2010년부터 시작하면 또 뒤집혀요. 동생 1억 5천만 원, 형은 9천만 원. 박스권에서 들락날락하다 지친 거죠.
 # ── 공통점 ──
 - type: hf
-  template: signals
+  template: bigstat
   chapter: 보험금이 나온 폭락
   theme: navy
-  title: 형이 크게 이긴 폭락의 공통점
-  title_hl: 공통점
-  title_size: 64
-  rows:
-  - {head: 200일선 아래 1년 넘게, sub: '대공황 · 닷컴 · 금융위기 · IMF', 'on': 1, offset: 0.4}
-  - {head: 코로나는 62일, sub: '빨리 빠지고 빨리 회복', 'on': 2, offset: 0.2}
-  - {head: '지금은?', sub: '코스피 두 달째 · S&P500 3주째', 'on': 3, offset: 0.2}
+  title: 200일선 아래 머문 날
+  title_color: '#FFFFFF'
+  title_hl: 머문 날
+  cards:
+  - {num: 741, unit: 일, label: 대공황 · 형 압승, 'on': 1, offset: 2.0}
+  - {num: 62, unit: 일, label: 코로나 · 동생 승, 'on': 2, offset: 0.2}
+  - {num: 56, unit: 일, label: '지금 코스피 (10.13~)', 'on': 3, offset: 1.0}
   bottom: 오래 머물수록 형 쪽, 짧을수록 동생 쪽
   bottom_hl: 오래 머물수록
-  at_c: [3, 4.2]
+  at_c: [3, 6.0]
   narration:
   - 형이 크게 이긴 폭락엔 공통점이 있어요. 지수가 200일선 아래에 1년 넘게 머물렀다는 거예요. 대공황 741일, 닷컴 620일, 금융위기 389일, IMF 335일.
   - 코로나는 62일 만에 다시 올라왔어요. 빨리 빠지고 빨리 회복하니, 형은 늦게 팔고 늦게 다시 산 거죠.
@@ -258,13 +321,11 @@ scenes:
   theme: navy
   title: 200일선은 '보험'이다
   title_hl: 보험
-  lhead: 보험금 · 형이 이긴 때
-  rhead: 보험료 · 형이 낸 값
+  lhead: 보험금
+  rhead: 보험료
   items:
-  - {side: L, text: "1929 대공황\n-86%를 -19%로", w: 1.3, 'on': 1, offset: 1.0}
-  - {side: L, text: "2008 금융위기 · IMF\n반토막을 피함", w: 1.1, 'on': 1, offset: 3.4}
-  - {side: R, text: "100년간 295번 팔고\n214번은 더 비싸게 다시 삼", w: 1.2, 'on': 2, offset: 0.4}
-  - {side: R, text: "빠른 폭락엔 늦음\n2020 코로나 · 2026 코스피", w: 1.0, 'on': 2, offset: 4.0}
+  - {side: L, text: "길고 깊은 폭락\n반토막을 피함", w: 1.2, 'on': 1, offset: 1.0}
+  - {side: R, text: "295번 팔고\n214번 더 비싸게 다시 삼", w: 1.2, 'on': 2, offset: 0.4}
   credit: 'S&P500 · 코스피 종가로 계산 · 배당 · 현금 이자 · 수수료 · 세금 제외'
   narration:
   - 정리하면 200일선은 보험이에요. 대공황, 금융위기, IMF처럼 길고 깊은 폭락엔 보험금이 크게 나왔어요.
