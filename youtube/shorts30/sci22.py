@@ -55,7 +55,7 @@ S3 = [   # 미스터리 · 음성 CTA 엔딩
      "vis": {"kind": "num", "label": "서울 · 가장 더운 달", "big": "8월 26.1℃", "color": RED}, "sfx": [(0.2, "stamp", 0.6)]},
     {"say": "기온은 늘 해보다 한 달쯤 늦게 따라와요.",
      "vis": {"kind": "photo", "img": "cl_sunset", "big": "한 달 늦게", "hl": "한 달", "hlc": YEL}},
-    {"say": "왜 그런지, 그 뒤 이야기는 아래 풀영상에서.",
+    {"say": "왜 그런지, 그 뒤 결말은 아래 풀영상에서.",
      "vis": {"kind": "photo", "img": "sol_hangang_ice", "big": "열 통장의 비밀", "hl": "통장", "hlc": YEL}},
 ]
 

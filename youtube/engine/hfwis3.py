@@ -127,13 +127,15 @@ def t_wlag(v, th, dur):
     for k, m in enumerate(v.get("marks", [])):
         x = xs[m["i"]]
         col = YEL if m.get("color") == "yel" else INK
-        body += f'<div id="wll{k}" class="abs wll" style="left:{x - 180:.0f}px;top:{m.get("y", 760)}px;color:{col}">{_esc(m["text"])}</div>'
+        al = m.get("align", "center")   # right = 점선 왼쪽에 붙임 · left = 점선 오른쪽에 붙임 (점선이 글자를 가르지 않게)
+        lx = x - 375 if al == "right" else (x + 15 if al == "left" else x - 180)
+        body += f'<div id="wll{k}" class="abs wll" style="left:{lx:.0f}px;top:{m.get("y", 760)}px;color:{col};text-align:{al}">{_esc(m["text"])}</div>'
         js += f'tl.fromTo("#wll{k}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.4}},{m["T"] + 0.2:.3f});\n'
     if v.get("gap"):
         g = v["gap"]
         a, b = xs[g["a"]], xs[g["b"]]
         body += (f'<div id="wlg" class="abs" style="left:{a:.0f}px;width:{b - a:.0f}px;top:{g.get("y", 250)}px;height:4px;background:{YEL}"></div>'
-                 f'<div id="wlgt" class="abs" style="left:{(a + b) / 2 - 200:.0f}px;width:400px;top:{g.get("y", 250) - 62}px;text-align:center;{F};font-size:44px;font-weight:900;color:{YEL}">{_esc(g["text"])}</div>')
+                 f'<div id="wlgt" class="abs" style="left:{(b + 20) if g.get("side") == "right" else ((a + b) / 2 - 200):.0f}px;width:400px;top:{g.get("y", 250) - (28 if g.get("side") == "right" else 62)}px;text-align:{"left" if g.get("side") == "right" else "center"};{F};font-size:44px;font-weight:900;color:{YEL}">{_esc(g["text"])}</div>')
         js += (f'tl.fromTo("#wlg",{{scaleX:0}},{{scaleX:1,duration:.6,ease:"power3.out",transformOrigin:"left"}},{v["g"]:.3f});\n'
                f'tl.fromTo("#wlgt",{{opacity:0}},{{opacity:1,duration:.4}},{v["g"] + 0.4:.3f});\n')
     css = tc + cc + f"""

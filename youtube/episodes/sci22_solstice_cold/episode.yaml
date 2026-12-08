@@ -190,9 +190,9 @@ scenes:
   - {i: 47, text: 6월}
   at_t_at: [1, 3.0]
   marks:
-  - {i: 25, text: 12.22 햇빛 바닥, color: yel, y: 770, 'on': 2, offset: 0.4}
-  - {i: 29, text: 1월 중순 기온 바닥, color: white, y: 220, 'on': 2, offset: 2.6}
-  gap: {a: 25, b: 29, text: 3~4주, y: 300}
+  - {i: 25, text: 12.22 햇빛 바닥, color: yel, y: 390, align: right, 'on': 2, offset: 0.4}
+  - {i: 29, text: 1월 중순 기온 바닥, color: white, y: 330, align: left, 'on': 2, offset: 2.6}
+  gap: {a: 25, b: 29, text: 3~4주, y: 470, side: right}
   at_g: [2, 4.2]
   concl: 기온은 해보다 한 달쯤 늦게 따라온다
   at_n: [3, 3.2]

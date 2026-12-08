@@ -6,6 +6,7 @@
   news      속보 화면 연출 (가상의 뉴스 그래픽, 실제 방송사 아님)
   media     직접 넣은 사진·AI 이미지·GIF·짧은 영상 풀스크린 (assets/media/)
 """
+from pathlib import Path
 import math
 import subprocess
 from functools import lru_cache
@@ -388,6 +389,42 @@ class News(Cutaway):
         return super().sfx_events() + [(0.0, "drum", 0.8)]
 
 
+class _PipeFrames:
+    """영상 파일을 ffmpeg 파이프로 순서대로 읽는 리스트 흉내 (len · 인덱스). 메모리엔 마지막 한 장만."""
+    def __init__(self, path, w, h, fps):
+        self.path, self.w, self.h, self.fps = path, w, h, fps
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True).stdout.strip()
+        self.n = max(1, int(min(float(out or 30), 30) * fps) - 1)
+        self.proc, self.pos, self.last = None, -1, None
+
+    def __len__(self):
+        return self.n
+
+    def _open(self):
+        if self.proc:
+            self.proc.kill()
+        self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(self.path), "-t", "30", "-vf",
+                                      f"fps={self.fps},scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h}",
+                                      "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=self.w * self.h * 4)
+        self.pos, self.last = -1, None
+
+    def __getitem__(self, i):
+        i = i % self.n
+        if self.proc is None or i < self.pos:
+            self._open()
+        sz = self.w * self.h * 4
+        while self.pos < i:
+            buf = self.proc.stdout.read(sz)
+            if len(buf) < sz:
+                self.n = max(1, self.pos + 1)
+                break
+            self.last, self.pos = buf, self.pos + 1
+        if self.last is None:
+            return Image.new("RGBA", (self.w, self.h), (0, 0, 0, 255))
+        return Image.frombuffer("RGBA", (self.w, self.h), self.last)
+
+
 class Media(Cutaway):
     """직접 넣은 이미지/GIF/영상 풀스크린.
     file: assets/media/ 안 파일명, caption, kenburns(줌 정도), fit: cover|contain"""
@@ -401,12 +438,8 @@ class Media(Cutaway):
         if self.missing:
             return
         if p.suffix.lower() in (".gif", ".mp4", ".mov", ".webm"):
-            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(p), "-vf",
-                                  f"fps={S.FPS},scale={S.W}:{S.H}:force_original_aspect_ratio=increase,crop={S.W}:{S.H}",
-                                  "-f", "rawvideo", "-pix_fmt", "rgba", "-"], capture_output=True, check=True).stdout
-            n = len(raw) // (S.W * S.H * 4)
-            self.frames = [Image.frombuffer("RGBA", (S.W, S.H), raw[i * S.W * S.H * 4:(i + 1) * S.W * S.H * 4])
-                           for i in range(min(n, 30 * S.FPS))]
+            # 12/9: 1080p 30초를 통째로 메모리에 올리면 7GB+ → OOM. ffmpeg 파이프에서 순서대로 한 장씩 읽음 (뒤로 가면 다시 열기)
+            self.frames = _PipeFrames(p, S.W, S.H, S.FPS)
         else:
             im = Image.open(p).convert("RGBA")
             s = max(S.W / im.width, S.H / im.height)

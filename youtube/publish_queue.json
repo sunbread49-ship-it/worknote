@@ -2590,10 +2590,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "YpluukRrHuE",
+  "at": "2026-12-14T17:50",
+  "note": "sci21_terra_retire long",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "0U6iZU4xe6A",
   "at": "2026-12-14T18:20",
   "note": "ep042_ma200 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "Rk3tM0v0erI",
+  "at": "2026-12-14T18:20",
+  "note": "sci21_terra_retire 전용쇼츠1",
   "done": null
  },
  {
@@ -2604,10 +2618,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "m8ltZ0-0s48",
+  "at": "2026-12-14T21:20",
+  "note": "sci21_terra_retire 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "_JU7bZhGFPc",
   "at": "2026-12-15T12:20",
   "note": "ep042_ma200 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "nqTd8kviY3o",
+  "at": "2026-12-15T12:20",
+  "note": "sci21_terra_retire 전용쇼츠3",
   "done": null
  },
  {
@@ -2625,6 +2653,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "Sj-ufhwVnPY",
+  "at": "2026-12-17T18:20",
+  "note": "sci22_solstice_cold 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "UMflpmB6ZhA",
   "at": "2026-12-17T21:20",
@@ -2632,10 +2667,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "ryFbRWbOcGM",
+  "at": "2026-12-17T21:20",
+  "note": "sci22_solstice_cold 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "pzFiNEPFa6E",
   "at": "2026-12-18T12:20",
   "note": "ep043_zeberg_sequence 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "uwM4vluKkAo",
+  "at": "2026-12-18T12:20",
+  "note": "sci22_solstice_cold 전용쇼츠3",
   "done": null
  },
  {
