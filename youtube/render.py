@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import time
+import wave
 from pathlib import Path
 
 import yaml
@@ -300,24 +301,66 @@ def render_video(c, ep_dir, out, only, workers):
     final = out / ("video.mp4" if not only else f"preview_{only[0]:02d}-{only[1]:02d}.mp4")
     events = [(t - c.t0, n, v) for t, n, v in sfx_events(c) if c.t0 <= t < c.t1]
     fx = sfx.build_track(events, dur + 0.5, tmp / "sfx.wav")
+    quote, duck = quote_track(c, dur + 0.5, tmp / "quote.wav")   # 12/8: quote 원문 영상의 원본 소리 + 그 구간 BGM 줄이기
     if voice:
-        fc = (f"[1:a]aresample=48000,volume={c.ep.get('bgm', {}).get('volume', 0.20) if isinstance(c.ep.get('bgm'), dict) else 0.20},aformat=channel_layouts=stereo[m];"
+        fc = (f"[1:a]aresample=48000,volume={c.ep.get('bgm', {}).get('volume', 0.20) if isinstance(c.ep.get('bgm'), dict) else 0.20}{duck},aformat=channel_layouts=stereo[m];"
               "[2:a]aformat=channel_layouts=stereo,asplit=2[v1][v2];"
               "[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=30:release=600[md];"
               "[3:a]aresample=48000,volume=0.55[fx];"
-              "[md][v2][fx]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]")
+              + ("[4:a]aresample=48000,aformat=channel_layouts=stereo[q];[md][v2][fx][q]amix=inputs=4" if quote else "[md][v2][fx]amix=inputs=3")
+              + ":normalize=0,alimiter=limit=0.95[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music), "-i", str(voice),
-               "-i", str(fx), "-filter_complex", fc]
+               "-i", str(fx)] + (["-i", str(quote)] if quote else []) + ["-filter_complex", fc]
     else:
-        fc = ("[1:a]aresample=48000,volume=0.30[m];[2:a]aresample=48000,volume=0.6[fx];"
-              "[m][fx]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]")
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music), "-i", str(fx),
-               "-filter_complex", fc]
+        fc = (f"[1:a]aresample=48000,volume=0.30{duck}[m];[2:a]aresample=48000,volume=0.6[fx];"
+              + ("[3:a]aresample=48000,aformat=channel_layouts=stereo[q];[m][fx][q]amix=inputs=3" if quote else "[m][fx]amix=inputs=2")
+              + ":normalize=0,alimiter=limit=0.95[a]")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music), "-i", str(fx)] \
+            + (["-i", str(quote)] if quote else []) + ["-filter_complex", fc]
     cmd += ["-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
             "-movflags", "+faststart", str(final)]
     subprocess.run(cmd, check=True)
     shutil.rmtree(tmp)
     return final
+
+
+def quote_track(c, length, path):
+    """quote 원문 영상 장면들의 원본 소리를 제자리에 깐 트랙 + BGM 줄이기 volume 필터 조각.
+    반환: (wav 경로 or None, ",volume='…':eval=frame" or "")"""
+    import numpy as np
+    from engine.quoteclip import wav_frames
+    SR = 48000
+    buf, spans = None, []
+    for sc in c.scenes:
+        for a, wav, ln, vol in (sc.quote_audio_spans() if hasattr(sc, "quote_audio_spans") else []):
+            g0, g1 = sc.start + a - c.t0, sc.start + a + ln - c.t0   # 미리보기(--scenes) 구간 기준
+            if g1 <= 0 or g0 >= length:
+                continue
+            n, sr, ch, raw = wav_frames(wav)
+            pcm = np.frombuffer(raw, dtype="<i2").astype(np.float32).reshape(-1, ch) / 32768.0
+            if ch == 1:
+                pcm = np.repeat(pcm, 2, axis=1)
+            pcm = pcm[:, :2] * vol
+            if buf is None:
+                buf = np.zeros((int(length * SR) + SR, 2), dtype=np.float32)
+            s0 = int(round(g0 * SR))
+            if s0 < 0:
+                pcm, s0 = pcm[-s0:], 0
+            pcm = pcm[:len(buf) - s0]
+            buf[s0:s0 + len(pcm)] += pcm
+            spans.append((g0, g1, float(sc.spec.get("bgm_duck", 0.06))))
+    if buf is None:
+        return None, ""
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
+    # BGM: 클립 0.3초 전부터 줄이고 끝나고 0.3초 동안 되돌림 (겹치면 가장 많이 줄인 값)
+    r = 0.3
+    terms = [f"(1-{g:.3f})*clip(min((t-({a - r:.3f}))/{r},({b + r:.3f}-t)/{r}),0,1)" for a, b, g in spans]
+    expr = "1-min(1," + "+".join(terms) + ")"
+    return path, f",volume='{expr}':eval=frame"
 
 
 def chapters(c):

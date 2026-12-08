@@ -18,6 +18,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
+from . import timeline
 
 SR = 48000
 API = "https://texttospeech.googleapis.com/v1"
@@ -577,7 +578,7 @@ def plan(scenes, cfg, work_dir: Path, log=print):
             lines = [(cur + a, cur + b) for a, b in spans]
             cur += len(pcm) / SR + gap
             sc.lines = lines
-            sc.dur = max(cur - gap + tail, sc.spec.get("min_dur", 2.0))
+            sc.dur = timeline.fit(sc, max(cur - gap + tail, sc.spec.get("min_dur", 2.0)))
             t += sc.dur
             continue
         for text in sc.narration:
@@ -608,7 +609,7 @@ def plan(scenes, cfg, work_dir: Path, log=print):
             clips.append((t + cur, pcm))
             cur += d + gap
         sc.lines = lines
-        sc.dur = max(cur - gap + tail, sc.spec.get("min_dur", 2.0))
+        sc.dur = timeline.fit(sc, max(cur - gap + tail, sc.spec.get("min_dur", 2.0)))
         t += sc.dur
     buf = np.zeros(int(t * SR) + SR, dtype=np.float32)
     for st, pcm in clips:

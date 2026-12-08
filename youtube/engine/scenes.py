@@ -860,6 +860,9 @@ TYPES = {"punch": Punch, "yearbars": YearBars, "kinetic": Kinetic, "reddit": Red
 def make(spec, idx, channel):
     from . import cutaways, editorial
     types = {**TYPES, **cutaways.TYPES, **editorial.TYPES}
+    if spec["type"] == "quote" and spec.get("file"):   # 12/8: 외국 인터뷰 원문 영상 인용(원본 소리 + 한국어 자막) — file 없는 quote는 예전 글 인용 장면
+        from .quoteclip import QuoteClip
+        return QuoteClip(spec, idx, channel)
     return types[spec["type"]](spec, idx, channel)
 
 

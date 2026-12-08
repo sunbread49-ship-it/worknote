@@ -95,6 +95,12 @@ def merge_parts(files, out, gap=0.5):
     return out
 
 
+def fit(sc, dur):
+    """장면이 내레이션 뒤 길이를 직접 정하는 경우(예: quote 원문 영상 클립) — 없으면 그대로"""
+    f = getattr(sc, "fit_dur", None)
+    return f(dur) if f else dur
+
+
 def plan(scenes, audio_dir: Path, log=print):
     """각 scene에 start/dur/lines를 채우고 (narration_path or None, mode) 반환"""
     audio_dir = Path(audio_dir)
@@ -108,6 +114,8 @@ def plan(scenes, audio_dir: Path, log=print):
         full = merge_parts(files, audio_dir / "_merged.wav")
 
     if full:
+        if any(hasattr(sc, "fit_dur") for sc in scenes):
+            raise SystemExit("[녹음] 통녹음(audio/) 모드에서는 quote 원문 영상 장면을 쓸 수 없습니다 — tts 모드나 가이드 모드로 렌더하세요.")
         total = ffprobe_dur(full)
         sil = silences(full)
         n = len(scenes)
@@ -133,7 +141,7 @@ def plan(scenes, audio_dir: Path, log=print):
             lines.append((cur, cur + d))
             cur += d + LINE_GAP
         sc.start, sc.lines = t, lines
-        sc.dur = max(cur - LINE_GAP + SCENE_PAD[1], sc.spec.get("min_dur", 3.0))
+        sc.dur = fit(sc, max(cur - LINE_GAP + SCENE_PAD[1], sc.spec.get("min_dur", 3.0)))
         t += sc.dur
     return None, "가이드(녹음 없음, 길이 추정)"
 
@@ -241,7 +249,9 @@ def cues(scenes):
                 d = (e - s) * wi / tot
                 out.append((sc.start + acc, sc.start + acc + d, p))
                 acc += d
-    return out
+        for a, b, p in (sc.extra_cues() if hasattr(sc, "extra_cues") else []):   # quote 원문 영상의 한국어 자막
+            out.append((sc.start + a, sc.start + b, p))
+    return sorted(out, key=lambda x: x[0])
 
 
 def write_srt(cs, path):
