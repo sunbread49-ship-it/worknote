@@ -10,7 +10,7 @@
     subs:                 # 한국어 자막 [시작, 끝, 글] — 클립 시작 기준 초 · **노랑** !!빨강!! 강조 그대로 됨
     - [0.0, 3.2, "바닥은 이미 봤어요."]
     narration: []         # 있으면 내레이션(도입 한마디)이 먼저 → 그동안 첫 화면 정지 · 어둡게 → 그다음 클립
-  선택: badge_pos: tr|tl · width: 0.88 (화면 폭 대비) · volume: 1.0 (원본 소리 배율) · bgm_duck: 0.06 (클립 동안 BGM 배율) · who_dur: 3.5
+  선택: crop_bottom: 0.16 (원본 아래 이름표 가리기 · 비율 유지 확대) · badge_pos: tr|tl · width: 0.88 (화면 폭 대비) · volume: 1.0 (원본 소리 배율) · bgm_duck: 0.06 (클립 동안 BGM 배율) · who_dur: 3.5
 
 장면 길이 = (내레이션 길이) + (end - start) + 약 0.4초. 자막은 채널 내레이션 자막과 같은 함수(scenes._sub_img)로 그려지고
 captions.srt 에도 들어간다(timeline.cues ← extra_cues). 원본 소리 · BGM 줄이기는 render.render_video 가 quote_audio_spans() 로 처리.
@@ -56,7 +56,7 @@ class QuoteClip(Scene):
         self.vy = min(S.H - self.vh - 30, max(0, (S.H - self.vh) // 2 + 20))   # 살짝 아래로 (위쪽 로고 · 챕터 자리)
         cache = Path(getattr(self, "out_dir", ROOT / "out" / "_quote")) / "quote_cache"
         key = hashlib.md5(f"{self.src.resolve()}|{self.src.stat().st_size}|{self.a:.3f}|{self.b:.3f}|"
-                          f"{self.vw}x{self.vh}|{S.FPS}".encode()).hexdigest()[:12]
+                          f"{self.vw}x{self.vh}|{S.FPS}|{self.spec.get('crop_bottom', 0)}".encode()).hexdigest()[:12]
         self.fdir = cache / f"{self.src.stem}_{int(self.a)}_{int(self.b)}_{key}"
         self.wav = cache / f"{self.src.stem}_{int(self.a)}_{int(self.b)}_{key}.wav"
         self._extract(cache)
@@ -66,6 +66,14 @@ class QuoteClip(Scene):
         self._cur = (None, None)
         self._mask = _round_mask(self.vw, self.vh, 22)
 
+    def _crop(self):
+        """crop_bottom: 0~0.3 · 원본 화면 아래쪽(원본 채널 이름표 등)을 잘라냄 · 비율 유지(가운데 위쪽 기준 확대)"""
+        cb = float(self.spec.get("crop_bottom", 0) or 0)
+        if cb <= 0:
+            return ""
+        k = 1 - cb
+        return f"crop=iw*{k:.4f}:ih*{k:.4f}:iw*{cb / 2:.4f}:0,"
+
     def _extract(self, cache):
         cache.mkdir(parents=True, exist_ok=True)
         if not self.fdir.exists():   # 필요한 구간만 디코드: -ss 를 -i 앞에 (키프레임 탐색 후 정확히 자름) · 렌더 fps · 목표 크기로
@@ -73,7 +81,7 @@ class QuoteClip(Scene):
             shutil.rmtree(tmp, ignore_errors=True)
             tmp.mkdir(parents=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{self.a:.3f}", "-i", str(self.src), "-t", f"{self.clip_len:.3f}",
-                            "-an", "-vf", f"fps={S.FPS},scale={self.vw}:{self.vh}:flags=lanczos,format=yuvj420p",
+                            "-an", "-vf", f"fps={S.FPS},{self._crop()}scale={self.vw}:{self.vh}:flags=lanczos,format=yuvj420p",
                             "-q:v", "2", str(tmp / "%05d.jpg")], check=True)
             tmp.rename(self.fdir)
         if not self.wav.exists():   # 원본 소리: 채널 내레이션과 같은 크기(-16 LUFS)로 맞추고 앞뒤 0.15초 페이드
