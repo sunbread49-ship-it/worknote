@@ -281,3 +281,4 @@ def t_wchips(v, th, dur):
 
 TEMPLATES.update({"wphoto": t_wphoto, "wnum": t_wnum, "wbars": t_wbars, "wline": t_wline, "wcompare": t_wcompare, "wchips": t_wchips})
 SFX.update({"wphoto": [], "wnum": [], "wbars": [], "wline": [], "wcompare": [], "wchips": []})
+from . import hfwis2  # noqa: E402,F401  12/8 wisdom 변주

@@ -72,15 +72,21 @@ scenes:
   - [8.9, 14.0, "**2000년**도, **1929년**도 넘어섰어요."]
   narration: []
 - type: hf
-  template: wnum
+  template: wgap
   chapter: 인트로
   bg: zeberg_wtf.jpg
   kicker: 그런데 이 사람의 결론은
   title: 나스닥100
-  pair: true
-  items:
-  - {label: 지금 · 12/7, num: '26,454', sub: '', color: white, 'on': 1, offset: 4.6}
-  - {label: 그가 말한 다음 목적지, num: '37,000', sub: '+40%', color: yel, 'on': 2, offset: 0.4}
+  a: 26454
+  b: 37000
+  min: 20000
+  a_label: 지금 · 12/7
+  a_txt: '26,454'
+  b_label: 그가 말한 다음 목적지
+  b_txt: '37,000'
+  gap: '+40%'
+  at_ta: [1, 4.6]
+  at_tb: [2, 0.4]
   narration:
   - 역사상 가장 큰 버블, 1929년보다 크다. 폭락을 경고해 온 덴마크의 분석가, 헨리크 제베르그예요.
   - 그런데 이 사람, 지금은 폭락이 아니라 오른다고 말해요. 나스닥 37,000. 지금보다 40% 위예요. 본인 말로 들어 볼게요.
@@ -99,16 +105,15 @@ scenes:
   narration: []
 # ── 그의 근거: 순서 ──
 - type: hf
-  template: wchips
+  template: wsteps
   chapter: 그의 근거
   bg: fomc_room.jpg
   kicker: 제베르그가 말하는 폭락 전 '순서'
   title: 이 순서가 맞아야 진짜 꼭대기
-  chips:
-  - {num: '①', text: 국채 금리가 먼저 꺾인다, 'on': 1, offset: 2.4}
-  - {num: '②', text: 주식이 마지막으로 크게 오른다, 'on': 1, offset: 5.0}
-  - {num: '③', text: 그다음에 폭락, 'on': 2, offset: 0.2}
-  ch: 150
+  items:
+  - {num: '①', text: 국채 금리 꼭대기, sub: 먼저 꺾인다, 'on': 1, offset: 2.4}
+  - {num: '②', text: 주식 마지막 랠리, sub: 크게 한 번 더, hot: true, 'on': 1, offset: 5.0}
+  - {num: '③', text: 폭락, sub: 그다음, drop: true, 'on': 2, offset: 0.2}
   narration:
   - 그의 근거는 딱 하나, 순서예요. 먼저 국채 금리가 꼭대기를 찍고 내려오고, 그 뒤에 주식이 마지막으로 크게 올라요.
   - 그다음이 폭락이라는 거죠. 1929년부터 모든 꼭대기를 공부했다는 그의 말이에요.
@@ -127,69 +132,79 @@ scenes:
   narration: []
 # ── 검증 ──
 - type: hf
-  template: wchips
+  template: wdots
   chapter: 직접 검증
   bg: ev_wallst.jpg
-  kicker: 퀴즈 · 1929년부터 S&P500 폭락(-20% 이상) 12번
-  title: 금리가 먼저 꺾인 건 몇 번?
-  chips:
-  - {num: '①', text: 3번, 'on': 1, offset: 4.4}
-  - {num: '②', text: 6번, 'on': 1, offset: 5.0}
-  - {num: '③', text: 9번, 'on': 1, offset: 5.6}
-  answer: 3
-  at_hot: [2, 0.2]
-  at_cd: [2, -3.4]
-  silent_countdown: 3
-  reveal_on: 2
+  kicker: 퀴즈 · 3번? 6번? 9번?
+  title: 폭락 12번 중, 금리가 먼저 꺾인 건?
+  items:
+  - {year: '1929', ok: true, 'on': 1, offset: 2.4}
+  - {year: '1956', sub: 같은 달, 'on': 1, offset: 2.55}
+  - {year: '1961', sub: 같은 달, 'on': 1, offset: 2.7}
+  - {year: '1966', sub: 같은 날, 'on': 1, offset: 2.85}
+  - {year: '1968', ok: true, 'on': 1, offset: 3.0}
+  - {year: '1973', ok: true, 'on': 1, offset: 3.15}
+  - {year: '1980', ok: true, 'on': 1, offset: 3.3}
+  - {year: '1987', ok: true, 'on': 1, offset: 3.45}
+  - {year: '2000', ok: true, 'on': 1, offset: 3.6}
+  - {year: '2007', ok: true, 'on': 1, offset: 3.75}
+  - {year: '2020', ok: true, 'on': 1, offset: 3.9}
+  - {year: '2022', ok: true, 'on': 1, offset: 4.05}
+  at_fill: [2, 0.2]
+  cnt_text: 12번 중 9번
+  at_cnt: [2, 1.6]
   narration:
   - 정말 그럴까요? 1929년부터 S&P500이 20% 넘게 빠진 폭락 12번을 다 꺼내 봤어요. 금리가 먼저 꺾인 건 몇 번일까요? 3번, 6번, 9번.
   - 정답은 9번. 12번 중 9번은 금리 꼭대기가 먼저 왔어요. 순서는 꽤 맞았던 거예요.
 - type: hf
-  template: wbars
+  template: wdumbbell
   chapter: 직접 검증
   bg: ev_wallst.jpg
-  titles: [금리 꼭대기 → 주식 꼭대기까지, 그 사이 주식은 더 올랐다]
+  title: 금리 꼭대기는 몇 달 먼저 왔나
+  leg_a: 금리 꼭대기
+  leg_b: 주식 꼭대기
   items:
-  - {grp: 0, name: 1929 대공황, pct: 6, text: 6개월, 'on': 1, offset: 1.0}
-  - {grp: 0, name: 1973 오일쇼크, pct: 3.7, text: 4개월, 'on': 1, offset: 1.6}
-  - {grp: 0, name: 2000 닷컴, pct: 2.1, text: 2개월, 'on': 1, offset: 2.2}
-  - {grp: 0, name: 2007 금융위기, pct: 3.9, text: 4개월, 'on': 1, offset: 2.8}
-  - {grp: 0, name: 2020 코로나, pct: 11.7, text: 12개월, 'on': 1, offset: 3.4}
-  - {grp: 1, name: 1929, pct: 30.8, text: '+31%', 'on': 2, offset: 1.6}
-  - {grp: 1, name: 2022, pct: 22.6, text: '+23%', 'on': 2, offset: 2.2}
-  - {grp: 1, name: 2020, pct: 20.8, text: '+21%', 'on': 2, offset: 2.8}
-  - {grp: 1, name: 2000, pct: 5.7, text: '+6%', 'on': 2, offset: 3.4}
-  - {grp: 1, name: 2007, pct: 4.8, text: '+5%', 'on': 2, offset: 4.0}
+  - {name: 1929 대공황, lag: 6, text: '6개월', rally: '+31%', 'on': 1, offset: 0.6}
+  - {name: 1973 오일쇼크, lag: 3.7, text: '4개월', rally: '+11%', 'on': 1, offset: 1.2}
+  - {name: 2000 닷컴, lag: 2.1, text: '2개월', rally: '+6%', 'on': 1, offset: 1.8}
+  - {name: 2007 금융위기, lag: 3.9, text: '4개월', rally: '+5%', 'on': 1, offset: 2.4}
+  - {name: 2020 코로나, lag: 11.7, text: '12개월', rally: '+21%', 'on': 1, offset: 3.0}
+  axis: '개월 전'
+  at_r: [2, 0.3]
   concl: 순서도, 마지막 랠리도 있었다
   at_n: [3, 0.6]
   narration:
   - 간격은 짧게는 2개월, 길게는 12개월. 가운데값은 4개월쯤이에요.
-  - 그리고 그 사이, 주식은 정말 더 올랐어요. 1929년엔 31%, 2000년 닷컴 땐 6%, 2022년엔 23%.
+  - 그리고 그 사이, 주식은 정말 더 올랐어요. 1929년엔 31%, 2000년 닷컴 땐 6%, 2020년엔 21%.
   - 여기까지는 제베르그 말대로예요. 순서도 있었고, 마지막 랠리도 있었어요.
 # ── 반전 ──
 - type: hf
-  template: wnum
+  template: wpath
   chapter: 그런데 반전
   bg: ev_lehman.jpg
   kicker: 1929년 금리 꼭대기 날 · 5천만 원
   title: 마지막 랠리를 탄 사람
   items:
-  - {label: 주식 꼭대기 · 1929.9, num: '6,542만', sub: '+31%', color: yel, 'on': 1, offset: 4.0}
-  - {label: 3년 뒤 바닥 · 1932.7, num: 903만, sub: '-82%', color: red, 'on': 2, offset: 1.2}
+  - {label: 금리 꼭대기 · 1929.3, num: 5천만, color: white, x: 380, y: 640, pos: down, 'on': 1, offset: 1.2}
+  - {label: 주식 꼭대기 · 1929.9, num: '6,542만', sub: '+31%', color: yel, x: 960, y: 520, pos: up, 'on': 1, offset: 4.0}
+  - {label: 3년 뒤 바닥 · 1932.7, num: 903만, sub: '-82%', color: red, x: 1540, y: 860, pos: up, 'on': 2, offset: 1.2}
   narration:
   - 그런데 여기서 반전. 1929년 금리가 꼭대기를 찍은 날 5천만 원을 넣었다면, 반년 만에 6,542만 원이 됐어요.
   - 하지만 그 뒤 바닥에선 903만 원. 마지막 랠리가 끝나자, 출발점보다 훨씬 아래로 떨어진 거예요.
 - type: hf
-  template: wbars
+  template: wdiverge
   chapter: 그런데 반전
   bg: crash_screen.jpg
-  titles: [금리 꼭대기 날 가격 → 그 뒤 바닥]
+  title: 금리 꼭대기 날 가격 기준
+  head_up: 마지막 랠리
+  head_down: 그 뒤 바닥
   items:
-  - {grp: 0, name: 1929, pct: -82, 'on': 1, offset: 2.6}
-  - {grp: 0, name: 2007, pct: -55, 'on': 1, offset: 3.2}
-  - {grp: 0, name: 2000, pct: -46, 'on': 1, offset: 3.8}
-  - {grp: 0, name: 2020, pct: -20, 'on': 1, offset: 4.4}
-  - {grp: 0, name: 2022, pct: -9, 'on': 1, offset: 5.0}
+  - {name: '1929', up: 31, down: -82, 'on': 1, offset: 0.3}
+  - {name: '2007', up: 5, down: -55, 'on': 1, offset: 0.6}
+  - {name: '2000', up: 6, down: -46, 'on': 1, offset: 0.9}
+  - {name: '2020', up: 21, down: -20, 'on': 1, offset: 1.2}
+  - {name: '2022', up: 23, down: -9, 'on': 1, offset: 1.5}
+  at_down: [1, 2.6]
   concl: 10번 모두, 바닥은 출발점보다 아래
   at_n: [2, 0.4]
   narration:
@@ -197,45 +212,23 @@ scenes:
   - 날짜까지 확인되는 10번 모두, 마지막 랠리로 번 것보다 그 뒤에 잃은 게 더 컸어요. 랠리는 있었지만, 선물이 아니라 미끼였던 거죠.
 # ── 지금은 ──
 - type: hf
-  template: wline
+  template: wtwin
   chapter: 지금은
   bg: fomc_room.jpg
-  title: 미국 10년물 금리 · 2025~2026
-  series: ep043_dgs10
-  start: '2025-01-02'
-  end: '2026-12-04'
-  grid: [4.0, 4.5, 5.0]
-  years: [2025, 2026]
-  prefix: ''
-  draw: 0.2
-  draw_end: 3.0
-  hlines:
-  - {y: 5.31, label: ''}
-  at_hl: [1, 3.4]
-  marks:
-  - {date: '2026-10-05', label: '5.31%', sub: 10월 5일 꼭대기, 'on': 1, offset: 3.0, dx: -200}
-  - {date: '2026-12-04', label: '5.01%', sub: 지금, color: white, up: false, 'on': 2, offset: 0.4, dx: -60, dy: 40}
+  title: 금리 꼭대기와 주식 꼭대기가 붙은 해
+  panels:
+  - {title: '1966년', stock: spx, yld: ep043_dgs10, start: '1965-06-01', end: '1966-11-30', ytop: '1966-02-09', stop: '1966-02-09', ytop_txt: '주식 꼭대기 날 = 금리 1년 최고', stop_txt: '', note: '랠리 없이 -22%', note_col: red}
+  - {title: '2025~2026년', stock: spx, yld: ep043_dgs10, start: '2025-06-02', end: '2026-12-04', ytop: '2026-10-05', stop: '2026-10-06', ytop_txt: '금리 5.31% · 10/5', stop_txt: '주식 · 10/6', note: '지금 금리 5.01% · ?', note_col: yel}
+  at_p2: [1, 3.0]
+  at_m2: [1, 5.0]
+  at_m1: [2, 0.4]
+  at_n1: [3, 0.2]
+  at_n2: [4, 0.4]
   narration:
-  - 그럼 지금은요? 미국 10년물 금리는 올해 10월 5일, 5.31%로 꼭대기를 찍었어요.
-  - 지금은 5.01%. 일단은 내려온 상태예요.
-- type: hf
-  template: wcompare
-  chapter: 지금은
-  bg: ev_wallst.jpg
-  kicker: 금리 꼭대기와 주식 꼭대기가 붙어 있던 해
-  title: 1966년 vs 지금
-  head_a: '1966년'
-  head_b: '2026년'
-  rows:
-  - {a: '금리 꼭대기 2월 9일', b: '금리 꼭대기 10월 5일', sym: '', 'on': 1, offset: 3.4}
-  - {a: '주식 꼭대기 같은 날', b: '주식 꼭대기 하루 뒤', same: true, sym: '≈', 'on': 2, offset: 0.4}
-  - {a: '마지막 랠리 없이 -22%', b: '나스닥 한때 -20%', sym: '?', 'on': 2, offset: 3.2}
-  concl: 순서가 '거의 동시'였던 건 1966년뿐
-  at_n: [3, 0.4]
-  narration:
-  - 그런데 S&P500과 나스닥의 꼭대기는 10월 6일. 금리 꼭대기 바로 다음 날이에요. 12번 중 이렇게 붙어 있던 해는 딱 한 번, 1966년이에요.
+  - 그럼 지금은요? 미국 10년물 금리는 올해 10월 5일, 5.31%로 꼭대기를 찍었어요. 그런데 S&P500과 나스닥의 꼭대기는 10월 6일. 바로 다음 날이에요.
+  - 12번 중 이렇게 붙어 있던 해는 딱 한 번, 1966년이에요.
   - 그해엔 마지막 랠리 없이 바로 22% 빠졌어요. 그리고 올해 나스닥도 11월 20일까지 한때 20% 가까이 빠졌죠.
-  - 그래서 많은 사람이 10월이 꼭대기였다고 말해요. 그런데 제베르그는 정반대로 봐요.
+  - 지금 금리는 5.01%로 내려와 있어요. 그래서 많은 사람이 10월이 꼭대기였다고 말해요. 그런데 제베르그는 정반대로 봐요.
 - type: quote
   chapter: 지금은
   file: assets/foreign_raw/zeberg_Y366RSW7TzY.webm
@@ -251,17 +244,15 @@ scenes:
   narration: []
 # ── 갈림길 ──
 - type: hf
-  template: wchips
+  template: wsignal
   chapter: 갈림길
   bg: phone_chart.jpg
   kicker: 앞으로 볼 숫자 2개 · 10년물 5.31% · 나스닥100 31,224
-  title: 세 갈래 시나리오
-  chips:
-  - {num: A, text: 금리가 5.31%를 다시 넘는다, sub: 순서상 진짜 꼭대기도 아직, 'on': 2, offset: 0.4}
-  - {num: B, text: 금리는 못 넘고 나스닥이 신고가, sub: 제베르그의 '마지막 랠리', 'on': 2, offset: 7.0}
-  - {num: C, text: 금리도 주가도 못 넘는다, sub: 1966년처럼 10월이 꼭대기, 'on': 3, offset: 0.3}
-  ch: 190
-  fs: 50
+  title: 세 갈래 신호
+  items:
+  - {key: A, cond: 금리가 5.31%를 다시 넘는다, mean: 순서상 진짜 꼭대기도 아직, col: white, 'on': 2, offset: 0.4}
+  - {key: B, cond: 금리는 못 넘고 나스닥이 신고가, mean: 제베르그의 '마지막 랠리', col: yel, 'on': 2, offset: 7.0}
+  - {key: C, cond: 금리도 주가도 못 넘는다, mean: 1966년처럼 10월이 꼭대기, col: red, 'on': 3, offset: 0.3}
   narration:
   - 그래서 앞으로 볼 숫자는 딱 두 개예요. 10년물 금리 5.31%, 그리고 나스닥100의 꼭대기 31,224.
   - A, 금리가 5.31%를 다시 넘으면, 금리 꼭대기가 아직이에요. 순서대로라면 진짜 꼭대기도 아직 뒤예요. B, 금리는 못 넘고 나스닥이 신고가를 내면, 제베르그의 마지막 랠리예요.
