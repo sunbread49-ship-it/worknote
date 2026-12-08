@@ -290,7 +290,7 @@ def t_twinpits(v, th, dur):
     w = (X1 - X0) / n
     t0, c0, j0 = _ttl(v, 70, v.get("title_size", 64))
     body = t0 + (f'<div class="abs gr" style="left:{X0 - 40}px;width:{X1 - X0 + 80}px;top:{TOP - 3}px"></div>'
-                 f'<div class="abs lg2" style="{"right:150px;left:auto;top:170px" if os.environ.get("HF_CALM") == "1" else f"left:{X0}px;top:{TOP - 90}px"}"><i style="background:{BLU}"></i>{_esc(v.get("name_a", "TQQQ"))}'
+                 f'<div class="abs lg2" style="{"right:150px;left:auto;top:170px" if (os.environ.get("HF_CALM") == "1" or os.environ.get("HF_WIS") == "1") else f"left:{X0}px;top:{TOP - 90}px"}"><i style="background:{BLU}"></i>{_esc(v.get("name_a", "TQQQ"))}'
                  f'<i style="background:{SRD};margin-left:34px"></i>{_esc(v.get("name_b", "SOXL"))}</div>')
     js = j0
     for i, c in enumerate(cols):
@@ -307,7 +307,7 @@ def t_twinpits(v, th, dur):
     cb, cc, cj = _center(v, top=470)
     body += cb
     css = c0 + f"""
-.gr{{height:{3 if os.environ.get("HF_CALM") == "1" else 6}px;background:{"rgba(255,255,255,.28)" if os.environ.get("HF_CALM") == "1" else f"linear-gradient(90deg,rgba(61,220,151,0),{GREEN},rgba(61,220,151,0));box-shadow:0 0 18px {GREEN}"}}}
+.gr{{height:{3 if (os.environ.get("HF_CALM") == "1" or os.environ.get("HF_WIS") == "1") else 6}px;background:{"rgba(255,255,255,.28)" if (os.environ.get("HF_CALM") == "1" or os.environ.get("HF_WIS") == "1") else f"linear-gradient(90deg,rgba(61,220,151,0),{GREEN},rgba(61,220,151,0));box-shadow:0 0 18px {GREEN}"}}}
 .lg2{{font-family:Pretendard;font-size:36px;color:#fff}} .lg2 i{{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:10px;vertical-align:-3px}}
 .pit{{width:104px;transform-origin:top;border-radius:0 0 18px 18px}}
 .pn2{{width:160px;text-align:center;font-family:Pretendard;font-size:48px;opacity:0}}

@@ -21,7 +21,7 @@ def t_decadeboard(v, th, dur):
     unit = (BASE - TOP) / vmax
     cw = (X1 - X0) / n
     bw = min(70, cw * 0.32)
-    calm = os.environ.get("HF_CALM") == "1"   # 12/8: 왕관 빼고 · 진 쪽 숫자는 흐리게 작게 · 소수점 없음
+    calm = (os.environ.get("HF_CALM") == "1" or os.environ.get("HF_WIS") == "1")   # 12/8: 왕관 빼고 · 진 쪽 숫자는 흐리게 작게 · 소수점 없음
     fmt = v.get("fmt", "{:+.0f}%" if calm else "{:+.1f}%")
     LBY = BASE + 58 + ((max(0, -min(min(c["a"], c["b"]) for c in cols)) * unit + 36) if calm else 0)   # 12/8: 마이너스 막대와 연대 글자 안 겹치게
     t0, c0, j0 = _ttl(v, 70, 66)

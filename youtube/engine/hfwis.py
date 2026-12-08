@@ -143,14 +143,21 @@ def t_wline(v, th, dur):
     from engine import data as D
     s = D.series(v["series"], v.get("start"), v.get("end"))
     s = s.resample("W").last().dropna() if len(s) > 900 else s
-    X0, Y0, W, H = 280, v.get("top", 250), 1360, v.get("height", 520)
+    s2 = None
+    if v.get("series2"):   # 두 번째 선(노랑) · 같은 날짜로 맞춤
+        s2 = D.series(v["series2"], v.get("start"), v.get("end"))
+        s2 = s2.reindex(s.index, method="ffill").dropna()
+        s = s.loc[s2.index]
+    X0, Y0, W, H = 280, v.get("top", 250), (1180 if v.get("series2") else 1360), v.get("height", 520)
     log = v.get("log", False)
-    lo, hi = float(v.get("lo", s.min() * (0.8 if log else 0.92))), float(v.get("hi", s.max() * (1.25 if log else 1.06)))
+    mn, mx = (min(s.min(), s2.min()), max(s.max(), s2.max())) if s2 is not None else (s.min(), s.max())
+    lo, hi = float(v.get("lo", mn * (0.8 if log else 0.92))), float(v.get("hi", mx * (1.25 if log else 1.06)))
     f = (lambda p: math.log(p)) if log else (lambda p: p)
     Y = lambda p: Y0 + H - (f(p) - f(lo)) / (f(hi) - f(lo)) * H
     n = len(s)
     X = lambda i: X0 + i * W / (n - 1)
     path = "M" + " L".join(f"{X(i):.1f} {Y(p):.1f}" for i, p in enumerate(s.values))
+    path2 = ("M" + " L".join(f"{X(i):.1f} {Y(p):.1f}" for i, p in enumerate(s2.values))) if s2 is not None else ""
     tb, tc, tj = _title(v, top=110)
     pre = v.get("prefix", "$")
     grid = "".join(f'<line x1="{X0}" x2="{X0 + W}" y1="{Y(g):.0f}" y2="{Y(g):.0f}" stroke="#fff" stroke-opacity=".1"/>'
@@ -165,6 +172,14 @@ def t_wline(v, th, dur):
     D0, D1 = v.get("draw", 0.3), v.get("draw_end", 0.3 + v.get("draw_dur", 3.0))
     js = tj + (f'{{const p=document.getElementById("wlp");const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;'
                f'tl.to(p,{{strokeDashoffset:0,duration:{max(0.5, D1 - D0):.2f},ease:"none"}},{D0:.3f});}}\n')
+    ends = ""
+    if s2 is not None:
+        js += (f'{{const p=document.getElementById("wlp2");const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;'
+               f'tl.to(p,{{strokeDashoffset:0,duration:{max(0.5, D1 - D0):.2f},ease:"none"}},{D0:.3f});}}\n')
+        for k, (ser, col, lab) in enumerate(((s, "#ECECEC", v.get("end_a", "")), (s2, YEL, v.get("end_b", "")))):
+            y = Y(ser.values[-1]) + v.get("end_dy", [0, 0])[k]
+            ends += f'<div id="we{k}" class="abs we" style="left:{X0 + W + 16}px;top:{y - 24:.0f}px;color:{col}">{_esc(lab)}</div>'
+            js += f'tl.fromTo("#we{k}",{{opacity:0}},{{opacity:1,duration:.4}},{D1:.3f});\n'
     for k, h in enumerate(v.get("hlines", [])):
         js += f'tl.to(["#wh{k}","#wht{k}"],{{opacity:1,duration:.4}},{h.get("T", v.get("hl", D1)):.3f});\n'
     dots, tags = "", ""
@@ -180,9 +195,11 @@ def t_wline(v, th, dur):
         js += (f'tl.fromTo("#wd{k}",{{opacity:0,attr:{{r:22}}}},{{opacity:1,attr:{{r:11}},duration:.4}},{e["T"]:.3f});\n'
                f'tl.fromTo("#wg{k}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.4}},{e["T"] + 0.1:.3f});\n')
     body = tb + (f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{grid}{yrs}{hl}'
-                 f'<path id="wlp" d="{path}" fill="none" stroke="#ECECEC" stroke-width="4" stroke-linejoin="round"/>{dots}</svg>{tags}')
+                 f'<path id="wlp" d="{path}" fill="none" stroke="#ECECEC" stroke-width="4" stroke-linejoin="round"/>'
+                 + (f'<path id="wlp2" d="{path2}" fill="none" stroke="{YEL}" stroke-width="4" stroke-linejoin="round"/>' if path2 else "") + f'{dots}</svg>{tags}{ends}')
     css = tc + f"""
 svg text{{{F}}}
+.we{{{F};font-size:38px;font-weight:800;white-space:nowrap;opacity:0}}
 .wg{{width:400px;text-align:center;{F};opacity:0}} .wg b{{display:block;font-size:44px;font-weight:900}} .wg small{{display:block;font-size:26px;color:{SUB}}}"""
     return body, css, js
 
@@ -191,16 +208,17 @@ svg text{{{F}}}
 def t_wcompare(v, th, dur):
     rows = v["rows"]   # [{a, b, same, T}]
     ha, hb = v.get("head_a", ""), v.get("head_b", "")
-    top = v.get("top", 330)
+    top = v.get("top", 380 if v.get("title") else 330)
     gap = v.get("gap", 150)
-    body = (f'<div id="wca" class="abs wch" style="left:200px">{_esc(ha)}</div>'
+    tb, tc, tj = _title(v, top=110)
+    body = tb + (f'<div id="wca" class="abs wch" style="left:200px">{_esc(ha)}</div>'
             f'<div id="wcb" class="abs wch" style="left:1080px;color:{YEL}">{_esc(hb)}</div>'
             f'<div id="wcl" class="abs wcl" style="top:{top - 40}px"></div>')
     js = ('tl.fromTo(["#wca","#wcb"],{opacity:0,y:12},{opacity:1,y:0,duration:.45,stagger:.12},0.15);\n'
-          'tl.fromTo("#wcl",{scaleX:0},{scaleX:1,duration:.6,ease:"power2.out"},0.3);\n')
+          'tl.fromTo("#wcl",{scaleX:0},{scaleX:1,duration:.6,ease:"power2.out"},0.3);\n') + tj
     for i, r in enumerate(rows):
         y = top + i * gap
-        sym = "=" if r.get("same") else "≠"
+        sym = r.get("sym", "=" if r.get("same") else "≠")
         sc = SUB if r.get("same") else YEL
         body += (f'<div id="wra{i}" class="abs wcr" style="left:200px;top:{y}px">{_esc(r["a"])}</div>'
                  f'<div id="wrs{i}" class="abs wcs" style="top:{y - 10}px;color:{sc}">{sym}</div>'
@@ -210,7 +228,12 @@ def t_wcompare(v, th, dur):
         js += (f'tl.fromTo("#wra{i}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.4}},{T:.3f});\n'
                f'tl.fromTo("#wrb{i}",{{opacity:0,x:20}},{{opacity:1,x:0,duration:.4}},{T + 0.5:.3f});\n'
                f'tl.fromTo("#wrs{i}",{{opacity:0,scale:1.6}},{{opacity:1,scale:1,duration:.35,ease:"back.out(2)"}},{T + 0.9:.3f});\n')
+    if v.get("concl"):
+        body += f'<div id="wcc" class="abs wcc">{_esc(v["concl"])}</div>'
+        js += f'tl.fromTo("#wcc",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5}},{v.get("n", dur - 2):.3f});\n'
     css = f"""
+{tc}
+.wcc{{left:0;right:0;top:{v.get("concl_top", 860)}px;text-align:center;{F};font-size:56px;font-weight:800;color:{YEL};opacity:0}}
 .wch{{top:{top - 130}px;width:640px;text-align:center;{F};font-size:52px;font-weight:800;color:{INK};opacity:0}}
 .wcl{{left:200px;width:1520px;height:2px;background:rgba(255,255,255,.3);transform-origin:center}}
 .wcl2{{left:200px;width:1520px;height:1px;background:rgba(255,255,255,.1)}}
