@@ -2536,8 +2536,8 @@
  {
   "channel": "science",
   "id": "o4p8lEpcpYs",
-  "at": "2026-12-14T18:20",
-  "note": "sci20_geminids 전용쇼츠1",
+  "at": "2026-12-12T18:20",
+  "note": "sci20_geminids 전용쇼츠1 · 12/8 사용자: 토요일로 당김",
   "done": null
  },
  {
@@ -2550,8 +2550,8 @@
  {
   "channel": "science",
   "id": "V3ZEANleenE",
-  "at": "2026-12-14T21:20",
-  "note": "sci20_geminids 전용쇼츠2",
+  "at": "2026-12-12T21:20",
+  "note": "sci20_geminids 전용쇼츠2 · 12/8 사용자: 토요일로 당김",
   "done": null
  },
  {
@@ -2564,8 +2564,8 @@
  {
   "channel": "science",
   "id": "5D5UDu2A66w",
-  "at": "2026-12-15T12:20",
-  "note": "sci20_geminids 전용쇼츠3",
+  "at": "2026-12-13T12:20",
+  "note": "sci20_geminids 전용쇼츠3 · 12/8 사용자: 토요일로 당김",
   "done": null
  },
  {
@@ -2633,9 +2633,9 @@
  },
  {
   "channel": "science",
-  "id": "vzPhegKGOBM",
-  "at": "2026-12-14T17:50",
-  "note": "sci20_geminids long · 12/8 업로드(publishAt 예약)",
+  "id": "zpK_iUMjcYc",
+  "at": "2026-12-12T17:50",
+  "note": "sci20_geminids long · 12/8 사용자: 토요일로 당김(14일 밤 극대) · 구 vzPhegKGOBM 삭제",
   "done": null
  }
 ]
