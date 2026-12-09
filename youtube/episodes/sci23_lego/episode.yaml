@@ -334,6 +334,7 @@ scenes:
   template: wsteps
   chapter: 1958년 1월 28일
   bg: lego_town.jpg
+  tts_take: 1   # 12/10 음높이 편차 50% → 다시 녹음
   kicker: 1955년 · 레고 놀이 시스템
   title: 마지막 문제 하나
   items:

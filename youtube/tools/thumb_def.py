@@ -185,7 +185,150 @@ def ep044_F():
     return im
 
 
-SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F)}
+# ── sci24 산타 상상실험 ─────────────────────────────────────
+def _nast_right(bg=(40, 10, 14), x=720):
+    """내스트 산타(세로 그림)를 오른쪽에 통째로 · 왼쪽은 어두운 바탕"""
+    im = Image.new("RGB", (W, H), bg)
+    s = Image.open(ROOT / "assets/photos/sci24_nast.jpg").convert("RGB")
+    s = s.resize((int(s.width * H / s.height), H), Image.LANCZOS)
+    im.paste(s, (x, 0))
+    g = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(g)
+    for i in range(160):   # 그림 왼쪽 가장자리를 부드럽게
+        d.line([(x + i, 0), (x + i, H)], fill=int(255 * (1 - i / 160) ** 1.5))
+    return Image.composite(Image.new("RGB", (W, H), bg), im, g)
+
+
+def sci24_D():
+    """숫자 하나 크게: 산타(내스트 1881) 오른쪽 + '1초에 9,000채'"""
+    im = _nast_right()
+    text(im, (60, 200), "산타가 1초에 들러야 할 집", 70, WHT, stroke=12)
+    bb = text(im, (50, 300), "9,000", 250, YEL, fnt=FH, stroke=16)
+    text(im, (bb[2] + 20, bb[3] - 30), "채", 120, WHT, anchor="ld", stroke=14)
+    logo(im, "science")
+    return im
+
+
+def sci24_E():
+    """속도 사다리: 총알 → 우주정거장 → 별똥별 → 산타(노랑 점선) · '별똥별의 몇 배?'"""
+    im = photo("gem_fireball_alma.jpg", dark=0.62, blur=4, sat=0.7)
+    d = ImageDraw.Draw(im)
+    pts = [(140, 650), (430, 600), (720, 530), (1180, 330)]
+    d.line(pts[:3], fill=(235, 240, 255), width=10)
+    x0, y0 = pts[2]
+    for k in range(12):   # 점선
+        a, b = k / 12, (k + 0.55) / 12
+        d.line([(x0 + (pts[3][0] - x0) * a, y0 + (pts[3][1] - y0) * a), (x0 + (pts[3][0] - x0) * b, y0 + (pts[3][1] - y0) * b)], fill=YEL, width=10)
+    for (x, y), c in zip(pts, [WHT, WHT, WHT, YEL]):
+        d.ellipse((x - 22, y - 22, x + 22, y + 22), fill=c, outline=INK, width=5)
+    text(im, (140, 600), "총알", 50, WHT, anchor="md", stroke=8)
+    text(im, (430, 550), "우주정거장", 50, WHT, anchor="md", stroke=8)
+    text(im, (720, 480), "별똥별", 50, WHT, anchor="md", stroke=8)
+    text(im, (1150, 330), "산타", 90, YEL, fnt=FH, anchor="rm", stroke=12)
+    text(im, (60, 60), "산타 썰매에 필요한 속도", 76, WHT, stroke=12)
+    text(im, (50, 160), "별똥별의 몇 배?", 140, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci24_F():
+    """1905년 영화 속 지붕 위 산타 · 순록 + '루돌프 1,470만 마리?'"""
+    im = photo("sci24_film_roof.jpg", focus=(0.5, 0.4), sat=1.0)
+    im = grad(im, "left", 0.85, 0.8)
+    text(im, (70, 210), "선물 다 실으면 필요한 루돌프", 70, WHT, stroke=12)
+    bb = text(im, (55, 310), "1,470만", 200, YEL, fnt=FH, stroke=16)
+    text(im, (bb[2] + 16, bb[3] - 26), "마리?", 100, WHT, anchor="ld", stroke=12)
+    logo(im, "science")
+    return im
+
+
+# ── ep045 배당락 막차 ──────────────────────────────────────
+def ep045_D():
+    """달력형: 12월 28일(노랑 · 막차) → 29일(흐림 · 배당락) 화살표 + '배당 막차, 남을까?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    bg = photo("jg_cash.jpg", dark=0.78, blur=8, sat=0.6)
+    im = Image.blend(im, bg, 0.7)
+    calendar(im, (70, 220, 340, 540), "12월", "28", "배당 막차", (220, 170, 20))
+    calendar(im, (430, 270, 640, 540), "12월", "29", "배당락", (150, 40, 40), dim=True)
+    d = ImageDraw.Draw(im)
+    arrow(d, (348, 405), (420, 405), YEL, w=14, head=34)
+    text(im, (1230, 250), "사서 다음 날 팔면", 64, WHT, anchor="ra", stroke=10)
+    text(im, (1230, 350), "남을까?", 140, YEL, fnt=FH, anchor="ra", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+def ep045_E():
+    """충격 숫자형: 배당 1등 종목, 막차 7번 중 '0번' (정답 = 누가 이겼는지는 숨김)"""
+    im = photo("crash_screen.jpg", focus=(0.85, 0.5), dark=0.45, sat=0.7, blur=3)
+    im = grad(im, "left", 0.97, 0.95)
+    text(im, (70, 150), "배당 1등 종목, 배당 막차 탔더니", 72, WHT, stroke=11)
+    bb = text(im, (60, 560), "7번 중", 160, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 30, 560), "0번", 300, YEL, fnt=FH, stroke=18, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep045_F():
+    """선수형: 로고 5개 한 줄 + '배당 막차 10년, 1등은?'"""
+    im = Image.new("RGB", (W, H), (14, 16, 24))
+    bg = photo("krx_building.jpg", dark=0.75, blur=10, sat=0.5)
+    im = Image.blend(im, bg, 0.7)
+    logos = ["logo_ibk.png", None, "logo_hana.png", "logo_hyundai.png", "logo_samsung.png"]
+    names = ["기업은행", "KT&G", "하나금융", "현대차", "삼성전자"]
+    d = ImageDraw.Draw(im)
+    tw, gap, y = 216, 24, 330
+    x0 = (W - 5 * tw - 4 * gap) // 2
+    for i, (lg, nm) in enumerate(zip(logos, names)):
+        x = x0 + i * (tw + gap)
+        d.rounded_rectangle((x, y, x + tw, y + 110), 16, fill=(244, 242, 238))
+        if lg:
+            L = Image.open(ROOT / "assets/photos" / lg).convert("RGBA")
+            L.thumbnail((tw - 30, 80), Image.LANCZOS)
+            im.paste(L, (x + (tw - L.width) // 2, y + (110 - L.height) // 2), L)
+        else:
+            d.text((x + tw // 2, y + 55), nm, font=font(FB, 44), fill=(20, 20, 24), anchor="mm")
+        d = ImageDraw.Draw(im)
+    text(im, (640, 110), "고배당주 5개 · 배당 막차 10년", 74, YEL, anchor="ma", stroke=12)
+    text(im, (640, 480), "1등은?", 170, WHT, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+# ── sci23 레고 ─────────────────────────────────────────────
+def sci23_D():
+    """숫자 하나: 2×4 블록 6개 → 9억 가지"""
+    im = photo("lego_brick2x4.jpg", focus=(0.5, 0.5), sat=1.0)
+    im = grad(im, "left", 0.85, 0.8)
+    text(im, (70, 170), "레고 블록 6개로 만드는 모양", 80, WHT, stroke=12)
+    text(im, (60, 290), "9억 가지", 260, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci23_E():
+    """역경: 불타는 공장 + '세 번'"""
+    im = photo("lego_fire60.jpg", focus=(0.5, 0.45), sat=1.0)
+    im = grad(im, "left", 0.85, 0.75)
+    text(im, (70, 170), "레고 창업자 공방이 불탄 횟수", 76, WHT, stroke=12)
+    text(im, (60, 290), "세 번", 260, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci23_F():
+    """원조 반전: 키디크래프트 블록 사진 + '영국 회사'"""
+    im = photo("lego_kiddicraft.jpg", focus=(0.5, 0.5), sat=0.95)
+    im = grad(im, "left", 0.85, 0.75)
+    text(im, (70, 170), "레고 블록을 처음 만든 곳", 84, WHT, stroke=12)
+    text(im, (60, 290), "영국 회사", 230, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
+        "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
+        "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F)}
 
 
 def sheet(ep):
