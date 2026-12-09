@@ -21,7 +21,7 @@ def pick3(ep, keys):
     return {(k + " · 기본" if i == 0 else k + " · 테스트"): f"out/{ep}/thumbs_{'abc' if k in 'ABC' else 'def'}/{k}.png" for i, k in enumerate(keys)}
 
 EPS = [
-    ("ep044_bounce_day", "주식", "코스피 +2% 반등한 날 5천만 원 넣은 사람들, 1년 뒤", pick3("ep044_bounce_day", "EDF"), "썸네일 E(기본)·D·F 테스트 · 초안 · 12/21 17:50 예정 · 위즈덤 + 새 템플릿 7종(hfstock15) · 반등일 225번 백테스트 · 영상 클립 파일 대기 · 쇼츠 3개 예약"),
+    ("ep044_bounce_day", "주식", "코스피 +2% 반등한 날 5천만 원 넣은 사람들, 1년 뒤", pick3("ep044_bounce_day", "EDF"), "썸네일 E(기본)·D·F 테스트 · 12/9 업로드 x_DvdqeUp0o · 12/21 17:50 공개 예약 · 피터 린치 클립 · 위즈덤 + 새 템플릿 7종(hfstock15) · 반등일 225번 백테스트 · 쇼츠 3개 예약"),
     ("sci22_solstice_cold", "지식", "낮이 제일 짧은 동지보다 1월이 더 추운 이유", pick3("sci22_solstice_cold", "EDA"), "썸네일 E(기본)·D·A 테스트 · 12/9 업로드 Uq_A7JXh1_A · 12/17 17:50 예정 · 위즈덤 + NASA 영상 2구간 · 새 템플릿 6종(hfwis3) · 쇼츠 3개 예약"),
     ("sci21_terra_retire", "지식", "6년 일하라던 위성이 27년 일하고 은퇴했다", abc("sci21_terra_retire"), "12/8 업로드 · 12/14 17:50 공개 예약 · 썸네일 A · 쇼츠 3개 예약 · 음높이 20% 1곳"),
     ("ep043_zeberg_sequence", "주식", "1929년 이후 최악 폭락 온다는 그 사람, 지금은 오른다?", abc("ep043_zeberg_sequence"), "해외 클립편 첫 회 · 위즈덤 변주 템플릿 8종 · 12/8 업로드 · 12/17 17:50 공개 예약 · 썸네일 A · 음높이 25% 2곳"),
