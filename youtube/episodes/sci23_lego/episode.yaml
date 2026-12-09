@@ -22,6 +22,14 @@
 # 영상 인용(비평 · 해설 목적 · 짧게): The LEGO Story(레고 공식 애니메이션 2012) 6구간 · 블룸버그 크누스토르프 인터뷰 6초 · 레고 스타워즈 1999 광고 · 레고 무비 공식 예고편(무음 배경)
 # 엔딩: 찬반 — "남의 아이디어로 시작했어도 더 잘 만들었다면 레고가 진짜 원조다" (직전 sci22 예측 게임 · sci21 편지와 다름)
 # 템플릿: 위즈덤(wnum · wsteps · wgap · wcompare · wphoto) — 직전 sci22(wdates · wdaybar · wchips · wsunset · wlag · wledger · wclock) 도안 안 씀(wnum만 1번 겹침)
+# ── 12/9 추가 사실(요즘 레고 장면) ──
+#   75419 데스스타 2025.10 · 9,023개 · 미국 $999.99 · 한국 1,399,000원 · 역대 최고가 세트 (lego.com/ko-kr/product/death-star-75419)
+#   21065 사그라다 파밀리아 2026 · 12,060개 · 부품 수 역대 최다 (lego.com 2026.6 발표) · 이전 기록 31203 월드맵 11,695개
+#   미스터 골드 2013 CMF 시리즈10 · 5,000개 한정 · 재판매 약 $5천~1만 (BrickEconomy · CBC 2023) → '수백만~천만 원 가까이'
+#   14K 금 2x4 브릭 1979~81 25년 근속 선물 · 2017 Catawiki £15,750(약 $19.6K ≈ 2,700만 원)
+#   실물 크기 X윙 2013.5 타임스스퀘어 · 5,335,200개 · 약 20.9t · 날개 44ft(13.4m) (Guinness · PopSci)
+#   부가티 시론 2018.8 · 테크닉 부품 100만 개+ · 접착제 없음 · 약 20km/h (Bugatti 보도자료)
+#   배경 사진: lego_falcon.jpg = 10179 UCS 밀레니엄 팔콘(2007, CC BY-SA 2.0 Tim Moreillon) — 데스스타 사진은 무료 이미지 없음
 title: "레고, 망한 목수의 나무 장난감 가게가 세계 1위가 되기까지"
 series_tag: 기업 이야기 · 레고
 clip_theme: science
@@ -179,7 +187,7 @@ scenes:
   - {label: '덴마크어 leg godt', num: 잘 놀아라, sub: LEG + GOdt = LEGO, 'on': 2, offset: 0.2}
   - {label: 이름 공모 상품, num: 와인 1병, sub: 우승자는 올레 본인, color: white, 'on': 2, offset: 4.0}
   pops:
-  - {icon: lego, x: 960, y: 760, 'on': 2, offset: 0.6, hide: [2, 3.7]}
+  - {img: lego_logo.jpg, size: 200, ar: 1, x: 960, y: 760, 'on': 2, offset: 1.6, hide: [2, 3.7]}   # 12/9 사용자: 레고 로고(CI)가 한 번도 안 나옴
   - {icon: glass-full, hl: true, x: 1075, y: 760, 'on': 2, offset: 4.3}
   - {icon: trophy, x: 845, y: 760, 'on': 2, offset: 6.5}
   narration:
@@ -454,6 +462,40 @@ scenes:
   - [1.2, 3.6, "창업 때부터 레고의 모토는"]
   - [3.6, 6.3, "**가장 큰** 회사가 아니라 **최고의** 회사예요."]
   narration: []
+# ── 요즘 레고 (12/9 사용자: 비싼 세트 · 한정판 · 신기한 작품) ──
+- type: hf
+  template: wnum
+  chapter: 요즘 레고
+  bg: lego_falcon.jpg
+  kicker: 요즘 레고 세트, 얼마까지?
+  items:
+  - {label: '데스스타 (2025) · 9,023개', num: 139만 9천 원, sub: 레고 역사상 가장 비싼 세트, 'on': 1, offset: 2.4}
+  - {label: '사그라다 파밀리아 (2026)', num: '1만 2,060개', sub: 부품 수 역대 최다, color: white, 'on': 2, offset: 0.6}
+  narration:
+  - 그럼 요즘 레고는 얼마까지 할까요? 2025년에 나온 스타워즈 데스스타는 부품 9,023개, 우리나라 정가 139만 9천 원. 레고 역사상 가장 비싼 세트예요.
+  - 부품 수 기록은 올해 바뀌었어요. 2026년 사그라다 파밀리아 성당이 1만 2,060개로 역대 최다예요.
+- type: hf
+  template: wnum
+  chapter: 요즘 레고
+  bg: lego_colorbricks.jpg
+  kicker: 한정판의 세계
+  items:
+  - {label: '미스터 골드 (2013) · 5,000개 한정', num: 수백만~천만 원, sub: 원래는 몇천 원짜리 랜덤 피규어, 'on': 1, offset: 2.6}
+  - {label: '14K 금 브릭 · 직원 25년 근속 선물', num: 약 2,700만 원, sub: 2017년 경매 낙찰가, color: white, 'on': 2, offset: 1.8}
+  narration:
+  - 한정판은 더해요. 2013년 랜덤 피규어 봉지에 딱 5,000개만 넣은 '미스터 골드'는, 지금 하나에 수백만 원에서 천만 원 가까이 거래돼요.
+  - 레고가 25년 일한 직원에게 선물한 14K 금 블록 하나는, 2017년 경매에서 우리 돈 약 2,700만 원에 팔렸어요.
+- type: hf
+  template: wnum
+  chapter: 요즘 레고
+  bg: lego_bugatti.jpg
+  kicker: 블록으로 만든 진짜
+  items:
+  - {label: '실물 크기 X윙 (2013)', num: 533만 개, sub: '날개 13m · 무게 약 21톤', 'on': 1, offset: 2.0}
+  - {label: '타고 달리는 부가티 (2018)', num: 시속 20km, sub: '부품 100만 개 · 접착제 0', color: white, 'on': 2, offset: 2.4}
+  narration:
+  - 블록으로 이런 것도 만들어요. 2013년 뉴욕 타임스스퀘어에 나타난 실물 크기 스타워즈 X윙은 블록 533만 개, 무게가 약 21톤이었어요.
+  - 2018년엔 부품 100만 개로 만든 실물 크기 부가티 자동차가 나왔는데, 접착제 하나 없이 사람이 타고 시속 20km로 달렸어요.
 - type: outro
   chapter: 찬반
   heading: '베껴 시작해도, 더 잘 만들면 원조다?'
