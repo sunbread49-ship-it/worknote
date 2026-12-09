@@ -1,0 +1,215 @@
+"""썸네일 D/E/F — 2026-12-09 조사 반영 (글자 2줄 · 14자 이내 · 크게 / 초점 하나 / 제목 반복 금지 / 오른쪽 아래 비움)
+  python3 tools/thumb_def.py [ep ...]  → out/<ep>/thumbs_def/D.png E.png F.png + 비교표(ABC+DEF).jpg
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+
+ROOT = Path(__file__).resolve().parents[1]
+W, H = 1280, 720
+FB = str(ROOT / "assets/fonts/Pretendard-Black.otf")
+FH = str(ROOT / "assets/fonts/BlackHanSans-Regular.ttf")
+YEL, RED, GRN, WHT, INK = (255, 214, 0), (240, 64, 60), (40, 210, 120), (255, 255, 255), (14, 16, 22)
+
+
+def font(path, size):
+    return ImageFont.truetype(path, size)
+
+
+def photo(name, focus=(0.5, 0.5), dark=0.0, blur=0, sat=1.0, size=(W, H)):
+    im = Image.open(ROOT / "assets/photos" / name).convert("RGB")
+    s = max(size[0] / im.width, size[1] / im.height)
+    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    x = int((im.width - size[0]) * focus[0]); y = int((im.height - size[1]) * focus[1])
+    im = im.crop((x, y, x + size[0], y + size[1]))
+    if sat != 1.0:
+        im = ImageEnhance.Color(im).enhance(sat)
+    if blur:
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+    if dark:
+        im = Image.blend(im, Image.new("RGB", size, (0, 0, 0)), dark)
+    return im
+
+
+def grad(im, side="left", strength=0.85, width=0.65):
+    """한쪽을 어둡게 (글자 자리)"""
+    g = Image.new("L", (W, H))
+    d = ImageDraw.Draw(g)
+    w = int(W * width)
+    for i in range(w):
+        a = int(255 * strength * (1 - i / w) ** 1.3)
+        x = i if side == "left" else W - 1 - i
+        d.line([(x, 0), (x, H)], fill=a)
+    return Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
+
+
+def text(im, xy, s, size, color, fnt=FB, stroke=10, anchor="la", scolor=(0, 0, 0), shadow=True):
+    d = ImageDraw.Draw(im)
+    f = font(fnt, size)
+    if shadow:
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((xy[0] + 6, xy[1] + 8), s, font=f, fill=(0, 0, 0, 170), anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0, 170))
+        im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(6))).convert("RGB"))
+        d = ImageDraw.Draw(im)
+    d.text(xy, s, font=f, fill=color, anchor=anchor, stroke_width=stroke, stroke_fill=scolor)
+    return d.textbbox(xy, s, font=f, anchor=anchor, stroke_width=stroke)
+
+
+def logo(im, ch):
+    p = ROOT / "assets/media" / ("profile_circle_science.png" if ch == "science" else "profile_circle.png")
+    lg = Image.open(p).convert("RGBA").resize((78, 78), Image.LANCZOS)
+    im.paste(lg, (26, 22), lg)   # 왼쪽 위 (오른쪽 아래는 재생 시간 자리)
+
+
+def arrow(d, p0, p1, color, w=22, head=58):
+    import math
+    d.line([p0, p1], fill=color, width=w)
+    a = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    l, r = a + math.radians(150), a - math.radians(150)
+    d.polygon([p1, (p1[0] + head * math.cos(l), p1[1] + head * math.sin(l)), (p1[0] + head * math.cos(r), p1[1] + head * math.sin(r))], fill=color)
+
+
+def calendar(im, box, month, day, sub, color_head, dim=False):
+    x0, y0, x1, y1 = box
+    d = ImageDraw.Draw(im)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 28, fill=(0, 0, 0, 150))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14))).convert("RGB"))
+    d = ImageDraw.Draw(im)
+    body = (225, 225, 228) if dim else (255, 255, 255)
+    d.rounded_rectangle(box, 28, fill=body)
+    hh = int((y1 - y0) * 0.24)
+    d.rounded_rectangle((x0, y0, x1, y0 + hh), 28, fill=color_head)
+    d.rectangle((x0, y0 + hh - 28, x1, y0 + hh), fill=color_head)
+    cx = (x0 + x1) // 2
+    d.text((cx, y0 + hh // 2), month, font=font(FB, int(hh * 0.62)), fill=WHT, anchor="mm")
+    d.text((cx, y0 + hh + (y1 - y0 - hh) * 0.44), day, font=font(FB, int((y1 - y0) * 0.42)), fill=(30, 30, 36) if not dim else (120, 120, 128), anchor="mm")
+    d.text((cx, y1 - (y1 - y0) * 0.13), sub, font=font(FB, int((y1 - y0) * 0.085)), fill=(90, 90, 100), anchor="mm")
+
+
+# ── sci22 동지 ─────────────────────────────────────────────
+def sci22_D():
+    """반전형 달력: 동지 ✕ → 1월 ○ (글자 '제일 추운 날' 한 줄)"""
+    im = photo("sol_hangang_ice.jpg", dark=0.55, blur=6, sat=0.6)
+    calendar(im, (110, 190, 470, 610), "12월", "22", "동지 · 낮 최단", (120, 124, 135), dim=True)
+    calendar(im, (640, 150, 1060, 640), "1월", "15", "기온 바닥", (40, 110, 220))
+    d = ImageDraw.Draw(im)
+    d.line([(150, 260), (430, 560)], fill=RED, width=26); d.line([(430, 260), (150, 560)], fill=RED, width=26)
+    d.ellipse((690, 300, 1010, 560), outline=RED, width=16)
+    text(im, (640, 40), "제일 추운 날?", 92, YEL, anchor="ma", stroke=12)
+    logo(im, "science")
+    return im
+
+
+def sci22_E():
+    """숫자 하나 크게: 결빙된 한강 꽉 + '+19일' (동지 →)"""
+    im = photo("sol_hangang_ice.jpg", focus=(0.5, 0.6), sat=0.9)
+    im = grad(im, "left", 0.8, 0.75)
+    text(im, (70, 150), "동지보다", 96, WHT, stroke=12)
+    text(im, (60, 270), "+19일", 300, YEL, fnt=FH, stroke=16)
+    text(im, (74, 590), "한강이 어는 날", 64, WHT, stroke=10)
+    logo(im, "science")
+    return im
+
+
+def sci22_F():
+    """그래프 초점: 해 바닥 ≠ 추위 바닥, 빨간 화살표 '한 달 늦게'"""
+    import math
+    im = photo("cl_sunset.jpg", dark=0.72, blur=10, sat=0.7)
+    d = ImageDraw.Draw(im)
+    X0, X1, Y0, Y1 = 40, 1240, 190, 520
+    def curve(shift, col, w):
+        pts = [(X0 + (X1 - X0) * i / 200, Y0 + (Y1 - Y0) * (0.5 + 0.5 * math.cos(2 * math.pi * (i / 200 - 0.5 - shift))) ** 1.0) for i in range(201)]
+        d.line(pts, fill=col, width=w, joint="curve")
+        return pts
+    s = curve(0.0, YEL, 16); t = curve(0.085, (235, 240, 255), 16)
+    bs = max(s, key=lambda p: p[1]); bt = max(t, key=lambda p: p[1])
+    for b, c in ((bs, YEL), (bt, (235, 240, 255))):
+        d.ellipse((b[0] - 22, b[1] - 22, b[0] + 22, b[1] + 22), fill=c, outline=INK, width=5)
+    arrow(d, (bs[0] - 4, bs[1] + 118), (bt[0] + 10, bt[1] + 118), RED, 18, 50)
+    text(im, (bs[0] - 30, bs[1] + 90), "해 바닥", 50, YEL, anchor="ra", stroke=8)
+    text(im, (bt[0] + 30, bt[1] + 90), "추위 바닥", 50, WHT, anchor="la", stroke=8)
+    text(im, (640, 46), "한 달 늦게 온다", 116, WHT, anchor="ma", stroke=14)
+    logo(im, "science")
+    return im
+
+
+# ── ep044 반등일 ───────────────────────────────────────────
+def ep044_D():
+    """경고형: 반등(+2%) 뒤 다시 추락하는 선 + '가짜 반등' (4번 중 3번)"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    bg = photo("crash_screen.jpg", dark=0.8, blur=8, sat=0.5)
+    im = Image.blend(im, bg, 0.6)
+    d = ImageDraw.Draw(im)
+    pts = [(130, 150), (200, 260), (330, 380), (430, 470), (520, 540), (600, 420), (650, 440), (760, 560), (900, 640), (1060, 700)]
+    d.line(pts, fill=(230, 60, 60), width=18, joint="curve")
+    d.line(pts[4:6], fill=GRN, width=22)
+    d.ellipse((600 - 24, 420 - 24, 600 + 24, 420 + 24), fill=GRN, outline=INK, width=5)
+    text(im, (600, 300), "+2%", 120, GRN, fnt=FH, anchor="ma", stroke=12)
+    text(im, (1240, 60), "4번 중 3번", 92, WHT, anchor="ra", stroke=12)
+    text(im, (1240, 170), "가짜 반등", 150, YEL, fnt=FH, anchor="ra", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+def ep044_E():
+    """숫자 공개형: '81%' 하나 크게 + '1년 뒤 웃었다' — 그런데 (호기심)"""
+    im = photo("phone_chart.jpg", focus=(0.9, 0.5), dark=0.35, sat=0.8, blur=3) if (ROOT / "assets/photos/phone_chart.jpg").exists() else photo("crash_screen.jpg", dark=0.5)
+    im = grad(im, "left", 0.97, 0.95)
+    text(im, (70, 110), "반등한 날 산 사람", 74, WHT, stroke=11)
+    text(im, (50, 200), "81%", 330, YEL, fnt=FH, stroke=18)
+    text(im, (80, 560), "1년 뒤 웃었다. 그런데", 70, WHT, stroke=11)
+    logo(im, "stock")
+    return im
+
+
+def ep044_F():
+    """대결형 분할: 같은 +2% 날, 2020 vs 1997 — 칸마다 숫자 하나"""
+    im = Image.new("RGB", (W, H))
+    L = photo("krx_building.jpg", size=(W // 2, H), dark=0.55, sat=0.4)
+    R = photo("crash_screen.jpg", size=(W // 2, H), dark=0.55, sat=0.4)
+    L = Image.blend(L, Image.new("RGB", L.size, (10, 70, 40)), 0.45)
+    R = Image.blend(R, Image.new("RGB", R.size, (90, 10, 12)), 0.45)
+    im.paste(L, (0, 0)); im.paste(R, (W // 2, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((W // 2 - 5, 0, W // 2 + 5, H), fill=WHT)
+    text(im, (320, 200), "2020", 84, WHT, anchor="ma", stroke=10)
+    text(im, (320, 300), "9,534만", 150, GRN, fnt=FH, anchor="ma", stroke=14)
+    text(im, (960, 200), "1997", 84, WHT, anchor="ma", stroke=10)
+    text(im, (960, 300), "2,572만", 150, RED, fnt=FH, anchor="ma", stroke=14)
+    text(im, (640, 40), "같은 +2% 반등 날", 86, YEL, anchor="ma", stroke=12)
+    text(im, (640, 520), "5천만 원 → 1년 뒤", 60, WHT, anchor="ma", stroke=10)
+    logo(im, "stock")
+    return im
+
+
+SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F)}
+
+
+def sheet(ep):
+    out = ROOT / "out" / ep
+    tiles = [(k, out / "thumbs_abc" / f"{k}.png") for k in "ABC"] + [(k, out / "thumbs_def" / f"{k}.png") for k in "DEF"]
+    tw, th = 640, 360
+    sh = Image.new("RGB", (tw * 3 + 40, (th + 50) * 2 + 20), (245, 245, 245))
+    d = ImageDraw.Draw(sh)
+    for i, (k, p) in enumerate(tiles):
+        x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
+        sh.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
+        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)"), font=font(FB, 30), fill=(20, 20, 20))
+    sh.save(out / "thumbs_def" / "비교표_ABCDEF.jpg", quality=88)
+    # 피드 크기 점검 (폭 168px · 휴대폰 홈 피드 근사)
+    mini = Image.new("RGB", (6 * 178 + 10, 110), (255, 255, 255))
+    for i, (k, p) in enumerate(tiles):
+        mini.paste(Image.open(p).convert("RGB").resize((168, 94), Image.LANCZOS), (10 + i * 178, 8))
+    mini.save(out / "thumbs_def" / "피드크기_ABCDEF.jpg", quality=90)
+
+
+if __name__ == "__main__":
+    for ep in (sys.argv[1:] or list(SETS)):
+        o = ROOT / "out" / ep / "thumbs_def"
+        o.mkdir(parents=True, exist_ok=True)
+        for k, fn in zip("DEF", SETS[ep]):
+            fn().save(o / f"{k}.png")
+        sheet(ep)
+        print("✔", ep, o)
