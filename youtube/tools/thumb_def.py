@@ -108,9 +108,8 @@ def sci22_E():
     """숫자 하나 크게: 결빙된 한강 꽉 + '+19일' (동지 →)"""
     im = photo("sol_hangang_ice.jpg", focus=(0.5, 0.6), sat=0.9)
     im = grad(im, "left", 0.8, 0.75)
-    text(im, (70, 150), "동지보다", 96, WHT, stroke=12)
-    text(im, (60, 270), "+19일", 300, YEL, fnt=FH, stroke=16)
-    text(im, (74, 590), "한강이 어는 날", 64, WHT, stroke=10)
+    text(im, (70, 170), "한강이 어는 날, 동지보다", 80, WHT, stroke=12)   # 12/9 사용자: 2줄로
+    text(im, (60, 290), "+19일", 300, YEL, fnt=FH, stroke=16)
     logo(im, "science")
     return im
 
@@ -159,9 +158,8 @@ def ep044_E():
     """숫자 공개형: '81%' 하나 크게 + '1년 뒤 웃었다' — 그런데 (호기심)"""
     im = photo("phone_chart.jpg", focus=(0.9, 0.5), dark=0.35, sat=0.8, blur=3) if (ROOT / "assets/photos/phone_chart.jpg").exists() else photo("crash_screen.jpg", dark=0.5)
     im = grad(im, "left", 0.97, 0.95)
-    text(im, (70, 110), "반등한 날 산 사람", 74, WHT, stroke=11)
-    text(im, (50, 200), "81%", 330, YEL, fnt=FH, stroke=18)
-    text(im, (80, 560), "1년 뒤 웃었다. 그런데", 70, WHT, stroke=11)
+    text(im, (70, 150), "반등한 날 산 사람, 1년 뒤 웃은 비율", 70, WHT, stroke=11)   # 12/9 사용자: 2줄로
+    text(im, (50, 250), "81%", 330, YEL, fnt=FH, stroke=18)
     logo(im, "stock")
     return im
 
@@ -180,8 +178,7 @@ def ep044_F():
     text(im, (320, 300), "9,534만", 150, GRN, fnt=FH, anchor="ma", stroke=14)
     text(im, (960, 200), "1997", 84, WHT, anchor="ma", stroke=10)
     text(im, (960, 300), "2,572만", 150, RED, fnt=FH, anchor="ma", stroke=14)
-    text(im, (640, 40), "같은 +2% 반등 날", 86, YEL, anchor="ma", stroke=12)
-    text(im, (640, 520), "5천만 원 → 1년 뒤", 60, WHT, anchor="ma", stroke=10)
+    text(im, (640, 40), "같은 반등 날 5천만 원, 1년 뒤", 76, YEL, anchor="ma", stroke=12)   # 12/9 사용자: 2줄로
     logo(im, "stock")
     return im
 

@@ -82,7 +82,7 @@ def _grow(lines, maxw, top):
         k = 1.25 if s < 0.7 * M else 1.06
         w = d.textlength(t, font=ImageFont.truetype(FONT, int(s * k)))
         if w > maxw:
-            k = max(1.0, k * maxw / w)
+            k = max(0.7, k * maxw / w)
         out.append((t, int(s * k), c, b))
     grow_h = sum(int(n[1] * 1.15) - int(o[1] * 1.15) for n, o in zip(out, lines))
     return out, max(40, top - grow_h // 2)
@@ -157,10 +157,10 @@ SPECS = {
         "title": "우주 나이 걸릴 계산을 5분 만에? 양자컴퓨터 쉽게 정리",
     },
     "sci14_nintendo": {
-        "A": lambda: bleed("nin_hanafuda", [L("1889년 닌텐도는", 110, YEL), L("화투"), L("가게였다", 160)]),
+        "A": lambda: bleed("nin_hanafuda", [L("1889년 닌텐도는", 110, YEL), L("화투 가게였다", 160)]),
         "B": lambda: solid((200, 16, 30), [("nin_hanafuda_old", 560, 380, -4, (1240, 50)), ("nin_switch", 560, 380, 4, (1260, 540))],
-                           [L("화투 가게가", 140), L("게임 왕이", 160), L("된 비결", 180, BLACK, YEL)], top=160),
-        "C": lambda: bleed("nin_famicom", [L("게임 왕 닌텐도", 110, YEL), L("망할 뻔한"), L("3번의 위기", 160)]),
+                           [L("화투 가게가", 150), L("게임 왕 된 비결", 160, BLACK, YEL)], top=160),
+        "C": lambda: bleed("nin_famicom", [L("게임 왕 닌텐도, 망할 뻔한", 100, YEL), L("3번의 위기", 170)]),
         "title": "닌텐도는 원래 화투 가게였다? 망할 뻔한 세 번의 위기",
     },
     "sci16_china_rise": {
