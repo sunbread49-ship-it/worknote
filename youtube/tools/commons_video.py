@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "video"
-UA = {"User-Agent": "JusikAkeosaeVideoTool/1.0 (https://github.com/sunbread49-ship-it/worknote) python-urllib"}
+UA = {"User-Agent": "ImageFetcher/1.0 (educational video research) python-urllib"}   # 12/10: 일반 UA (사용자 정보 제외)
 
 
 def api(**kw):

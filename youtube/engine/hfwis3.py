@@ -256,3 +256,4 @@ def t_wclock(v, th, dur):
 
 TEMPLATES.update({"wdates": t_wdates, "wdaybar": t_wdaybar, "wlag": t_wlag, "wledger": t_wledger, "wsunset": t_wsunset, "wclock": t_wclock})
 SFX.update({"wdates": [], "wdaybar": [], "wlag": [], "wledger": [], "wsunset": [], "wclock": []})
+from . import hfwis_sci24  # noqa: E402,F401  12/10 sci24 산타 상상실험 새 도안
