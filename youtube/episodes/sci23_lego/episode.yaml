@@ -102,6 +102,11 @@ scenes:
   - {label: 1년 매출, num: 약 18조 원, 'on': 1, offset: 0.2}
   - {label: 순이익, num: 약 3조 6천억 원, color: white, 'on': 1, offset: 2.2}
   - {label: 시작은, num: 목수 1명, sub: 1932년 · 덴마크 시골 마을, 'on': 2, offset: 0.2}
+  pops:
+  - {icon: moneybag, hl: true, x: 960, y: 760, 'on': 1, offset: 0.6, hide: [1, 2.0]}
+  - {icon: coins, x: 960, y: 760, 'on': 1, offset: 2.6, hide: [2, 0.0]}
+  - {icon: hammer, x: 845, y: 760, 'on': 2, offset: 0.6}
+  - {icon: wood, x: 1075, y: 760, 'on': 2, offset: 1.0}
   narration:
   - 1년 매출 약 18조 원, 순이익만 3조 6천억 원. 크리스마스 선물로 한 번쯤은 받아 봤을 레고가 작년에 낸 성적이에요.
   - 그런데 이 회사의 시작은, 1932년 마지막 남은 직원까지 내보내야 했던 덴마크 시골 목수 한 명이었어요.
@@ -173,6 +178,10 @@ scenes:
   items:
   - {label: '덴마크어 leg godt', num: 잘 놀아라, sub: LEG + GOdt = LEGO, 'on': 2, offset: 0.2}
   - {label: 이름 공모 상품, num: 와인 1병, sub: 우승자는 올레 본인, color: white, 'on': 2, offset: 4.0}
+  pops:
+  - {icon: lego, x: 960, y: 760, 'on': 2, offset: 0.6, hide: [2, 3.7]}
+  - {icon: glass-full, hl: true, x: 1075, y: 760, 'on': 2, offset: 4.3}
+  - {icon: trophy, x: 845, y: 760, 'on': 2, offset: 6.5}
   narration:
   - 올레는 차에 장난감을 싣고 돌아다니며, 돈이 없는 집과는 음식과 바꿔 가며 결국 다 팔았어요. 그해 크리스마스, 가족은 굶지 않았죠.
   - 이 무렵 회사에 이름이 생겨요. 덴마크어로 '잘 놀아라'라는 뜻의 '레그 고트'. 앞 글자를 따서 레고예요. 직원들과 이름 공모까지 했는데, 상품은 집에서 담근 와인 한 병, 우승자는 올레 자신이었대요.
@@ -202,6 +211,9 @@ scenes:
   items:
   - {label: 반짝 대박 상품, num: 나무 요요, 'on': 1, offset: 1.0}
   - {label: 유행이 끝난 뒤, num: 반으로 싹둑, sub: 장난감 트럭 바퀴로 재활용, color: white, 'on': 2, offset: 0.2}
+  pops:
+  - {icon: disc, x: 960, y: 760, 'on': 1, offset: 1.3, hide: [2, 0.0]}
+  - {icon: truck, x: 960, y: 760, 'on': 2, offset: 0.8}
   narration:
   - 최고만이 충분히 좋다. 지금도 레고가 쓰는 이 모토가, 니스 한 번 덜 칠한 오리에서 나온 거예요. 1930년대 레고는 나무 요요로 반짝 대박도 났어요.
   - 그런데 유행이 갑자기 끝나 창고엔 요요가 산더미. 올레는 팔다 남은 요요를 반으로 잘라, 장난감 트럭 바퀴로 썼어요.
@@ -286,6 +298,10 @@ scenes:
   - {label: 1951년, num: 플라스틱 트랙터 히트, 'on': 1, offset: 1.4}
   - {label: 1952년, num: 플라스틱 > 나무, sub: 매출 역전, color: white, 'on': 1, offset: 4.6}
   - {label: 1954년 · 영국 출장 귀국길, num: 운명의 대화, 'on': 2, offset: 0.3}
+  pops:
+  - {icon: tractor, x: 960, y: 760, 'on': 1, offset: 1.7, hide: [1, 4.5]}
+  - {icon: trending-up, x: 960, y: 760, 'on': 1, offset: 4.9, hide: [2, 0.1]}
+  - {icon: ship, x: 960, y: 760, 'on': 2, offset: 0.7}
   narration:
   - 그래도 올레는 플라스틱을 포기하지 않았어요. 1951년 플라스틱 트랙터 장난감이 히트를 치면서, 이듬해엔 플라스틱 매출이 나무를 넘어섰죠.
   - 그리고 1954년, 영국 출장에서 돌아오던 고트프레드가 덴마크 백화점의 장난감 바이어와 이야기를 나누다, 한마디를 듣게 돼요.
@@ -341,6 +357,9 @@ scenes:
   - {label: 특허 출원, num: '1958.1.28 · 오후 1:58', 'on': 1, offset: 0.4}
   - {label: 같은 해 3월 11일, num: 창업자 올레, sub: 세상을 떠나다, color: white, 'on': 2, offset: 0.3}
   - {label: 2×4 블록 6개로 만드는 모양, num: '9억 1,510만 가지', 'on': 3, offset: 0.3}
+  pops:
+  - {icon: file-certificate, hl: true, x: 960, y: 760, 'on': 1, offset: 0.8, hide: [2, 0.1]}
+  - {icon: sparkles, x: 960, y: 760, 'on': 3, offset: 0.8}
   narration:
   - 1958년 1월 28일 오후 1시 58분. 블록 안에 관을 넣은 지금의 레고 블록이 특허를 신청한 순간이에요.
   - 하지만 두 달도 안 된 3월 11일, 창업자 올레는 세상을 떠나요. 이 작은 블록이 얼마나 커질지 보지 못한 채로요.
@@ -407,6 +426,9 @@ scenes:
   - {label: 사상 최대 적자, num: 약 3,700억 원, sub: 19억 크로네, color: red, 'on': 1, offset: 3.0}
   - {label: 새 CEO, num: 35살 컨설턴트, sub: 가족 아닌 첫 사장, color: white, 'on': 2, offset: 0.4}
   - {label: 블록 부품 종류, num: '1만 2천 → 7천', 'on': 2, offset: 6.0}
+  pops:
+  - {icon: trending-down, x: 960, y: 760, 'on': 1, offset: 3.3, hide: [2, 0.1]}
+  - {icon: bulb, hl: true, x: 960, y: 760, 'on': 2, offset: 0.7}
   narration:
   - 그런데 2000년대 초, 레고는 블록을 벗어나 옷, 게임, 테마파크로 무리하게 넓히다가, 2004년 19억 크로네, 우리 돈 약 3,700억 원이라는 사상 최대 적자를 내요. 파산 직전이었죠.
   - 그때 들어온 사람이 35살 컨설턴트 출신, 가족이 아닌 첫 사장 크누스토르프였어요. 1만 2천 개가 넘던 부품 종류를 7천 개 정도로 줄이고, 다시 블록으로 돌아갔죠.

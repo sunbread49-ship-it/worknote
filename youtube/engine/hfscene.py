@@ -361,6 +361,45 @@ tl.to("#v{i}",{{color:"{th['acc']}",duration:.2}},{t0 + 1.2:.3f});"""
 TEMPLATES = {"quiz": t_quiz, "stat": t_stat, "headline": t_headline, "equation": t_equation, "globe3d": t_globe3d, "bars": t_bars}
 
 
+def _pops(v):
+    """pops: [{emoji: wine | img: lego_x.jpg, x, y, size, rot, on, offset, hide: [문장, 초]?, label?}]
+    emoji = assets/emoji/<이름>.png (예전 · 위즈덤엔 안 씀) · img = assets/photos/<파일> 흰 테두리 실물 사진 카드 · cut: true면 누끼 PNG · 조용히 페이드업"""
+    ps = v.get("pops") or []
+    if not ps:
+        return "", "", ""
+    body, js = "", ""
+    for i, q in enumerate(ps):
+        sz = q.get("size", 170 if q.get("emoji") else 360)
+        x, y = q.get("x", 1600), q.get("y", 300)
+        if q.get("icon"):   # 12/9 3차 사용자: 그림이든 뭐든 위즈덤 톤으로 → 흰 선 아이콘(Tabler, MIT) · 얇은 원 · 강조 하나만 노랑
+            svg = (ROOT / "assets/icons" / f'{q["icon"]}.svg').read_text()
+            svg = svg.replace('width="24"', 'width="100%"').replace('height="24"', 'height="100%"').replace('stroke-width="2"', 'stroke-width="1.3"')
+            sz = q.get("size", 190)
+            col = "#F5C542" if q.get("hl") else "#F4F2EE"
+            el = (f'<div class="ppi" style="width:{sz}px;height:{sz}px;color:{col};border-color:{"rgba(245,197,66,.55)" if q.get("hl") else "rgba(255,255,255,.22)"}">'
+                  f'<div style="width:{sz * .5:.0f}px;height:{sz * .5:.0f}px">{svg}</div></div>')
+        elif q.get("emoji"):
+            el = f'<img src="assets/{q["emoji"]}.png" style="width:{sz}px;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))">'
+        else:
+            el = (f'<img src="assets/{q["img"]}" style="width:{sz}px;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))">' if q.get("cut") else
+                  f'<div class="ppf" style="width:{sz}px;height:{sz * q.get("ar", 0.75):.0f}px"><img src="assets/{q["img"]}" style="object-position:{q.get("pos", "50% 50%")}"></div>')
+        if q.get("label"):
+            el += f'<div class="ppl">{_esc(q["label"])}</div>'
+        body += f'<div id="pp{i}" class="abs pp" style="left:{x - sz / 2:.0f}px;top:{y - sz / 2:.0f}px;width:{sz}px">{el}</div>'
+        T = q.get("T", 0.5)
+        # 12/9 2차 사용자: 이모지 · 통통 튀기는 위즈덤 스타일 아님 → 실물 사진 카드가 조용히 페이드업 · 착지하면 멈춤
+        js += f'tl.fromTo("#pp{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:.4,ease:"power2.out"}},{T:.3f});\n'
+        if q.get("zoom", True) and not q.get("emoji"):
+            js += f'tl.fromTo("#pp{i} .ppf img",{{scale:1.0}},{{scale:1.06,duration:6,ease:"none"}},{T:.3f});\n'
+        if q.get("X") is not None:
+            js += f'tl.to("#pp{i}",{{opacity:0,duration:.3}},{q["X"]:.3f});\n'
+    css = ("\n.pp{opacity:0;text-align:center;z-index:5} .ppf{border:6px solid #EDEDED;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 14px 30px rgba(0,0,0,.5) !important}"
+           " .ppf img{width:100%;height:100%;object-fit:cover;display:block}"
+           " .ppl{margin-top:12px;font-family:Pretendard;font-size:28px;font-weight:700;color:#A3A6AD}"
+           " .ppi{border:2px solid;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}")
+    return body, css, js
+
+
 def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
     if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
@@ -372,6 +411,8 @@ def build(template, v, theme, dur):
     if calm:   # 12/8 사용자: 색이 강하고 꽉 차서 살짝 어지럽다 → 무채색 바탕 · 채도 낮춤 · 전체 92%로 줄여 여백
         th = THEMES["calm"]
     body, css, js = TEMPLATES[template](v, th, dur)
+    pb, pc, pj = _pops(v)   # 12/9 사용자: 위즈덤 장면에 가벼운 팝업 이모지 · 사진 스티커
+    body, css, js = body + pb, css + pc, js + pj
     if v.get("tone") == "muted":
         css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
     if calm:   # 12/8 2차 사용자: '여백 = 글자 줄이기 아님' → 축소 · 흐리게 없앰. 무채색 바탕 · 빛 번짐/그림자만 걷어냄 (여백은 장면 설계로)
@@ -474,7 +515,7 @@ class HFScene(Editorial):
         if isinstance(sp.get("items"), list):   # 11/28 divcal 등
             v["items"] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp["items"]]
         for k_ in ("cols", "lines", "stops", "stages", "panels", "segs", "steps", "cards", "spots", "routes", "shots", "cands", "circles", "push", "lanes", "months", "flags", "people",
-               "cycles", "rewards", "pins", "coins", "chips", "series", "floors", "marks", "events", "bands", "notes", "results", "bounces", "zones", "blocks", "logos", "fronts", "tvs", "gears", "outputs", "tiles", "tabs", "hits", "bars", "jars", "days"):   # 11/28 ep029 세트: 목록 항목의 on → T
+               "cycles", "rewards", "pins", "coins", "chips", "series", "floors", "marks", "events", "bands", "notes", "results", "bounces", "zones", "blocks", "logos", "fronts", "tvs", "gears", "outputs", "tiles", "tabs", "hits", "bars", "jars", "days", "pops"):   # 11/28 ep029 세트: 목록 항목의 on → T
             if isinstance(sp.get(k_), list) and tpl != "headline" and sp[k_] and isinstance(sp[k_][0], dict) and "on" in sp[k_][0]:
                 v[k_] = [dict(r, T=self.line_start(r.get("on", 1)) + r.get("offset", 0.05)) for r in sp[k_]]
         for k_ in ("left", "right", "total", "line", "count", "seal", "center", "vs", "team", "stamp", "news"):   # 11/28 tower 등: {on, offset} → T
@@ -556,11 +597,15 @@ class HFScene(Editorial):
         return files
 
     def _frames(self):
+        if getattr(self, "_fdir", None) is None and self.spec.get("pops"):   # 팝업 이모지 · 사진 파일 복사 목록
+            self._pop_files = [ROOT / "assets/emoji" / f'{q["emoji"]}.png' if q.get("emoji") else ROOT / "assets/photos" / q["img"] for q in self.spec["pops"] if not q.get("icon")]
         if getattr(self, "_fdir", None) is None:
             out = Path(getattr(self, "out_dir", ROOT / "out" / "_hf"))
             work = out / "hf" / f"{getattr(self, 'idx', 0):02d}_{self.spec['template']}"
             v = self._vars()
-            files = self._prep_photos(v)
+            files = list(self._prep_photos(v) or []) + getattr(self, "_pop_files", [])
+            if v.get("pops"):
+                v["pops"] = [dict(q, X=self.line_start(q["hide"][0]) + q["hide"][1]) if q.get("hide") else q for q in v["pops"]]
             page = build(self.spec["template"], v, self.spec.get("theme", "paper"), self.dur)
             self._fdir = render_frames(page, work, self.dur, files)
             self._n = len(list(self._fdir.glob("*.jpg")))
@@ -654,3 +699,16 @@ from . import hfsci14  # noqa: E402,F401  sci19 인사청문회 (12/7 새 도안
 from . import hfsci15  # noqa: E402,F401  sci20 쌍둥이자리 유성우 (12/7 새 도안)
 from . import hfsci16  # noqa: E402,F401  sci21 테라 위성 (12/8 새 도안)
 from . import hfwis  # noqa: E402,F401  12/8 wisdom 스타일 (여백의 미 벤치마킹)
+
+
+_sfx0 = HFScene.extra_sfx
+
+
+def _sfx_pops(self):   # 12/9: 팝업마다 '뽁'
+    ev = list(_sfx0(self) or [])
+    if self.spec.get("pops"):
+        pass   # 12/9 2차: 위즈덤은 효과음 거의 없음 → 팝업 소리 뺌
+    return ev
+
+
+HFScene.extra_sfx = _sfx_pops
