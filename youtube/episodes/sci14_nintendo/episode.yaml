@@ -343,8 +343,8 @@ scenes:
   title: 위기 뒤에 나온 게임기들
   title_hl: 위기 뒤에
   shots:
-  - {img: nin_gameboy.jpg, tag: '1989', head: 게임보이, sub: '컬러까지 1억 1,869만 대', 'on': 1, offset: 0.2}
-  - {img: nin_wii.png, tag: '2006', head: Wii, sub: 온 가족이 몸으로 하는 게임 · 1억 163만 대, 'on': 1, offset: 3.2}
+  - {img: nin_gameboy.jpg, tag: '1989', head: 게임보이, sub: '컬러까지 1억 1,869만 대', 'on': 1, offset: 4.3}
+  - {img: nin_wii.png, tag: '2006', head: Wii, sub: 온 가족이 몸으로 하는 게임 · 1억 163만 대, 'on': 1, offset: 7.3}
   - {img: nin_switch.jpg, tag: '2017', head: 닌텐도 스위치, sub: 들고 다니는 TV 게임기 · 1억 5천만 대 넘게, 'on': 2, offset: 0.2}
   - {img: nin_switch2.jpg, tag: '2025', head: 스위치 2, sub: 나흘 만에 350만 대 · 역대 가장 빠른 기록, 'on': 3, offset: 0.2}
   assets: [nin_gameboy.jpg, nin_wii.png, nin_switch.jpg, nin_switch2.jpg]
