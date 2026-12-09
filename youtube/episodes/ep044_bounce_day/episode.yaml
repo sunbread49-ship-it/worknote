@@ -79,6 +79,7 @@ youtube:
 scenes:
 # ── 인트로: 숫자 + 주인공(매수 버튼 앞의 당신) ──
 - type: hf
+  tts_solo: true   # 12/9 퀴즈 삭제로 짝 장면이 사라짐 → 따로 녹음(뒤쪽 묶음 캐시 유지)
   template: bounceday
   chapter: 인트로
   theme: navy
@@ -97,24 +98,6 @@ scenes:
   narration:
   - 12월 8일, 코스피가 하루 만에 2% 올랐어요. 6월 꼭대기 9,114에서 42%나 빠진 자리에서요.
   - 5천만 원, 지금 넣어 볼까. 매수 버튼 위에서 손가락이 멈춘 분들 많을 거예요. 그래서 1990년 이후, 폭락장 한가운데서 2% 넘게 튀어 오른 날 225번을 전부 돌려 봤어요.
-# ── 퀴즈 ──
-- type: hf
-  template: quizorder
-  chapter: 퀴즈
-  theme: navy
-  bg: krx_building.jpg
-  question: 반등한 날 산 225번, 1년 뒤 이익 본 비율은?
-  highlight: 1년 뒤
-  q_line: true
-  q_size: 58
-  choices: [31%, 56%, 81%]
-  answer: 2
-  hint: 힌트 · 생각보다 높아요
-  silent_countdown: 3
-  reveal_on: 2
-  narration:
-  - 퀴즈 하나. 그 225번의 반등 날 산 사람들, 1년 뒤 이익을 본 건 몇 퍼센트일까요?
-  - 정답은 81%. 다섯 명 중 네 명은 1년 뒤 웃었어요. 그런데 이 숫자만 믿고 버튼을 누르면, 곧 아주 무서운 걸 보게 돼요.
 # ── 기간별 이익 확률 ──
 - type: hf
   template: oddsclimb

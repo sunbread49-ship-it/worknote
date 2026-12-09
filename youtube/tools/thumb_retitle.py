@@ -176,7 +176,7 @@ def make_s2(it):   # 컬러 사진(채도 낮춤) + 아래 빨간 띠에 결말 
     band = Image.new("RGBA", (l2.width + 120, l2.height + 50), (210, 30, 40, 255)).rotate(-2, expand=True, resample=Image.BICUBIC)
     f.alpha_composite(band, (20, H - band.height - 40))
     TH.shadowed(f, l2, (80, H - band.height - 40 + (band.height - l2.height) // 2))
-    l1 = TH.fit(it["l1"], 150, 1700, color=WHITE, hl=it["hl"], hl_color=YEL)
+    l1 = TH.fit(it["l1"], 168, 1700, color=WHITE, hl=it["hl"], hl_color=YEL)   # 12/9 사용자: 윗줄 조금 더 크게 (150→168)
     TH.shadowed(f, l1, (70, H - band.height - 50 - l1.height))
     bb = bubble(it["bubble"])
     TH.shadowed(f, bb, (W - bb.width - 60, it.get("bubble_y", 50)))

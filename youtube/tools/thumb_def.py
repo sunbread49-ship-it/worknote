@@ -47,6 +47,7 @@ def grad(im, side="left", strength=0.85, width=0.65):
 
 def text(im, xy, s, size, color, fnt=FB, stroke=10, anchor="la", scolor=(0, 0, 0), shadow=True):
     d = ImageDraw.Draw(im)
+    size = int(size * (1.18 if size < 100 else 1.05))   # 12/9 사용자: 글씨 조금 더 크게 · 작은 줄 위주
     f = font(fnt, size)
     if shadow:
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))

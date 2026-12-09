@@ -137,23 +137,24 @@ scenes:
   - 지금 S&P500은 200일선보다 6%, 나스닥은 7%, 코스피는 20% 아래예요.
   - 이 두 사람을 100년 동안 그대로 돌려 봤어요. 배당, 세금, 수수료는 둘 다 빼고요. 누가 이겼을까요? 형일까요, 동생일까요?
 - type: hf
-  template: wchips
+  template: wgap
   chapter: 200일선이 뭐길래
   bg: ev_wallst.jpg
-  kicker: 퀴즈 · 3초
-  title: 형의 돈은 동생의 몇 배?
-  chips:
-  - {num: '①', text: 절반, 'on': 1, offset: 4.0}
-  - {num: '②', text: 비슷, 'on': 1, offset: 4.6}
-  - {num: '③', text: 약 2배, 'on': 1, offset: 5.2}
-  answer: 2
-  at_hot: [2, 0.2]
-  at_cd: [2, -3.4]
-  silent_countdown: 3
-  reveal_on: 2
+  kicker: 1928 → 2026 · 5천만 원
+  title: 100년 뒤 결과
+  a: 194
+  b: 373
+  min: 0
+  min_txt: ''
+  a_label: 동생 · 그냥 버팀 (억 원)
+  a_txt: 194억
+  b_label: 형 · 200일선 (억 원)
+  b_txt: 373억
+  gap: 약 2배
+  ta: 1.0
+  tb: 3.5
   narration:
-  - 퀴즈 하나. 1928년에 넣은 5천만 원, 100년 가까이 지난 지금 형의 돈은 동생의 몇 배일까요? 절반, 비슷, 약 2배.
-  - 정답은 약 2배. 형은 373억, 동생은 194억이에요. 역시 형이 맞았던 걸까요?
+  - 결과는 형의 승리. 형은 373억, 동생은 194억, 약 2배 차이예요. 역시 형이 맞았던 걸까요?
 # ── 10년씩 ──
 - type: hf
   template: decadeboard

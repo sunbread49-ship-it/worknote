@@ -125,34 +125,20 @@ scenes:
   - 땅과 구름, 공기, 그리고 지구가 받는 햇빛과 내보내는 열까지, 다섯 눈이 같은 순간에 같은 곳을 봤어요. 이런 위성은 테라가 처음이었어요.
 # ── 반전: 이미 본 사진 ──
 - type: hf
-  template: quiz
-  chapter: 이미 본 사진
-  theme: space
-  kicker: 퀴즈
-  question: 테라 사진, 여러분도 이미 봤다? 어디서?
-  highlight: 어디서?
-  choices: [교과서, 아이폰 배경화면, 지도 앱]
-  answer: 1
-  hint: 힌트 · 하루에도 몇 번씩 보던 화면
-  silent_countdown: 3
-  reveal_on: 2
-  narration:
-  - 그런데 여러분, 이 위성이 찍은 지구 사진을 이미 수천 번 봤을 수도 있어요. 어디서일까요? 교과서, 아이폰 배경화면, 지도 앱.
-  - 정답은 2번, 아이폰 배경화면이에요.
-- type: hf
   template: wallpaper
+  tts_solo: true   # 12/9 퀴즈 삭제 · 첫 문장 보강 → 따로 녹음(뒤쪽 묶음 캐시 유지)
   chapter: 이미 본 사진
   theme: space
   img: terra_bluemarble.jpg
   kicker: 블루 마블 · NASA
   lock_date: 1월 9일 화요일
   items:
-  - {year: '2002', text: '테라 MODIS가 넉 달 동안 찍은 사진을 이어 붙인 지구 한 장', 'on': 1, offset: 0.6}
+  - {year: '2002', text: '테라 MODIS가 넉 달 동안 찍은 사진을 이어 붙인 지구 한 장', 'on': 1, offset: 4.8}
   - {year: '2007', text: '애플이 첫 아이폰 기본 배경화면으로 선택', 'on': 2, offset: 0.4}
   at_r: [1, 0.3]
   assets: [terra_bluemarble.jpg]
   narration:
-  - 2002년 NASA는 테라가 넉 달 동안 찍은 사진을 이어 붙여 지구 한 장을 만들었어요. 이름은 블루 마블.
+  - 그런데 여러분, 이 위성이 찍은 지구 사진을 이미 수천 번 봤을 수도 있어요. 2002년 NASA는 테라가 넉 달 동안 찍은 사진을 이어 붙여 지구 한 장을 만들었어요. 이름은 블루 마블.
   - 그리고 2007년, 애플이 이 사진을 첫 아이폰의 기본 배경화면으로 골랐어요. 수많은 사람이 매일 테라의 사진을 보고 있었던 거죠.
 - type: quote
   chapter: 이미 본 사진

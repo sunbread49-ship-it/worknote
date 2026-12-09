@@ -52,8 +52,34 @@ def draw_line(f, segs, x, y):
     return hgt, cx
 
 
+def _line_w(segs, x):
+    tmp = Image.new("RGBA", (W, H))
+    return draw_line(tmp, segs, x, 0)[1] - x
+
+
+def grow(lines, x, maxw):
+    """12/9 사용자: 썸네일 글씨 조금 더 크게 · 특히 유난히 작은 줄(윗줄 소제목)을 키움.
+    작은 줄(최대 크기의 70% 미만) ×1.28, 큰 줄 ×1.08 → 글자 영역(maxw)을 넘으면 그 줄만 맞춰 줄임(원래보다 작게는 안 함)"""
+    M = max(s for segs in lines for _, s, _, _ in segs)
+    out = []
+    for segs in lines:
+        m = max(s for _, s, _, _ in segs)
+        k = 1.28 if m < 0.7 * M else 1.08
+        g = [(t, int(s * k), c, b) for t, s, c, b in segs]
+        w = _line_w(g, x)
+        if w > maxw:
+            k2 = max(1.0, k * maxw / w)
+            g = [(t, int(s * k2), c, b) for t, s, c, b in segs]
+        out.append(g)
+    return out
+
+
+TEXT_R = [W - 60]   # 글자가 넘으면 안 되는 오른쪽 끝 (레이아웃마다 바꿈)
+
+
 def block(f, lines, x=96, gap=34):
     """lines = [segs, ...] → 세로 가운데 · 왼쪽 정렬"""
+    lines = grow(lines, x, TEXT_R[0] - x)
     tmp = Image.new("RGBA", (W, H))
     hs = [draw_line(tmp, segs, x, 0)[0] for segs in lines]
     total = sum(hs) + gap * (len(lines) - 1)
@@ -82,17 +108,23 @@ def window(bg, img, lines, cx=1430, cy=360, r=330, focus=(0.5, 0.5), ring=(30, 3
     ImageDraw.Draw(f).ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=ring)
     f.paste(ph, (cx - r, cy - r), m)
     LIGHT[0] = True
+    TEXT_R[0] = cx - r - 50
     try:
         out = block(f, lines)
     finally:
         LIGHT[0] = False
+        TEXT_R[0] = W - 60
     return fin(out)
 
 
 def bleed(img, lines, focus=(0.5, 0.5), x1=0.62):
     f = photo(img, focus=focus)
     shade(f, x1)
-    return fin(block(f, lines))
+    TEXT_R[0] = int(W * x1) + 40
+    try:
+        return fin(block(f, lines))
+    finally:
+        TEXT_R[0] = W - 60
 
 
 def solid(bg, cards, lines):
@@ -100,7 +132,11 @@ def solid(bg, cards, lines):
     f = Image.new("RGBA", (W, H), bg + (255,))
     for name, w, h, tilt, xy in cards:
         f.alpha_composite(card(name, w, h, tilt), xy)
-    return fin(block(f, lines))
+    TEXT_R[0] = min(xy[0] for *_, xy in cards) - 30
+    try:
+        return fin(block(f, lines))
+    finally:
+        TEXT_R[0] = W - 60
 
 
 SPECS = {

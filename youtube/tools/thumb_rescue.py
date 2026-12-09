@@ -73,10 +73,26 @@ def finish(f):
     return f.convert("RGB")
 
 
+def _grow(lines, maxw, top):
+    """12/9 사용자: 썸네일 글씨 조금 더 크게 · 유난히 작은 줄(노란 소제목)을 키움 · 글자 자리 넘으면 그 줄만 맞춤 · 늘어난 높이는 위아래로 나눠 가운데 유지"""
+    M = max(s for _, s, _, _ in lines)
+    d = ImageDraw.Draw(Image.new("RGBA", (W, H)))
+    out = []
+    for t, s, c, b in lines:
+        k = 1.25 if s < 0.7 * M else 1.06
+        w = d.textlength(t, font=ImageFont.truetype(FONT, int(s * k)))
+        if w > maxw:
+            k = max(1.0, k * maxw / w)
+        out.append((t, int(s * k), c, b))
+    grow_h = sum(int(n[1] * 1.15) - int(o[1] * 1.15) for n, o in zip(out, lines))
+    return out, max(40, top - grow_h // 2)
+
+
 def bleed(img, lines, focus=(0.5, 0.5), x1=0.62, top=120):
     """A형: 사진 꽉 + 왼쪽 그늘 + 초대형 글씨"""
     f = photo(img, focus=focus)
     shade(f, x1)
+    lines, top = _grow(lines, int(W * x1) + 40 - 80, top)
     y = top
     for t, s, c, b in lines:
         y = line(f, t, (80, y), s, c, b)
@@ -88,6 +104,7 @@ def solid(bg, imgs, lines, top=110):
     f = Image.new("RGBA", (W, H), bg + (255,))
     for name, w, h, tilt, xy in imgs:
         f.alpha_composite(card(name, w, h, tilt), xy)
+    lines, top = _grow(lines, min(xy[0] for *_, xy in imgs) - 30 - 80, top)
     y = top
     for t, s, c, b in lines:
         y = line(f, t, (80, y), s, c, b)
