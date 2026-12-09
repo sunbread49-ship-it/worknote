@@ -131,7 +131,7 @@ def sci22_F():
     arrow(d, (bs[0] - 4, bs[1] + 118), (bt[0] + 10, bt[1] + 118), RED, 18, 50)
     text(im, (bs[0] - 30, bs[1] + 90), "해 바닥", 50, YEL, anchor="ra", stroke=8)
     text(im, (bt[0] + 30, bt[1] + 90), "추위 바닥", 50, WHT, anchor="la", stroke=8)
-    text(im, (640, 46), "한 달 늦게 온다", 116, WHT, anchor="ma", stroke=14)
+    text(im, (640, 46), "추위는 한 달 늦게 온다", 100, WHT, anchor="ma", stroke=14)   # 12/9 사용자: 주어 없으면 뭐가 늦는지 모름
     logo(im, "science")
     return im
 
@@ -148,8 +148,8 @@ def ep044_D():
     d.line(pts[4:6], fill=GRN, width=22)
     d.ellipse((600 - 24, 420 - 24, 600 + 24, 420 + 24), fill=GRN, outline=INK, width=5)
     text(im, (600, 300), "+2%", 120, GRN, fnt=FH, anchor="ma", stroke=12)
-    text(im, (1240, 60), "4번 중 3번", 92, WHT, anchor="ra", stroke=12)
-    text(im, (1240, 170), "가짜 반등", 150, YEL, fnt=FH, anchor="ra", stroke=14)
+    text(im, (1240, 50), "4번 중 3번", 92, WHT, anchor="ra", stroke=12)
+    text(im, (1240, 200), "가짜 반등", 150, YEL, fnt=FH, anchor="ra", stroke=14)   # 12/9 사용자: 두 줄 살짝 겹침 → 간격
     logo(im, "stock")
     return im
 
@@ -158,8 +158,10 @@ def ep044_E():
     """숫자 공개형: '81%' 하나 크게 + '1년 뒤 웃었다' — 그런데 (호기심)"""
     im = photo("phone_chart.jpg", focus=(0.9, 0.5), dark=0.35, sat=0.8, blur=3) if (ROOT / "assets/photos/phone_chart.jpg").exists() else photo("crash_screen.jpg", dark=0.5)
     im = grad(im, "left", 0.97, 0.95)
-    text(im, (70, 150), "반등한 날 산 사람, 1년 뒤 웃은 비율", 70, WHT, stroke=11)   # 12/9 사용자: 2줄로
-    text(im, (50, 250), "81%", 330, YEL, fnt=FH, stroke=18)
+    # 12/9 사용자: '반등한 날 · 81%'를 다 쓰면 정답 공개 → '이날'로 가려 언제 산 사람인지 궁금하게
+    text(im, (70, 150), "폭락장 '이날' 산 사람, 1년 뒤", 76, WHT, stroke=11)
+    bb = text(im, (50, 250), "81%", 330, YEL, fnt=FH, stroke=18)
+    text(im, (bb[2] + 30, bb[3] - 40), "웃었다", 120, WHT, anchor="ld", stroke=14)
     logo(im, "stock")
     return im
 
@@ -174,11 +176,11 @@ def ep044_F():
     im.paste(L, (0, 0)); im.paste(R, (W // 2, 0))
     d = ImageDraw.Draw(im)
     d.rectangle((W // 2 - 5, 0, W // 2 + 5, H), fill=WHT)
-    text(im, (320, 200), "2020", 84, WHT, anchor="ma", stroke=10)
-    text(im, (320, 300), "9,534만", 150, GRN, fnt=FH, anchor="ma", stroke=14)
-    text(im, (960, 200), "1997", 84, WHT, anchor="ma", stroke=10)
-    text(im, (960, 300), "2,572만", 150, RED, fnt=FH, anchor="ma", stroke=14)
-    text(im, (640, 40), "같은 반등 날 5천만 원, 1년 뒤", 76, YEL, anchor="ma", stroke=12)   # 12/9 사용자: 2줄로
+    text(im, (320, 250), "2020", 84, WHT, anchor="ma", stroke=10)   # 12/9 사용자: 로고와 겹침 → 전체를 아래로
+    text(im, (320, 350), "9,534만", 150, GRN, fnt=FH, anchor="ma", stroke=14)
+    text(im, (960, 250), "1997", 84, WHT, anchor="ma", stroke=10)
+    text(im, (960, 350), "2,572만", 150, RED, fnt=FH, anchor="ma", stroke=14)
+    text(im, (640, 110), "같은 반등 날 5천만 원, 1년 뒤", 76, YEL, anchor="ma", stroke=12)   # 12/9 사용자: 2줄로
     logo(im, "stock")
     return im
 
