@@ -150,8 +150,8 @@ def t_wledger(v, th, dur):
     cb, cc, cj = _concl(v, top=830)
     TX, TY, TW, TH = 810, 330, 300, 380
     s0 = st[0]
-    body = tb + cb + (f'<div id="wgi" class="abs wgk" style="left:150px">{_esc(v.get("in_label", "들어오는 햇빛"))}</div>'
-                      f'<div id="wgo" class="abs wgk" style="left:1290px">{_esc(v.get("out_label", "빠져나가는 열"))}</div>'
+    body = tb + cb + (f'<div id="wgi" class="abs wgk" style="left:200px;top:{TY + 250}px">{_esc(v.get("in_label", "들어오는 햇빛"))}</div>'
+                      f'<div id="wgo" class="abs wgk" style="left:1160px;top:{TY + 250}px">{_esc(v.get("out_label", "빠져나가는 열"))}</div>'
                       f'<div id="wgai" class="abs wga" style="left:200px;top:{TY + 150}px;width:560px;background:{YEL}"></div>'
                       f'<div id="wgao" class="abs wga" style="left:1160px;top:{TY + 150}px;width:560px;background:{INK}"></div>'
                       f'<div class="abs" style="left:{TX}px;top:{TY}px;width:{TW}px;height:{TH}px;border:4px solid rgba(255,255,255,.6);border-top:none;border-radius:0 0 26px 26px;overflow:hidden">'
