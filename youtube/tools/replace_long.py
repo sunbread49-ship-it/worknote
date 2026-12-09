@@ -52,6 +52,7 @@ for x in q:
     if x["id"] == old_id and not x["done"]:
         x["done"] = "replaced 12/9 퀴즈 삭제 → " + new_id
 PQ.save(q)
+PQ.add(ch, new_id, at, f"{ep} long · 교체 재업로드(구 {old_id})")
 import upload_s30 as S
 S.fix_links(ep, ch, new_id)
 # 이미 올라간 다른 쇼츠(구간 클립 등) 설명란 · 댓글의 옛 롱폼 링크 교체
