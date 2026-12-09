@@ -2,7 +2,7 @@
   python3 tools/replace_long.py <ep> <MMDD> [--dry]
 순서: mp4 → 롱폼영상 폴더 복사 · fill_desc(있으면)로 설명란 · 챕터 재생성 → upload --long --force(같은 publishAt) →
       새 영상 제목을 옛 영상의 '지금 제목'으로 맞춤 → fill_desc id 교체 · --apply → publish_queue 옛 항목 done →
-      옛 영상 예약 해제(비공개 유지 · 삭제는 사용자 OK 필요) → 쇼츠 fix_links
+      옛 영상 예약 해제 후 삭제(12/5 규칙) → 쇼츠 fix_links
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -45,7 +45,14 @@ st = U.call("GET", f"{U.API}/youtube/v3/videos?part=status&id={old_id}", tok)["i
 keep = {k: st[k] for k in ("selfDeclaredMadeForKids", "containsSyntheticMedia", "license", "embeddable", "publicStatsViewable") if k in st}
 keep["privacyStatus"] = "private"
 U.call("PUT", f"{U.API}/youtube/v3/videos?part=status", tok, {"id": old_id, "status": keep})
-print("옛 영상 예약 해제(비공개 유지)", old_id)
+print("옛 영상 예약 해제", old_id)
+# STRATEGY '새 버전 교체 시 기존 영상 삭제 (12/5 사용자 확정)': 비공개 확인 후 바로 삭제(따로 묻지 않음)
+st2 = U.call("GET", f"{U.API}/youtube/v3/videos?part=status&id={old_id}", tok)["items"][0]["status"]
+if st2.get("privacyStatus") == "private":
+    U.call("DELETE", f"{U.API}/youtube/v3/videos?id={old_id}", tok)
+    print("옛 영상 삭제", old_id)
+    _u = json.loads((ROOT / "uploads.json").read_text()); _u[ep].setdefault("deleted_versions", []).append(old_id)
+    (ROOT / "uploads.json").write_text(json.dumps(_u, ensure_ascii=False, indent=1))
 import publish_queue as PQ
 q = PQ.load()
 for x in q:
