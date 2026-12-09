@@ -135,7 +135,7 @@ function draw(){
   document.getElementById('grid').innerHTML=g||'<p class="meta">예약된 편이 없어요.</p>';
   const order=[...up].sort((a,b)=>a.at<b.at?-1:1).concat(vis.filter(e=>!e.at));
   document.getElementById('eps').innerHTML=order.map(e=>{
-    const th=['A','B','C'].filter(k=>e.thumbs[k]).map(k=>`<div class="th"><button class="pv" data-pv="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k+'.jpg'))}"><img src="${esc(e.thumbs[k])}" alt="${k}안" loading="lazy"><i>${k}</i></button><button class="dl" data-dl="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k+'.jpg'))}">⬇ 받기</button></div>`).join('');
+    const th=Object.keys(e.thumbs).map(k=>`<div class="th"><button class="pv" data-pv="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k.charAt(0)+'.jpg'))}"><img src="${esc(e.thumbs[k])}" alt="${k}안" loading="lazy"><i>${k}</i></button><button class="dl" data-dl="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k.charAt(0)+'.jpg'))}">⬇ 받기</button></div>`).join('');
     const ln=[];
     if(Object.keys(e.thumbs).length)ln.push(`<button class="btn solid" data-zip="${esc(e.ep)}">⬇ A·B·C 한번에</button>`);
     if(e.pdf)ln.push(`<button class="btn" data-dl="${esc(e.pdf)}" data-n="${esc(nm(e,'드래프트.pdf'))}">⬇ 드래프트 PDF</button>`);
@@ -159,7 +159,7 @@ async function zipOf(list,name){if(!window.JSZip){say('ZIP 도구를 못 불러�
   say('ZIP 만드는 중…');const z=new JSZip();
   for(const [n,src] of list)z.file(n,await blob(src));
   await save(name,await z.generateAsync({type:'blob'}))}
-const thumbsOf=e=>['A','B','C'].filter(k=>e.thumbs[k]).map(k=>[nm(e,k+'.jpg'),e.thumbs[k]]);
+const thumbsOf=e=>Object.keys(e.thumbs).map(k=>[nm(e,k.charAt(0)+'.jpg'),e.thumbs[k]]);
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbv=document.getElementById('lbv');let cur=null;
 const close=()=>{lb.hidden=true;lbv.pause();lbv.removeAttribute('src');lbv.load()};
 document.addEventListener('click',async ev=>{
@@ -190,7 +190,7 @@ async function zipOf(list,name){if(!window.JSZip){say('ZIP 도구를 못 불러�
   say('ZIP 만드는 중…');const z=new JSZip();
   for(const [n,src] of list)z.file(n,await blob(src));
   await save(name,await z.generateAsync({type:'blob'}))}
-const thumbsOf=e=>['A','B','C'].filter(k=>e.thumbs[k]).map(k=>[nm(e,k+'.jpg'),e.thumbs[k]]);
+const thumbsOf=e=>Object.keys(e.thumbs).map(k=>[nm(e,k.charAt(0)+'.jpg'),e.thumbs[k]]);
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbv=document.getElementById('lbv');let cur=null;
 const close=()=>{lb.hidden=true;lbv.pause();lbv.removeAttribute('src');lbv.load()};
 document.addEventListener('click',async ev=>{
