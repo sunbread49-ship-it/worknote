@@ -1,5 +1,5 @@
 """롱폼 공개 직후 '고정용 댓글' 자동 작성 (12/7 사용자 · 보고서 3-5 · 1-5 오류 정정)
-- 다음 영상 주제를 묻는 질문 + 숫자 오류 정정 약속. 고정(핀)은 API가 없어 사용자가 Studio/앱에서 지정.
+- (12/9~) 그 영상 주제에 대한 찬반 의견 + 숫자 오류 정정 약속 · 기존 댓글 수정: --edit-all. 고정(핀)은 API가 없어 사용자가 Studio/앱에서 지정.
 - 편별 문구는 tools/fill_desc.py SPECS[ep]["pin"] 이 있으면 그것, 없으면 채널 기본 문구.
 - uploads.json 롱폼 전부 + publish_queue 롱폼 중 '공개'된 것 · 영상에 이미 📌 댓글이 있으면 건너뜀(기록 파일 없어도 중복 방지) · 기록 long_pin.json
   python3 tools/long_pin.py [--dry-run]           (주식)
@@ -16,14 +16,87 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "long_pin.json"
 START = "2026-12-07"   # 이 날 이후 공개된 롱폼부터
 
-DEFAULT = {
-    "stock": ("📌 다음엔 어떤 종목 · ETF가 급락했을 때를 계산해 볼까요?\n"
-              "댓글로 남겨 주시면 골라서 '그때 산 사람들의 결말'로 만들어 드릴게요.\n\n"
-              "※ 영상 속 숫자에 오류가 있으면 알려 주세요. 확인 후 이 댓글에 바로 정정합니다."),
-    "science": ("📌 다음엔 어떤 궁금증을 풀어 볼까요?\n"
-                "'○○는 왜 그럴까?' '만약 ○○라면?' 댓글로 남겨 주시면 골라서 만들어 드릴게요.\n\n"
-                "※ 영상 속 내용에 오류가 있으면 알려 주세요. 확인 후 이 댓글에 바로 정정합니다."),
+# 12/9 사용자: 고정 댓글 = '다음 주제 추천' 대신 그 영상에 대한 찬반 의견 · 기존 댓글도 전부 수정 (edit_all)
+OPINION = {
+    # 주식
+    "ep006_lameduck_gridlock": "레임덕 · 여소야대여도 주식은 그냥 들고 가면 된다",
+    "ep007_halloween": "'11월에 사서 5월에 팔아라', 지금도 써먹을 만한 전략이다",
+    "ep008_lump_vs_dca": "폭락장 목돈은 나눠 넣기보다 한 번에 넣는 게 낫다",
+    "ep010_korea_us": "코스피는 결국 미국 증시를 따라갈 수밖에 없다",
+    "ep012_chip_crash": "반도체 급락은 끝이 아니라 사서 모을 기회다",
+    "ep013_battery_lev": "2차전지 레버리지, 버티면 결국 돌아온다",
+    "ep014_pension_kjh": "노후 자금도 국민연금처럼 주식 비중을 더 늘려야 한다",
+    "ep015_shipbuilding": "이번 조선 슈퍼사이클은 2007년처럼 끝나지 않는다",
+    "ep016_ceo_ousted": "CEO가 쫓겨난 회사 주식은 일단 팔고 나오는 게 맞다",
+    "ep017_covered_call": "커버드콜 ETF는 노후 월급용으로 괜찮은 선택이다",
+    "ep018_soxl": "SOXL 같은 3배 레버리지도 규칙만 지키면 개인이 들고 갈 만하다",
+    "ep019_game_stocks": "게임주는 신작 흥행만 보고 사면 안 된다",
+    "ep020_year_end_tax": "서학개미라면 연말 절세 매도는 꼭 챙겨야 한다",
+    "ep021_ent_ceo_pay": "엔터 회사 사장님 연봉, 실적에 비해 너무 많다",
+    "ep022_chaebol_dividend": "회장님이 연봉 대신 배당으로 받는 건 문제없다",
+    "ep023_nasdaq_minus20": "나스닥 -20%면 사야 할 때다",
+    "ep024_google": "구글 -34%, 빅7 중 지금 가장 살 만한 종목이다",
+    "ep025_kospi_fund": "나라가 증시 안정 펀드를 꺼냈다면 개인도 따라 사도 된다",
+    "ep026_samsung_minus40": "삼성전자 -52%, 손절보다 버티는 게 맞다",
+    "ep027_cisco_dotcom": "지금 AI 주식은 2000년 시스코처럼 거품이다",
+    "ep028_samsung_dividend": "배당만으로 월 300만 원, 현실적인 목표다",
+    "ep029_dividend_compare": "배당주는 SCHD 하나면 충분하다",
+    "ep030_soxl_sim": "SOXL -88%, 지금 5,000만 원 넣을 만하다",
+    "ep031_tqqq_vs_soxl": "지금 넣는다면 SOXL보다 TQQQ다",
+    "ep032_buffett_legacy": "지금도 버핏을 따라 사는 게 정답이다",
+    "ep033_monthly_dca": "꼭대기에서 시작해도 매달 적립식이면 괜찮다",
+    "ep034_etf_inside": "S&P500 ETF는 운용사 걱정 없이 사도 된다",
+    "ep035_santa_rally": "산타랠리는 믿고 12월에 사도 된다",
+    "ep036_rate_hike": "금리 올린 날 주식을 사는 건 좋은 선택이다",
+    "ep037_crypto_crash": "코인 폭락한 날 사는 건 투자가 아니라 도박이다",
+    "ep038_kospi_sidecar": "코스피 -42%, 지금은 팔기보다 사야 할 때다",
+    "ep039_nvidia_hearing": "엔비디아 -42%, 지금은 사서 모을 때다",
+    "ep040_fomc_witch": "금리 발표와 네 마녀가 겹치는 날엔 매매를 쉬는 게 낫다",
+    "ep041_tesla_spacex": "테슬라 -10%, 지금 5천만 원 넣을 만하다",
+    "ep042_ma200": "200일선이 깨지면 일단 팔고 보는 게 맞다",
+    "ep043_zeberg_sequence": "1929년급 폭락 경고, 지금은 귀담아들어야 한다",
+    "ep044_bounce_day": "폭락장에서 +2% 반등한 날, 따라 사도 된다",
+    # 지식
+    "sci02_subway_colors": "새 지하철 노선 색깔은 9호선처럼 시민 투표로 정하는 게 좋다",
+    "sci03_banknotes": "10만 원권 지폐, 이제라도 만들어야 한다",
+    "sci04_mbti": "MBTI는 사람을 이해하는 데 꽤 쓸모 있다",
+    "sci05_earth_tunnel": "지구 반대편까지 뚫는 터널, 언젠가는 가능하다",
+    "sci06_seoul_names": "옛 동네 이름은 바꾸지 말고 지켜야 한다",
+    "sci07_earth_stop": "지구가 딱 1초만 멈춰도 인류는 살아남지 못한다",
+    "sci08_light_speed": "빛의 속도로 가는 우주선, 언젠가는 만들어진다",
+    "sci09_jet_stream": "제트기류 덕에 빨리 가는 편은 비행기 표값도 싸져야 한다",
+    "sci10_seongnam": "성남처럼 도시가 아픈 역사도 더 알려야 한다",
+    "sci11_suwon": "요즘 신도시도 수원 화성처럼 100년 뒤를 보고 지어야 한다",
+    "sci12_cloud_weight": "구름에 약을 뿌려 비를 내리게 하는 기술, 더 써야 한다",
+    "sci13_lawmaker_pay": "국회의원 연봉과 특권, 지금보다 줄여야 한다",
+    "sci14_nintendo": "닌텐도처럼 업종을 과감히 바꾸는 게 오래 살아남는 길이다",
+    "sci15_jeongwan": "전관예우를 막으려면 퇴직 판검사의 개업 제한을 더 늘려야 한다",
+    "sci16_china_rise": "한국은 아직 중국에 밀리지 않았다",
+    "sci17_quantum_bitcoin": "양자컴퓨터 때문에 비트코인이 정말 위험해질 수 있다",
+    "sci18_judge_impeach": "판사도 잘못하면 지금보다 쉽게 탄핵할 수 있어야 한다",
+    "sci19_hearing_pass": "청문회에서 부적격 판정을 받으면 장관 임명을 못 하게 법을 바꿔야 한다",
+    "sci20_geminids": "유성우는 멀리까지 찾아가서 볼 만한 가치가 있다",
+    "sci21_terra_retire": "수명 다한 위성도 버틸 수 있는 데까지 계속 쓰는 게 맞다",
+    "sci22_solstice_cold": "진짜 겨울은 동지가 아니라 1월부터다",
 }
+EXTRA = {   # 영상 속에서 고정 댓글로 약속한 것 (찬반 아래 한 줄로 유지)
+    "sci22_solstice_cold": "+ 올겨울 한강이 처음 어는 날 예상도 함께 남겨 주세요. 기상청 발표가 나오면 이 댓글에 정답을 적어 둘게요.",
+    "sci21_terra_retire": "+ 테라에게 한마디도 좋아요.",
+    "ep043_zeberg_sequence": "+ 지금은 A · B · C 중 어디라고 보세요? 한 글자도 함께 남겨 주세요.",
+    "ep044_bounce_day": "+ 2027년 12월 8일 코스피 종가 예상도 함께 남겨 주세요. 1년 뒤 이 댓글에 가장 가까운 분을 적어 둘게요.",
+}
+
+
+def pin_text(ep, ch):
+    claim = OPINION.get(ep)
+    head = (f"📌 여러분 생각은? 찬성 vs 반대\n\n\"{claim}\"\n\n"
+            if claim else "📌 이 영상, 여러분 생각은? 찬성 vs 반대\n\n")
+    body = ("👍 찬성이면 '찬', 👎 반대면 '반' + 이유 한 줄을 댓글로 남겨 주세요.\n"
+            "다른 분 의견에 답글로 반박하셔도 좋아요.")
+    extra = ("\n" + EXTRA[ep]) if ep in EXTRA else ""
+    tail = ("\n\n※ 영상 속 숫자에 오류가 있으면 알려 주세요. 확인 후 이 댓글에 바로 정정합니다." if ch == "stock"
+            else "\n\n※ 영상 속 내용에 오류가 있으면 알려 주세요. 확인 후 이 댓글에 바로 정정합니다.")
+    return head + body + extra + tail
 
 
 def _has_pin(t, vid):
@@ -33,7 +106,7 @@ def _has_pin(t, vid):
     except Exception:  # noqa: BLE001  (댓글 꺼짐 등)
         return "skip"
     for i in items:
-        if i["snippet"]["topLevelComment"]["snippet"]["textOriginal"].startswith("📌 다음엔"):
+        if i["snippet"]["topLevelComment"]["snippet"]["textOriginal"].startswith("📌"):
             return i["id"]
     return None
 
@@ -74,7 +147,7 @@ def main(dry=False):
             log[vid] = {"ep": ep, "comment": ex, "found": True}
             LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1))
             continue
-        text = specs.get(ep, {}).get("pin") or DEFAULT[ch]
+        text = pin_text(ep, ch)
         if dry:
             print("미리보기", vid, ep, text[:30]); continue
         r = U.call("POST", U.API + "/youtube/v3/commentThreads?part=snippet", t,
@@ -84,5 +157,31 @@ def main(dry=False):
         print("고정용 댓글 ✔", vid, ep)
 
 
+def edit_all(dry=False):
+    """기록된 고정 댓글을 새 찬반 문구로 수정 (comments.update · 고정 상태는 그대로)"""
+    ch = "science" if U.CHANNEL == "SCIENCE" else "stock"
+    log = json.loads(LOG.read_text())
+    t = None if dry else U.access_token()
+    n = 0
+    for vid, v in log.items():
+        ep = v["ep"]
+        if ("science" if ep.startswith("sci") else "stock") != ch or v.get("v") == 2:
+            continue
+        text = pin_text(ep, ch)
+        if dry:
+            print(vid, ep, "|", text.split("\n")[2] if ep in OPINION else "(기본)"); continue
+        try:
+            U.call("PUT", U.API + "/youtube/v3/comments?part=snippet", t, {"id": v["comment"], "snippet": {"textOriginal": text}})
+        except Exception as e:  # noqa: BLE001
+            print("실패", vid, ep, str(e)[:120]); continue
+        v["v"] = 2; n += 1
+        LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1))
+        print("수정 ✔", vid, ep)
+    print("수정", n, "개")
+
+
 if __name__ == "__main__":
-    main("--dry-run" in sys.argv)
+    if "--edit-all" in sys.argv:
+        edit_all("--dry-run" in sys.argv)
+    else:
+        main("--dry-run" in sys.argv)
