@@ -184,12 +184,12 @@ scenes:
   bg: lego_name.jpg
   kicker: 레고(LEGO)라는 이름
   items:
-  - {label: '덴마크어 leg godt', num: 잘 놀아라, sub: LEG + GOdt = LEGO, 'on': 2, offset: 0.2}
-  - {label: 이름 공모 상품, num: 와인 1병, sub: 우승자는 올레 본인, color: white, 'on': 2, offset: 4.0}
+  - {label: '덴마크어 leg godt', num: 잘 놀아라, sub: LEG + GOdt = LEGO, 'on': 2, offset: 2.3}
+  - {label: 이름 공모 상품, num: 와인 1병, sub: 우승자는 올레 본인, color: white, 'on': 2, offset: 8.0}
   pops:
-  - {img: lego_logo.jpg, size: 200, ar: 1, x: 960, y: 760, 'on': 2, offset: 1.6, hide: [2, 3.7]}   # 12/9 사용자: 레고 로고(CI)가 한 번도 안 나옴
-  - {icon: glass-full, hl: true, x: 1075, y: 760, 'on': 2, offset: 4.3}
-  - {icon: trophy, x: 845, y: 760, 'on': 2, offset: 6.5}
+  - {img: lego_logo.jpg, size: 200, ar: 1, x: 960, y: 760, 'on': 2, offset: 4.6, hide: [2, 7.6]}   # 12/9 사용자: 레고 로고(CI)가 한 번도 안 나옴
+  - {icon: glass-full, hl: true, x: 1075, y: 760, 'on': 2, offset: 8.3}
+  - {icon: trophy, x: 845, y: 760, 'on': 2, offset: 10.3}
   narration:
   - 올레는 차에 장난감을 싣고 돌아다니며, 돈이 없는 집과는 음식과 바꿔 가며 결국 다 팔았어요. 그해 크리스마스, 가족은 굶지 않았죠.
   - 이 무렵 회사에 이름이 생겨요. 덴마크어로 '잘 놀아라'라는 뜻의 '레그 고트'. 앞 글자를 따서 레고예요. 직원들과 이름 공모까지 했는데, 상품은 집에서 담근 와인 한 병, 우승자는 올레 자신이었대요.
@@ -362,7 +362,7 @@ scenes:
   bg: lego_tube.jpg
   kicker: 지금의 레고 블록이 태어난 날
   items:
-  - {label: 특허 출원, num: '1958.1.28 · 오후 1:58', 'on': 1, offset: 0.4}
+  - {label: 특허 출원, num: 1958.1.28, sub: 오후 1시 58분, 'on': 1, offset: 0.4}
   - {label: 같은 해 3월 11일, num: 창업자 올레, sub: 세상을 떠나다, color: white, 'on': 2, offset: 0.3}
   - {label: 2×4 블록 6개로 만드는 모양, num: '9억 1,510만 가지', 'on': 3, offset: 6.2}
   pops:
@@ -431,7 +431,7 @@ scenes:
   bg: lego_shelves.jpg
   kicker: 2004년 · 블록을 잊은 레고
   items:
-  - {label: 사상 최대 적자, num: 약 3,700억 원, sub: 19억 크로네, color: red, 'on': 1, offset: 10.5}
+  - {label: 사상 최대 적자, num: '약 3,700억 원', sub: 19억 크로네, color: red, 'on': 1, offset: 10.5}
   - {label: 새 CEO, num: 35살 컨설턴트, sub: 가족 아닌 첫 사장, color: white, 'on': 2, offset: 0.4}
   - {label: 블록 부품 종류, num: '1만 2천 → 7천', 'on': 2, offset: 6.0}
   pops:
@@ -481,7 +481,7 @@ scenes:
   kicker: 한정판의 세계
   items:
   - {label: '미스터 골드 (2013) · 5,000개 한정', num: 수백만~천만 원, sub: 원래는 몇천 원짜리 랜덤 피규어, 'on': 1, offset: 2.6}
-  - {label: '14K 금 브릭 · 직원 25년 근속 선물', num: 약 2,700만 원, sub: 2017년 경매 낙찰가, color: white, 'on': 2, offset: 1.8}
+  - {label: '14K 금 브릭 · 직원 25년 근속 선물', num: '약 2,700만 원', sub: 2017년 경매 낙찰가, color: white, 'on': 2, offset: 1.8}
   narration:
   - 한정판은 더해요. 2013년 랜덤 피규어 봉지에 딱 5,000개만 넣은 '미스터 골드'는, 지금 하나에 수백만 원에서 천만 원 가까이 거래돼요.
   - 레고가 25년 일한 직원에게 선물한 14K 금 블록 하나는, 2017년 경매에서 우리 돈 약 2,700만 원에 팔렸어요.

@@ -57,7 +57,23 @@ _Loader.add_implicit_resolver("tag:yaml.org,2002:bool", __import__("re").compile
 
 
 def read_yaml(path):
-    return yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_Loader)
+    data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_Loader)
+    _check_flow_commas(data, path)
+    return data
+
+
+def _check_flow_commas(node, path, where="root"):
+    """12/9: {num: 약 2,700만 원} 처럼 따옴표 없는 쉼표가 값을 잘라 먹는 YAML 실수를 막는다
+    ('약 2' + 키 '700만 원': None 으로 갈라짐 → 화면에 '약 2'만 나옴)."""
+    if isinstance(node, dict):
+        bad = [k for k, v in node.items() if v is None and isinstance(k, str) and k[:1].isdigit()]
+        if bad:
+            raise SystemExit(f"YAML 쉼표 오류 {path} ({where}): {node} → 쉼표 든 값을 따옴표로 감싸세요")
+        for k, v in node.items():
+            _check_flow_commas(v, path, f"{where}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            _check_flow_commas(v, path, f"{where}[{i}]")
 
 
 def load(ep_dir):
