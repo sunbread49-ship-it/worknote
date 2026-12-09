@@ -19,6 +19,7 @@ theme: 08
 pace: punchy
 clip_theme: stock
 tts:
+  rate: 1.15   # 12/9: 기본이 1.17로 바뀌기 전 제작분 (재렌더해도 같은 속도)
   provider: gemini
   voice: Umbriel
   speed: 빠르게

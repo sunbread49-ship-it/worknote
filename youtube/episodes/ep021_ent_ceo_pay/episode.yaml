@@ -3,6 +3,7 @@ series_tag: 엔터주
 theme: 08
 pace: punchy
 tts:
+  rate: 1.15   # 12/9: 기본이 1.17로 바뀌기 전 제작분 (재렌더해도 같은 속도)
   provider: gemini
   voice: Umbriel
   speed: 빠르게
