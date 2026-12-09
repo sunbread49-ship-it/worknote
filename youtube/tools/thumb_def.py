@@ -1,4 +1,5 @@
-"""썸네일 D/E/F — 2026-12-09 조사 반영 (글자 2줄 · 14자 이내 · 크게 / 초점 하나 / 제목 반복 금지 / 오른쪽 아래 비움)
+"""※ 12/9 사용자 규칙: 매 편 A~C(thumb_daily) + D~F(이 파일) 6개 → 콘셉트 다른 3개 골라 자료실(library.py pick3) · 첫 번째를 업로드 기본으로
+썸네일 D/E/F — 2026-12-09 조사 반영 (글자 2줄 · 14자 이내 · 크게 / 초점 하나 / 제목 반복 금지 / 오른쪽 아래 비움)
   python3 tools/thumb_def.py [ep ...]  → out/<ep>/thumbs_def/D.png E.png F.png + 비교표(ABC+DEF).jpg
 """
 import sys
