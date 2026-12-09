@@ -84,8 +84,9 @@ def _grow(lines, maxw, top):
         if w > maxw:
             k = max(0.7, k * maxw / w)
         out.append((t, int(s * k), c, b))
-    grow_h = sum(int(n[1] * 1.15) - int(o[1] * 1.15) for n, o in zip(out, lines))
-    return out, max(40, top - grow_h // 2)
+    # 12/9 사용자: "닌텐도는 왜 왼쪽 위 정렬이고 나머지는 왼쪽 가운데?" → thumb_daily 처럼 글자 묶음을 세로 가운데로
+    hs = [int(s * (1.28 if b else 1.12)) for _, s, _, b in out]
+    return out, max(40, (H - sum(hs)) // 2 - 10)
 
 
 def bleed(img, lines, focus=(0.5, 0.5), x1=0.62, top=120):
