@@ -336,3 +336,4 @@ if WIS:
                 return bd, c + WIS_CSS + WIS_OLD, j
             return w
         TEMPLATES[_k] = _mk(_f)
+from . import hfwis_ep045  # noqa: E402,F401  ep045 배당락 막차 (12/10 새 도안 9종)
