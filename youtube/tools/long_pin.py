@@ -86,7 +86,25 @@ EXTRA = {   # 영상 속에서 고정 댓글로 약속한 것 (찬반 아래 한
 }
 
 
+# 12/9 사용자: 정치 · 제도 소재는 찬반 대신 '자유 의견'으로 (채널이 입장을 내는 것처럼 보이지 않게)
+FREE = {
+    "sci13_lawmaker_pay": "국회의원이 하는 일과 받는 것, 영상을 보고 가장 의외였던 점은 무엇인가요?",
+    "sci15_jeongwan": "전관예우, 영상을 보고 새로 알게 된 점이나 궁금해진 점은 무엇인가요?",
+    "sci18_judge_impeach": "법관 탄핵 절차 중에서 가장 의외였던 단계는 무엇인가요?",
+    "sci19_hearing_pass": "인사청문회 제도, 영상을 보고 새로 알게 된 점이나 다른 나라와 비교해 보고 싶은 점은?",
+}
+
+
+def pin_ver(ep):
+    return 3 if ep in FREE else 2
+
+
 def pin_text(ep, ch):
+    if ep in FREE:
+        tail = "\n\n※ 영상 속 내용에 오류가 있으면 알려 주세요. 확인 후 이 댓글에 바로 정정합니다."
+        return (f"📌 여러분 생각을 자유롭게 들려주세요\n\n\"{FREE[ep]}\"\n\n"
+                "새로 알게 된 점, 궁금한 점, 경험담 무엇이든 좋아요.\n"
+                "생각이 다른 분의 의견도 존중해 주세요. 특정 인물 · 정당을 비방하는 댓글은 숨겨질 수 있어요." + tail)
     claim = OPINION.get(ep)
     head = (f"📌 여러분 생각은? 찬성 vs 반대\n\n\"{claim}\"\n\n"
             if claim else "📌 이 영상, 여러분 생각은? 찬성 vs 반대\n\n")
@@ -164,7 +182,7 @@ def edit_all(dry=False):
     n = 0
     for vid, v in log.items():
         ep = v["ep"]
-        if ("science" if ep.startswith("sci") else "stock") != ch or v.get("v") == 2:
+        if ("science" if ep.startswith("sci") else "stock") != ch or v.get("v") == pin_ver(ep):
             continue
         text = pin_text(ep, ch)
         if dry:
@@ -173,7 +191,7 @@ def edit_all(dry=False):
             U.call("PUT", U.API + "/youtube/v3/comments?part=snippet", t, {"id": v["comment"], "snippet": {"textOriginal": text}})
         except Exception as e:  # noqa: BLE001
             print("실패", vid, ep, str(e)[:120]); continue
-        v["v"] = 2; n += 1
+        v["v"] = pin_ver(ep); n += 1
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1))
         print("수정 ✔", vid, ep)
     print("수정", n, "개")
