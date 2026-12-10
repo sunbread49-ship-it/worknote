@@ -293,6 +293,7 @@ scenes:
 - type: hf
   template: headline
   chapter: 결론
+  tts_take: 2   # 12/10 음높이 편차 37% → 다시 녹음
   theme: navy
   lines:
   - text: 금리 인상은 경제가 튼튼하다는 신호
