@@ -390,3 +390,4 @@ if not getattr(_HF, "_ep045_leads", False):
 
     _HF._vars = _vars_leads
     _HF._ep045_leads = True
+from . import hfwis_ep046  # noqa: E402,F401  ep046 1등 업종 vs 꼴찌 업종 (12/11 새 도안 9종)

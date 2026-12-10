@@ -57,6 +57,7 @@ OPINION = {
     "ep043_zeberg_sequence": "1929년급 폭락 경고, 지금은 귀담아들어야 한다",
     "ep044_bounce_day": "폭락장에서 +2% 반등한 날, 따라 사도 된다",
     "ep045_dividend_exday": "배당 받으려고 연말에 사는 건 손해다",
+    "ep046_sector_first_last": "내년에도 반도체가 1등 업종이다",
     # 지식
     "sci02_subway_colors": "새 지하철 노선 색깔은 9호선처럼 시민 투표로 정하는 게 좋다",
     "sci03_banknotes": "10만 원권 지폐, 이제라도 만들어야 한다",

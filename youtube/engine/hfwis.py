@@ -105,7 +105,7 @@ def t_wbars(v, th, dur):
         Tg = its[0]["T"]
         if g < len(titles):
             body += f'<div id="wbt{g}" class="abs wbt" style="top:{top0 - 120}px">{_esc(titles[g])}</div>'
-            js += f'tl.fromTo("#wbt{g}",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.4}},{Tg - 0.3:.3f});\n'
+            js += f'tl.fromTo("#wbt{g}",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.4}},{(v.get("title_t", Tg - 0.3) if g == 0 else Tg - 0.3):.3f});\n'   # 12/11 title_t: 첫 제목을 먼저 띄움(빈 화면 방지)
         for k, it in enumerate(its):
             y = top0 + k * 140
             wpx = abs(it["pct"]) / vmax * 820

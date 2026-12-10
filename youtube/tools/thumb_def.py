@@ -326,9 +326,68 @@ def sci23_F():
     return im
 
 
+# ── ep046 1등 업종 vs 꼴찌 업종 ─────────────────────────────
+def _tag(im, box, head, num, col, sub):
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = box
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 26, fill=(0, 0, 0, 150))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14))).convert("RGB"))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, 26, fill=(246, 244, 240))
+    d.rounded_rectangle((x0, y0, x1, y0 + 78), 26, fill=col)
+    d.rectangle((x0, y0 + 50, x1, y0 + 78), fill=col)
+    cx = (x0 + x1) // 2
+    d.text((cx, y0 + 40), head, font=font(FB, 50), fill=WHT, anchor="mm")
+    d.text((cx, y0 + 78 + (y1 - y0 - 78) * 0.40), num, font=font(FH, 120), fill=(20, 20, 24), anchor="mm")
+    d.text((cx, y1 - 40), sub, font=font(FB, 40), fill=(90, 90, 100), anchor="mm")
+
+
+def ep046_D():
+    """이름표 2장: 1등 반도체 +49% vs 꼴찌 기계장비 -24% (위) + '5천만 원, 어디에?' (아래 한 줄)"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    bg = photo("chip_dark.jpg", dark=0.7, blur=8, sat=0.7)
+    im = Image.blend(im, bg, 0.75)
+    _tag(im, (250, 70, 610, 420), "올해 1등", "+49%", (200, 150, 10), "반도체")
+    _tag(im, (670, 110, 1030, 420), "올해 꼴찌", "-24%", (190, 50, 45), "기계장비")
+    bb = text(im, (110, 640), "5천만 원,", 74, WHT, anchor="ls", stroke=10)
+    text(im, (bb[2] + 24, 650), "어디에?", 160, YEL, fnt=FH, anchor="ls", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+def ep046_E():
+    """충격 숫자: 꼴찌 줍기 16년, 번 돈 '30만 원' (누가 1등인지는 숨김)"""
+    im = photo("crash_screen.jpg", focus=(0.85, 0.5), dark=0.45, sat=0.7, blur=3)
+    im = grad(im, "left", 0.97, 0.95)
+    text(im, (70, 160), "꼴찌 업종만 16년 갈아탔더니", 72, WHT, stroke=11)
+    bb = text(im, (60, 560), "번 돈", 150, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 30, 560), "30만", 290, YEL, fnt=FH, stroke=18, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep046_F():
+    """세 사람: 1등 따라가기 · 꼴찌 줍기 · 가만히 + '16년 뒤 1등은?'"""
+    im = Image.new("RGB", (W, H), (14, 16, 24))
+    bg = photo("yeouido_night.jpg", dark=0.7, blur=10, sat=0.6)
+    im = Image.blend(im, bg, 0.7)
+    d = ImageDraw.Draw(im)
+    labs = [("1등 따라가기", YEL), ("꼴찌 줍기", RED), ("가만히", WHT)]
+    for i, (lb, c) in enumerate(labs):
+        cx = 240 + i * 400
+        d.ellipse((cx - 70, 170, cx + 70, 310), outline=c, width=14)
+        d.arc((cx - 140, 330, cx + 140, 560), 180, 360, fill=c, width=14)
+        d.text((cx, 500), lb, font=font(FB, 58), fill=c, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    text(im, (640, 560), "16년 뒤 1등은?", 120, WHT, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "stock")
+    return im
+
+
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
-        "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F)}
+        "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
+        "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F)}
 
 
 def sheet(ep):
