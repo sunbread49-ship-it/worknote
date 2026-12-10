@@ -215,3 +215,4 @@ def t_wcrowd(v, th, dur):
 
 TEMPLATES.update({"wtz": t_wtz, "wladder": t_wladder, "wsplit": t_wsplit, "wcrowd": t_wcrowd})
 SFX.update({"wtz": [], "wladder": [], "wsplit": [], "wcrowd": []})
+from . import hfwis_sci25  # noqa: E402,F401  12/11 sci25 정전기 새 도안

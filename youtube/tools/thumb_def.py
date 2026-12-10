@@ -242,6 +242,43 @@ def sci24_F():
     return im
 
 
+# ── sci25 정전기 ───────────────────────────────────────────
+def sci25_D():
+    """대결형: 전봇대 전선 22,900V vs 문고리 '딱' ?V · '누가 더 셀까?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    im = Image.blend(im, photo("sci25_knob.jpg", dark=0.7, blur=8, sat=0.6), 0.7)
+    d = ImageDraw.Draw(im)
+    for (x, lab, num, col) in ((90, "전봇대 전선", "22,900V", (236, 236, 236)), (690, "문고리 '딱'", "?V", YEL)):
+        d.rounded_rectangle((x, 300, x + 500, 520), 26, fill=(26, 28, 36), outline=col, width=6)
+        text(im, (x + 250, 330), lab, 56, WHT, anchor="ma", stroke=8)
+        text(im, (x + 250, 400), num, 110, col, fnt=FH, anchor="ma", stroke=12)
+        d = ImageDraw.Draw(im)
+    text(im, (640, 412), "vs", 64, WHT, anchor="mm", stroke=8)
+    text(im, (640, 90), "정전기가 더 세다?", 120, YEL, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "science")
+    return im
+
+
+def sci25_E():
+    """사진 한 장: 불타는 힌덴부르크호 + '30여 초 만에'"""
+    im = photo("sci25_hb_burn.jpg", focus=(0.5, 0.4), sat=1.0)
+    im = grad(im, "left", 0.85, 0.75)
+    text(im, (70, 170), "문고리 '딱'과 같은 불꽃", 80, WHT, stroke=12)
+    text(im, (60, 290), "30여 초", 240, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci25_F():
+    """공포형: 셀프 주유소 + '불까지 날까?'"""
+    im = photo("sci25_pump.jpg", focus=(0.6, 0.5), sat=1.0)
+    im = grad(im, "left", 0.88, 0.75)
+    text(im, (70, 170), "주유소에서 정전기 '딱'", 84, WHT, stroke=12)
+    text(im, (60, 290), "불날까?", 230, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
 # ── ep045 배당락 막차 ──────────────────────────────────────
 def ep045_D():
     """달력형: 12월 28일(노랑 · 막차) → 29일(흐림 · 배당락) 화살표 + '배당 막차, 남을까?'"""
@@ -386,6 +423,7 @@ def ep046_F():
 
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
+        "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F)}
 
