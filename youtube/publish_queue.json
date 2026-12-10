@@ -2093,6 +2093,13 @@
   "done": "deleted 12/6 (주3회 개편)"
  },
  {
+  "channel": "stock",
+  "id": "Xgw3BCIxM8s",
+  "at": "2026-12-11T17:50",
+  "note": "ep036_rate_hike long · 교체 재업로드(구 QjFrJ0IGPW0)",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "X9X8ZIj98NM",
   "at": "2026-12-07T17:50",
@@ -2482,7 +2489,7 @@
   "id": "QjFrJ0IGPW0",
   "at": "2026-12-11T17:50",
   "note": "ep036_rate_hike long · 12/7 사용자: 12/11(금)로",
-  "done": null
+  "done": "replaced 12/9 퀴즈 삭제 → Xgw3BCIxM8s"
  },
  {
   "channel": "science",

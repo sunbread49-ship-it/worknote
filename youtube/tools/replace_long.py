@@ -27,6 +27,14 @@ os.environ["YT_CHANNEL"] = "SCIENCE" if ch == "science" else ""
 import upload as U
 tok = U.access_token()
 osn = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={old_id}", tok)["items"][0]["snippet"]
+# 12/10 사고 방지: uploads.json publish_at 은 낡을 수 있음 → 옛 영상의 실제 publishAt 을 YouTube 에서 읽음
+_ost = U.call("GET", f"{U.API}/youtube/v3/videos?part=status&id={old_id}", tok)["items"][0]["status"]
+if not _ost.get("publishAt"):
+    sys.exit(f"옛 영상 publishAt 없음({_ost.get('privacyStatus')}) → 중단")
+pa = dt.datetime.fromisoformat(_ost["publishAt"].replace("Z", "+00:00")).astimezone(dt.timezone(dt.timedelta(hours=9)))
+if pa < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=30):
+    sys.exit(f"publishAt {pa} 이 과거/임박 → 중단")
+at = pa.strftime("%Y-%m-%dT%H:%M"); print("실제 publishAt", at)
 cmd = [sys.executable, "tools/upload.py", f"episodes/{ep}", "--long", "--force", "--publish-at", at] + (["--channel", "science"] if ch == "science" else [])
 subprocess.run(cmd, cwd=ROOT, check=True)
 new_id = json.loads((ROOT / "uploads.json").read_text())[ep]["long"]["id"]
@@ -61,7 +69,10 @@ for x in q:
 PQ.save(q)
 PQ.add(ch, new_id, at, f"{ep} long · 교체 재업로드(구 {old_id})")
 import upload_s30 as S
-S.fix_links(ep, ch, new_id)
+try:
+    S.fix_links(ep, ch, new_id)
+except KeyError as e:
+    print("전용쇼츠 없음 → 링크 채움 생략", e)
 # 이미 올라간 다른 쇼츠(구간 클립 등) 설명란 · 댓글의 옛 롱폼 링크 교체
 upn = json.loads((ROOT / "uploads.json").read_text())
 sids = [v["id"] for k, v in upn.get(ep, {}).items() if k.startswith(("short", "clip", "s30_")) and isinstance(v, dict) and v.get("id")]
