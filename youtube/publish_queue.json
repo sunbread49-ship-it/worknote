@@ -2093,13 +2093,6 @@
   "done": "deleted 12/6 (주3회 개편)"
  },
  {
-  "channel": "stock",
-  "id": "Xgw3BCIxM8s",
-  "at": "2026-12-11T17:50",
-  "note": "ep036_rate_hike long · 교체 재업로드(구 QjFrJ0IGPW0)",
-  "done": null
- },
- {
   "channel": "science",
   "id": "X9X8ZIj98NM",
   "at": "2026-12-07T17:50",
@@ -2486,6 +2479,13 @@
  },
  {
   "channel": "stock",
+  "id": "Xgw3BCIxM8s",
+  "at": "2026-12-11T17:50",
+  "note": "ep036_rate_hike long · 교체 재업로드(구 QjFrJ0IGPW0)",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "QjFrJ0IGPW0",
   "at": "2026-12-11T17:50",
   "note": "ep036_rate_hike long · 12/7 사용자: 12/11(금)로",
@@ -2496,6 +2496,13 @@
   "id": "82VTt2ZRo9I",
   "at": "2026-12-11T17:50",
   "note": "sci14_nintendo long",
+  "done": "replaced 12/9 퀴즈 삭제 → kkdXuFuHQkA"
+ },
+ {
+  "channel": "science",
+  "id": "kkdXuFuHQkA",
+  "at": "2026-12-11T17:50",
+  "note": "sci14_nintendo long · 교체 재업로드(구 82VTt2ZRo9I)",
   "done": null
  },
  {
@@ -2601,13 +2608,20 @@
   "id": "RpyXEKpqcB8",
   "at": "2026-12-14T17:50",
   "note": "ep042_ma200 long · 위즈덤 스타일 · 12/8 업로드(publishAt 예약)",
-  "done": null
+  "done": "replaced 12/9 퀴즈 삭제 → VT73ZOkZwNs"
  },
  {
   "channel": "science",
   "id": "YpluukRrHuE",
   "at": "2026-12-14T17:50",
   "note": "sci21_terra_retire long",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "VT73ZOkZwNs",
+  "at": "2026-12-14T17:50",
+  "note": "ep042_ma200 long · 교체 재업로드(구 RpyXEKpqcB8)",
   "done": null
  },
  {

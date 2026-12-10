@@ -29,9 +29,14 @@ tok = U.access_token()
 osn = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={old_id}", tok)["items"][0]["snippet"]
 # 12/10 사고 방지: uploads.json publish_at 은 낡을 수 있음 → 옛 영상의 실제 publishAt 을 YouTube 에서 읽음
 _ost = U.call("GET", f"{U.API}/youtube/v3/videos?part=status&id={old_id}", tok)["items"][0]["status"]
-if not _ost.get("publishAt"):
-    sys.exit(f"옛 영상 publishAt 없음({_ost.get('privacyStatus')}) → 중단")
-pa = dt.datetime.fromisoformat(_ost["publishAt"].replace("Z", "+00:00")).astimezone(dt.timezone(dt.timedelta(hours=9)))
+KST = dt.timezone(dt.timedelta(hours=9))
+if _ost.get("publishAt"):
+    pa = dt.datetime.fromisoformat(_ost["publishAt"].replace("Z", "+00:00")).astimezone(KST)
+else:  # YouTube 예약 없이 publish_queue 로만 공개 관리되는 영상
+    _q = [x for x in json.loads((ROOT / "publish_queue.json").read_text()) if x["id"] == old_id and not x.get("done")]
+    if _ost.get("privacyStatus") != "private" or not _q:
+        sys.exit(f"옛 영상 publishAt 없음({_ost.get('privacyStatus')}) · 큐 항목 없음 → 중단")
+    pa = dt.datetime.fromisoformat(_q[-1]["at"]).replace(tzinfo=KST)
 if pa < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=30):
     sys.exit(f"publishAt {pa} 이 과거/임박 → 중단")
 at = pa.strftime("%Y-%m-%dT%H:%M"); print("실제 publishAt", at)
