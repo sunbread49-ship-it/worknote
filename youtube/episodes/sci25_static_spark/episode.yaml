@@ -113,7 +113,7 @@ scenes:
 - type: hf
   template: wduel   # 12/11 변주: 흐린 배경 + 큰 숫자 → 선명한 사진 카드 좌우 대결 (숫자 '?' → 말할 때 공개)
   chapter: 인트로
-  assets: [sci25_knob.jpg, sci25_pole.jpg, sci25_hb_burn.jpg]
+  assets: [sci25_knob.jpg, sci25_pole.jpg, sci25_pump.jpg, sci25_hb_burn.jpg]
   cards:
   - {img: sci25_knob.jpg, name: "문고리 '딱' · 건조한 날 최대", num: "3만 5천 V", hl: true, 'on': 1, offset: 5.6}
   - {img: sci25_pole.jpg, name: 전봇대 전선, num: "2만 2,900V", pos: "18% 40%", 'on': 2, offset: 0.4}
@@ -245,6 +245,7 @@ scenes:
   - 정전기 한 번이면 수소 불씨로 300번을 쓰고도 남는 거죠. 성냥을 다 막아도, 힌덴부르크호에선 '딱' 한 번이면 충분했던 거예요.
 # ── 그 뒤 ──
 - type: media
+  tts_take: 1   # 12/11 베르너 줄 음높이 52%→28% → 다시 녹음
   chapter: 그 뒤
   file: sci25_hb_after.mp4
   fit: cover

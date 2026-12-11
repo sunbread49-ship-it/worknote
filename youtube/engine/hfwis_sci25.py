@@ -298,7 +298,7 @@ def t_wduel(v, th, dur):
         js += (f'tl.to(["#dc0","#dc1","#dvs"],{{opacity:0,duration:.5}},{TM:.3f});\n'
                f'tl.fromTo("#dm",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.7,ease:"power3.out"}},{TM:.3f});\n'
                f'tl.fromTo("#dm img",{{scale:1.0}},{{scale:1.06,duration:6,ease:"none"}},{TM:.3f});\n'
-               f'tl.to("#dm",{{opacity:0,duration:.5}},{v.get("t3", TM + 5):.3f});\n')
+               f'tl.to("#dm",{{opacity:0,duration:.3}},{v.get("t3", TM + 5) - 0.4:.3f});\n')   # 세 번째 카드와 글자 겹침 방지
     if v.get("third"):      # 세 번째 카드: 두 장은 물러나고 가운데로
         t = v["third"]
         TW, TH = 980, 470
