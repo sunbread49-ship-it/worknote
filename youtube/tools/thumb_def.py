@@ -421,11 +421,53 @@ def ep046_F():
     return im
 
 
+# ── ep047 연금저축 12월 31일 몰아넣기 ──────────────────────
+def ep047_D():
+    """달력 2장: 1월 2일 vs 12월 31일(빨강) + '20년 뒤 차이는?' — 숫자는 숨김"""
+    im = Image.new("RGB", (W, H), (14, 16, 22))
+    bg = photo("pn_won_hand.jpg", dark=0.72, blur=10, sat=0.7)
+    im = Image.blend(im, bg, 0.75)
+    calendar(im, (230, 80, 560, 440), "1월", "2", "새해 첫 거래일", (200, 150, 10))
+    calendar(im, (700, 80, 1030, 440), "12월", "31", "마지막 날", (190, 50, 45))
+    text(im, (640, 210), "vs", 90, WHT, fnt=FH, anchor="mm", stroke=10)
+    text(im, (110, 478), "연금저축 900만 원, 넣는 날만 달랐다", 60, WHT, stroke=9)
+    bb = text(im, (110, 690), "20년 뒤", 120, WHT, fnt=FH, anchor="ls", stroke=12)
+    text(im, (bb[2] + 30, 690), "차이는?", 150, YEL, fnt=FH, anchor="ls", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+def ep047_E():
+    """환급금 봉투: '연말정산 환급금 148만 원' + 큰 줄 '써 버리면 1억 손해?'"""
+    im = photo("pn_calc.jpg", focus=(0.6, 0.5), dark=0.5, sat=0.8, blur=2)
+    im = grad(im, "left", 0.95, 0.9)
+    d = ImageDraw.Draw(im)
+    x0, y0 = 900, 360
+    d.rounded_rectangle((x0, y0, x0 + 300, y0 + 210), 18, outline=YEL, width=12)
+    d.line([(x0 + 10, y0 + 14), (x0 + 150, y0 + 124), (x0 + 290, y0 + 14)], fill=YEL, width=12, joint="curve")
+    text(im, (70, 250), "환급금 148만 원, 써 버리면", 64, WHT, stroke=10)
+    text(im, (60, 560), "1억 손해?", 170, YEL, fnt=FH, stroke=16, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep047_F():
+    """밝은 달력 사진 + '오늘 넣은 연금저축' / '내년에 산다?' (12/31 휴장)"""
+    im = photo("pn_cal31.jpg", focus=(0.5, 0.45), dark=0.15, sat=1.0)
+    im = grad(im, "left", 0.92, 0.7)
+    text(im, (70, 230), "12월 31일에 넣은 연금저축", 72, WHT, stroke=11)
+    bb = text(im, (60, 560), "주식은", 130, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 30, 560), "내년에?", 170, YEL, fnt=FH, stroke=16, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
-        "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F)}
+        "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
+        "ep047_pension_december": (ep047_D, ep047_E, ep047_F)}
 
 
 def sheet(ep):

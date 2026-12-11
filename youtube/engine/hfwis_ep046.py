@@ -379,3 +379,5 @@ def t_wstreak(v, th, dur):
 TEMPLATES.update({"wshuffle": t_wshuffle, "wtrio": t_wtrio, "wcliff": t_wcliff, "wcoin": t_wcoin, "wwater": t_wwater,
                   "wdotgrid": t_wdotgrid, "wpodium": t_wpodium, "wreasons": t_wreasons, "wstreak": t_wstreak})
 SFX.update({"wshuffle": [("flip", "whoosh", 0.45)], "wtrio": [], "wcliff": [], "wcoin": [("flip", "whoosh", 0.35)], "wwater": [], "wdotgrid": [], "wpodium": [], "wreasons": [], "wstreak": []})
+
+from . import hfwis_ep047  # noqa: E402,F401  ep047 연금저축 12월 31일 몰아넣기 (12/11 새 도안 5종)
