@@ -252,3 +252,186 @@ def t_wcup(v, th, dur):
 
 TEMPLATES.update({"wvolt": t_wvolt, "wtank": t_wtank, "wtug": t_wtug, "wcup": t_wcup})
 SFX.update({"wvolt": [], "wtank": [], "wtug": [], "wcup": []})
+
+
+# ══ 12/11 오후 변주 4종 (사용자 피드백: 흐린 배경 + 기본 틀 반복 → 장면 1 · 3 · 8 · 12 교체) ══
+#   wduel     선명한 사진 카드 두 장 좌우 대결 · 카드 아래 숫자가 '?' → 공개 · 마지막에 세 번째 카드(이야기 예고)가 앞으로
+#   wrule     빛바랜 종이 안내문(명조) · 규칙이 한 글자씩 타이핑 · 빨간 고무도장 · 옆에 핀으로 꽂은 뉴스릴 캡처
+#   wspark    왼쪽 불꽃 하나 = 오른쪽 점 300개(20 × 15) · 점 하나 = 수소 불씨 · 숫자 카운트
+#   wcheck    실사 사진 타일 4칸 체크리스트 · 말하는 차례에 흑백 → 컬러로 밝아지고 흰 선 체크가 그려짐
+PAPER, PINK = "#E8DDC4", "#B8322C"
+
+
+def _img(src, pos="50% 50%"):
+    return f'<img src="assets/{src}" style="width:100%;height:100%;object-fit:cover;object-position:{pos};display:block">'
+
+
+# ── wduel ─────────────────────────────────────────────────
+def t_wduel(v, th, dur):
+    cs = v["cards"]          # [{img, name, num, col?, pos?, T(공개)}] 2장
+    W, H, TOP = 720, 430, 175
+    xs = (180, 1920 - 180 - W)
+    body, js = "", ""
+    for k, c in enumerate(cs):
+        x = xs[k]
+        col = YEL if c.get("hl") else INK
+        body += (f'<div id="dc{k}" class="abs dc" style="left:{x}px;top:{TOP}px;width:{W}px">'
+                 f'<div class="dph" style="height:{H}px">{_img(c["img"], c.get("pos", "50% 50%"))}</div>'
+                 f'<div class="dnm">{_esc(c["name"])}</div>'
+                 f'<div class="dnum"><b id="dq{k}" class="dq">?</b><b id="dn{k}" class="dn" style="color:{col}">{_esc(c["num"])}</b></div></div>')
+        js += (f'tl.fromTo("#dc{k}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.6,ease:"power3.out"}},{0.25 + 0.15 * k:.3f});\n'
+               f'tl.fromTo("#dc{k} img",{{scale:1.0}},{{scale:1.06,duration:{dur:.2f},ease:"none"}},0);\n'
+               f'tl.to("#dq{k}",{{opacity:0,y:-14,duration:.25}},{c["T"]:.3f});\n'
+               f'tl.fromTo("#dn{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:.45,ease:"power2.out"}},{c["T"] + 0.15:.3f});\n')
+    if v.get("vs_text"):    # 가운데 부등호 · 비교 문구
+        body += f'<div id="dvs" class="abs dvs">{_esc(v["vs_text"])}</div>'
+        js += f'tl.fromTo("#dvs",{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:"power2.out"}},{v.get("vs", 4.0):.3f});\n'
+    else:
+        body += '<div id="dvs" class="abs dvs dvsx">vs</div>'
+        js += 'tl.fromTo("#dvs",{opacity:0},{opacity:1,duration:.4},0.6);\n'
+    if v.get("third"):      # 세 번째 카드: 두 장은 물러나고 가운데로
+        t = v["third"]
+        TW, TH = 980, 470
+        body += (f'<div id="dt" class="abs dt" style="left:{(1920 - TW) // 2}px;top:{TOP}px;width:{TW}px">'
+                 f'<div class="dph" style="height:{TH}px">{_img(t["img"], t.get("pos", "50% 50%"))}'
+                 f'<div class="dtl">{_esc(t.get("label", ""))}</div></div>'
+                 f'<div class="dnum" style="margin-top:22px"><b style="color:{RED}">{_esc(t["num"])}</b></div></div>')
+        T3 = v.get("t3", 6.0)
+        js += (f'tl.to(["#dc0","#dc1","#dvs"],{{opacity:0,duration:.5}},{T3:.3f});\n'
+               f'tl.fromTo("#dt",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.7,ease:"power3.out"}},{T3:.3f});\n'
+               f'tl.fromTo("#dt img",{{scale:1.0}},{{scale:1.06,duration:{max(2, dur - T3):.2f},ease:"none"}},{T3:.3f});\n')
+    css = f"""
+.dc,.dt{{{F};text-align:center;opacity:0}}
+.dph{{position:relative;border:5px solid #EDEDED;border-radius:10px;overflow:hidden;background:#000;box-sizing:border-box}}
+.dnm{{font-size:44px;font-weight:800;color:{SUB};margin-top:26px;white-space:nowrap}}
+.dnum{{position:relative;height:130px}} .dnum b{{position:absolute;left:0;right:0;top:0;font-size:118px;font-weight:900;line-height:1.1;white-space:nowrap}}
+.dq{{color:rgba(255,255,255,.35)}} .dn{{opacity:0}}
+.dvs{{left:{180 + W}px;width:{1920 - 2 * (180 + W)}px;top:{TOP + H + 88}px;text-align:center;{F};font-size:120px;font-weight:900;color:{YEL};opacity:0}}
+.dvsx{{top:{TOP + H // 2 - 40}px;font-size:56px;color:{SUB}}}
+.dtl{{position:absolute;left:28px;top:18px;{F};font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:nowrap}}"""
+    return body, css, js
+
+
+# ── wrule ─────────────────────────────────────────────────
+def t_wrule(v, th, dur):
+    ls = v["lines"]          # [{text, sub?, stamp?, T}]
+    MY = 'font-family:Myeongjo !important'
+    L, TOP, W = 230, 170, 1000
+    body = (f'<div id="rp" class="abs rp" style="left:{L}px;top:{TOP}px;width:{W}px">'
+            f'<div class="rhd" style="{MY}">{_esc(v.get("head", ""))}</div>'
+            f'<div class="rsub" style="{MY}">{_esc(v.get("head_sub", ""))}</div>')
+    js = ('tl.fromTo("#rp",{opacity:0,y:30,rotation:-1.2},{opacity:1,y:0,rotation:-1.2,duration:.7,ease:"power3.out"},0.2);\n')
+    for k, ln in enumerate(ls):
+        chars = "".join(f'<span class="rc{k}">{_esc(ch) if ch != " " else "&nbsp;"}</span>' for ch in ln["text"])
+        body += (f'<div class="rl"><i style="{MY}">{k + 1}.</i><div><b style="{MY}">{chars}</b>'
+                 f'<small id="rs{k}" style="{MY}">{_esc(ln.get("sub", ""))}</small></div>'
+                 + (f'<span id="rst{k}" class="rst">{_esc(ln["stamp"])}</span>' if ln.get("stamp") else "") + '</div>')
+        n = len(ln["text"])
+        T = ln["T"]
+        js += (f'tl.fromTo(".rc{k}",{{opacity:0}},{{opacity:1,duration:.01,stagger:.055,ease:"none"}},{T:.3f});\n'
+               f'tl.fromTo("#rs{k}",{{opacity:0}},{{opacity:1,duration:.4}},{T + n * 0.055 + 0.2:.3f});\n')
+        if ln.get("stamp"):
+            js += f'tl.fromTo("#rst{k}",{{opacity:0,scale:1.8,rotation:-14}},{{opacity:.92,scale:1,rotation:-9,duration:.3,ease:"power4.in"}},{T + n * 0.055 + ln.get("stamp_at", 0.5):.3f});\n'
+    body += f'<div class="rft" style="{MY}">{_esc(v.get("foot", ""))}</div></div>'
+    if v.get("pin"):   # 핀으로 꽂은 작은 뉴스릴 캡처
+        p = v["pin"]
+        body += (f'<div id="rpin" class="abs rpin" style="left:{L + W + 90}px;top:{TOP + 60}px">'
+                 f'<div class="rph">{_img(p["img"], p.get("pos", "50% 50%"))}</div><small>{_esc(p.get("label", ""))}</small><i></i></div>')
+        js += 'tl.fromTo("#rpin",{opacity:0,y:-20,rotation:7},{opacity:1,y:0,rotation:4,duration:.6,ease:"power3.out"},0.7);\n'
+    if v.get("ask"):
+        body += f'<div id="rask" class="abs rask">{_esc(v["ask"])}</div>'
+        js += f'tl.fromTo("#rask",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.5}},{v.get("q", dur - 3):.3f});\n'
+    css = f"""
+.rp{{background:{PAPER};background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),rgba(0,0,0,0) 60%),radial-gradient(ellipse at 90% 100%,rgba(120,90,40,.22),rgba(0,0,0,0) 55%);
+  border-radius:4px;padding:40px 60px 30px;box-sizing:border-box;color:#2B241A;opacity:0;box-shadow:0 30px 70px rgba(0,0,0,.55)}}
+.rhd{{font-size:46px;letter-spacing:2px;text-align:center}} .rsub{{font-size:26px;text-align:center;color:#6E5F48;margin:6px 0 18px;padding-bottom:16px;border-bottom:3px double #2B241A}}
+.rl{{position:relative;display:flex;align-items:flex-start;gap:20px;margin:24px 0}} .rl i{{font-style:normal;font-size:44px;width:52px}}
+.rl b{{display:block;font-size:50px;font-weight:400;white-space:nowrap}} .rl b span{{opacity:0}}
+.rl small{{display:block;font-size:29px;color:#6E5F48;margin-top:6px;opacity:0}}
+.rst{{position:absolute;right:0;top:-6px;{F};font-size:58px;font-weight:900;color:{PINK};border:7px solid {PINK};border-radius:12px;padding:0 20px;opacity:0;mix-blend-mode:multiply}}
+.rft{{font-size:24px;color:#6E5F48;text-align:right;margin-top:16px}}
+.rpin{{width:440px;background:#F2F0EA;padding:16px 16px 12px;box-sizing:border-box;text-align:center;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.5)}}
+.rph{{height:300px;overflow:hidden;filter:sepia(.35)}} .rpin small{{display:block;{F};font-size:26px;color:#444;margin-top:10px}}
+.rpin i{{position:absolute;left:50%;top:-12px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:{RED};box-shadow:0 3px 6px rgba(0,0,0,.5)}}
+.rask{{left:{L + W + 90}px;width:440px;top:{TOP + 520}px;text-align:center;{F};font-size:46px;font-weight:900;color:{YEL};opacity:0}}"""
+    return body, css, js
+
+
+# ── wspark ────────────────────────────────────────────────
+def t_wspark(v, th, dur):
+    tb, tc, tj = _title(v, top=90)
+    C, R = v.get("cols", 20), v.get("rows", 15)
+    N = C * R
+    G, D = 34, 22
+    GX, GY = 960, 260
+    A, B = v.get("one", 1.0), v.get("fill", 4.0)
+    FD = v.get("fill_dur", 3.0)
+    body = tb + (
+        f'<div id="sbig" class="abs sbig" style="left:{480 - 140}px;top:{300}px">{_icon("flame", 150, YEL, "1.3")}</div>'
+        f'<div id="sbl" class="abs sbl" style="left:{480 - 300}px;top:{610}px"><b>{_esc(v.get("left", "딱 한 번"))}</b><small>{_esc(v.get("left_sub", "약 5mJ"))}</small></div>'
+        f'<div id="seq" class="abs seq" style="left:{820}px;top:{GY + R * G // 2 - 60}px">=</div>'
+        f'<div id="sleg" class="abs sleg" style="left:{GX}px;top:{GY - 62}px"><i></i>{_esc(v.get("legend", "점 하나 = 수소에 불 붙이는 에너지 0.017mJ"))}</div>')
+    dots = "".join(f'<i class="sd" style="left:{GX + (k % C) * G}px;top:{GY + (k // C) * G}px"></i>' for k in range(N))
+    body += f'<div class="abs" style="left:0;top:0">{dots}</div>'
+    body += (f'<div id="scnt" class="abs scnt" style="left:{GX}px;top:{GY + R * G + 14}px;width:{C * G - (G - D)}px">'
+             f'{_esc(v.get("count_pre", "수소 불씨"))} <b id="scn">0</b>{_esc(v.get("count_post", "번 분량"))}</div>')
+    js = tj + (
+        f'tl.fromTo(["#sbig","#sbl"],{{opacity:0,y:20}},{{opacity:1,y:0,duration:.6,stagger:.1,ease:"power3.out"}},0.3);\n'
+        f'tl.fromTo(".sd",{{opacity:0}},{{opacity:1,duration:.5}},0.5);\n'
+        # 점 하나 = 수소 불씨
+        f'tl.to(".sd:first-child",{{backgroundColor:"{YEL}",borderColor:"{YEL}",scale:1.6,duration:.4}},{A:.3f});\n'
+        f'tl.to(".sd:first-child",{{scale:1,duration:.3}},{A + 0.5:.3f});\n'
+        f'tl.fromTo("#sleg",{{opacity:0,x:-10}},{{opacity:1,x:0,duration:.4}},{A + 0.1:.3f});\n'
+        f'tl.fromTo("#seq",{{opacity:0}},{{opacity:1,duration:.4}},{B - 0.4:.3f});\n'
+        f'tl.to(".sd",{{backgroundColor:"{YEL}",borderColor:"{YEL}",duration:.12,stagger:{FD / N:.4f},ease:"none"}},{B:.3f});\n'
+        f'tl.fromTo("#scnt",{{opacity:0}},{{opacity:1,duration:.3}},{B:.3f});\n'
+        f'tl.fromTo("#scn",{{textContent:0}},{{textContent:{N},snap:{{textContent:1}},duration:{FD:.2f},ease:"none"}},{B:.3f});\n'
+        f'tl.to("#scn",{{color:"{YEL}",duration:.3}},{B + FD:.3f});\n')
+    css = tc + f"""
+.sbig{{width:280px;height:280px;border:3px solid rgba(255,255,255,.6);border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;opacity:0}}
+.sbl{{width:600px;text-align:center;{F};opacity:0}} .sbl b{{display:block;font-size:56px;font-weight:900;color:{INK};white-space:nowrap}} .sbl small{{display:block;font-size:36px;color:{SUB};margin-top:4px}}
+.seq{{width:110px;text-align:center;{F};font-size:96px;font-weight:900;color:{SUB};opacity:0}}
+.sleg{{{F};font-size:30px;font-weight:700;color:{INK};white-space:nowrap;display:flex;align-items:center;gap:14px;opacity:0}}
+.sleg i{{display:inline-block;width:{D}px;height:{D}px;border-radius:50%;background:{YEL}}}
+.sd{{position:absolute;width:{D}px;height:{D}px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-sizing:border-box;opacity:0}}
+.scnt{{text-align:center;{F};font-size:46px;font-weight:800;color:{INK};opacity:0;white-space:nowrap}} .scnt b{{font-size:64px;font-weight:900}}"""
+    return body, css, js
+
+
+# ── wcheck ────────────────────────────────────────────────
+def t_wcheck(v, th, dur):
+    tb, tc, tj = _title(v, top=100)
+    ts = v["tiles"]           # [{img, text, sub, pos?, T}]
+    n = len(ts)
+    TW, GAP, TOP, PH = 390, 36, 225, 480
+    X0 = (1920 - n * TW - (n - 1) * GAP) // 2
+    body, js = tb, tj
+    for k, t in enumerate(ts):
+        x = X0 + k * (TW + GAP)
+        body += (f'<div id="ct{k}" class="abs ct" style="left:{x}px;top:{TOP}px;width:{TW}px">'
+                 f'<div id="cph{k}" class="cph" style="height:{PH}px">{_img(t["img"], t.get("pos", "50% 50%"))}'
+                 f'<svg class="cck" width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="4"/>'
+                 f'<polyline id="ck{k}" points="25,44 38,57 62,31" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>'
+                 f'<div class="ctx"><b id="cb{k}">{_esc(t["text"])}</b><small>{_esc(t.get("sub", ""))}</small></div></div>')
+        T = t["T"]
+        js += (f'tl.fromTo("#ct{k}",{{opacity:0,y:20}},{{opacity:.55,y:0,duration:.5,ease:"power3.out"}},{0.3 + 0.1 * k:.3f});\n'
+               f'tl.to("#ct{k}",{{opacity:1,duration:.4}},{T:.3f});\n'
+               f'tl.to("#cph{k} img",{{filter:"grayscale(0) brightness(1)",duration:.6}},{T:.3f});\n'
+               f'tl.to("#cph{k}",{{borderColor:"#FFFFFF",duration:.4}},{T:.3f});\n'
+               f'tl.fromTo("#cph{k} .cck",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.3}},{T + 0.3:.3f});\n'
+               f'tl.to("#ck{k}",{{strokeDashoffset:0,duration:.4,ease:"power2.out"}},{T + 0.45:.3f});\n'
+               f'tl.to("#cb{k}",{{color:"{YEL}",duration:.3}},{T + 0.3:.3f});\n')
+        if k > 0:
+            js += f'tl.to("#cb{k - 1}",{{color:"{INK}",duration:.3}},{T:.3f});\n'
+    css = tc + f"""
+.ct{{{F};opacity:0}}
+.cph{{position:relative;border:4px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden;background:#000;box-sizing:border-box}}
+.cph img{{filter:grayscale(1) brightness(.5)}}
+.cck{{position:absolute;right:16px;top:16px;opacity:0}}
+.ctx{{margin-top:22px;text-align:center}} .ctx b{{display:block;font-size:44px;font-weight:900;color:{INK};white-space:nowrap}}
+.ctx small{{display:block;font-size:28px;color:{SUB};margin-top:6px;white-space:nowrap}}"""
+    return body, css, js
+
+
+TEMPLATES.update({"wduel": t_wduel, "wrule": t_wrule, "wspark": t_wspark, "wcheck": t_wcheck})
+SFX.update({"wduel": [], "wrule": [], "wspark": [], "wcheck": []})

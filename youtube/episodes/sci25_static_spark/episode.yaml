@@ -37,9 +37,10 @@
 #         sci25_hb_ship = 0:08~0:30 + 0:42~0:54 + 1:10~1:12 (뉴욕 상공 · 착륙 접근 · 승객 창) · sci25_hb_fire = 1:12~1:48(불길)
 #         sci25_hb_after = 3:00~3:20(잔해) + 4:15~4:22(부상자 이송) + 4:36~4:53(조사 위원회)  ※ 0:60~1:06 영상 깨짐 구간 제외
 #   사진: assets/photos/sci25_*.json (Commons · PD / CC0 / CC BY-SA)
-#   템플릿: 위즈덤(wnum · wsteps · wbars · wchips) + 새 도안 4종(engine/hfwis_sci25.py: wvolt · wtank · wtug · wcup) + media 3구간
+#   템플릿: 위즈덤(wnum 1 · 7번 장면만) + 새 도안 8종(engine/hfwis_sci25.py: wduel · wrule · wvolt · wtank · wspark · wtug · wcup · wcheck) + media 3구간
+#     12/11 사용자 피드백 '매번 똑같다' → 장면 1 · 3 · 8 · 12(wnum · wsteps · wbars · wchips + 흐린 배경)를 wduel · wrule · wspark · wcheck(배경 흐림 없음 · 선명한 사진 카드)로 교체 · 대본은 그대로
 #     직전 sci24(wnum · wchips · wbars · wtz · wsplit · wpath · wladder · wphoto · wsignal · wgap · wcompare · wcrowd) · sci23(wnum · wsteps · wgap · wcompare · wphoto · quote)
-#     → wnum · wchips · wbars · wsteps 1번씩만 겹침(다 한 편에 1번) · wphoto · wgap · wcompare · wsignal · quote 안 씀
+#     → 겹침은 wnum 1번뿐 · wphoto · wgap · wcompare · wsignal · quote 안 씀
 title: "문고리 '딱' 3만 5천 볼트, 그런데 왜 안 죽을까?"
 series_tag: 생활 속 과학 · 정전기
 clip_theme: science
@@ -110,18 +111,16 @@ youtube:
 scenes:
 # ── 인트로: 썸네일 숫자 + 상황 ──
 - type: hf
-  template: wnum
+  template: wduel   # 12/11 변주: 흐린 배경 + 큰 숫자 → 선명한 사진 카드 좌우 대결 (숫자 '?' → 말할 때 공개)
   chapter: 인트로
-  bg: sci25_knob.jpg
-  kicker: 겨울 아침 · 현관 문고리
-  items:
-  - {label: "손끝과 문고리 사이 · 건조한 날 최대", num: 3만 5천 V, sub: 카펫을 걷고 난 몸, 'on': 1, offset: 1.4}
-  - {label: 아파트 앞 전봇대 전선, num: '2만 2,900V', color: white, 'on': 2, offset: 0.2}
-  - {label: 1937년 · 길이 245m 비행선이 다 타기까지, num: 30여 초, color: red, 'on': 3, offset: 0.3}
-  pops:
-  - {icon: bolt, hl: true, x: 960, y: 820, 'on': 1, offset: 2.0, hide: [2, 0.0]}
-  - {icon: building-broadcast-tower, x: 960, y: 820, 'on': 2, offset: 0.5, hide: [3, 0.1]}
-  - {icon: zeppelin, hl: true, x: 960, y: 820, 'on': 3, offset: 0.7}
+  assets: [sci25_knob.jpg, sci25_pole.jpg, sci25_hb_burn.jpg]
+  cards:
+  - {img: sci25_knob.jpg, name: "문고리 '딱' · 건조한 날 최대", num: "3만 5천 V", hl: true, 'on': 1, offset: 5.6}
+  - {img: sci25_pole.jpg, name: 전봇대 전선, num: "2만 2,900V", pos: "18% 40%", 'on': 2, offset: 0.4}
+  vs_text: ">"
+  at_vs: [2, 2.6]
+  third: {img: sci25_hb_burn.jpg, label: "1937년 · 길이 245m 비행선이 다 타기까지", num: 30여 초, pos: "50% 40%"}
+  at_t3: [3, 0.3]
   narration:
   - 겨울 아침, 현관 문고리를 잡는 순간 '딱!' 아주 건조한 날, 이때 손끝과 문고리 사이에 걸리는 전압은 최대 3만 5천 볼트예요.
   - 아파트 앞 전봇대 전선이 2만 2,900볼트니까, 그보다도 높죠.
@@ -140,15 +139,19 @@ scenes:
   - 그중엔 14살 사환 베르너 프란츠도 있었어요. 장교들 식사 시중을 들던 막내였죠.
 # ── 불씨 규칙 ──
 - type: hf
-  template: wsteps
+  template: wrule   # 12/11 변주: 단계선 → 빛바랜 종이 안내문(재구성) + 타이핑 + 빨간 도장 + 뉴스릴 캡처 핀
   chapter: 불씨 금지 규칙
-  bg: sci25_film_window.jpg
-  kicker: 수소 비행선의 규칙
-  title: 불씨는 단 하나도 안 된다
-  items:
-  - {num: ①, text: 성냥 · 라이터 금지, sub: 아예 못 들고 탄다, 'on': 2, offset: 0.2}
-  - {num: ②, text: 흡연실 기압 높게, sub: 새는 수소가 못 들어오게, 'on': 2, offset: 2.6}
-  - {num: ③, text: 불은 라이터 1개, sub: 흡연실 전기 라이터뿐, 'on': 2, offset: 6.4}
+  assets: [sci25_film_window.jpg]
+  head: 힌덴부르크호 · 불씨 규칙
+  head_sub: "1937년 · 기록을 바탕으로 다시 쓴 안내문"
+  lines:
+  - {text: 성냥 · 라이터 반입 금지, sub: 아예 가지고 탈 수 없다, stamp: 금지, 'on': 2, offset: 0.2}
+  - {text: 흡연은 흡연실에서만, sub: 기압을 높여 새는 수소가 못 들어오게, 'on': 2, offset: 2.6}
+  - {text: 불씨는 전기 라이터 1개, sub: 흡연실 안 · 단 하나, 'on': 2, offset: 6.4}
+  foot: LZ 129 Hindenburg
+  pin: {img: sci25_film_window.jpg, label: "1937 뉴스릴 · 객실 창가", pos: "50% 45%"}
+  ask: 이 정도면 안심?
+  at_q: [3, 0.5]
   narration:
   - 수소는 아주 작은 불씨에도 불이 붙어요. 그래서 이 비행선엔 엄격한 규칙이 있었죠.
   - 성냥과 라이터는 아예 가지고 탈 수 없었고, 담배는 공기압을 높여 수소가 못 들어오게 만든 흡연실에서만. 그 방의 불씨는 전기 라이터 단 하나였어요.
@@ -223,15 +226,17 @@ scenes:
   - 그런데 이 작은 한 방울이 무서워지는 곳이 있어요. 수소로 가득 찼던 힌덴부르크호처럼요.
 # ── 불붙는 데 필요한 에너지 ──
 - type: hf
-  template: wbars
+  template: wspark   # 12/11 변주: 막대 → 불꽃 하나 = 점 300개 (20 × 15)
   chapter: 불씨 300번
-  bg: sci25_hb_burn.jpg
-  titles: ['불이 붙는 데 필요한 에너지']
-  items:
-  - {grp: 0, name: 수소, pct: 0.017, text: 0.017mJ, 'on': 1, offset: 0.4}
-  - {grp: 0, name: "'딱' 한 번", pct: 5, text: 약 5mJ, 'on': 1, offset: 4.2}
-  concl: "'딱' 한 번 = 수소 불씨 약 300번"
-  at_n: [2, 0.4]
+  title: 불이 붙는 데 필요한 에너지
+  left: "'딱' 한 번"
+  left_sub: 약 5mJ
+  legend: 점 하나 = 수소에 불 붙이는 에너지 0.017mJ
+  count_pre: 수소 불씨 약
+  count_post: 번 분량
+  at_one: [1, 0.6]
+  at_fill: [2, 0.3]
+  fill_dur: 3.2
   narration:
   - 수소에 불을 붙이는 데 필요한 에너지는 고작 0.017mJ. '딱' 한 번의 300분의 1도 안 돼요.
   - 정전기 한 번이면 수소 불씨로 300번을 쓰고도 남는 거죠. 성냥을 다 막아도, 힌덴부르크호에선 '딱' 한 번이면 충분했던 거예요.
@@ -285,16 +290,15 @@ scenes:
   - 공기가 촉촉하면 물기가 전기를 살살 흘려보내서, 몸에 잘 쌓이지 않아요. 같은 카펫을 걸어도 습할 땐 1,500볼트, 아주 건조할 땐 3만 5천 볼트. 20배 넘게 차이 나죠.
 # ── 줄이는 법 ──
 - type: hf
-  template: wchips
+  template: wcheck   # 12/11 변주: 칩 4개 → 실사 사진 4칸 체크리스트 (차례로 컬러 + 흰 선 체크)
   chapter: '딱 줄이는 법'
-  bg: sci25_pump.jpg
+  assets: [sci25_humid.jpg, sci25_key.jpg, sci25_palm.jpg, sci25_pump.jpg]
   title: "겨울 '딱' 줄이는 법"
-  fs: 42
-  chips:
-  - {num: ①, text: 습도 40~60%, sub: 가습기 · 젖은 빨래, 'on': 1, offset: 1.6}
-  - {num: ②, text: 열쇠로 먼저 톡, sub: 불꽃이 열쇠 끝에서 튄다, 'on': 2, offset: 0.4}
-  - {num: ③, text: 손끝 말고 손바닥, sub: 한 점에 몰리면 아프다, 'on': 3, offset: 0.4}
-  - {num: ④, text: 주유 전 정전기 패드, sub: 시동 끄고 · 소방청 당부, 'on': 4, offset: 0.6}
+  tiles:
+  - {img: sci25_humid.jpg, text: 습도 40~60%, sub: 가습기 · 젖은 빨래, pos: "50% 35%", 'on': 1, offset: 1.6}
+  - {img: sci25_key.jpg, text: 열쇠로 먼저 톡, sub: 불꽃이 열쇠 끝에서, 'on': 2, offset: 0.4}
+  - {img: sci25_palm.jpg, text: 손끝 말고 손바닥, sub: 한 점에 몰리면 아프다, 'on': 3, offset: 0.4}
+  - {img: sci25_pump.jpg, text: 주유 전 정전기 패드, sub: 시동 끄고 · 소방청 당부, pos: "40% 50%", 'on': 4, offset: 0.6}
   narration:
   - 그럼 '딱'을 피하는 법. 첫째, 집 안 습도를 40에서 60%로. 가습기나 젖은 빨래 하나로도 달라져요.
   - 둘째, 문고리를 잡기 전에 열쇠나 동전으로 먼저 톡. 불꽃이 손끝 대신 열쇠 끝에서 튀어서 덜 아파요.
