@@ -2898,6 +2898,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "tLzXGGf0z8c",
+  "at": "2026-12-31T18:20",
+  "note": "sci26_bell33 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "Hi3cnilX62I",
   "at": "2026-12-31T21:20",
@@ -2905,10 +2912,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "oQNqMv-z7gQ",
+  "at": "2026-12-31T21:20",
+  "note": "sci26_bell33 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "1K1ZCaaMq74",
   "at": "2027-01-01T12:20",
   "note": "ep047_pension_december 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "zejBJOfzf90",
+  "at": "2027-01-01T12:20",
+  "note": "sci26_bell33 전용쇼츠3",
   "done": null
  },
  {

@@ -279,6 +279,54 @@ def sci25_F():
     return im
 
 
+# ── sci26 제야의 종 33번 ───────────────────────────────────
+def sci26_D():
+    """대결형: 일본 108번 vs 우리 33번 · '왜 다를까?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    im = Image.blend(im, photo("sci26_bosingak.jpg", dark=0.7, blur=8, sat=0.6), 0.7)
+    d = ImageDraw.Draw(im)
+    for (x, lab, num, col) in ((90, "일본 제야의 종", "108번", (236, 236, 236)), (690, "보신각 제야의 종", "33번", YEL)):
+        d.rounded_rectangle((x, 300, x + 500, 520), 26, fill=(26, 28, 36), outline=col, width=6)
+        text(im, (x + 250, 330), lab, 56, WHT, anchor="ma", stroke=8)
+        text(im, (x + 250, 400), num, 110, col, fnt=FH, anchor="ma", stroke=12)
+        d = ImageDraw.Draw(im)
+    text(im, (640, 412), "vs", 64, WHT, anchor="mm", stroke=8)
+    text(im, (640, 90), "왜 다를까?", 130, YEL, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "science")
+    return im
+
+
+def sci26_E():
+    """사진 한 장: 박물관의 옛 보신각종 + '558살' '은퇴한 이유'"""
+    im = photo("sci26_oldbell.jpg", focus=(0.5, 0.35), sat=1.0)
+    im = grad(im, "left", 0.9, 0.8)
+    text(im, (70, 230), "558살 진짜 보신각종", 80, WHT, stroke=12)
+    text(im, (60, 360), "왜 은퇴?", 200, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci26_F():
+    """시계형: 새벽 4시 시계 + '새벽 4시 종이' / '자정에?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    im = Image.blend(im, photo("sci26_gate.jpg", dark=0.55, blur=6, sat=0.7), 0.8)
+    d = ImageDraw.Draw(im)
+    cx, cy, r = 960, 360, 230
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(246, 240, 226), outline=YEL, width=14)
+    import math
+    for k in range(12):
+        a = math.radians(k * 30 - 90); r1 = r - 26 if k % 3 else r - 46
+        d.line([(cx + r1 * math.cos(a), cy + r1 * math.sin(a)), (cx + (r - 12) * math.cos(a), cy + (r - 12) * math.sin(a))], fill=INK, width=8 if k % 3 == 0 else 4)
+    for ang, ln, w in ((4 * 30 - 90, 130, 18), (-90, 185, 10)):   # 시침 4시 · 분침 12
+        a = math.radians(ang)
+        d.line([(cx, cy), (cx + ln * math.cos(a), cy + ln * math.sin(a))], fill=RED if w == 18 else INK, width=w)
+    d.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=INK)
+    text(im, (70, 230), "새벽 4시 종이", 110, WHT, fnt=FH, stroke=14)
+    text(im, (60, 380), "자정에?", 190, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
 # ── ep045 배당락 막차 ──────────────────────────────────────
 def ep045_D():
     """달력형: 12월 28일(노랑 · 막차) → 29일(흐림 · 배당락) 화살표 + '배당 막차, 남을까?'"""
@@ -465,6 +513,7 @@ def ep047_F():
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
+        "sci26_bell33": (sci26_D, sci26_E, sci26_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
         "ep047_pension_december": (ep047_D, ep047_E, ep047_F)}

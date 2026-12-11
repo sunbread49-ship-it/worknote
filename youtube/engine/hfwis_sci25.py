@@ -445,3 +445,6 @@ def t_wcheck(v, th, dur):
 
 TEMPLATES.update({"wduel": t_wduel, "wrule": t_wrule, "wspark": t_wspark, "wcheck": t_wcheck})
 SFX.update({"wduel": [], "wrule": [], "wspark": [], "wcheck": []})
+
+
+from . import hfwis_sci26  # noqa: E402,F401  12/12 sci26 제야의 종 33번 새 도안
