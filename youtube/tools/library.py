@@ -96,7 +96,8 @@ def main():
             src = (ROOT / f"out/{ep}/shorts30/s{key[4:]}/short.mp4" if key.startswith("s30_") else
                    ROOT / f"out/{ep}/clips/c{key[4:]}.mp4" if key.startswith("clip") else None)
             mp4 = None
-            if src and src.exists() and src.stat().st_size < 15e6:
+            _pub = s.get("at") and str(s["at"])[:16].replace(" ", "T") < __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M")
+            if src and src.exists() and src.stat().st_size < 15e6 and not _pub:   # 12/11: 공개된 쇼츠는 mp4 빼고 YouTube 링크만(자료실 256MB 한도)
                 shutil.copy(src, F / f"{short}_short{i}.mp4")
                 mp4 = f"files/{short}_short{i}.mp4"
             d["shorts"].append({"id": s["id"], "at": s["at"], "mp4": mp4})
