@@ -273,8 +273,8 @@ def sci25_F():
     """공포형: 셀프 주유소 + '불까지 날까?'"""
     im = photo("sci25_pump.jpg", focus=(0.6, 0.5), sat=1.0)
     im = grad(im, "left", 0.88, 0.75)
-    text(im, (70, 170), "주유소에서 정전기 '딱'", 84, WHT, stroke=12)
-    text(im, (60, 290), "불날까?", 230, YEL, fnt=FH, stroke=16)
+    text(im, (70, 190), "정전기 패드 안 만지고 주유하면", 72, WHT, stroke=12)
+    text(im, (60, 300), "벌어지는 일", 190, YEL, fnt=FH, stroke=16)
     logo(im, "science")
     return im
 
