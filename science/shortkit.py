@@ -79,7 +79,8 @@ def _gemini_line(line, gem, say, cache):
     import voice_check as VC
     txt = TTS.gemini_text(line, say)
     best = None
-    for take in range(3):
+    import os as _os
+    for take in range(int(_os.environ.get("TTS_MAX_TAKES", "3"))):   # 12/11: 쇼츠 '편당 TTS 1건' 작업은 TTS_MAX_TAKES=1
         a = pcm(TTS.gemini_synth(txt, gem.get("voice", "Umbriel"), gem.get("speed", "빠르게"), cache, take=take))
         try:
             x16 = a[::3]   # 48k → 16k

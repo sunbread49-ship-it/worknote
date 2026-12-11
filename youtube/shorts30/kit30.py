@@ -420,13 +420,135 @@ def full_cta(f, lt):
     f.alpha_composite(lay, (0, 1434))
 
 
-VIS = {"photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
+def v_bars(f, lt, d, v):
+    """(12/11) 막대 2~3개가 자라며 값 공개 + 도장(stamp) 한 방 — '5천만 → 7,725만' · '2만 2,900V < 3만 5천V' 같은 비교를 그림으로"""
+    bg_dark(f)
+    if v.get("label"):
+        paste(f, fitw(T(v["label"], 62, WHITE, stroke=7), W - 90), (W / 2, TOP + 40), "mm", min(1, lt / 0.1))
+    bars = v["bars"]
+    n = len(bars)
+    vmax = max(b["v"] for b in bars)
+    base, hmax = 1095, v.get("hmax", 300)
+    bw = min(300, (W - 160) // n - 40)
+    gap = (W - n * bw) / (n + 1)
+    dr = ImageDraw.Draw(f)
+    for i, b in enumerate(bars):
+        t0 = b.get("at", 0.05 + 0.3 * i)
+        x0 = gap + i * (bw + gap)
+        nm = fitw(T(b["k"], 50, WHITE, stroke=6), int(bw + gap - 20))
+        paste(f, nm, (x0 + bw / 2, base + 40), "mm", 1.0, shadow=False)
+        if lt < t0:
+            continue
+        k = ease((lt - t0) / 0.3)
+        hh = max(6, hmax * b["v"] / vmax * k)
+        col = tuple(b.get("color", (150, 150, 160)))
+        dr.rounded_rectangle((x0, base - hh, x0 + bw, base), 18, fill=col + (255,))
+        if k > 0.6:
+            tx = fitw(T(b["text"], b.get("size", 84), col if b.get("tc") is None else tuple(b["tc"]), stroke=9), int(bw + gap - 10))
+            s, op = slam(lt, t0 + 0.2, 0.18)
+            paste(f, tx, (x0 + bw / 2, base - hh - 58), "mm", op, 1 + (s - 1) * 0.5)
+    if v.get("arrow") and n == 2 and lt > bars[1].get("at", 0.35):
+        ax0, ax1, ay = gap + bw + 16, gap * 2 + bw - 16, base - 60
+        dr.line([(ax0, ay), (ax1 - 20, ay)], fill=WHITE + (230,), width=10)
+        dr.polygon([(ax1, ay), (ax1 - 34, ay - 24), (ax1 - 34, ay + 24)], fill=WHITE + (230,))
+    if v.get("stamp"):
+        s, op = slam(lt, v.get("stamp_at", 0.6), 0.2)
+        if op:
+            col = tuple(v.get("stamp_color", YEL))
+            im = T(v["stamp"], v.get("stamp_size", 120), INK if col == YEL else WHITE)
+            b = Image.new("RGBA", (im.width + 60, im.height + 30), (0, 0, 0, 0))
+            ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 26, fill=col + (255,))
+            b.alpha_composite(im, (30, 15))
+            b = b.rotate(v.get("stamp_rot", 6), expand=True, resample=Image.BICUBIC)
+            dx, dy = shake(lt, v.get("stamp_at", 0.6) + 0.2, 10)
+            paste(f, b, (v.get("stamp_x", W / 2) + dx, v.get("stamp_y", 590) + dy), "mm", op, s)
+
+
+def v_years(f, lt, d, v):
+    """(12/11) 해마다 1등 칸 N개가 빠르게 깔리고, 다시 1등이 된 칸만 노랗게 켜짐 + 도장"""
+    bg_dark(f)
+    if v.get("title"):
+        paste(f, fitw(T(v["title"], 62, WHITE, stroke=7), W - 90), (W / 2, TOP + 60), "mm", min(1, lt / 0.1))
+    tiles = v["tiles"]
+    per, tw, th, g = v.get("per_row", 6), 158, 150, 12
+    x0 = (W - (per * tw + (per - 1) * g)) / 2
+    y0 = v.get("y0", TOP + 140)
+    go, span = v.get("go", 0.05), v.get("span", 0.7)
+    hit, prev = set(v.get("hit", [])), set(v.get("prev", []))
+    lit_at = v.get("lit_at", go + span + 0.1)
+    for i, (yr, nm) in enumerate(tiles):
+        t_on = go + span * i / len(tiles)
+        if lt < t_on:
+            continue
+        on = i in hit and lt >= lit_at
+        pv = i in prev and lt >= lit_at
+        card = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(card)
+        dr.rounded_rectangle((0, 0, tw - 1, th - 1), 20, fill=(YEL if on else (44, 46, 58)) + (255,),
+                             outline=(YEL if (on or pv) else (90, 92, 110)) + (255,), width=6 if pv else 3)
+        fg = INK if on else WHITE
+        a = T(yr, 40, fg if on else (190, 190, 200))
+        card.alpha_composite(a, ((tw - a.width) // 2, 14))
+        b = fitw(T(nm, 46, fg), tw - 14)
+        card.alpha_composite(b, ((tw - b.width) // 2, 14 + a.height + (th - 28 - a.height - b.height) // 2))
+        s, op = slam(lt, t_on, 0.12) if not on else slam(lt, lit_at, 0.2)
+        paste(f, card, (x0 + (i % per) * (tw + g) + tw / 2, y0 + (i // per) * (th + g) + th / 2), "mm", op, 1 + (s - 1) * 0.4, shadow=False)
+    if v.get("stamp"):
+        s, op = slam(lt, v.get("stamp_at", lit_at + 0.15), 0.2)
+        if op:
+            im = T(v["stamp"], v.get("stamp_size", 110), INK)
+            b = Image.new("RGBA", (im.width + 60, im.height + 30), (0, 0, 0, 0))
+            ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 26, fill=YEL + (255,))
+            b.alpha_composite(im, (30, 15))
+            b = b.rotate(-4, expand=True, resample=Image.BICUBIC)
+            dx, dy = shake(lt, v.get("stamp_at", lit_at + 0.15) + 0.2, 10)
+            paste(f, b, (W / 2 + dx, v.get("stamp_y", 1100) + dy), "mm", op, s)
+
+
+def v_gauge(f, lt, d, v):
+    """(12/11) 0~100% 막대 · 권장 구간(초록) 위에 값이 차오르며 큰 숫자 공개 — 습도 15% 같은 '수치 하나'를 그림으로"""
+    if v.get("img"):
+        photo_full(f, v["img"], lt, d, tuple(v.get("focus", (0.5, 0.5))), v.get("dark", 0.65), "in")
+    else:
+        bg_dark(f)
+    if v.get("label"):
+        paste(f, fitw(T(v["label"], 62, WHITE, stroke=7), W - 90), (W / 2, TOP + 60), "mm", min(1, lt / 0.1))
+    gx0, gx1, gy, gh = 90, W - 90, v.get("gy", 960), 90
+    dr = ImageDraw.Draw(f)
+    dr.rounded_rectangle((gx0, gy, gx1, gy + gh), 24, fill=(40, 42, 54, 255), outline=(120, 120, 135, 255), width=4)
+    lo, hi = v.get("band", (40, 60))
+    bx0, bx1 = gx0 + (gx1 - gx0) * lo / 100, gx0 + (gx1 - gx0) * hi / 100
+    dr.rectangle((bx0, gy + 4, bx1, gy + gh - 4), fill=(30, 120, 70, 255))
+    bt = T(v.get("band_text", f"권장 {lo}~{hi}%"), 46, GRN, stroke=6)
+    paste(f, bt, ((bx0 + bx1) / 2, gy + gh + 44), "mm", 1.0, shadow=False)
+    for p in (0, 50, 100):
+        tk = T(f"{p}", 36, (170, 170, 180))
+        paste(f, tk, (gx0 + (gx1 - gx0) * p / 100, gy - 30), "mm", 1.0, shadow=False)
+    t0 = v.get("at", 0.1)
+    k = ease((lt - t0) / 0.35) if lt > t0 else 0
+    val = v["val"]
+    xv = gx0 + (gx1 - gx0) * val / 100 * k
+    if k > 0:
+        dr.rounded_rectangle((gx0, gy, max(gx0 + 30, xv), gy + gh), 24, fill=tuple(v.get("color", RED)) + (255,))
+        dr.polygon([(xv, gy - 6), (xv - 26, gy - 50), (xv + 26, gy - 50)], fill=tuple(v.get("color", RED)) + (255,))
+    s, op = slam(lt, t0 + 0.3)
+    if op:
+        im = fitw(T(v["big"], v.get("size", 300), tuple(v.get("big_color", v.get("color", RED))), stroke=14), W - 60)
+        dx, dy = shake(lt, t0 + 0.5)
+        paste(f, im, (W / 2 + dx, v.get("y", 700) + dy), "mm", op, s)
+
+
+VIS = {"bars": v_bars, "years": v_years, "gauge": v_gauge, "photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
 
 
 # ── 위 띠 · 자막 ────────────────────────────────────────────────
 @lru_cache(maxsize=8)
 def banner(l1, l2, theme):
     b = Image.new("RGBA", (W, TOP), (0, 0, 0, 255))
+    if not l1:   # (12/11 쇼츠 원칙 ②: 글자는 한 줄) 첫 줄을 비우면 큰 한 줄만 띠 가운데에
+        c = fitw(T(l2, 104, YEL if theme == "stock" else (110, 232, 140)), W - 70)
+        G.blit(b, c, (W / 2, BAN_Y + 40), 1, "mt")
+        return b
     a = fitw(T(l1, 76, WHITE), W - 70)
     G.blit(b, a, (W / 2, BAN_Y), 1, "mt")
     c = fitw(T(l2, 96, YEL if theme == "stock" else (110, 232, 140)), W - 70)
@@ -497,11 +619,12 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     # 자막 조각 (장면 안에서 다시 받아쓰기 시각 비율로)
     subs = []
     for b in beats:
-        cs = chunks_of(b["say"])
+        cs = b.get("subs") or chunks_of(b["say"])   # 12/11: 자막 조각 직접 지정(숫자 · 단위가 혼자 떨어질 때)
         bw = [w for w in words if b["start"] - 0.05 <= w[1] < b["start"] + b["dur"]] if words else []
         bb = K._bounds(cs, b["start"], b["start"] + b["dur"], bw) if bw else [b["start"] + b["dur"] * k / len(cs) for k in range(len(cs) + 1)]
         subs += [(bb[k], bb[k + 1], c) for k, c in enumerate(cs)]
     print(f"길이 {total:.1f}초 · 장면 {len(beats)}개 · 글자 {len(say)}")
+    print("장면 시작(초):", " ".join(f"{b['start']:.2f}" for b in beats))
 
     def frame(t):
         b = next((x for x in beats if x["start"] <= t < x["start"] + x["dur"]), beats[-1])
