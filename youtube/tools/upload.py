@@ -131,6 +131,7 @@ def plan(ep_dir, want_long, want_shorts, publish_at, shorts_every):
         if desc_file.exists():  # 첫 줄은 제목, 나머지가 설명(챕터 포함)
             title, _, desc = desc_file.read_text(encoding="utf-8").partition("\n")
             desc = desc.strip()
+            desc = desc.replace("<", "〈").replace(">", "〉")   # 12/11: YouTube는 설명란의 < > 를 invalidDescription 으로 거절
         else:
             title, desc = yt.get("title", ep.get("title", "")), yt.get("description", "")
         thumb = out / "thumbnail_pick.jpg"   # 12/6: 2MB 넘는 PNG 대신 JPG 우선

@@ -289,6 +289,16 @@ def t_wduel(v, th, dur):
     else:
         body += '<div id="dvs" class="abs dvs dvsx">vs</div>'
         js += 'tl.fromTo("#dvs",{opacity:0},{opacity:1,duration:.4},0.6);\n'
+    if v.get("mid"):        # 12/11 사용자: 인트로에 주유 이야기 — 대결 카드 뒤, 세 번째 카드 앞에 끼는 사진 카드(숫자 없음)
+        m = v["mid"]; MW, MH = 980, 470; TM = v.get("tm", 5.0)
+        body += (f'<div id="dm" class="abs dt" style="left:{(1920 - MW) // 2}px;top:{TOP}px;width:{MW}px">'
+                 f'<div class="dph" style="height:{MH}px">{_img(m["img"], m.get("pos", "50% 50%"))}'
+                 f'<div class="dtl">{_esc(m.get("label", ""))}</div></div>'
+                 + (f'<div class="dnum" style="margin-top:22px"><b style="color:{YEL}">{_esc(m["num"])}</b></div>' if m.get("num") else "") + '</div>')
+        js += (f'tl.to(["#dc0","#dc1","#dvs"],{{opacity:0,duration:.5}},{TM:.3f});\n'
+               f'tl.fromTo("#dm",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.7,ease:"power3.out"}},{TM:.3f});\n'
+               f'tl.fromTo("#dm img",{{scale:1.0}},{{scale:1.06,duration:6,ease:"none"}},{TM:.3f});\n'
+               f'tl.to("#dm",{{opacity:0,duration:.5}},{v.get("t3", TM + 5):.3f});\n')
     if v.get("third"):      # 세 번째 카드: 두 장은 물러나고 가운데로
         t = v["third"]
         TW, TH = 980, 470

@@ -2773,6 +2773,13 @@
  },
  {
   "channel": "stock",
+  "id": "7aL1i5KgvY8",
+  "at": "2026-12-28T17:50",
+  "note": "ep046_sector_first_last long",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex long · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T17:50)",
