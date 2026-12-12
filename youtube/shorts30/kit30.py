@@ -86,7 +86,7 @@ def click():
 
 SFX.BANK["swish"] = swish
 SFX.BANK["click"] = click
-FULL_CTA = [True]   # 12/6 사용자: 끝 장면에 '풀영상은 아래 클릭' + 화살표
+FULL_CTA = [True]   # 12/6 사용자: '풀영상은 아래 클릭' + 화살표 · 12/12: 첫 프레임부터 고정
 CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
 
 
@@ -637,8 +637,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         cue = next((c for c in subs if c[0] <= t < c[1]), None)
         if cue and b["vis"]["kind"] != "cta":
             subtitle(f, cue[2], hl)
-        if b is beats[-1] and FULL_CTA[0]:
-            full_cta(f, lt)
+        if FULL_CTA[0]:   # 12/12 사용자: 끝에만 뜨면 '쇼츠 막바지' 티 → 처음부터 끝까지 고정 표시
+            full_cta(f, t + 0.3)
         return f.convert("RGB")
 
     if a.draft:
