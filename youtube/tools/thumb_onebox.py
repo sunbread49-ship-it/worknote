@@ -28,6 +28,13 @@ SPEC = {
         line="12월에 넣으면 손해인 이유",
         comment=("연금저축 매년 12월 31일에 몰아\n넣었는데… 저만 몰랐나요ㅠ", "좋아요 2.4천", "답글 153"),
         card_xy=(60, 70)),
+    "ep048_wallst_forecast_nasdaq": dict(   # 12/12 월가 새해 전망 나스닥 편 · 6안 중 F = 한 줄 박스
+        key="F",
+        bg="ev_wallst.jpg", bg_focus=(0.5, 0.5),
+        hero="wf_dimon.jpg", hero_box=(690, 40, 1250, 640), hero_crop=(0.12, 0.0, 0.88, 1.0),
+        line="대가들 예언이 매번 갈리는 이유",
+        comment=("허리케인 온다길래 다 팔았는데…\n다음 해 나스닥 43% 올랐네요ㅠ", "좋아요 2.1천", "답글 118"),
+        card_xy=(60, 70)),
     "sci14b_nintendo_remake": dict(   # 12/12 닌텐도 편 리메이크 · 6안 중 F = 한 줄 박스
         key="F",
         bg="nin_hanafuda_old.jpg", bg_focus=(0.5, 0.5),

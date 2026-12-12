@@ -139,7 +139,16 @@ def solid(bg, cards, lines):
         TEXT_R[0] = W - 60
 
 
+def _def(k, ep="ep048_wallst_forecast_nasdaq"):
+    import thumb_def
+    return thumb_def.ABC[ep]["ABC".index(k)]()
+
+
 SPECS = {
+    "ep048_wallst_forecast_nasdaq": {   # 12/12 v2 인물 중심 · A DOAC 변주(버핏 + 실제 나스닥 차트) / B 버리 'Sell' 인용 카드 → +30% / C 2027 하락 0곳 — 그림은 thumb_def.ABC
+        "A": lambda: _def("A"), "B": lambda: _def("B"), "C": lambda: _def("C"),
+        "title": "월가의 새해 전망, 10년 동안 몇 번 맞았나? | 나스닥 편",
+    },
     "ep047_pension_december": {   # 12/11 · 연금저축 12월 31일 몰아넣기 · A 날짜 차이 숫자 / B 넣기만 한 계좌(7억) / C 밝은 창 · 1월 vs 12월
         "A": lambda: solid((12, 12, 18), [("pn_cal31", 520, 400, 3, (1320, 150)), ("pn_won_hand", 330, 300, -5, (1300, 600))], [
             [S("연금저축 12월 31일에 넣으면", 80, YEL)],

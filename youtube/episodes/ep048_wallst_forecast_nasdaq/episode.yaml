@@ -1,0 +1,488 @@
+# EP048 · 월가의 새해 전망, 10년 동안 몇 번 맞았나? — 나스닥 편 (12/12 초안 v2 · 인물 중심 · 12/31(목) 17:50 공개 예정 · 주식 · 미국 중심)
+# ※ 초안 단계: 사용자 승인 전 — 음성(TTS) · 렌더 · 업로드 없음
+# ※ 12/12 방향 전환(코디네이터 전달): 주인공 = 대가 · CEO 일곱 명의 실제 발언과 그 뒤 나스닥. 인물 장면 = 현장 클립 5~8초 → 인용(원문 + 번역 · 이름 · 날짜 · 출처) → 그 뒤 나스닥 차트
+#   월가 컨센서스 10년 채점은 요약 1장면(10). 박 부장(가상 인물) 줄거리는 뺌. 맞힘 · 빗나감 균형: 2022 비관 3명 맞음 / 2023 버리 빗나감 / 우드 빗나감 / 달리오 반반 / 버핏 장기 맞음
+# ※ 반전(약 35% 지점 · 장면 05): '그런데 여기서 반전' — 버리 'Sell' 뒤 나스닥 +29.6%
+# ※ 인트로 = 썸네일 6안 주제 전부: 버리 Sell → +30%(A · D) · 그랜섬 · 다이먼 · 머스크 2022 경고(B · F) · 캐시 우드(C) · 버핏 · 달리오 · 월가 10번 중 2번 · 2027 하락 0곳(E)
+# ※ 질문 사슬: ① 단정+질문(인트로 '하나씩 맞춰 볼게요') → 인물마다 '그날부터 연말까지 나스닥은?' 숫자 한 방 → ⑦ 반전(버리) → ③ 왜였을까요(달리오 '언제 채점하느냐')
+#   → (라인업 · 결과 갈림) → ③ 그럼 월가 전체는? → (2027 · 단정) → ⑤ 엔딩 콜백('Sell' 기억나시죠?) + '여러분은 누구 말을 믿으세요?'
+# ※ 이번 편에 쓴 도구: 실제 현장 클립 9자리(인물 7 · 나스닥 벨 1 · 2027 뉴스 1) · 인용 타자 효과 · 흑백 + 한 사람 컬러 · 빨간 사선 · 종이 문서 카드 · 폴라로이드 보드 · 진영 라인업
+#   · 달력 빨간 동그라미 · 휴대폰 뉴스 알림 · 차트 붉은 음영 + % 라벨 · 오른쪽 위 출처(src_tr) · 반전 1회 · 숫자 한 방
+#   일부러 뺀 도구: 퀴즈(정답률 50% 미만이 될 질문 없음) · 가상 인물 · 번호 라운드 · 찬반 엔딩 · 예고 멘트 · 장면별 진한 색(wash → 벤치마킹 8번 '바탕 흑백 · 강조 빨강 · 노랑'으로 교체)
+# ※ 벤치마킹 9항목(STRATEGY.md '실제 현장 영상 · 색 연출') 적용 위치: 1 현장 클립 = 02~08 왼쪽 큰 액자 · 10 나스닥 벨 · 11 2027 뉴스 / 2 흑백 + 컬러 · 빨간 사선 = wman ②단계(핵심어 순간 컬러) · 09 라인업
+#   3 타자 인용 = 02~05 07 08 / 4 종이 문서 = 06(CNBC 제목) · 10 / 5 보드 = 01 · 12 / 6 라인업 = 09 · 11 / 7 달력 · 알림 · 붉은 음영 = 02~08 / 8 색 = 바탕 흑백(bw) · 빨강 PEN · 노랑만 / 9 src_tr 전 장면
+#   기법만 빌림 — 배치 · 그래픽 · 문구는 우리 것(참고 영상 화면 · 로고 · 자막 형식 복제 없음)
+#
+# ── 숫자 구분: [전망] = 전년 12월 월가 전략가의 S&P500 연말 목표 평균(또는 중앙값) / [실제] = 연말 종가 ──
+# [실제] 지수 종가: FRED — S&P500 https://fred.stlouisfed.org/series/SP500 · 나스닥 종합 https://fred.stlouisfed.org/series/NASDAQCOM
+#   · 나스닥100 https://fred.stlouisfed.org/series/NASDAQ100 (2026-12-11까지 · data/*.csv) · 2015년 말 S&P500 2,043.94 = assets/data/spx_daily.csv
+#   연말 종가(S&P500 / 나스닥 종합 / 나스닥100): 2015 2,043.94 / 5,007.41 / 4,593.27 · 2016 2,238.83 / 5,383.12 / 4,863.62 · 2017 2,673.61 / 6,903.39 / 6,396.42
+#   2018 2,506.85 / 6,635.28 / 6,329.96 · 2019 3,230.78 / 8,972.60 / 8,733.07 · 2020 3,756.07 / 12,888.28 / 12,888.28(두 지수 같은 값 · 실제 기록) · 2021 4,766.18 / 15,644.97 / 16,320.08
+#   2022 3,839.50 / 10,466.48 / 10,939.76 · 2023 4,769.83 / 15,011.35 / 16,825.93 · 2024 5,881.63 / 19,310.79 / 21,012.17 · 2025 6,845.50 / 23,241.99 / 25,249.85
+#   2026-12-11 현재 7,066.17 / 23,587.96 / 26,312.85
+# [전망] S&P500 연말 목표(전년 12월) — 조사마다 1~2% 차이 있음 · 한 해 한 숫자로 고정(calc.py CONS):
+#   2016 2,215 USA Today 17곳 평균(2015.12) · Reuters 중앙값 2,207 · Bloomberg 2,213 — pressreader.com/usa/usa-today-us-edition/20151231/281539404931451
+#   2017 2,356 Bloomberg 평균(2016.12) — bloomberg.com/gadfly/articles/2016-12-23/s-p-500-forecasts-mostly-hit-mark-until-they-matter-most
+#   2018 2,854 Bloomberg 컨센서스(2017.12 말 · 그 주 상향 전 2,838) — bloomberg.com/news/articles/2017-12-21/wall-street-rushing-to-raise-s-p-500-forecasts-heading-into-2018
+#   2019 3,056 Bloomberg 평균(2018.12 초 · 12월 급락 전) · CNBC 평균 3,000 — cnbc.com/2018/12/31/why-2019-could-be-very-good-for-stocks-after-worst-year-in-a-decade.html
+#   2020 3,320 CNBC 평균(2019.12.27) — cnbc.com/2019/12/27/stocks-head-into-2020-betting-on-trump-election-victory.html
+#   2021 4,056 CNBC 평균(2020.12) — cnbc.com/2020/12/21/wall-street-makes-a-big-sp-500-call-for-2021-history-says-ignore-it.html
+#   2022 4,950 Bloomberg 평균(2021.12.16 · 19명 · 최고 5,330 최저 4,400) — money.yahoo.com/wall-street-strategists-throwing-towel-193512943.html · ftportfolios.com/Commentary/MarketCommentary/2022/2/3/a-recap-of-january-2022
+#   2023 4,009 Bloomberg 평균(2022.12.1 · 17곳 · 조사일 지수 4,076.57보다 낮음 = 1999년 기록 이후 첫 하락 전망 · 이후 22명 4,078)
+#     — bloomberg.com/news/articles/2022-12-01/this-year-s-sour-stock-market-made-wall-street-bearish-for-first-time-since-1999 · bnnbloomberg.ca/wall-street-turns-bearish-on-stocks-after-bad-year-1.1853855
+#   2024 4,850 Bloomberg 중앙값(20명) · Fortune 평균 4,850(2023.12) — fortune.com/2023/12/23/wall-streets-expecting-a-soft-landing-in-2024-but-that-doesnt-mean-stocks-will-soar/
+#   2025 6,600 FactSet 11곳 평균 6,588 · LPL 집계 평균 6,614 · Yahoo 중앙값 6,600(2024.12) — nasdaq.com/articles/breaking-down-where-wall-street-sees-sp-500-going-2025
+#   2026 7,555 Bloomberg 평균(2025.12 · 21명 전원 상승 · 최고 오펜하이머 8,100 · 최저 스티펠 7,000) — bloomberg.com/news/articles/2025-12-22/wall-street-is-uniformly-bullish-on-2026-that-may-be-a-concern
+#   2027(지금 나오는 전망 · 2026.11~12): 로이터 설문 42명 중앙값 8,150(2026.11.16~24) — investing.com/news/stock-market-news/bruised-sp-500-seen-gaining-more-than-12-by-end2027-reuters-poll-5048867
+#     증권사 목표(로이터 팩트박스 · BNN Bloomberg · CTV 2026-12-01 재게재 'Major brokerages see S&P 500 index extending gains in 2027' + 12/9 갱신판):
+#     BofA 7,800 · 웰스파고 8,200 · 씨티 8,300 · 골드만삭스 8,700 · UBS(글로벌 리서치) 8,900 · 도이체방크 9,000 · 팩트박스 평균 약 8,591(12/1) → 약 8,493(12/9)
+#     — ctvnews.ca/business/article/major-brokerages-see-sp-500-index-extending-gains-in-2027/ · finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html
+#     ※ 코디네이터 메모의 'Bloomberg 조사 8곳 평균 8,638'은 원문(bnnbloomberg.ca · 이 세션 네트워크 차단)을 직접 못 봐서 대본에 쓰지 않음. 검색 요약상 그 기사는 로이터 팩트박스이고 평균은 8,591 → 8,493.
+# [나스닥 전망] 10년 이어지는 나스닥(종합 · 100) 연말 목표 시리즈는 찾지 못함 — 대형 증권사 연간 전망은 S&P500 숫자만 내는 게 보통(검색: 'no bank publishes a Nasdaq 100 target' 류 2차 자료 ·
+#   S&P 목표를 나스닥으로 환산한 블로그뿐) → 이번 편은 'S&P500 전망 vs 실제 나스닥'으로 구성 · 화면 · 대본에 '나스닥 전망'이라는 숫자는 없음
+# 계산(우리 계산 · calc.py → data/result.json · 2016~2025 10번 · 2026은 12/11까지 진행 중):
+#   빗나감 = 실제 연말 ÷ 전망 - 1: 2016 +1.1 · 2017 +13.5 · 2018 -12.2 · 2019 +5.7 · 2020 +13.1 · 2021 +17.5 · 2022 -22.4 · 2023 +19.0 · 2024 +21.3 · 2025 +3.7 (%) → ±5% 안 2번(2016 · 2025) · 평균 13.0%
+#     전망보다 높게 끝난 해 8번 · 낮게 끝난 해 2번(2018 · 2022 = 지수가 떨어진 바로 그 두 해, 둘 다 상승 전망)
+#   전망한 상승률(전망 ÷ 전년 말 종가): 8.4 5.2 6.7 21.9 2.8 8.0 3.9 4.4 1.7 12.2 → 평균 7.5% · 0~10% 사이 8번
+#   실제 나스닥 종합: 7.5 28.2 -3.9 35.2 43.6 21.4 -33.1 43.4 28.6 20.4 → 0~10% 1번(2016) · S&P500도 0~10%는 2016 한 번
+#   전망 상승률과 실제의 차이(10년 평균 절댓값): S&P500 13.6%p · 나스닥 21.3%p · 나스닥이 더 크게 빗나간 해 7번(2017 2019 2020 2022 2023 2024 2025)
+#   2023 전망 4,009 = 조사일(2022.12.1) 4,076.57 대비 -1.7% · 실제 S&P500 +24.2% · 나스닥 +43.4% · 나스닥100 +53.8%
+#   2026: 전망 7,555(전년 말 대비 +10.4%) · 12/11 현재 S&P500 +3.2% · 나스닥 +1.5% · 나스닥100 +4.2% · 평균 목표까지 +6.9% 남음
+#   2027: 로이터 중앙값 8,150 = 12/11 종가 대비 +15.3%
+#   ※ 12/31 공개라 2026 숫자는 본 렌더 직전(12/30 종가)으로 다시 계산해 바꿀 것
+# 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 인물 조롱 없음(맞힘 · 빗나감 같은 형식으로) · 발언은 확인된 원문만 · SNS 화면 재현 없음(인용 카드 · 보도 출처로)
+#   '경기침체가 왔다/안 왔다'는 판정하지 않음(주가만 비교) · 뉴스 알림 · 종이 카드 문장은 우리 요약(언론사 이름만 표기 · 로고 · 형식 흉내 없음) · 인물이 채널을 추천하는 듯한 연출 없음
+# ── 인용 (원문 · 날짜 · 출처 · 그 뒤 나스닥 종합 = FRED NASDAQCOM 계산) ──
+#   그랜섬(GMO 공동 창업자) 2022-01-20 GMO Viewpoints 'Let the Wild Rumpus Begin' — "Today in the U.S. we are in the fourth superbubble of the last hundred years."
+#     gmo.com/americas/research-library/let-the-wild-rumpus-begin_viewpoints/ (원문 페이지는 이 세션 네트워크 차단 · 검색 요약 인용문으로 확인 → 본 렌더 전 원문 대조)
+#     14,154.02 → 2022-12-30 10,466.48 = -26.1% (저점 12/28 -27.8%)
+#   머스크(테슬라 CEO) 2022-05-16 마이애미 All-In Summit 대담 — "I think we are probably in a recession and that recession will get worse."
+#     fortune.com 2022-05-17 보도(검색 요약 확인) · 11,662.79 → 10,466.48 = -10.3% (8/15 +12.6% 반등 뒤)
+#   다이먼(JP모건 CEO) 2022-06-01 AllianceBernstein(번스타인) 전략 콘퍼런스 — "That hurricane is right out there down the road coming our way."
+#     bloomberg.com/news/articles/2022-06-01/jamie-dimon-says-bank-is-bracing-itself-for-economic-hurricane · CNN · 2023-01 '허리케인은 지나친 표현' fortune.com/2023/01/10/jamie-dimon-economy-hurricane-storm-clouds-recession-2/
+#     11,994.46 → 10,466.48 = -12.7%
+#   버리(사이온 자산운용) 2023-01-31 트윗 "Sell"(곧 삭제) · 2023-03-30 "I was wrong to say sell" — fortune.com/2023/02/01/michael-burry-big-short-investor-ominous-warning-stock-market-rally-sell/
+#     uk.investing.com/news/stock-market-news/big-short-investor-michael-burry-says-he-was-wrong-to-tell-investors-to-sell-432SI-2970225 · 11,584.55 → 2023-12-29 15,011.35 = +29.6%
+#     ※ 2023년 한 해 나스닥 +43.4%는 1/1 기준 · 'Sell' 뒤로는 +29.6% → 화면 · 썸네일은 +30%(+29.6%)로만
+#   캐시 우드(아크 인베스트 CEO) 2021-11-24 CNBC 기사 제목 "Cathie Wood says her funds should quadruple over the next 5 years" — 본인 발언 원문(직접 인용) 확인 못 함 → '기사 제목'으로 표기
+#     ARKK(수정주가 · github alm0421 데이터) 106.004 → 2022-12-28 29.39 = -72.3% → 2026-12-11 69.29 = -34.6% · 같은 기간 나스닥 15,845.23 → 23,587.96 = +48.9%
+#   달리오(브리지워터 창업자) 2020-01-21 다보스 CNBC 인터뷰 — "Cash is trash." ("Get out of cash.") · 9,370.81 → 3/23 6,860.67 = -26.8% → 2020-12-31 12,888.28 = +37.5%
+#   버핏(버크셔 해서웨이 회장) 2021-02-27 2020년 주주 서한 — "Our unwavering conclusion: Never bet against America."
+#     cnbc.com/2021/02/27/warren-buffett-says-never-bet-against-america-in-letter-trumpeting-berkshires-us-based-assets.html
+#     13,192.35(2/26 종가) → 2026-12-11 23,587.96 = +78.8% · 중간 고점(2021-11-19 16,057.44) → 2022-12-28 = -36.4%
+#   지금(2026 하반기) 입장은 검색 요약뿐이라 대본에 안 씀(그랜섬 2026.1 GMO 'Valuing AI: Extreme Bubble, New Golden Era, or Both?' · 다이먼 '시장 회의적' 등) → 엔딩은 증권사 2027 목표만
+# ── 사진 (Wikimedia Commons · 자유 라이선스 · assets/photos/*.json) ──
+#   wf_dimon(Steve Jurvetson, CC BY 2.0) · wf_musk(Tesla Owners Club Belgium, CC BY 2.0) · wf_wood(Caroline Wood, CC BY-SA 4.0) · wf_dalio(Hedge Funds, CC BY 3.0)
+#   wf_buffett(USA International Trade Administration, Public domain) · wf_nasdaq_site(NASA, PD) · wf_dart · wf_ms_hq · wf_bull
+#   그랜섬 · 버리 = Commons에 자유 라이선스 사진 없음 → 이름 첫 글자 카드('자유 라이선스 사진 없음' 표기)
+# ── 현장 클립 9자리 (자리표시 = clip_slots.py → assets/media/wf_clip1~9.mp4 · 사용자가 유튜브에서 받아 드라이브로 → 같은 파일명으로 덮어쓰기) ──
+#   ① 그랜섬 2022.1 '슈퍼버블' 경고 무렵 TV 인터뷰 얼굴(CNBC · 블룸버그 TV 등) — 검색: "Jeremy Grantham superbubble interview January 2022"
+#   ② 머스크 2022.5.16 마이애미 All-In Summit 대담 'probably in a recession' 장면 — 검색: "Elon Musk All-In Summit 2022 recession"
+#   ③ 다이먼 2022.6.1 번스타인 전략 콘퍼런스 'hurricane' 말하는 장면 — 검색: "Jamie Dimon hurricane Bernstein conference June 1 2022"
+#   ④ 버리 2023.1.31~2.1 'Sell' 트윗 보도 뉴스(앵커 · 화면 그래픽 · 본인 영상 드묾) — 검색: "Michael Burry Sell tweet January 2023 news"
+#   ⑤ 캐시 우드 2021.11 말 CNBC 인터뷰 장면 — 검색: "Cathie Wood CNBC November 2021 quadruple five years"
+#   ⑥ 달리오 2020.1.21 다보스 CNBC 'cash is trash' 장면 — 검색: "Ray Dalio cash is trash Davos 2020 CNBC"
+#   ⑦ 버핏 주주총회(오마하) 발언 장면 · 가능하면 'never bet against America' — 검색: "Warren Buffett never bet against America shareholder meeting"
+#   ⑧ 나스닥 마켓사이트(타임스스퀘어) 개장 · 마감 벨 — 검색: "Nasdaq MarketSite opening bell"
+#   ⑨ 2026.12 2027 증시 전망 뉴스(전략가 인터뷰 · 목표치 그래픽) — 검색: "2027 S&P 500 outlook strategist December 2026"
+#   ⑩ (12/12 최상위 원칙 · 시장 분위기) 2022년 급락 날 뉴욕증권거래소 트레이더 표정 — 검색: "NYSE traders stocks plunge 2022" (장면 02 끝)
+#   ⑪ 2023년 챗GPT 열풍 · AI 랠리 뉴스 화면 — 검색: "ChatGPT AI stock rally 2023 news" (장면 05 끝)
+#   ⑫ 짐 크레이머 2022.10.27 CNBC Squawk on the Street 메타 추천 사과 장면 — Fortune 2022-10-27 'Jim Cramer said Meta shares had nowhere else to go but up in June and now he's really sorry'
+#      · Mediaite "'I Was Wrong'" 보도 — 검색: "Jim Cramer apologizes Meta October 27 2022" (장면 09 끝 · 조롱 없이 '사과 장면'으로만)
+#   받으면: ffmpeg -ss <시작> -t 7 -i <원본> -vf "fps=30,scale=1280:720:flags=lanczos" -an -c:v libx264 -crf 18 -pix_fmt yuv420p assets/media/wf_clipN.mp4
+#   (소리 없음 · 내레이션 우선 · 자유 라이선스 아님 → 공개 전 사용 범위(보도 · 인용) 확인)
+title: "월가의 새해 전망, 10년 동안 몇 번 맞았나? | 나스닥 편"
+series_tag: 이벤트 백테스트 · 연말 전망 시즌
+theme: 08
+style: wisdom
+pace: punchy
+clip_theme: stock
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  lock_takes: 1
+  chunk: 2
+  f0_ref: 106
+  say:
+    2020년: 이천이십 년
+    2021년: 이천이십일 년
+    2022년: 이천이십이 년
+    2023년: 이천이십삼 년
+    2027년: 이천이십칠 년
+    2016년: 이천십육 년
+    1999년: 천구백구십구 년
+    14,154: 만 사천백오십사
+    10,466: 만 사백육십육
+    4,950: 사천구백오십
+    7,800: 칠천팔백
+    9,000: 구천
+    8,150: 팔천백오십
+    26.8%: 이십육 점 팔 퍼센트
+    37.5%: 삼십칠 점 오 퍼센트
+    29.6%: 이십구 점 육 퍼센트
+    12.7%: 십이 점 칠 퍼센트
+    34.6%: 삼십사 점 육 퍼센트
+    48.9%: 사십팔 점 구 퍼센트
+    78.8%: 칠십팔 점 팔 퍼센트
+    ARKK: 아크 케이
+    JP모건: 제이피모건
+    GMO: 지엠오
+    CNBC: 씨엔비씨
+    S&P500: 에스앤피 오백
+    Sell: 셀
+youtube:
+  title: "월가의 새해 전망, 10년 동안 몇 번 맞았나? | 나스닥 편"
+  tags: [월가전망, 2027전망, 나스닥, 마이클버리, 제이미다이먼, 워런버핏, 캐시우드, 레이달리오, 일론머스크, 제러미그랜섬, S&P500, 미국증시, 미국주식, 주식악어새]
+  playlist: "🔁 그때 샀다면? 결말 시리즈"
+chapter_titles:
+  인트로: 대가 일곱 명의 한마디, 그 뒤 나스닥은?
+  그랜섬: 2022.1 '네 번째 슈퍼버블'
+  머스크: 2022.5 '침체는 더 나빠진다'
+  다이먼: 2022.6 '허리케인이 온다'
+  버리: 2023.1 'Sell' → +29.6%
+  캐시 우드: 2021.11 '5년 안에 4배'
+  달리오: 2020.1 '현금은 쓰레기'
+  버핏: 2021.2 '미국에 반대로 걸지 마라'
+  한 줄로 세우면: 비관 넷 · 낙관 셋
+  월가 평균: 10번 중 2번
+  2027 전망: 7,800~9,000 · 하락 0곳
+  결론: 여러분은 누구 말을 믿으세요?
+scenes:
+# ── 01 인트로 · 보드 (단정 + 질문) — 썸네일 6안 주제 전부 ──
+- type: hf
+  template: wboard
+  chapter: 인트로
+  src_tr: '발언: Fortune · GMO · Bloomberg · CNBC · 버크셔 주주 서한 / 지수: FRED 나스닥 종합'
+  title: 대가들의 한마디, 그 뒤 나스닥은?
+  title_top: 60
+  people:
+  - {initial: 'B', name: 마이클 버리, cap: '2023.1 · "Sell"', x: 820, 'y': 230, w: 260, rot: -2, pin: 1, tag: '+29.6%', tag_col: yel, 'on': 1, offset: 0.3}
+  - {initial: 'G', name: 제러미 그랜섬, cap: '2022.1 · 슈퍼버블', x: 100, 'y': 260, w: 215, rot: 3, pin: 2, tag: '−26.1%', 'on': 2, offset: 1.4}
+  - {img: wf_dimon.jpg, name: 제이미 다이먼, cap: '2022.6 · 허리케인', x: 340, 'y': 240, w: 215, rot: -3, pin: 3, tag: '−12.7%', 'on': 2, offset: 2.0}
+  - {img: wf_musk_face.jpg, name: 일론 머스크, cap: '2022.5 · 침체', x: 580, 'y': 270, w: 215, rot: 2, pin: 4, tag: '−10.3%', 'on': 2, offset: 2.6}
+  - {img: wf_wood.jpg, name: 캐시 우드, cap: '2021.11 · 5년 4배', x: 1110, 'y': 260, w: 215, rot: -2, pin: 5, tag: '−34.6%', 'on': 3, offset: 0.4}
+  - {img: wf_buffett.jpg, name: 워런 버핏, cap: '2021.2 · 미국', x: 1350, 'y': 235, w: 215, rot: 3, pin: 6, tag: '+78.8%', tag_col: yel, 'on': 3, offset: 2.2}
+  - {img: wf_dalio_face.jpg, name: 레이 달리오, cap: '2020.1 · 현금', x: 1590, 'y': 270, w: 215, rot: -3, pin: 7, tag: '+37.5%', tag_col: yel, 'on': 3, offset: 3.8}
+  notes:
+  - {kick: '월가 평균 전망 · 2016~2025', text: '5% 안쪽 적중 10번 중 2번', key: '10번 중 2번', x: 430, 'y': 720, w: 470, rot: -2, 'on': 4, offset: 2.6}
+  - {kick: '2027년 말 S&P500 · 증권사 6곳', text: '하락 전망 0곳', key: '0곳', x: 1020, 'y': 730, w: 420, rot: 2, 'on': 4, offset: 4.6}
+  assets: [wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_face.jpg]
+  bg: ev_wallst.jpg
+  bw: true
+  narration:
+  - 2023년 1월, '빅쇼트'의 마이클 버리가 한 단어를 남겼어요. Sell, 팔아라. 그날부터 연말까지 나스닥은 29.6% 올랐어요.
+  - 1년 전엔 반대였죠. 거품이다, 침체다, 허리케인이 온다. 경고가 쏟아진 2022년, 나스닥은 정말 크게 떨어졌어요.
+  - 5년 안에 네 배를 말한 캐시 우드, 미국에 반대로 걸지 말라던 버핏, 현금은 쓰레기라던 달리오까지.
+  - 대가 일곱 명의 실제 발언과 그 뒤 나스닥을 하나씩 맞춰 볼게요. 월가 평균 전망은 10년 중 몇 번 맞았는지, 2027년 전망까지요.
+# ── 02 그랜섬 (2022.1) ──
+- type: hf
+  template: wman
+  chapter: 그랜섬
+  bg: ev_wallst.jpg
+  bw: true
+  src_tr: '발언: GMO 보고서 2022.1.20 / 지수: FRED 나스닥 종합'
+  cal: [2022, 1, 20]
+  where: 'GMO 공동 창업자 · 분기 보고서'
+  alert: {when: '2022.1.20', title: "그랜섬 \"미국, 100년 새 네 번째 슈퍼버블\"", body: "보고서 'Let the Wild Rumpus Begin'", outlet: 'GMO 보고서 원문'}
+  quote: {initial: 'G', name: 제러미 그랜섬, role: 'GMO 공동 창업자', date: '2022.1.20', where: 'GMO 보고서', quote: 'Today in the U.S. we are in the fourth superbubble of the last hundred years.', key: 'fourth superbubble', ko: '지금 미국은 지난 100년 동안 네 번째 슈퍼버블 안에 있다.', ko_key: '네 번째 슈퍼버블', src: "GMO Viewpoints 'Let the Wild Rumpus Begin' (2022.1.20)"}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2022-01-20', end: '2022-12-30', d0: '2022.1.20 발언', d1: '2022.12.30'}
+  head: '그랜섬 "슈퍼버블" 뒤 · 2022년'
+  res_text: '그해 −26.1%'
+  res_col: red
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip1.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: '현장 ① 그랜섬 · 2022년 1월 인터뷰'}
+  - {file: wf_clip10.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.2, label: '현장 ⑩ 2022년 · 뉴욕 거래소 급락 날'}
+  narration:
+  - 첫 번째, 거품 감별사로 불리는 제러미 그랜섬. 2022년 1월 20일, 자기가 세운 운용사 GMO에 보고서 하나를 올렸어요.
+  - 지금 미국은 지난 100년 동안 네 번째 슈퍼버블 안에 있다. 역사에 남을 거품이 또 왔다는 거죠.
+  - 그날 나스닥은 14,154. 그해 마지막 날엔 10,466이었어요. 26% 넘게 떨어졌죠.
+  - 적어도 2022년엔, 그랜섬의 경고가 맞아떨어졌어요. 그해 뉴욕 거래소엔 이런 표정이 자주 찍혔죠.
+# ── 03 머스크 (2022.5) ──
+- type: hf
+  template: wman
+  chapter: 머스크
+  bg: wf_musk_face.jpg
+  bw: true
+  src_tr: '발언: All-In Summit 2022.5.16 (Fortune 보도) / 지수: FRED 나스닥 종합'
+  cal: [2022, 5, 16]
+  where: '마이애미 · 투자 행사 All-In Summit 대담'
+  alert: {when: '2022.5.17', title: '머스크 "아마 이미 침체… 더 나빠질 것"', body: '마이애미 투자 행사 대담에서', outlet: 'Fortune'}
+  quote: {img: wf_musk_face.jpg, pos: '50% 30%', name: 일론 머스크, role: '테슬라 CEO', date: '2022.5.16', where: 'All-In Summit', quote: 'I think we are probably in a recession and that recession will get worse.', key: 'will get worse', ko: '우리는 아마 이미 경기 침체에 들어와 있고, 그 침체는 더 나빠질 것 같다.', ko_key: '더 나빠질', src: 'All-In Summit 대담 (2022.5.16) · Fortune 보도', qfs: 58}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2022-05-16', end: '2022-12-30', d0: '2022.5.16 발언', d1: '2022.12.30', shade: [['2022-08-15', '2022-12-28']]}
+  head: '머스크 "침체" 뒤 · 2022년'
+  res_text: '연말까지 −10.3%'
+  res_col: red
+  assets: [wf_musk_face.jpg]
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip2.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: '현장 ② 머스크 · 2022년 5월 대담'}
+  narration:
+  - 두 번째는 일론 머스크. 2022년 5월, 마이애미의 한 투자 행사 무대에서였어요.
+  - 우리는 아마 이미 침체에 들어와 있고, 그 침체는 더 나빠질 것 같다.
+  - 그날부터 연말까지 나스닥은 10% 더 내려갔어요. 여름에 반짝 반등했지만, 8월 중순부터 다시 미끄러졌죠.
+  - 실제 침체였는지는 따지지 않을게요. 주가만 보면, 머스크 말 쪽이었어요.
+# ── 04 다이먼 (2022.6) ──
+- type: hf
+  template: wman
+  chapter: 다이먼
+  bg: wf_dimon.jpg
+  bw: true
+  src_tr: '발언: AllianceBernstein 전략 콘퍼런스 2022.6.1 (Bloomberg · CNN) / 지수: FRED 나스닥 종합'
+  cal: [2022, 6, 1]
+  where: '뉴욕 · 번스타인 전략 콘퍼런스'
+  alert: {when: '2022.6.1', title: '다이먼 "경제 허리케인 온다… 대비 중"', body: 'JP모건 CEO, 투자 콘퍼런스에서', outlet: 'Bloomberg'}
+  quote: {img: wf_dimon.jpg, pos: '50% 30%', name: 제이미 다이먼, role: 'JP모건 체이스 CEO', date: '2022.6.1', where: '번스타인 콘퍼런스', quote: 'That hurricane is right out there down the road coming our way.', key: 'hurricane', ko: '그 허리케인이 바로 저 길 아래서 우리 쪽으로 오고 있다.', ko_key: '허리케인', src: 'Bloomberg · CNN 보도 (2022.6.1)'}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2022-06-01', end: '2022-12-30', d0: '2022.6.1 발언', d1: '2022.12.30', shade: [['2022-08-15', '2022-12-28']]}
+  head: '다이먼 "허리케인" 뒤 · 2022년'
+  res_text: '연말까지 −12.7%'
+  res_col: red
+  assets: [wf_dimon.jpg]
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip3.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ③ 다이먼 · 2022.6.1 '허리케인'"}
+  narration:
+  - 보름 뒤, 미국 최대 은행 JP모건의 제이미 다이먼. 2022년 6월 1일, 뉴욕의 한 투자 콘퍼런스였어요.
+  - 그 허리케인이 바로 저 길 아래서 우리 쪽으로 오고 있다. 경제 허리케인에 대비하라는 말이었죠.
+  - 그날부터 연말까지 나스닥은 12.7% 더 떨어졌어요.
+  - 다이먼 본인은 이듬해 1월, 허리케인은 지나친 표현이었다고 했어요. 그래도 2022년은 비관론 쪽 손을 들어 준 해였죠.
+# ── 05 버리 (2023.1 · ⑦ 반전) ──
+- type: hf
+  template: wman
+  chapter: 버리
+  bg: wf_nasdaq_site.jpg
+  bw: true
+  src_tr: '발언: 트윗(삭제) · Fortune 2023.2.1 보도 / 지수: FRED 나스닥 종합'
+  cal: [2023, 1, 31]
+  where: "'빅쇼트' 실제 주인공 · 사이온 자산운용"
+  alert: {when: '2023.2.1', title: "'빅쇼트' 버리, 트위터에 한 단어 \"Sell\"", body: '글은 곧 삭제', outlet: 'Fortune'}
+  quote: {initial: 'B', name: 마이클 버리, role: '사이온 자산운용 대표', date: '2023.1.31', where: '트윗(곧 삭제)', quote: 'Sell', key: 'Sell', ko: '팔아라.', ko_key: '팔아라', src: 'Fortune 보도 (2023.2.1) · 원 트윗 삭제됨', qfs: 170}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2023-01-31', end: '2023-12-29', d0: '2023.1.31 발언', d1: '2023.12.29'}
+  head: "버리 \"Sell\" 뒤 · 2023년"
+  res_text: '연말까지 +29.6%'
+  res_col: yel
+  kicker: 그런데 여기서 반전
+  title_top: 60
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip4.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ④ 2023.2 'Sell' 보도 뉴스"}
+  - {file: wf_clip11.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.2, label: '현장 ⑪ 2023년 · 챗GPT 열풍 뉴스'}
+  narration:
+  - 그런데 여기서 반전. 2023년 1월 31일, 영화 빅쇼트의 실제 주인공 마이클 버리가 트위터에 단 한 단어를 올렸어요.
+  - Sell, 팔아라. 글은 곧 지워졌지만, 뉴스는 퍼졌죠.
+  - 그날부터 연말까지 나스닥은 29.6% 올랐어요.
+  - 그해는 챗GPT로 AI 열풍이 분 해였죠. 두 달 뒤 버리는 팔라고 한 건 틀렸다고 직접 인정했어요.
+# ── 06 캐시 우드 (2021.11 · 기사 제목 = 종이 카드) ──
+- type: hf
+  template: wman
+  chapter: 캐시 우드
+  bg: wf_wood.jpg
+  bw: true
+  src_tr: '기사: CNBC 2021.11.24 / ARKK 수정주가 · 지수: FRED 나스닥 종합'
+  cal: [2021, 11, 24]
+  where: '아크 인베스트 CEO · CNBC 인터뷰'
+  quote: {img: wf_wood.jpg, pos: '50% 25%', name: 캐시 우드, role: '아크 인베스트 CEO', date: '2021.11.24', where: 'CNBC 기사 제목', doc: 'CNBC · 2021.11.24 · 기사 제목', quote: 'Cathie Wood says her funds should quadruple over the next 5 years', key: 'quadruple over the next 5 years', ko: '"우리 펀드, 앞으로 5년 동안 4배 될 것"', ko_key: '4배', src: 'CNBC 기사 제목 (2021.11.24) · 본인 발언 원문은 기사 안 인용', qfs: 46}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-11-24', end: '2026-12-11', label: 나스닥, d0: '2021.11.24', d1: '2026.12.11', what: '그 뒤 ARKK(대표 펀드) vs 나스닥 종합 · 그날 = 0%', extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/ARKK.csv, label: 'ARKK', col: '#F5C542'}], shade: [['2021-11-24', '2022-12-28', '−72%']], shade_on: 1}
+  head: '"5년 안에 4배" 그 뒤 · 5년'
+  res_text: 'ARKK −34.6%'
+  res_col: red
+  assets: [wf_wood.jpg]
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip5.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: '현장 ⑤ 캐시 우드 · 2021년 11월 CNBC'}
+  narration:
+  - 이번엔 낙관론이에요. 2021년 11월, 혁신 기업 투자로 유명한 아크 인베스트의 캐시 우드가 CNBC 인터뷰를 했어요.
+  - 그날 기사 제목은 이랬죠. 캐시 우드, 우리 펀드는 앞으로 5년 동안 네 배가 될 것.
+  - 대표 펀드 ARKK는 1년 남짓 만에 72% 빠졌고, 5년이 지난 지금도 34.6% 아래예요. 같은 기간 나스닥은 48.9% 올랐어요.
+  - 기술주 시장은 올랐는데, 펀드는 다른 길을 간 거죠.
+# ── 07 달리오 (2020.1 · ③ 왜) ──
+- type: hf
+  template: wman
+  chapter: 달리오
+  bg: wf_dalio_face.jpg
+  bw: true
+  src_tr: '발언: CNBC 다보스 인터뷰 2020.1.21 / 지수: FRED 나스닥 종합'
+  cal: [2020, 1, 21]
+  where: '스위스 다보스 · CNBC 인터뷰'
+  alert: {when: '2020.1.21', title: '달리오 "현금은 쓰레기… 현금에서 나와라"', body: '세계경제포럼(다보스)에서', outlet: 'CNBC'}
+  quote: {img: wf_dalio_face.jpg, pos: '50% 25%', name: 레이 달리오, role: '브리지워터 어소시에이츠 창업자', date: '2020.1.21', where: '다보스 · CNBC', quote: 'Cash is trash.', key: 'trash', ko: '현금은 쓰레기다.', ko_key: '쓰레기', src: 'CNBC 인터뷰 (2020.1.21, 다보스)', qfs: 110}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2020-01-21', end: '2020-12-31', d0: '2020.1.21 발언', d1: '2020.12.31', shade: [['2020-01-21', '2020-03-23']]}
+  head: '"현금은 쓰레기" 뒤 · 2020년'
+  res_text: '두 달 −26.8% · 1년 +37.5%'
+  res_col: yel
+  assets: [wf_dalio_face.jpg]
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip6.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ⑥ 달리오 · 2020.1 다보스"}
+  narration:
+  - 시간을 조금 돌려 2020년 1월, 스위스 다보스. 세계 최대 헤지펀드 브리지워터의 레이 달리오가 CNBC 인터뷰를 했어요.
+  - 현금은 쓰레기다. 현금 말고 주식 같은 자산을 들고 있으라는 말이었죠.
+  - 두 달 뒤 코로나 충격이 왔어요. 나스닥은 3월 23일까지 26.8% 빠졌죠. 그런데 연말엔 발언한 날보다 37.5% 위에서 끝났어요.
+  - 두 달 보면 틀렸고, 1년 보면 맞았어요. 같은 말도 언제 채점하느냐에 따라 달라지는 거죠.
+# ── 08 버핏 (2021.2) ──
+- type: hf
+  template: wman
+  chapter: 버핏
+  bg: wf_buffett.jpg
+  bw: true
+  src_tr: '발언: 버크셔 해서웨이 2020년 주주 서한 (2021.2.27 · CNBC) / 지수: FRED'
+  cal: [2021, 2, 27]
+  where: '버크셔 해서웨이 · 해마다 쓰는 주주 서한'
+  alert: {when: '2021.2.27', title: '버핏 "절대 미국에 반대로 걸지 마라"', body: '버크셔 해서웨이 주주 서한', outlet: 'CNBC'}
+  quote: {img: wf_buffett.jpg, pos: '50% 20%', name: 워런 버핏, role: '버크셔 해서웨이 회장', date: '2021.2.27', where: '주주 서한', quote: 'Our unwavering conclusion: Never bet against America.', key: 'Never bet against America', ko: '우리의 흔들림 없는 결론: 절대 미국에 반대로 걸지 마라.', ko_key: '미국에 반대로 걸지 마라', src: '버크셔 해서웨이 2020년 주주 서한 (2021.2.27) · CNBC 보도'}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-02-26', end: '2026-12-11', d0: '2021.2.26', d1: '2026.12.11', shade: [['2021-11-19', '2022-12-28', '−36%']], extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/SP500.csv, label: 'S&P500', col: '#F5C542'}], end_dy: [44, -44]}
+  head: '"미국에 반대로 걸지 마라" 뒤 · 5년 10개월'
+  res_text: '나스닥 +78.8%'
+  res_col: yel
+  assets: [wf_buffett.jpg]
+  at_card: [2, 0.0]
+  at_chart: [3, 0.0]
+  at_res: [4, 0.2]
+  clips:
+  - {file: wf_clip7.mp4, box: [110, 180, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: '현장 ⑦ 버핏 · 버크셔 주주총회'}
+  narration:
+  - 마지막은 워런 버핏. 2021년 2월, 해마다 쓰는 주주 서한에 이런 문장을 넣었어요.
+  - 우리의 흔들림 없는 결론, 절대 미국에 반대로 걸지 마라.
+  - 그 뒤 나스닥은 2022년에 고점보다 36% 넘게 빠지기도 했지만, 지금은 그날보다 78.8% 위에 있어요.
+  - 1년 뒤를 맞히는 예언이 아니라, 오래 보라는 말이었죠.
+# ── 09 한 줄로 세우면 (라인업 · 흑백 + 그룹 컬러) ──
+- type: hf
+  template: wlineup
+  chapter: 한 줄로 세우면
+  bg: ev_wallst.jpg
+  bw: true
+  src_tr: '지수: FRED 나스닥 종합 · ARKK 수정주가 / 사진: Wikimedia Commons'
+  title: 일곱 명을 한 줄로 세우면
+  title_top: 40
+  top: 230
+  h: 470
+  panels:
+  - {initial: 'G', name: 그랜섬, sub: '2022 · −26.1%', group: bear, 'on': 1, offset: 0.4}
+  - {img: wf_musk_face.jpg, name: 머스크, sub: '2022 · −10.3%', group: bear, 'on': 1, offset: 0.7}
+  - {img: wf_dimon.jpg, name: 다이먼, sub: '2022 · −12.7%', group: bear, 'on': 1, offset: 1.0}
+  - {initial: 'B', name: 버리, sub: '2023 · +29.6%', group: bear, 'on': 1, offset: 1.3}
+  - {img: wf_wood.jpg, name: 캐시 우드, sub: 'ARKK −34.6%', group: bull, 'on': 1, offset: 2.6}
+  - {img: wf_dalio_face.jpg, name: 달리오, sub: '2020 · +37.5%', group: bull, 'on': 1, offset: 2.9}
+  - {img: wf_buffett.jpg, name: 버핏, sub: '5년 · +78.8%', group: bull, 'on': 1, offset: 3.2}
+  groups:
+  - {name: bear, label: '비관 · 떨어진다', col: red, x: 120, w: 960}
+  - {name: bull, label: '낙관 · 오른다', col: yel, x: 1110, w: 700}
+  events:
+  - {group: bear, 'on': 2, offset: 0.1}
+  - {group: bull, 'on': 3, offset: 0.1}
+  concl: '1년짜리 한마디 · 결과는 반반'
+  clips:
+  - {file: wf_clip12.mp4, box: [480, 250, 960, 540], 'on': 5, offset: 0.2, label: '현장 ⑫ 2022.10.27 CNBC · 크레이머 메타 사과'}
+  concl_top: 820
+  at_n: [4, 0.3]
+  assets: [wf_musk_face.jpg, wf_dimon.jpg, wf_wood.jpg, wf_dalio_face.jpg, wf_buffett.jpg]
+  narration:
+  - 일곱 명을 한 줄로 세워 볼게요. 왼쪽 넷은 떨어진다, 오른쪽 셋은 오른다 쪽이었어요.
+  - 비관 쪽은 2022년엔 셋 다 맞았지만, 2023년 버리는 정반대였어요.
+  - 낙관 쪽도 캐시 우드는 크게 빗나갔고, 달리오는 두 달 뒤엔 틀리고 1년 뒤엔 맞았어요. 버핏은 기간을 정하지 않았죠.
+  - 대가 한 명의 1년짜리 한마디만 믿기엔, 결과가 이렇게 갈렸어요.
+  - TV 단골 전문가도 마찬가지예요. 2022년 10월, CNBC의 짐 크레이머는 메타를 추천했던 걸 방송에서 사과했죠.
+# ── 10 월가 평균 (종이 문서 카드 · ③ 그럼 월가 전체는?) + 현장 ⑧ 나스닥 벨 ──
+- type: hf
+  template: wdoc
+  chapter: 월가 평균
+  bg: wf_nasdaq_site.jpg
+  bw: true
+  src_tr: '전망: Bloomberg 조사(2021.12 · 2022.12) / 실제: FRED / 채점: 우리 계산'
+  title: 그럼 월가 전체 평균은?
+  title_top: 60
+  cards:
+  - {outlet: '블룸버그 전략가 조사', date: '2021.12', head: '2022년 말 S&P500 평균 목표 4,950', hl: '4,950', sub: '19명 · 실제 연말 3,839.50', tag: '나스닥 −33.1%', x: 110, 'y': 190, w: 800, rot: -2, 'on': 1, offset: 4.4}
+  - {outlet: '블룸버그 전략가 조사', date: '2022.12.1', head: "1999년 이후 첫 '하락' 전망 · 평균 4,009", hl: '첫 ', pen: "'하락' 전망", sub: '조사한 날 지수 4,076.57보다 낮음', tag: '나스닥 +43.4%', tag_col: yel, x: 1000, 'y': 220, w: 810, rot: 1.5, 'on': 2, offset: 1.6}
+  - {outlet: '우리 채점 · 2016~2025년 · S&P500', date: 'FRED 연말 종가', head: '연말 지수가 전망 ±5% 안에 든 해 : 10번 중 2번', hl: '10번 중 2번', sub: '평균 13.0%씩 빗나감 · 나스닥 연말 목표는 거의 안 나옴', x: 330, 'y': 560, w: 1260, rot: -1, fs: 50, 'on': 3, offset: 0.4}
+  clips:
+  - {file: wf_clip8.mp4, box: [520, 190, 880, 495], 'on': 1, offset: 0.3, hide: [1, 4.3], label: '현장 ⑧ 나스닥 마켓사이트 · 벨'}
+  narration:
+  - 그럼 대가 한 명이 아니라, 월가 평균은 어땠을까요? 2021년 12월, 블룸버그가 모은 2022년 평균 목표는 4,950이었어요.
+  - 그해 나스닥은 33% 떨어졌죠. 1년 뒤엔 1999년 이후 처음으로 떨어진다는 평균이 나왔는데, 2023년 나스닥은 43% 올랐어요.
+  - 2016년부터 10년을 채점해 보면, 연말 지수가 전망의 위아래 5% 안에 든 건 10번 중 2번. 평균 13%씩 빗나갔어요.
+# ── 11 2027 전망 (라인업 · 숫자 패널) + 현장 ⑨ 2027 전망 뉴스 ──
+- type: hf
+  template: wlineup
+  chapter: 2027 전망
+  bg: wf_ms_hq.jpg
+  bw: true
+  src_tr: '증권사 목표: 로이터 팩트박스(2026.12) · 중앙값: 로이터 설문 42명(2026.11) / 지금: 12/11 종가'
+  title: 2027년 말 S&P500 · 증권사 목표
+  title_top: 40
+  top: 260
+  h: 400
+  xfs: 54
+  panels:
+  - {text: '7,800', name: 뱅크오브아메리카, group: up, 'on': 2, offset: 0.2}
+  - {text: '8,200', name: 웰스파고, group: up, 'on': 2, offset: 0.6}
+  - {text: '8,300', name: 씨티, group: up, 'on': 2, offset: 1.0}
+  - {text: '8,700', name: 골드만삭스, group: up, 'on': 2, offset: 1.4}
+  - {text: '8,900', name: UBS, group: up, 'on': 2, offset: 1.8}
+  - {text: '9,000', name: 도이체방크, group: up, 'on': 2, offset: 2.2}
+  groups:
+  - {name: up, label: '6곳 모두 상승 · 하락 전망 0곳', col: yel, x: 120, w: 1690}
+  events:
+  - {group: up, 'on': 3, offset: 0.2}
+  concl: '로이터 설문 중앙값 8,150 · 지금(7,066)보다 +15.3%'
+  concl_top: 790
+  at_n: [2, 4.4]
+  clips:
+  - {file: wf_clip9.mp4, box: [480, 250, 960, 540], 'on': 1, offset: 0.2, hide: [2, 0.0], label: '현장 ⑨ 2026년 12월 · 2027 전망 뉴스'}
+  narration:
+  - 그리고 지금, 2027년 전망이 또 나왔어요.
+  - 가장 낮은 뱅크오브아메리카가 7,800, 가장 높은 도이체방크가 9,000. 로이터가 전략가 42명에게 물은 중간값은 8,150이에요.
+  - 지금보다 15% 넘게 오른다는 거죠. 떨어진다고 한 곳은, 이번에도 없었어요.
+# ── 12 엔딩 보드 (콜백 + 질문 · 찬반 아님) ──
+- type: hf
+  template: wboard
+  chapter: 결론
+  bg: ev_wallst.jpg
+  bw: true
+  src_tr: '발언 출처: 각 장면 · 지수: FRED 나스닥 종합'
+  people:
+  - {initial: 'G', name: 그랜섬, cap: '슈퍼버블', x: 130, 'y': 170, w: 190, rot: 3, pin: 2, 'on': 1, offset: 0.2}
+  - {img: wf_musk_face.jpg, name: 머스크, cap: '침체', x: 365, 'y': 200, w: 190, rot: -2, pin: 4, 'on': 1, offset: 0.4}
+  - {img: wf_dimon.jpg, name: 다이먼, cap: '허리케인', x: 600, 'y': 170, w: 190, rot: 2, pin: 3, 'on': 1, offset: 0.6}
+  - {initial: 'B', name: 버리, cap: '"Sell"', x: 835, 'y': 150, w: 250, rot: -2, pin: 1, tag: '+29.6%', tag_col: yel, 'on': 1, offset: 0.2}
+  - {img: wf_wood.jpg, name: 캐시 우드, cap: '5년 4배', x: 1130, 'y': 200, w: 190, rot: 3, pin: 5, 'on': 1, offset: 0.8}
+  - {img: wf_dalio_face.jpg, name: 달리오, cap: '현금은 쓰레기', x: 1365, 'y': 170, w: 190, rot: -3, pin: 7, 'on': 1, offset: 1.0}
+  - {img: wf_buffett.jpg, name: 버핏, cap: '미국', x: 1600, 'y': 200, w: 190, rot: 2, pin: 6, 'on': 1, offset: 1.2}
+  q: '여러분은 누구 말을 믿으세요?'
+  q_key: '누구 말'
+  q_top: 640
+  at_qt: [3, 0.0]
+  at_colorize: [2, 0.2]
+  assets: [wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_face.jpg]
+  narration:
+  - 처음에 본 한 단어, Sell 기억나시죠? 그 뒤 나스닥은 29.6% 올랐고, 1년 전 경고들은 맞았어요.
+  - 대가도, 월가 평균도, 1년 뒤는 자주 빗나갔어요. 그래도 내년 전망은 또 나오죠.
+  - 여러분은 누구 말을 믿으세요? 그 이유도 댓글로 들려주세요.
+- type: outro
+  chapter: 결론
+  heading: '여러분은 누구 말을 믿으세요?'
+  highlight: 누구 말을
+  sub: '믿는 사람과 그 이유, 댓글로 들려주세요'
+  signature: 오늘도 감 말고, 숫자로 투자하세요.
+  signature_on: 2
+  disclaimer: '본 영상은 공개 발언 · 보도와 과거 지수로 계산한 결과이며, 특정 지수 · 상품의 매수 · 매도 추천이 아닙니다. 인물 발언은 원문 출처를 화면에 표기했고, 영상에 나온 인물은 이 채널과 관계가 없습니다.
+
+    지수 = FRED(나스닥 종합 · S&P500) 종가 · ARKK 수정주가 · 2026년은 12월 11일 기준 · 전망치는 블룸버그 · 로이터 보도 기준이며 조사마다 1~2% 차이가 있습니다.'
+  narration:
+  - 영상이 도움이 됐다면 구독과 좋아요 부탁드려요.
+  - 오늘도 감 말고, 숫자로 투자하세요.

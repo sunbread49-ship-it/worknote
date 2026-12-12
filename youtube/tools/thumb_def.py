@@ -545,6 +545,176 @@ def ep047_F():
     return im
 
 
+# ── ep048 월가 새해 전망 나스닥 편 (12/12 v2 · 인물 중심) ──────────────────────
+def _series(file, start, end):
+    import pandas as pd
+    df = pd.read_csv(ROOT / file, na_values=".")
+    df.columns = [c.lower() for c in df.columns]
+    dc = "date" if "date" in df.columns else df.columns[0]
+    vc = "adj_close" if "adj_close" in df.columns else df.columns[-1]
+    x = df.assign(**{dc: pd.to_datetime(df[dc])}).dropna(subset=[vc]).set_index(dc)[vc].astype(float).loc[start:end]
+    return x.resample("W").last().dropna()
+
+
+def _band(im, y, s, size, fill, color=WHT):
+    """아래 띠 한 줄: 상자 + 굵은 글씨 (가운데)"""
+    d = ImageDraw.Draw(im)
+    f = font(FH, size)
+    tw = f.getlength(s)
+    x0 = (W - tw) / 2 - 28
+    d.rectangle((x0, y, x0 + tw + 56, y + size * 1.22), fill=fill)
+    d.text((W / 2, y + size * 0.62), s, font=f, fill=color, anchor="mm")
+
+
+def _ytag(im, xy, s, size=50):
+    d = ImageDraw.Draw(im)
+    f = font(FH, size)
+    tw = f.getlength(s)
+    x, y = xy
+    d.rectangle((x - 6, y - 6, x + tw + 30, y + size * 1.2 + 6), fill=(0, 0, 0))
+    d.rectangle((x, y, x + tw + 24, y + size * 1.2), fill=YEL)
+    d.text((x + 12 + tw / 2, y + size * 0.62), s, font=f, fill=(10, 10, 10), anchor="mm")
+    return (x, y, x + tw + 24, y + size * 1.2)
+
+
+def doac(face, face_side, face_focus, file, start, end, tag0, tag1, line1, line2):
+    """12/12 THUMB_PATTERNS '인물 + 가운데 차트 + 아래 두 줄 띠' 변주 (구조만 빌림)
+    실제 데이터 차트(주간 종가 · 시작 = 0) · 저점 전 = 빨강 · 저점 뒤 = 초록 · 노란 연도 태그 2개 + 점선 화살표"""
+    im = Image.new("RGB", (W, H), (12, 12, 14))
+    fw = 520
+    ph = photo(face, focus=face_focus, size=(fw, H), sat=1.05)
+    m = Image.new("L", (fw, H), 255)
+    md = ImageDraw.Draw(m)
+    for i in range(160):   # 안쪽 가장자리 부드럽게
+        a = int(255 * i / 160)
+        xx = fw - 1 - i if face_side == "left" else i
+        md.line([(xx, 0), (xx, H)], fill=a)
+    fx = 0 if face_side == "left" else W - fw
+    im.paste(ph, (fx, 0), m)
+    x = _series(file, start, end)
+    v = (x / x.iloc[0] - 1).values
+    X0, X1 = (380, 1230) if face_side == "left" else (50, 900)
+    Y0, Y1 = 150, 540
+    lo, hi = min(v.min(), 0), max(v.max(), 0)
+    lo, hi = lo - (hi - lo) * 0.08, hi + (hi - lo) * 0.12
+    n = len(v)
+    P = [(X0 + i * (X1 - X0) / (n - 1), Y1 - (p - lo) / (hi - lo) * (Y1 - Y0)) for i, p in enumerate(v)]
+    imin = int(v.argmin())
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for seg, col in ((P[:imin + 1], (235, 40, 40)), (P[imin:], (40, 215, 80))):
+        if len(seg) > 1:
+            od.polygon(seg + [(seg[-1][0], Y1 + 40), (seg[0][0], Y1 + 40)], fill=col + (215,))
+            od.line(seg, fill=tuple(min(255, c + 40) for c in col) + (255,), width=6)
+    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(im)
+    b0 = _ytag(im, (int(P[0][0]) + 10, int(P[0][1]) - 110), tag0, 44)
+    ex, ey = P[-1]
+    tf = font(FH, 58)
+    b1 = _ytag(im, (int(min(ex - tf.getlength(tag1) - 10, X1 - tf.getlength(tag1) - 20)), int(max(40, min(ey - 120, Y0 - 60)))), tag1, 58)
+    # 점선 화살표 (태그0 → 태그1)
+    ax0, ay0 = (b0[0] + b0[2]) / 2, b0[1] - 8
+    ax1, ay1 = b1[0] - 14, (b1[1] + b1[3]) / 2
+    cx, cy = (ax0 + ax1) / 2 - 40, min(ay0, ay1) - 90
+    pts = [((1 - t) ** 2 * ax0 + 2 * (1 - t) * t * cx + t * t * ax1, (1 - t) ** 2 * ay0 + 2 * (1 - t) * t * cy + t * t * ay1) for t in [k / 40 for k in range(41)]]
+    for k in range(0, 38, 3):
+        d.line(pts[k:k + 2], fill=WHT, width=7)
+    d.polygon([(ax1 + 4, ay1), (ax1 - 26, ay1 - 16), (ax1 - 22, ay1 + 18)], fill=WHT)
+    _band(im, 560, line1, 60, (8, 8, 10))
+    _band(im, 636, line2, 66, (226, 30, 30))
+    return im
+
+
+def ep048_buffett():
+    """A · DOAC 변주: 버핏(왼쪽) + 그 뒤 나스닥 실제 차트(2021.2.26 → 2026.12.11, +78.8%)"""
+    return doac("wf_buffett.jpg", "left", (0.5, 0.2), "episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv", "2021-02-26", "2026-12-11",
+                "2021.2", "+79%", "버핏 \"미국에 반대로 걸지 마라\" 그 뒤", "나스닥 5년 만에 +79%")
+
+
+def ep048_burry():
+    """B · 사진 없음(자유 라이선스 없음) → 인용 종이 카드 'Sell' + 결과 숫자"""
+    im = photo("wf_nasdaq_site.jpg", dark=0.55, blur=6, sat=0.0)
+    d = ImageDraw.Draw(im)
+    card = Image.new("RGB", (500, 300), (232, 223, 201))
+    cd = ImageDraw.Draw(card)
+    cd.text((30, 22), "마이클 버리 · 2023.1.31", font=font(FB, 30), fill=(70, 62, 50))
+    cd.text((30, 62), "트윗(곧 삭제) · 보도: Fortune", font=font(FB, 22), fill=(120, 110, 95))
+    cd.text((250, 190), "\u201cSell\u201d", font=ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf", 150), fill=(20, 18, 14), anchor="mm")
+    cd.line((100, 262, 400, 262), fill=(232, 54, 43), width=9)
+    card = card.rotate(4, expand=True, fillcolor=(0, 0, 0))
+    m = Image.new("L", (500, 300), 255).rotate(4, expand=True)
+    im.paste(card, (740, 30), m)
+    text(im, (70, 380), "\'빅쇼트\'가 팔라고 한 뒤", 72, WHT, stroke=11)
+    text(im, (60, 660), "나스닥", 150, WHT, fnt=FH, stroke=14, anchor="ls")
+    bb = ImageDraw.Draw(im).textbbox((0, 0), "나스닥", font=font(FH, int(150 * 1.05)))
+    x = 60 + bb[2] + 30
+    f = font(FH, int(190 * 1.05))
+    tw = f.getlength("+30%")
+    d = ImageDraw.Draw(im)
+    d.rectangle((x - 14, 470, x + tw + 14, 690), fill=YEL)
+    d.text((x, 660), "+30%", font=f, fill=(10, 10, 10), anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep048_D():
+    """D · DOAC 변주 2: 캐시 우드(오른쪽) + ARKK 실제 차트(2021.11.24 → 2026.12.11, -34.6%)"""
+    return doac("wf_wood.jpg", "right", (0.5, 0.15), "episodes/ep048_wallst_forecast_nasdaq/data/ARKK.csv", "2021-11-24", "2026-12-11",
+                "2021.11", "-35%", "\"5년 안에 4배\" 기사 그 뒤 5년", "대표 펀드 ARKK -35%")
+
+
+def ep048_E():
+    """E · 라인업: 사선 패널 7명(흑백) · 다이먼만 컬러 + '대가 7명의 한마디 / 그 뒤 나스닥은?'"""
+    im = Image.new("RGB", (W, H), (14, 14, 16))
+    ppl = [("G", None), ("머스크", "wf_musk_face.jpg"), ("다이먼", "wf_dimon.jpg"), ("B", None), ("우드", "wf_wood.jpg"), ("달리오", "wf_dalio_face.jpg"), ("버핏", "wf_buffett.jpg")]
+    n, sk, top, h = len(ppl), 50, 30, 400
+    w = (W - 60 + sk * (n - 1)) / n
+    for i, (nm, img) in enumerate(ppl):
+        x = int(30 + i * (w - sk))
+        if img:
+            p = photo(img, focus=(0.5, 0.2), size=(int(w), h), sat=1.0 if nm == "다이먼" else 0.0)
+            if nm != "다이먼":
+                p = ImageEnhance.Brightness(p).enhance(0.8)
+        else:
+            p = Image.new("RGB", (int(w), h), (34, 35, 38))
+            ImageDraw.Draw(p).text((w / 2 + 10, h / 2), nm, font=ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 130), fill=(90, 92, 98), anchor="mm")
+        m = Image.new("L", p.size, 0)
+        ImageDraw.Draw(m).polygon([(sk, 0), (w, 0), (w - sk, h), (0, h)], fill=255)
+        im.paste(p, (x, top), m)
+        if i:
+            ImageDraw.Draw(im).line((x + sk, top - 10, x, top + h + 10), fill=(232, 54, 43), width=6)
+    text(im, (70, 470), "대가 7명의 한마디", 76, WHT, stroke=11)
+    bb = text(im, (60, 690), "그 뒤 나스닥은", 130, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 16, 690), "?", 150, YEL, fnt=FH, stroke=14, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep048_C():
+    """C · 2027 증권사 목표 칩 6개 + '월가 2027년 전망 · 하락 0곳' / '믿어도 될까?'"""
+    im = Image.new("RGB", (W, H), (14, 14, 16))
+    bg = photo("wf_ms_hq.jpg", dark=0.62, blur=8, sat=0.0)
+    im = Image.blend(im, bg, 0.8)
+    d = ImageDraw.Draw(im)
+    chips = [("BofA", "7,800"), ("웰스파고", "8,200"), ("씨티", "8,300"), ("골드만", "8,700"), ("UBS", "8,900"), ("도이체", "9,000")]
+    for i, (nm, v) in enumerate(chips):
+        x, y = 110 + (i % 3) * 360, 70 + (i // 3) * 170
+        d.rounded_rectangle((x, y, x + 330, y + 140), 10, fill=(232, 223, 201))
+        d.text((x + 165, y + 40), nm, font=font(FB, 40), fill=(90, 82, 70), anchor="mm")
+        d.text((x + 165, y + 98), v, font=font(FH, 68), fill=(20, 20, 24), anchor="mm")
+    text(im, (110, 470), "월가 2027년 전망 · 하락 0곳", 64, WHT, stroke=10)
+    bb = text(im, (100, 690), "믿어도", 130, WHT, fnt=FH, anchor="ls", stroke=14)
+    text(im, (bb[2] + 30, 690), "될까?", 160, YEL, fnt=FH, anchor="ls", stroke=14)
+    logo(im, "stock")
+    return im
+
+
+def ep048_F():
+    """F · 한 줄 박스 변주 (tools/thumb_onebox.py SPEC · 다이먼 사진 크게)"""
+    import thumb_onebox
+    return thumb_onebox.render("ep048_wallst_forecast_nasdaq")
+
+
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
@@ -552,7 +722,9 @@ SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23
         "sci14b_nintendo_remake": (sci14b_D, sci14b_E, sci14b_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
-        "ep047_pension_december": (ep047_D, ep047_E, ep047_F)}
+        "ep047_pension_december": (ep047_D, ep047_E, ep047_F),
+        "ep048_wallst_forecast_nasdaq": (ep048_D, ep048_E, ep048_F)}
+ABC = {"ep048_wallst_forecast_nasdaq": (ep048_buffett, ep048_burry, ep048_C)}   # 12/12 v2: A~C 도 이 파일에서 (thumb_daily 가 불러감)
 
 
 def sheet(ep):
@@ -564,7 +736,7 @@ def sheet(ep):
     for i, (k, p) in enumerate(tiles):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
         sh.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep == "sci14b_nintendo_remake" and k == "F" else ""), font=font(FB, 30), fill=(20, 20, 20))
+        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep in ("sci14b_nintendo_remake", "ep048_wallst_forecast_nasdaq") and k == "F" else "") + (" · 인물+차트+두 줄 띠" if ep == "ep048_wallst_forecast_nasdaq" and k in "AD" else ""), font=font(FB, 30), fill=(20, 20, 20))
     sh.save(out / "thumbs_def" / "비교표_ABCDEF.jpg", quality=88)
     # 피드 크기 점검 (폭 168px · 휴대폰 홈 피드 근사)
     mini = Image.new("RGB", (6 * 178 + 10, 110), (255, 255, 255))

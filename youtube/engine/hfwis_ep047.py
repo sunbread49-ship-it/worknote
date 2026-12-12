@@ -270,3 +270,4 @@ def t_wsnow(v, th, dur):
 
 TEMPLATES.update({"wdeposit": t_wdeposit, "wtower": t_wtower, "wjars": t_wjars, "wtank": t_wtank, "wsnow": t_wsnow})
 SFX.update({"wdeposit": [("gate", "whoosh", 0.4)], "wtower": [("gap", "pop", 0.4), ("hl", "pop", 0.35)], "wjars": [], "wtank": [("n", "pop", 0.35)], "wsnow": [("go", "whoosh", 0.35)]})
+from . import hfwis_ep048  # noqa: E402,F401  ep048 월가 새해 전망 나스닥 편 (12/12 새 도안 2종)

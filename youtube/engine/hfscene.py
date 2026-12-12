@@ -421,9 +421,15 @@ def build(template, v, theme, dur):
                 "\n#stage *{box-shadow:none !important;text-shadow:none !important;}")
     if wis:   # 12/8 사용자 벤치마킹(위즈덤투스): 배경 = 관련 사진을 크게 흐리고 어둡게 · 격자 · 빛 번짐 없음
         bg = v.get("bg")
-        layer = (f'<div id="wbg" class="abs" style="inset:-70px;background:url(assets/{bg}) center/cover;filter:blur(26px) brightness(.36) saturate(.45)"></div>'
+        layer = (f'<div id="wbg" class="abs" style="inset:-70px;background:url(assets/{bg}) center/cover;filter:blur(26px) brightness(.36) saturate({0 if v.get("bw") else .45})"></div>'
                  '<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))"></div>') if bg else ""
+        if v.get("wash"):   # 12/12 사용자: 장면별 과감한 색(위기 = 붉은 톤 등) → 바탕 사진 위에 색 한 겹 · wash: "#색" 또는 [색, 진하기 0~1]
+            wc, wa = (v["wash"], 0.55) if isinstance(v["wash"], str) else v["wash"]
+            layer += (f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 30% 35%,{wc},rgba(0,0,0,0) 75%),linear-gradient(160deg,{wc},#08090B 85%);'
+                      f'opacity:{wa};mix-blend-mode:normal"></div>')
         body = layer + f'<div id="stage" class="abs" style="inset:0;">{body}</div>'
+        if v.get("src_tr"):   # 12/12 벤치마킹 9번: 모든 프레임 오른쪽 위에 작은 출처 표기
+            body += f'<div class="abs" style="right:34px;top:26px;max-width:900px;text-align:right;font-family:Pretendard;font-size:19px;font-weight:600;color:rgba(235,235,235,.62);letter-spacing:.2px">{_esc(v["src_tr"])}</div>'
         css += "\n#grid{display:none;}\n#stage *{box-shadow:none !important;}"
         if bg:
             js += f'tl.fromTo("#wbg",{{scale:1.0}},{{scale:1.08,duration:{dur:.2f},ease:"none"}},0);\n'
