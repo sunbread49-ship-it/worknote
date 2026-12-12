@@ -82,3 +82,4 @@ def t_wpromise(v, th, dur):
 
 TEMPLATES.update({"wpromise": t_wpromise})
 SFX.update({"wpromise": []})
+from . import hfwis_sci27  # noqa: E402,F401  12/13 sci27 사라진 신정 연휴(wcalpage · wtear · wtally)

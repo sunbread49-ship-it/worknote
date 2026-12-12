@@ -327,6 +327,60 @@ def sci26_F():
     return im
 
 
+# ── sci27 사라진 신정 연휴 (12/13) ─────────────────────────
+def _calpage(im, box, year, month, start, ndays, reds, ring=None, ring_col=YEL):
+    """벽걸이 달력 한 장 (종이색) · reds = 빨간 날 · ring = 동그라미 칠 날"""
+    x0, y0, x1, y1 = box
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 14, fill=(0, 0, 0, 160))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14))).convert("RGB"))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, 14, fill=(246, 240, 226))
+    d.text((x0 + 26, y0 + 18), str(year), font=font(FB, 34), fill=(90, 84, 74))
+    d.text(((x0 + x1) // 2, y0 + 8), f"{month}월", font=font(FH, 76), fill=(216, 41, 47), anchor="ma")
+    cw = (x1 - x0 - 40) / 7
+    top = y0 + 110
+    rh = (y1 - top - 20) / 6
+    for i in range(ndays):
+        dd = i + 1; c = (start + i) % 7; r = (start + i) // 7
+        cx = x0 + 20 + cw * c + cw / 2; cy = top + rh * r + rh / 2
+        col = (216, 41, 47) if (c == 0 or dd in reds) else (36, 34, 30)
+        d.text((cx, cy), str(dd), font=font(FB, 44), fill=col, anchor="mm")
+        if ring and dd == ring:
+            d.ellipse((cx - 40, cy - 38, cx + 40, cy + 38), outline=ring_col, width=8)
+    return im
+
+
+def sci27_D():
+    """달력 두 장: 1984년 1월(빨간 1·2·3) vs 2월(까만 2일 = 설날) · '설날이 평일?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    im = Image.blend(im, photo("sl_station_bw.jpg", dark=0.72, blur=8, sat=0.0), 0.75)
+    _calpage(im, (70, 200, 600, 640), 1984, 1, 0, 31, {1, 2, 3}, ring=None)
+    _calpage(im, (680, 200, 1210, 640), 1984, 2, 3, 29, set(), ring=2, ring_col=(216, 41, 47))
+    d = ImageDraw.Draw(im)
+    text(im, (640, 40), "설날이 평일?", 120, YEL, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "science")
+    return im
+
+
+def sci27_E():
+    """사진 한 장: 옛 서울역 귀성 인파 + '쉬라는 날엔 조용' / '평일에 터졌다'"""
+    im = photo("sl_station_bw.jpg", focus=(0.5, 0.45), sat=0.0)
+    im = grad(im, "left", 0.92, 0.85)
+    text(im, (70, 230), "쉬라는 1월엔 조용", 80, WHT, stroke=12)
+    text(im, (60, 360), "평일에 터졌다", 150, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci27_F():
+    """(한 줄 박스 자리 · thumb_onebox.py 가 덮어씀)"""
+    im = photo("sl_station_col.jpg", focus=(0.5, 0.5), dark=0.4)
+    text(im, (640, 300), "1월 2일 · 3일이 사라진 이유", 80, WHT, anchor="ma")
+    logo(im, "science")
+    return im
+
+
 # ── sci14b 닌텐도 편 리메이크 (12/12 · 비공개 시청용) ──────────────
 def sci14b_D():
     """꾀 대결형: '게임기' 사절 vs '엔터테인먼트 시스템' 대박 · 위 한 줄 '이름만 바꿨더니?'"""
@@ -738,6 +792,7 @@ SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
         "sci26_bell33": (sci26_D, sci26_E, sci26_F),
+        "sci27_lost_newyear": (sci27_D, sci27_E, sci27_F),
         "sci14b_nintendo_remake": (sci14b_D, sci14b_E, sci14b_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
@@ -755,7 +810,7 @@ def sheet(ep):
     for i, (k, p) in enumerate(tiles):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
         sh.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep in ("sci14b_nintendo_remake", "ep048_wallst_forecast_nasdaq") and k == "F" else "") + (" · 인물+차트+두 줄 띠" if ep == "ep048_wallst_forecast_nasdaq" and k in "AD" else ""), font=font(FB, 30), fill=(20, 20, 20))
+        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep in ("sci14b_nintendo_remake", "ep048_wallst_forecast_nasdaq", "sci27_lost_newyear") and k == "F" else "") + (" · 인물+차트+두 줄 띠" if ep == "ep048_wallst_forecast_nasdaq" and k in "AD" else ""), font=font(FB, 30), fill=(20, 20, 20))
     sh.save(out / "thumbs_def" / "비교표_ABCDEF.jpg", quality=88)
     # 피드 크기 점검 (폭 168px · 휴대폰 홈 피드 근사)
     mini = Image.new("RGB", (6 * 178 + 10, 110), (255, 255, 255))

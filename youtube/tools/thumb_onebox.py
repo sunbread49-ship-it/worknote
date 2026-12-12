@@ -35,6 +35,13 @@ SPEC = {
         line="대가들 예언이 매번 갈리는 이유",
         comment=("허리케인 온다길래 다 팔았는데…\n다음 해 나스닥 43% 올랐네요ㅠ", "좋아요 2.1천", "답글 118"),
         card_xy=(60, 70)),
+    "sci27_lost_newyear": dict(   # 12/13 사라진 신정 연휴 · 6안 중 F = 한 줄 박스
+        key="F",
+        bg="sl_station_col.jpg", bg_focus=(0.5, 0.5),
+        hero="sl_station_bw.jpg", hero_box=(690, 40, 1250, 640), hero_crop=(0.0, 0.0, 1.0, 1.0),
+        line="1월 2일, 3일이 사라진 이유",
+        comment=("어릴 땐 1월 2일도 쉬었던 거 같은데…\n제 기억이 맞나요?", "좋아요 1.6천", "답글 104"),
+        card_xy=(60, 70)),
     "sci14b_nintendo_remake": dict(   # 12/12 닌텐도 편 리메이크 · 6안 중 F = 한 줄 박스
         key="F",
         bg="nin_hanafuda_old.jpg", bg_focus=(0.5, 0.5),

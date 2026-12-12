@@ -2968,6 +2968,27 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "UI2bv87B5gg",
+  "at": "2027-01-04T18:20",
+  "note": "sci27_lost_newyear 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "ecagKeNEWxg",
+  "at": "2027-01-04T21:20",
+  "note": "sci27_lost_newyear 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "GCLX_gbzvD0",
+  "at": "2027-01-05T12:20",
+  "note": "sci27_lost_newyear 전용쇼츠3",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",
