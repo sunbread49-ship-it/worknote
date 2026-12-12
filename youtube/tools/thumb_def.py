@@ -788,6 +788,131 @@ def ep048_F():
     return thumb_onebox.render("ep048_wallst_forecast_nasdaq")
 
 
+# ── ep049 새해 첫 주 편 (12/13 · S&P500 76년 첫 주 vs 그해 결말) ──────────────────
+EP49 = "ep049_newyear_first_week"
+SPX49 = f"episodes/{EP49}/data/SPX.csv"
+
+
+def ep049_A():
+    """A · DOAC 변주: 소로스(오른쪽) + 2016년 S&P500 실제 차트(2015.12.31 → 2016.12.30) · 결말 숫자는 안 적음"""
+    im = doac("nw_soros.jpg", "right", (0.5, 0.15), SPX49, "2015-12-31", "2016-12-30",
+              "2016.1", "연말 ?", "첫 주 -6%, 소로스 \"2008년 같다\"", "그해 연말은?")
+    _credit_tr(im, "사진: WEF · CC BY-SA 2.0 (Wikimedia Commons)")
+    logo(im, "stock")
+    return im
+
+
+def _wk(file, y):
+    import pandas as pd
+    x = pd.read_csv(ROOT / file, parse_dates=["date"]).set_index("date").close
+    prev = x[x.index.year < y].iloc[-1]
+    c = x[x.index.year == y].iloc[:5]
+    return [0.0] + list((c / prev - 1).values * 100)
+
+
+def ep049_B():
+    """B · 빨간 사선 반반: 2016 vs 2008 · 첫 주 5일 꺾은선만(실제 값) · '1년 뒤 결말은?'"""
+    im = Image.new("RGB", (W, H), (12, 12, 14))
+    for img, poly, foc in (("nw_sse.jpg", [(0, 0), (680, 0), (600, H), (0, H)], (0.5, 0.4)), ("ev_lehman.jpg", [(680, 0), (W, 0), (W, H), (600, H)], (0.5, 0.4))):
+        ph = photo(img, focus=foc, dark=0.55, sat=0.0)
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon(poly, fill=255)
+        im.paste(ph, (0, 0), m)
+    d = ImageDraw.Draw(im)
+    d.line((680, 0, 600, H), fill=(232, 30, 30), width=12)
+    for y, x0, x1, tag in ((2016, 110, 520, "첫 주 -6.0%"), (2008, 740, 1150, "첫 주 -5.3%")):
+        text(im, (x0, 80), str(y), 130, WHT, fnt=FH, stroke=12)
+        v = _wk(SPX49, y)
+        Y0, Y1, lo, hi = 300, 430, -6.5, 0.8
+        P = [(x0 + i * (x1 - x0) / 5, Y0 + (hi - p) / (hi - lo) * (Y1 - Y0)) for i, p in enumerate(v)]
+        d = ImageDraw.Draw(im)
+        d.line([(x0, P[0][1]), (x1, P[0][1])], fill=(200, 200, 200), width=3)
+        d.line(P, fill=(255, 60, 50), width=12, joint="curve")
+        f = font(FH, 52)
+        tw = f.getlength(tag)
+        d.rectangle((x1 - tw - 24, Y1 + 18, x1 + 6, Y1 + 86), fill=(226, 30, 30))
+        d.text((x1 - tw / 2 - 9, Y1 + 52), tag, font=f, fill=WHT, anchor="mm")
+    _band(im, 560, "똑같이 폭락한 새해 첫 주", 60, (8, 8, 10))
+    _band(im, 636, "1년 뒤 결말은?", 66, (226, 30, 30))
+    _credit_tr(im, "사진: Wikimedia Commons (CC BY-SA 3.0 · CC BY 2.0)")
+    logo(im, "stock")
+    return im
+
+
+def ep049_C():
+    """C · 76칸 연도 타일(실제 계산) · 첫 주 빠진 27칸만 빨강 · '첫 주 빠지면 1년도 망한다?'"""
+    import json
+    R = json.loads((ROOT / f"episodes/{EP49}/data/result.json").read_text())["sp"]
+    im = Image.new("RGB", (W, H), (14, 14, 16))
+    bg = photo("nyse_floor.jpg", dark=0.7, blur=8, sat=0.0)
+    im = Image.blend(im, bg, 0.9)
+    d = ImageDraw.Draw(im)
+    cols, tw, th, g = 19, 58, 54, 6
+    X0 = (W - cols * tw - (cols - 1) * g) / 2
+    for i, y in enumerate(range(1950, 2026)):
+        x, yy = X0 + (i % cols) * (tw + g), 140 + (i // cols) * (th + g)
+        dn = R[str(y)]["f5"] < 0
+        d.rounded_rectangle((x, yy, x + tw, yy + th), 6, fill=(226, 36, 36) if dn else (52, 54, 60))
+        d.text((x + tw / 2, yy + th / 2), f"'{y % 100:02d}", font=font(FB, 22), fill=WHT if dn else (130, 132, 140), anchor="mm")
+    text(im, (70, 470), "새해 첫 주 빠진 27번", 74, WHT, stroke=11)
+    bb = text(im, (60, 690), "1년도 망했을까", 130, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 14, 690), "?", 150, YEL, fnt=FH, stroke=14, anchor="ls")
+    logo(im, "stock")
+    return im
+
+
+def ep049_D():
+    """D · 돈 · 지폐 사진 + '첫 주 폭락 때 넣은 5천만 원' / '연말에 얼마?'"""
+    im = Image.new("RGB", (W, H), (14, 14, 16))
+    fw = 700
+    ph = photo("krw_10000.jpg", focus=(0.25, 0.5), size=(fw, H), dark=0.1)
+    m = Image.new("L", (fw, H), 255)
+    md = ImageDraw.Draw(m)
+    for i in range(220):
+        md.line([(i, 0), (i, H)], fill=int(255 * i / 220))
+    im.paste(ph, (W - fw, 0), m)
+    d = ImageDraw.Draw(im)
+    f = font(FH, 92)
+    d.rounded_rectangle((70, 130, 70 + f.getlength("첫 주 -6%") + 40, 250), 12, fill=(226, 30, 30))
+    d.text((90, 190), "첫 주 -6%", font=f, fill=WHT, anchor="lm")
+    text(im, (70, 300), "새해 첫 주 폭락 때 넣은", 70, WHT, stroke=11)
+    bb = text(im, (60, 560), "5천만 원", 170, YEL, fnt=FH, stroke=14, anchor="ls")
+    bb2 = text(im, (60, 690), "연말엔", 120, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb2[2] + 20, 690), "얼마?", 140, WHT, fnt=FH, stroke=14, anchor="ls")
+    _credit_tr(im, "사진: manseok_Kim · Pixabay")
+    logo(im, "stock")
+    return im
+
+
+def ep049_E():
+    """E · 2027 첫 주 빈 5칸('?') + '오늘 밤 시작' / '1년을 맞힐까?'"""
+    im = Image.new("RGB", (W, H), (12, 18, 40))
+    bg = photo("nw_ball.jpg", focus=(0.5, 0.4), dark=0.55, blur=4)
+    im = Image.blend(im, bg, 0.85)
+    d = ImageDraw.Draw(im)
+    days = ["1/4 월", "1/5 화", "1/6 수", "1/7 목", "1/8 금"]
+    cw, gap, y0 = 200, 24, 120
+    x0 = (W - 5 * cw - 4 * gap) / 2
+    for i, dt in enumerate(days):
+        x = x0 + i * (cw + gap)
+        d.rounded_rectangle((x, y0, x + cw, y0 + 230), 14, fill=(30, 32, 40), outline=YEL, width=5)
+        d.rectangle((x + 5, y0 + 5, x + cw - 5, y0 + 55), fill=(226, 30, 30))
+        d.text((x + cw / 2, y0 + 30), dt, font=font(FB, 34), fill=WHT, anchor="mm")
+        d.text((x + cw / 2, y0 + 150), "?", font=font(FH, 120), fill=YEL, anchor="mm")
+    text(im, (70, 470), "오늘 밤 시작하는 새해 첫 주", 70, WHT, stroke=11)
+    bb = text(im, (60, 690), "1년을 맞힐까", 130, WHT, fnt=FH, stroke=14, anchor="ls")
+    text(im, (bb[2] + 14, 690), "?", 150, YEL, fnt=FH, stroke=14, anchor="ls")
+    _credit_tr(im, "사진: Anthony Quintano · CC BY 2.0")
+    logo(im, "stock")
+    return im
+
+
+def ep049_F():
+    """F · 한 줄 박스 변주 (tools/thumb_onebox.py SPEC · 소로스 사진 크게)"""
+    import thumb_onebox
+    return thumb_onebox.render(EP49)
+
+
 SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23_D, sci23_E, sci23_F), "ep044_bounce_day": (ep044_D, ep044_E, ep044_F),
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
@@ -797,8 +922,10 @@ SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
         "ep047_pension_december": (ep047_D, ep047_E, ep047_F),
-        "ep048_wallst_forecast_nasdaq": (ep048_D, ep048_E, ep048_F)}
-ABC = {"ep048_wallst_forecast_nasdaq": (ep048_buffett, ep048_burry, ep048_C)}   # 12/12 v2: A~C 도 이 파일에서 (thumb_daily 가 불러감)
+        "ep048_wallst_forecast_nasdaq": (ep048_D, ep048_E, ep048_F),
+        "ep049_newyear_first_week": (ep049_D, ep049_E, ep049_F)}
+ABC = {"ep048_wallst_forecast_nasdaq": (ep048_buffett, ep048_burry, ep048_C),
+       "ep049_newyear_first_week": (ep049_A, ep049_B, ep049_C)}   # 12/12 v2: A~C 도 이 파일에서 (thumb_daily 가 불러감)
 
 
 def sheet(ep):
@@ -810,7 +937,7 @@ def sheet(ep):
     for i, (k, p) in enumerate(tiles):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
         sh.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep in ("sci14b_nintendo_remake", "ep048_wallst_forecast_nasdaq", "sci27_lost_newyear") and k == "F" else "") + (" · 인물+차트+두 줄 띠" if ep == "ep048_wallst_forecast_nasdaq" and k in "AD" else ""), font=font(FB, 30), fill=(20, 20, 20))
+        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep in ("sci14b_nintendo_remake", "ep048_wallst_forecast_nasdaq", "sci27_lost_newyear", "ep049_newyear_first_week") and k == "F" else "") + (" · 인물+차트+두 줄 띠" if (ep == "ep048_wallst_forecast_nasdaq" and k in "AD") or (ep == "ep049_newyear_first_week" and k == "A") else ""), font=font(FB, 30), fill=(20, 20, 20))
     sh.save(out / "thumbs_def" / "비교표_ABCDEF.jpg", quality=88)
     # 피드 크기 점검 (폭 168px · 휴대폰 홈 피드 근사)
     mini = Image.new("RGB", (6 * 178 + 10, 110), (255, 255, 255))

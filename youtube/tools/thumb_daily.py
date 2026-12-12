@@ -145,6 +145,10 @@ def _def(k, ep="ep048_wallst_forecast_nasdaq"):
 
 
 SPECS = {
+    "ep049_newyear_first_week": {   # 12/13 새해 첫 주 편 · A DOAC 변주(소로스 + 2016 실제 차트) / B 2016 vs 2008 사선 반반 / C 76칸 타일 — 그림은 thumb_def.ABC
+        "A": lambda: _def("A", "ep049_newyear_first_week"), "B": lambda: _def("B", "ep049_newyear_first_week"), "C": lambda: _def("C", "ep049_newyear_first_week"),
+        "title": "새해 첫 주 폭락한 해, 5천만 원 넣은 사람들의 결말",
+    },
     "ep048_wallst_forecast_nasdaq": {   # 12/12 v2 인물 중심 · A DOAC 변주(버핏 + 실제 나스닥 차트) / B 버리 'Sell' 인용 카드 → +30% / C 2027 하락 0곳 — 그림은 thumb_def.ABC
         "A": lambda: _def("A"), "B": lambda: _def("B"), "C": lambda: _def("C"),
         "title": "월가의 새해 전망, 10년 동안 몇 번 맞았나? | 나스닥 편",

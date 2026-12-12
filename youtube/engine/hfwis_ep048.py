@@ -437,7 +437,7 @@ def t_wman(v, th, dur):
     hd = v.get("head") or f'{q["name"]} · {q["date"]}'
     body += f'<div id="wmH" class="abs wmH">{_esc(hd)}<small>{_esc(ch.get("what", "그 뒤 나스닥 종합지수 · 발언한 날 = 0%"))}</small></div>'
     svg = (f'<line id="wmz" x1="{X0}" x2="{X1}" y1="{Y(0):.0f}" y2="{Y(0):.0f}" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 8" opacity="0"/>'
-           f'<text id="wmzl" x="{X0 - 14}" y="{Y(0) + 9:.0f}" text-anchor="end" font-size="24" fill="{SUB}" opacity="0">발언한 날</text>')
+           f'<text id="wmzl" x="{X0 - 14}" y="{Y(0) + 9:.0f}" text-anchor="end" font-size="24" fill="{SUB}" opacity="0">{_esc(ch.get("zlab", "발언한 날"))}</text>')
     import pandas as pd
     D = v.get("draw", 2.6)
     tags = ""
@@ -450,8 +450,8 @@ def t_wman(v, th, dur):
         lv = sh[2] if len(sh) > 2 else f"{((1 + d0.values[i1] / 100) / (1 + d0.values[i0] / 100) - 1) * 100:+.0f}%".replace("-", "−")
         xa, xb = XI(i0, nn), XI(i1, nn)
         svg += f'<rect class="wmsh" x="{xa:.0f}" y="{Y0 - 10}" width="{max(xb - xa, 6):.0f}" height="{Y1 - Y0 + 20}" fill="{PEN}" fill-opacity=".2" opacity="0"/>'
-        ly = Y(d0.values[i1]) + 30
-        tags += f'<div class="abs wmshl" style="left:{(xa + xb) / 2 - 160:.0f}px;top:{min(ly, Y1 - 60):.0f}px">{_esc(lv)}</div>'
+        ly = Y(d0.values[i1]) + ch.get("shade_dy", 30)
+        tags += f'<div class="abs wmshl" style="left:{(xa + xb) / 2 - 160 + ch.get("shade_dx", 0):.0f}px;top:{min(ly, Y1 - 60):.0f}px">{_esc(lv)}</div>'
         TS = TH + D * i1 / nn
         js += (f'tl.to(".wmsh",{{opacity:1,duration:.4}},{TS:.3f});\n'
                f'tl.fromTo(".wmshl",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.35,ease:"back.out(2)"}},{TS + 0.2:.3f});\n')
@@ -643,3 +643,4 @@ def t_wlineup(v, th, dur):
 
 TEMPLATES.update({"wman": t_wman, "wdoc": t_wdoc, "wboard": t_wboard, "wlineup": t_wlineup})
 SFX.update({"wman": [("card", "whoosh", 0.3), ("key", "pop", 0.35), ("res", "pop", 0.45)], "wdoc": [], "wboard": [], "wlineup": []})
+from . import hfwis_ep049  # noqa: E402,F401  ep049 새해 첫 주 편 (12/13 새 도안 4종)

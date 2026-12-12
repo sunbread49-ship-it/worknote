@@ -42,6 +42,13 @@ SPEC = {
         line="1월 2일, 3일이 사라진 이유",
         comment=("어릴 땐 1월 2일도 쉬었던 거 같은데…\n제 기억이 맞나요?", "좋아요 1.6천", "답글 104"),
         card_xy=(60, 70)),
+    "ep049_newyear_first_week": dict(   # 12/13 새해 첫 주 편 · 6안 중 F = 한 줄 박스
+        key="F",
+        bg="nw_sse.jpg", bg_focus=(0.5, 0.5),
+        hero="nw_soros.jpg", hero_box=(690, 40, 1250, 640), hero_crop=(0.1, 0.0, 0.9, 1.0),
+        line="첫 주 폭락한 해, 결말이 갈린 이유",
+        comment=("새해 첫 주 빠지길래 다 팔았는데…\n연말에 땅을 쳤어요ㅠ", "좋아요 1.9천", "답글 112"),
+        card_xy=(60, 70)),
     "sci14b_nintendo_remake": dict(   # 12/12 닌텐도 편 리메이크 · 6안 중 F = 한 줄 박스
         key="F",
         bg="nin_hanafuda_old.jpg", bg_focus=(0.5, 0.5),

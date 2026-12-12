@@ -2975,6 +2975,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "GqRQditlTVg",
+  "at": "2027-01-04T18:20",
+  "note": "ep049_newyear_first_week 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "ecagKeNEWxg",
   "at": "2027-01-04T21:20",
@@ -2982,10 +2989,24 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "ixAsfiaQYpM",
+  "at": "2027-01-04T21:20",
+  "note": "ep049_newyear_first_week 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "GCLX_gbzvD0",
   "at": "2027-01-05T12:20",
   "note": "sci27_lost_newyear 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "3Rxi6QLBLTE",
+  "at": "2027-01-05T12:20",
+  "note": "ep049_newyear_first_week 전용쇼츠3",
   "done": null
  },
  {
