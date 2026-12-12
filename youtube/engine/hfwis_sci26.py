@@ -490,3 +490,5 @@ def t_wbeat(v, th, dur):
 TEMPLATES.update({"wbell": t_wbell, "wweigh": t_wweigh, "wgate": t_wgate, "wradio": t_wradio, "walbum": t_walbum,
                   "wcurfew": t_wcurfew, "wcrack": t_wcrack, "wtwobells": t_wtwobells, "wbeat": t_wbeat})
 SFX.update({k: [] for k in ("wbell", "wweigh", "wgate", "wradio", "walbum", "wcurfew", "wcrack", "wtwobells", "wbeat")})
+
+from . import hfwis_sci14b  # noqa: E402,F401  12/12 닌텐도 편 리메이크(wpromise)

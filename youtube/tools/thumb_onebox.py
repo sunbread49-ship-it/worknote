@@ -1,6 +1,6 @@
 """'한 줄 박스' 썸네일 (12/12 사용자 확정 · THUMB_PATTERNS 맨 위 참고)
 큰 주인공 사진 + 흰 박스·빨간 테두리 한 줄 + 작성자 모자이크 댓글 카드(익명 시청자 형식 · 실존 인물 사칭 금지)
-  python3 tools/thumb_onebox.py [ep ...]  → out/<ep>/thumbs_def/G.png
+  python3 tools/thumb_onebox.py [ep ...]  → out/<ep>/thumbs_def/G.png (SPEC 의 key 로 바꿀 수 있음 · 닌텐도 리메이크는 F)
 """
 import random
 import sys
@@ -27,6 +27,13 @@ SPEC = {
         hero="pn_won_hand.jpg", hero_box=(700, 30, 1250, 700), hero_crop=(0, 0, 1, 1),
         line="12월에 넣으면 손해인 이유",
         comment=("연금저축 매년 12월 31일에 몰아\n넣었는데… 저만 몰랐나요ㅠ", "좋아요 2.4천", "답글 153"),
+        card_xy=(60, 70)),
+    "sci14b_nintendo_remake": dict(   # 12/12 닌텐도 편 리메이크 · 6안 중 F = 한 줄 박스
+        key="F",
+        bg="nin_hanafuda_old.jpg", bg_focus=(0.5, 0.5),
+        hero="nin_famicom.jpg", hero_box=(690, 40, 1250, 640), hero_crop=(0.08, 0, 0.92, 1),
+        line="망할 뻔한 닌텐도가 살아난 이유",
+        comment=("어릴 때 패미컴 하던 회사가…\n망할 뻔한 적이 있었다고요?", "좋아요 1.8천", "답글 96"),
         card_xy=(60, 70)),
 }
 
@@ -92,7 +99,7 @@ def comment_card(text, likes, replies, seed):
     return card
 
 
-def build(ep):
+def render(ep):
     s = SPEC[ep]
     P = ROOT / "assets/photos"
     bg = cover(Image.open(P / s["bg"]).convert("RGB"), (W, H), s["bg_focus"]).filter(ImageFilter.GaussianBlur(10))
@@ -126,10 +133,15 @@ def build(ep):
     bd.rectangle((9, 9, bw - 10, bh - 10), fill=(255, 255, 255))
     bd.text((bw // 2, bh // 2 + 2), line, font=f, fill=(12, 12, 14), anchor="mm")
     shadow_paste(im, box.convert("RGB"), (bx, by), radius=0, alpha=210, r=16)
+    return im.convert("RGB")
+
+
+def build(ep):
+    k = SPEC[ep].get("key", "G")
     out = ROOT / "out" / ep / "thumbs_def"
     out.mkdir(parents=True, exist_ok=True)
-    im.convert("RGB").save(out / "G.png")
-    print("✔", out / "G.png")
+    render(ep).save(out / f"{k}.png")
+    print("✔", out / f"{k}.png")
 
 
 if __name__ == "__main__":

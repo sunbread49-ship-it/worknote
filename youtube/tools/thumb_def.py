@@ -327,6 +327,41 @@ def sci26_F():
     return im
 
 
+# ── sci14b 닌텐도 편 리메이크 (12/12 · 비공개 시청용) ──────────────
+def sci14b_D():
+    """꾀 대결형: '게임기' 사절 vs '엔터테인먼트 시스템' 대박 · 위 한 줄 '이름만 바꿨더니?'"""
+    im = Image.new("RGB", (W, H), (12, 14, 20))
+    im = Image.blend(im, photo("nin_nes.jpg", dark=0.65, blur=8, sat=0.7), 0.7)
+    d = ImageDraw.Draw(im)
+    for (x, lab, num, col) in ((90, "게임기", "사절", RED), (690, "엔터테인먼트 시스템", "대박", YEL)):
+        d.rounded_rectangle((x, 300, x + 500, 520), 26, fill=(26, 28, 36), outline=col, width=6)
+        text(im, (x + 250, 330), lab, 50 if len(lab) > 5 else 56, WHT, anchor="ma", stroke=8)
+        text(im, (x + 250, 400), num, 110, col, fnt=FH, anchor="ma", stroke=12)
+        d = ImageDraw.Draw(im)
+    text(im, (640, 412), "→", 64, WHT, anchor="mm", stroke=8)
+    text(im, (640, 90), "이름만 바꿨더니?", 120, YEL, fnt=FH, anchor="ma", stroke=14)
+    logo(im, "science")
+    return im
+
+
+def sci14b_E():
+    """사진 한 장: 닌텐도가 만든 옛 화투 + '닌텐도 이름 뜻은' / '운은 하늘에'"""
+    im = photo("nin_hanafuda_old.jpg", focus=(0.3, 0.5), sat=1.0, size=(int(W * 1.12), int(H * 1.12)))
+    im = im.crop((0, int(H * 0.06), W, int(H * 0.06) + H))  # 원본 오른쪽 흰 여백 잘라내기
+    im = grad(im, "left", 0.92, 0.85)
+    text(im, (70, 230), "닌텐도 이름 뜻은", 84, WHT, stroke=12)
+    text(im, (60, 360), "운은 하늘에", 170, YEL, fnt=FH, stroke=16)
+    logo(im, "science")
+    return im
+
+
+def sci14b_F():
+    """한 줄 박스 변주 (tools/thumb_onebox.py SPEC)"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import thumb_onebox
+    return thumb_onebox.render("sci14b_nintendo_remake")
+
+
 # ── ep045 배당락 막차 ──────────────────────────────────────
 def ep045_D():
     """달력형: 12월 28일(노랑 · 막차) → 29일(흐림 · 배당락) 화살표 + '배당 막차, 남을까?'"""
@@ -514,6 +549,7 @@ SETS = {"sci22_solstice_cold": (sci22_D, sci22_E, sci22_F), "sci23_lego": (sci23
         "sci24_santa_physics": (sci24_D, sci24_E, sci24_F),
         "sci25_static_spark": (sci25_D, sci25_E, sci25_F),
         "sci26_bell33": (sci26_D, sci26_E, sci26_F),
+        "sci14b_nintendo_remake": (sci14b_D, sci14b_E, sci14b_F),
         "ep045_dividend_exday": (ep045_D, ep045_E, ep045_F),
         "ep046_sector_first_last": (ep046_D, ep046_E, ep046_F),
         "ep047_pension_december": (ep047_D, ep047_E, ep047_F)}
@@ -528,7 +564,7 @@ def sheet(ep):
     for i, (k, p) in enumerate(tiles):
         x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
         sh.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)"), font=font(FB, 30), fill=(20, 20, 20))
+        d.text((x, y + th + 8), k + (" (기존)" if k in "ABC" else " (새 샘플)") + (" · 한 줄 박스" if ep == "sci14b_nintendo_remake" and k == "F" else ""), font=font(FB, 30), fill=(20, 20, 20))
     sh.save(out / "thumbs_def" / "비교표_ABCDEF.jpg", quality=88)
     # 피드 크기 점검 (폭 168px · 휴대폰 홈 피드 근사)
     mini = Image.new("RGB", (6 * 178 + 10, 110), (255, 255, 255))

@@ -1,0 +1,407 @@
+# SCI14B · 닌텐도 편 리메이크 — 화투 가게가 게임 왕이 되기까지 (12/12 · 사용자 개인 시청용 비공개 사본 · 업로드 · 공개 큐 · 자료실 등록 없음)
+# 원본: episodes/sci14_nintendo (YouTube kkdXuFuHQkA · 12/11 공개) — 원본은 손대지 않음. 이 편은 '지금 롱폼 스타일'로 다시 쓴 초안.
+# 지금 스타일 적용: 위즈덤(흐린 사진 배경 · 물건 하나) · 강연형 질문 사슬(STRATEGY 12/9 원칙 1~4) · 3~4초마다 새 화면 요소 · 장면 첫 요소 1.5초 안 · 예고 멘트 없음
+#   · 퀴즈 없음(정답률 50% 미만이 될 진짜 퀴즈 없음 → '만 개? 10만 개? 100만 개?'는 수사 질문 한 줄) · 찬반 엔딩 없음(12/12)
+# 주인공: 공장 정비공 요코이 군페이(위기 ① 울트라 핸드 → 게임&워치 → 게임보이) + 회사 닌텐도 · 위기 ③은 이와타 사토루 사장
+# 기업편 원칙(12/9): 탄생 · 초기 성장(1889~1985)에 분량 약 65% · 1989년 이후는 '빠르게 갈게요'로 짧게
+# 인트로 = 테스트 썸네일 3개 주제 전부: A '1889년 닌텐도는 화투 가게' · B '화투 가게가 게임 왕 된 비결' · C '망할 뻔한 3번의 위기'
+# 반전(약 35%): '그런데 여기서 반전' — 일본에서 패미컴이 난리 난 같은 해, 미국 게임 시장은 97% 증발(아타리 쇼크)
+# 질문 사슬: (인트로 단정) → ③ 무슨 뜻일까요(이름) → ① 여러분이 사장이라면(위기 ①) → ② 맞혀 보세요(울트라 핸드 판매량) → (게임&워치 · 질문 없이)
+#   → (패미컴 · 반전 · 숫자 한 방) → ④ 만약에(게임기라고 들고 갔다면) → ⑤ 기억나시죠(빨간 모자) → ⑦ 빠르게 갈게요(게임보이 · 포켓몬 · Wii)
+#   → ③ 왜였을까요(월급 삭감) → (스위치 · 질문 없이) → (클립 · 질문 없이) → ③ 어떻게(비결 정리) → ⑤ 엔딩 콜백(화투 가게) + 경험 공유 질문
+# 이번 편에 쓴 도구: 문답 사슬 · 인물 이야기(요코이 · 이와타) · 숫자 한 방(97% · 4,340만 · 100만) · 향수(게임기 연대기) · 실물 영상(슈퍼 닌텐도 월드)
+#   일부러 뺀 도구: 라운드 번호 · 라운드 끝 클리프행어(비교 · 순위형 아님) · ⑥ 마음속으로 골라 보세요(대결 구도 없음) · 퀴즈 · 찬반
+# 엔딩: 첫 장면 콜백(1889 교토 화투 가게) + 경험 공유형 '여러분의 첫 닌텐도는?' (찬반 아님)
+# 템플릿: 기존 위즈덤 재사용(wphoto · wsteps · wweigh · wnum ×2 · wbars · wcompare · walbum ×2 · wreasons · media) + 새 도안 1개 wpromise(engine/hfwis_sci14b.py · 인트로 약속 카드)
+#
+# ── 사실 근거 (원본 sci14 헤더에서 그대로 · 닌텐도 공식 연혁 · 판매량 = 닌텐도 IR 공식 집계) ──
+#   1889년 9월 교토, 야마우치 후사지로가 화투(하나후다) 가게 '닌텐도 골패'로 시작 · 1902년 일본 최초 서양식 트럼프 카드
+#   1959년 디즈니 캐릭터 트럼프 · 1960년대 택시 회사 · 인스턴트 밥 등 새 사업 실패
+#   1966년 공장 정비 담당 요코이 군페이의 장난감 '울트라 핸드' 100만 개 넘게 판매
+#   1980년 게임&워치(신칸센에서 계산기 만지작거리는 회사원을 보고 착안) · 4,340만 대 · 십자 버튼 1982 게임&워치 '동키콩'
+#   1983년 패미컴 · 1983~85년 미국 게임 시장 매출 약 32억 달러 → 약 1억 달러(약 97% 감소, '아타리 쇼크')
+#   1985년 미국에 'Nintendo Entertainment System(NES)'라는 이름으로 출시 · 로봇 장난감 R.O.B. 함께 판매
+#   마리오 첫 등장 1981 '동키콩' 점프맨 · 슈퍼 마리오브라더스(1985) 4,024만 장
+#   게임보이(1989) · 게임보이 컬러 합계 1억 1,869만 대 / Wii(2006) 1억 163만 대 / Wii U(2012) 1,356만 대 → 2012~2014년 3년 영업 적자
+#   2014년 이와타 사토루 사장 연봉 절반 삭감 · "직원을 자르면 남은 직원의 사기가 떨어진다"
+#   닌텐도 스위치(2017) 1억 5천만 대 이상 / 스위치 2(2025년 6월 5일) 출시 4일 만에 350만 대 · 역대 가장 빨리 팔린 닌텐도 게임기
+#   슈퍼 마리오 브라더스 무비(2023) 전 세계 약 13억 6천만 달러 · 슈퍼 닌텐도 월드 2021.3 오사카 USJ · 2023.2 할리우드 · 2025.5 올랜도
+#   닌텐도 뮤지엄 2024.10 교토 우지(옛 우지 오구라 공장)
+#   포켓몬: 1996년 2월 게임보이 '포켓몬스터 적 · 녹'으로 첫 등장 · 게임 4억 8천만 장 넘게(2024년 3월)
+#   '닌텐도(任天堂)' 이름: 흔히 '운은 하늘에 맡긴다'는 뜻으로 풀이 · 요코이 군페이 '시든 기술의 수평 사고'
+#   (130년 = 원본 대본 표현 '130년 전' 그대로 · 40년 넘은 마리오(1981~) · 서른 살 피카츄(1996~2026)는 위 연도에서 계산)
+# ── 12/12 리메이크에서 더한 사실 (새 숫자 없음 · 출처) ──
+#   손으로 그린(수작업) 화투로 시작 — en.wikipedia.org/wiki/History_of_Nintendo ('handmade hanafuda cards') · 원본 대본에도 같은 문장
+#   울트라 핸드: 요코이가 쉬는 시간에 재미로 만든 늘어나는 팔 → 야마우치 히로시 사장이 보고 상품으로 만들라고 지시
+#     — en.wikipedia.org/wiki/Ultra_Hand · en.wikipedia.org/wiki/Gunpei_Yokoi
+#   게임보이: 요코이 군페이가 이끈 닌텐도 개발 1부(R&D1)가 만듦 · 흑백(회색 4단계) 화면 — en.wikipedia.org/wiki/Game_Boy · Gunpei_Yokoi
+#   '시든 기술의 수평 사고'(枯れた技術の水平思考) = 이미 흔하고 값싸진 기술을 새로운 쓰임에 — ja.wikipedia.org/wiki/横井軍平 · en.wikipedia.org/wiki/Gunpei_Yokoi
+#   게임보이 · Wii가 경쟁 게임기보다 성능이 낮았다 — 원본 대본 문장 그대로(위 Game_Boy · Wii 문서의 경쟁기 비교)
+# ── 사진 · 영상 (모두 Wikimedia Commons · 원본 sci14 와 같은 파일 · 자유 라이선스) ──
+#   원본 헤더 목록 그대로 + nin_famicom_smb(Solomon203, CC BY-SA 4.0) · nin_museum(Nagomijirap, CC BY-SA 4.0) · nin_snw_mario(TalkTuahLunchly, CC BY 4.0)
+#   영상 assets/media/nin14b_snw.mp4 = assets/video/nin_snw_pipe.mp4 + nin_snw_tour1.mp4 이어 붙임(Vacation Request, CC BY 3.0) · 만드는 법:
+#     ffmpeg -i assets/video/nin_snw_pipe.mp4 -i assets/video/nin_snw_tour1.mp4 -filter_complex "[0:v]fps=30,scale=1920:1080,setsar=1[a];[1:v]fps=30,scale=1920:1080,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -an assets/media/nin14b_snw.mp4
+#   ※ 공식 트레일러 · 플레이 영상은 쓰지 않음(콘텐츠 ID) · 창업자 · 요코이 사진은 자유 라이선스를 못 찾아 쓰지 않음(원본과 같음)
+title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
+series_tag: 기업 이야기 · 닌텐도
+clip_theme: science
+style: wisdom
+slide_font: NanumSquareRoundEB.ttf
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  pron:
+    닌텐도: "'닌텐도'는 [닌텐도]로 또렷하게."
+  say:
+    1889년: 천팔백팔십구 년
+    130년: 백삼십 년
+    1902년: 천구백이 년
+    1959년: 천구백오십구 년
+    1960년대: 천구백육십 년대
+    1966년: 천구백육십육 년
+    1980년: 천구백팔십 년
+    1981년: 천구백팔십일 년
+    1983년: 천구백팔십삼 년
+    1985년: 천구백팔십오 년
+    1989년: 천구백팔십구 년
+    1996년: 천구백구십육 년
+    2006년: 이천육 년
+    2012년: 이천십이 년
+    2021년: 이천이십일 년
+    2023년: 이천이십삼 년
+    2025년: 이천이십오 년
+    2년: 이 년
+    3년: 삼 년
+    40년: 사십 년
+    10만 개: 십만 개
+    100만 개: 백만 개
+    만 개: 만 개
+    4,340만: 사천삼백사십만
+    32억: 삼십이억
+    1억 달러: 일억 달러
+    97%: 구십칠 퍼센트
+    4,024만: 사천이십사만
+    1억 1,869만: 일억 천팔백육십구만
+    4억 8천만: 사억 팔천만
+    1억 163만: 일억 백육십삼만
+    1,356만: 천삼백오십육만
+    1억 5천만: 일억 오천만
+    350만: 삼백오십만
+    13억 6천만: 십삼억 육천만
+    NES: 엔이에스
+    Wii U: 위 유
+    Wii: 위
+    게임&워치: 게임 앤 워치
+youtube:
+  title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
+  tags: [닌텐도, 닌텐도역사, 요코이군페이, 게임보이, 패미컴, 슈퍼마리오, 포켓몬, 닌텐도스위치, 기업이야기, 악어새지식창고]
+scenes:
+# ── 인트로: 썸네일 3개 약속(1889 화투 가게 · 위기 3번 · 게임 왕 된 비결) + 주인공 예고 ──
+- type: hf
+  template: wpromise
+  chapter: 인트로
+  bg: nin_hanafuda.jpg
+  assets: [chr_mario.png, chr_pikachu.png, nin_hanafuda_old.jpg, nin_nes.jpg, nin_switch.jpg, nin_museum.jpg]
+  shots:
+  - {img: chr_mario.png, cut: true, group: 0, box: [110, 190, 420, 640], 'on': 1, offset: 0.2}
+  - {img: chr_pikachu.png, cut: true, group: 0, box: [500, 360, 320, 470], 'on': 1, offset: 1.4}
+  - {img: nin_hanafuda_old.jpg, group: 1, cap: 1889 · 닌텐도가 만든 화투, 'on': 1, offset: 4.0}
+  - {img: nin_nes.jpg, group: 2, cap: 1985 · 이름을 바꾼 게임기, 'on': 3, offset: 0.3}
+  - {img: nin_switch.jpg, group: 3, cap: 2017 · 들고 다니는 TV 게임기, 'on': 3, offset: 3.4}
+  - {img: nin_museum.jpg, group: 4, cap: 교토 우지 · 옛 카드 공장 자리, 'on': 4, offset: 0.3}
+  cards:
+  - {img: nin_hanafuda.jpg, label: 1889년엔 화투 가게, sub: 교토의 작은 가게에서 시작, 'on': 1, offset: 5.0}
+  - {icons: [heart, heart, heart], label: 망할 뻔한 위기 3번, sub: 1960년대 · 1983년 · 2012년, 'on': 2, offset: 0.2}
+  - {icons: [device-gamepad, sparkles], label: '비결은 새로운 놀이', sub: 최신 기술보다 남들이 안 하는 재미, 'on': 3, offset: 5.6}
+  marks:
+  - {card: 1, 'on': 2, offset: 2.0}
+  - {card: 1, 'on': 2, offset: 2.5}
+  - {card: 1, 'on': 2, offset: 3.0}
+  pops:
+  - {icon: tools, hl: true, size: 170, x: 790, y: 770, 'on': 4, offset: 2.4}
+  narration:
+  - 마리오와 피카츄를 낳은 회사, 닌텐도. 1889년 처음 문을 열었을 땐, 화투를 파는 작은 가게였어요.
+  - 게임 왕이 되기까지 130년. 그사이 망할 뻔한 순간이 세 번 있었죠.
+  - 그런데 세 번 모두, 아무도 예상 못 한 물건 하나로 살아났어요. 비결은 최신 기술이 아니라, 남들이 안 하는 새로운 놀이였죠.
+  - 그 첫 번째 물건을 만든 사람은, 공장에서 기계를 고치던 직원이었어요.
+# ── 1889 교토 · 화투 가게 ──
+- type: hf
+  template: wphoto
+  chapter: 1889 · 교토 화투 가게
+  bg: nin_1889.jpg
+  assets: [nin_1889.jpg, nin_hanafuda.jpg, nin_oldhq.jpg]
+  shots:
+  - {img: nin_1889.jpg, year: '1889', label: 교토 · 야마우치 후사지로의 가게, stamp: 화투 가게, stamp_at: 3.0, 'on': 1, offset: 0.2}
+  - {img: nin_hanafuda.jpg, year: 화투, label: 꽃과 동물이 그려진 카드, stamp: 손그림, stamp_at: 3.6, 'on': 2, offset: 0.3}
+  - {img: nin_oldhq.jpg, year: 닌텐도, label: 옛 본사 · 지금도 교토에, stamp: 운은 하늘에, stamp_at: 3.2, 'on': 3, offset: 0.2}
+  pops:
+  - {icon: clover, hl: true, size: 150, x: 1690, y: 300, label: 운, 'on': 3, offset: 5.2}
+  narration:
+  - 1889년 일본 교토. 야마우치 후사지로가 작은 가게를 열어요. 파는 건 화투였죠.
+  - 명절에 치는 그 화투, 원래 일본에서 건너온 놀이예요. 손으로 그린 예쁜 화투로, 가게는 금방 이름이 났어요.
+  - 그럼 닌텐도라는 이름은 무슨 뜻일까요? 흔히 '운은 하늘에 맡긴다'로 풀이해요. 화투 가게다운 이름이죠.
+# ── 위기 ① ──
+- type: hf
+  template: wsteps
+  chapter: 위기 ① · 1960년대
+  bg: yl_cards.jpg
+  kicker: 카드 회사 닌텐도
+  items:
+  - {num: '1902', text: 일본 첫 트럼프, sub: 서양 카드까지, 'on': 1, offset: 0.3}
+  - {num: '1959', text: 디즈니 카드 대박, sub: 미키마우스 트럼프, 'on': 1, offset: 2.6}
+  - {num: 1960년대, text: 새 사업 줄줄이 실패, sub: 택시 · 인스턴트 밥, drop: true, 'on': 3, offset: 0.3}
+  assets: [yl_mickey.jpg, yl_taxi.jpg, yl_rice.jpg]
+  pops:
+  - {img: yl_mickey.jpg, size: 280, x: 1660, y: 300, 'on': 1, offset: 4.4, hide: [2, 0.0]}
+  - {icon: trending-down, size: 150, x: 1690, y: 250, 'on': 2, offset: 0.3, hide: [2, 3.4]}
+  - {icon: user-question, hl: true, size: 150, x: 1690, y: 250, 'on': 2, offset: 3.7, hide: [3, 0.3]}
+  - {img: yl_taxi.jpg, size: 300, x: 1420, y: 300, 'on': 3, offset: 0.8}
+  - {img: yl_rice.jpg, size: 300, x: 1720, y: 330, 'on': 3, offset: 2.4}
+  narration:
+  - 1902년엔 일본 첫 서양식 트럼프, 1959년엔 미키마우스를 그린 디즈니 카드로 대박이 나요.
+  - 그런데 1960년대, 카드가 점점 덜 팔려요. 첫 번째 위기였죠. 여러분이 사장이라면, 뭘 하시겠어요?
+  - 닌텐도는 택시 회사에, 인스턴트 밥까지 손을 댔어요. 결과는, 줄줄이 실패였죠.
+# ── 공장 정비공 요코이 · 울트라 핸드 ──
+- type: hf
+  template: wweigh
+  chapter: 공장 정비공 요코이
+  bg: nin_museum.jpg
+  kicker: 1966년 · 울트라 핸드
+  photo: {img: nin_museum.jpg, pos: "50% 50%", cap: "옛 카드 공장 자리 · 지금 닌텐도 뮤지엄"}
+  assets: [nin_museum.jpg]
+  chips:
+  - {text: '1만 개?', 'on': 3, offset: 0.9}
+  - {text: '10만 개?', 'on': 3, offset: 1.4}
+  - {text: '100만 개?', 'on': 3, offset: 1.9}
+  hit: 2
+  value: 100
+  dec: 0
+  unit: 만 개+
+  at_num: [3, 2.7]
+  cars: 10
+  icon: hand-grab
+  at_cars_at: [3, 3.6]
+  cars_text: 닌텐도 첫 장난감 대박
+  pops:
+  - {icon: tools, hl: true, size: 170, x: 1300, y: 470, label: 공장 기계를 고치던 직원, 'on': 1, offset: 3.8, hide: [2, 0.2]}
+  - {icon: hand-grab, size: 170, x: 1150, y: 470, label: 쭉 늘어나는 장난감 손, 'on': 2, offset: 0.2, hide: [3, 0.6]}
+  - {icon: user-check, hl: true, size: 170, x: 1500, y: 470, label: "사장: 당장 상품으로", 'on': 2, offset: 3.6, hide: [3, 0.6]}
+  - {icon: sparkles, size: 150, x: 1325, y: 790, label: 울트라 핸드, 'on': 2, offset: 6.2, hide: [3, 0.6]}
+  narration:
+  - 이때 회사를 살린 건 사장도, 개발자도 아니었어요. 공장에서 기계를 고치던 직원, 요코이 군페이였죠.
+  - 쉬는 시간에 재미로 만든, 쭉 늘어나는 장난감 손. 이걸 본 사장이 당장 상품으로 만들라고 해요. 이름은 울트라 핸드.
+  - 몇 개나 팔렸을까요? 만 개? 10만 개? 100만 개가 넘게 팔렸어요.
+# ── 게임&워치 (질문 없이 이야기 + 숫자) ──
+- type: hf
+  template: wnum
+  chapter: 1980 · 게임&워치
+  bg: nin_gamewatch.jpg
+  assets: [nin_gamewatch.jpg]
+  items:
+  - {label: 1980 · 게임&워치, num: '4,340만 대', sub: 손바닥 게임기, 'on': 2, offset: 0.2}
+  - {label: 1982 · 처음 단 버튼, num: 십자 버튼, sub: 지금 거의 모든 게임 패드에, color: white, 'on': 3, offset: 0.3}
+  pops:
+  - {icon: train, size: 200, x: 540, y: 470, label: 신칸센 안, 'on': 1, offset: 0.3, hide: [2, 0.0]}
+  - {icon: calculator, size: 200, x: 960, y: 470, label: 계산기로 노는 회사원, 'on': 1, offset: 3.0, hide: [2, 0.0]}
+  - {icon: bulb, hl: true, size: 200, x: 1380, y: 470, label: '저걸로 게임을?', 'on': 1, offset: 5.6, hide: [2, 0.0]}
+  - {img: nin_gamewatch.jpg, size: 420, x: 960, y: 790, 'on': 2, offset: 1.8}
+  - {icon: device-gamepad, hl: true, size: 170, x: 1330, y: 790, 'on': 3, offset: 3.4}
+  narration:
+  - 1980년, 요코이는 신칸센 기차에서 계산기를 만지작거리며 노는 회사원을 봐요. 저걸로 게임을 하면 어떨까?
+  - 그렇게 나온 손바닥 게임기, 게임&워치는 4,340만 대가 팔렸어요.
+  - 2년 뒤엔 여기에 십자 모양 버튼을 달아요. 지금 거의 모든 게임 패드에 있는, 바로 그 십자 버튼이에요.
+# ── 패미컴 · 반전: 아타리 쇼크 ──
+- type: hf
+  template: wbars
+  chapter: 위기 ② · 아타리 쇼크
+  bg: nin_famicom.jpg
+  titles: [미국 게임 시장 매출]
+  at_title_t: [2, 0.3]
+  items:
+  - {grp: 0, name: 1983년, pct: 32, text: 약 32억 달러, 'on': 3, offset: 0.2}
+  - {grp: 0, name: 1985년, pct: -1, text: 약 1억 달러, 'on': 3, offset: 2.6}
+  concl: 2년 만에 97% 증발 · '아타리 쇼크'
+  at_n: [3, 4.4]
+  assets: [nin_famicom.jpg, nin_atari.jpg]
+  pops:
+  - {img: nin_famicom.jpg, size: 640, x: 900, y: 520, 'on': 1, offset: 0.2, hide: [2, 0.0]}
+  - {icon: device-tv, size: 170, x: 1460, y: 420, label: TV에 연결하는 집 게임기, 'on': 1, offset: 3.2, hide: [2, 0.0]}
+  - {icon: confetti, hl: true, size: 170, x: 1460, y: 700, label: 일본은 난리, 'on': 1, offset: 5.6, hide: [2, 0.0]}
+  - {img: nin_atari.jpg, size: 300, x: 1640, y: 300, label: 미국 · 아타리, 'on': 2, offset: 2.4, hide: [3, 0.0]}
+  - {icon: trending-down, hl: true, size: 150, x: 960, y: 560, label: 무너지는 시장, 'on': 2, offset: 7.4, hide: [3, 0.0]}
+  - {icon: mood-sad, size: 150, x: 1660, y: 770, label: 게임에 질린 사람들, 'on': 2, offset: 5.0, hide: [3, 3.4]}
+  - {icon: heart-broken, hl: true, size: 150, x: 1660, y: 770, label: 위기 ②, 'on': 3, offset: 5.8}
+  narration:
+  - 그리고 1983년, TV에 연결해서 하는 집 게임기 패미컴이 나와요. 일본에선 그야말로 난리가 났죠.
+  - 그런데 여기서 반전. 같은 해 미국에선, 게임 시장이 무너지고 있었어요. 재미없는 게임이 쏟아지자 사람들이 질려 버린 거예요.
+  - 2년 만에 매출이 32억 달러에서 1억 달러로, 97%가 사라졌어요. 이른바 아타리 쇼크, 두 번째 위기였죠.
+# ── 이름을 바꾼 게임기 ──
+- type: hf
+  template: wcompare
+  chapter: 이름을 바꾼 게임기
+  bg: nin_nes.jpg
+  head_a: 그대로 갔다면
+  head_b: 닌텐도의 꾀
+  rows:
+  - {a: 비디오 게임기, b: 엔터테인먼트 시스템, 'on': 2, offset: 0.3}
+  - {a: 게임기만 덩그러니, b: 로봇 장난감까지 함께, 'on': 3, offset: 0.3}
+  concl: 게임기가 아니라 '장난감'처럼
+  at_n: [3, 3.2]
+  assets: [nin_nes.jpg]
+  pops:
+  - {icon: building-store, size: 170, x: 860, y: 640, label: 미국 장난감 가게, 'on': 1, offset: 1.2, hide: [2, 0.0]}
+  - {icon: circle-x, hl: true, size: 170, x: 1060, y: 640, label: 게임기 사절, 'on': 1, offset: 3.6, hide: [2, 0.0]}
+  - {icon: door, size: 150, x: 960, y: 880, label: 문턱도 못 넘는다, 'on': 1, offset: 5.8, hide: [2, 0.0]}
+  - {img: nin_nes.jpg, size: 400, x: 960, y: 760, 'on': 2, offset: 3.4, hide: [3, 2.9]}
+  narration:
+  - 미국 가게들은 이제 게임기라면 손사래를 쳤어요. 만약 그대로 '게임기'라고 들고 갔다면? 문턱도 못 넘었겠죠.
+  - 그래서 닌텐도는 꾀를 내요. 이름을 엔터테인먼트 시스템, 줄여서 NES로 바꾼 거예요.
+  - 게다가 로봇 장난감까지 함께 넣어서, 게임기가 아니라 장난감처럼 보이게 했죠.
+# ── 점프맨에서 슈퍼 마리오로 ──
+- type: hf
+  template: walbum
+  chapter: 점프맨 → 슈퍼 마리오
+  bg: nin_snw_mario.jpg
+  assets: [nin_famicom_smb.jpg, nin_snw_mario.jpg, nin_dk_arcade.jpg, nin_smb_cart.jpg]
+  shots:
+  - {img: nin_famicom_smb.jpg, year: '1985', label: 게임기와 함께 나온 게임 하나, flt: "", 'on': 1, offset: 0.3}
+  - {img: nin_snw_mario.jpg, year: 마리오, label: 빨간 모자 · 멜빵바지, pos: "70% 40%", flt: "", 'on': 1, offset: 3.8}
+  - {img: nin_dk_arcade.jpg, year: '1981', label: 오락실 동키콩 · 이름은 점프맨, pos: "50% 30%", flt: "", 'on': 2, offset: 0.3}
+  - {img: nin_smb_cart.jpg, year: '4,024만 장', label: 슈퍼 마리오브라더스, flt: "", 'on': 3, offset: 0.3}
+  pops:
+  - {icon: mushroom, hl: true, size: 150, x: 1720, y: 300, label: 슈퍼 마리오, 'on': 1, offset: 6.2, hide: [2, 0.0]}
+  - {icon: run, size: 150, x: 1720, y: 300, label: 점프맨, 'on': 2, offset: 3.8, hide: [3, 0.2]}
+  - {icon: trending-up, hl: true, size: 160, x: 1720, y: 300, label: 미국 게임 시장 부활, 'on': 3, offset: 3.6}
+  - {icon: trophy, size: 150, x: 1720, y: 640, label: 거의 혼자서, 'on': 3, offset: 6.2}
+  narration:
+  - 그리고 이 게임기와 함께 나온 게임 하나가, 모든 걸 바꿔요. 처음에 본 빨간 모자, 기억나시죠? 슈퍼 마리오예요.
+  - 사실 마리오는 1981년 오락실 게임 동키콩에서, 점프맨이라는 이름으로 처음 나왔어요.
+  - 1985년 슈퍼 마리오브라더스는 4,024만 장이 팔리며, 무너진 미국 게임 시장을 거의 혼자 다시 살려 냈어요.
+# ── 그 뒤는 빠르게: 게임보이 · 포켓몬 · Wii ──
+- type: hf
+  template: wnum
+  chapter: 그 뒤 이야기는 빠르게
+  bg: nin_gameboy.jpg
+  assets: [nin_gameboy.jpg, pk_gbc.jpg, chr_pikachu.png, nin_wii_bowling.jpg]
+  items:
+  - {label: 1989 · 요코이 팀, num: 게임보이, 'on': 1, offset: 3.4}
+  - {label: 흑백 화면 · 낮은 성능인데, num: '1억 1,869만 대', sub: 게임보이 컬러 포함, 'on': 2, offset: 2.6}
+  - {label: 1996 · 게임보이에서 첫 등장, num: 포켓몬스터, 'on': 3, offset: 0.2}
+  - {label: 포켓몬 게임 누적, num: '4억 8천만 장+', 'on': 3, offset: 4.4}
+  - {label: 2006 · 몸으로 하는 게임기, num: 'Wii 1억 163만 대', 'on': 4, offset: 0.2}
+  pops:
+  - {img: nin_gameboy.jpg, size: 340, x: 960, y: 830, 'on': 1, offset: 0.3, hide: [3, 0.0]}
+  - {img: pk_gbc.jpg, size: 320, x: 860, y: 830, 'on': 3, offset: 0.4, hide: [4, 0.0]}
+  - {img: chr_pikachu.png, cut: true, size: 210, x: 1150, y: 760, 'on': 3, offset: 2.4, hide: [4, 0.0]}
+  - {icon: battery-2, size: 150, x: 1310, y: 770, label: 흑백 · 낮은 성능, 'on': 2, offset: 0.4, hide: [3, 0.0]}
+  - {icon: users-group, hl: true, size: 150, x: 1340, y: 770, label: 온 가족이 거실로, 'on': 4, offset: 3.2}
+  - {img: nin_wii_bowling.jpg, size: 380, x: 960, y: 830, 'on': 4, offset: 0.5}
+  narration:
+  - 그 뒤 이야기는 빠르게 갈게요. 1989년엔 요코이 팀이 만든 게임보이가 나와요.
+  - 흑백 화면에 성능도 낮았지만, 컬러판까지 1억 1,869만 대가 팔렸죠.
+  - 1996년엔 이 게임보이로 포켓몬스터가 나왔어요. 포켓몬 게임은 지금까지 4억 8천만 장 넘게 팔렸죠.
+  - 2006년엔 몸으로 하는 게임기 Wii가 1억 163만 대. 온 가족을 거실로 불러 모았죠.
+# ── 위기 ③ · Wii U ──
+- type: hf
+  template: wsteps
+  chapter: 위기 ③ · 2012년
+  bg: nin_hq.jpg
+  items:
+  - {num: '2006', text: 'Wii 1억 163만 대', hot: true, 'on': 1, offset: 0.3}
+  - {num: '2012', text: 'Wii U 1,356만 대', sub: 3년 내리 영업 적자, drop: true, 'on': 1, offset: 3.6}
+  assets: [nin_iwata.jpg]
+  pops:
+  - {icon: trending-down, hl: true, size: 150, x: 300, y: 290, label: 3년 내리 적자, 'on': 2, offset: 0.3, hide: [3, 0.0]}
+  - {img: nin_iwata.jpg, size: 330, x: 1580, y: 290, label: 이와타 사토루 사장, 'on': 2, offset: 2.0}
+  - {icon: cash-banknote-off, hl: true, size: 150, x: 1220, y: 290, label: 내 월급 절반 삭감, 'on': 2, offset: 4.4}
+  - {icon: users, size: 150, x: 300, y: 290, label: 직원은 그대로, 'on': 3, offset: 0.3}
+  - {icon: heart-handshake, hl: true, size: 150, x: 560, y: 290, label: 남은 직원의 사기, 'on': 3, offset: 2.4}
+  narration:
+  - 그런데 2012년, 세 번째 위기가 와요. Wii 다음에 나온 Wii U가 1,356만 대에 그쳤거든요.
+  - 3년 내리 적자. 이때 이와타 사토루 사장은 직원을 자르는 대신, 자기 월급을 절반으로 깎았어요. 왜였을까요?
+  - 직원을 자르면, 남은 직원들의 사기가 떨어진다. 그게 이유였어요.
+# ── 스위치 (질문 없이 숫자) ──
+- type: hf
+  template: wphoto
+  chapter: 닌텐도 스위치
+  bg: nin_switch.jpg
+  assets: [nin_switch.jpg, nin_switch2.jpg]
+  shots:
+  - {img: nin_switch.jpg, year: '2017', label: 닌텐도 스위치, stamp: 1억 5천만 대+, stamp_at: 6.6, 'on': 1, offset: 0.2}
+  - {img: nin_switch2.jpg, year: '2025', label: 스위치 2, stamp: 나흘 만에 350만 대, stamp_at: 3.0, 'on': 2, offset: 0.2}
+  pops:
+  - {icon: device-tv, size: 150, x: 1690, y: 330, label: TV에 꽂아도, 'on': 1, offset: 3.0, hide: [2, 0.0]}
+  - {icon: hand-finger, hl: true, size: 150, x: 1690, y: 600, label: 들고 다녀도, 'on': 1, offset: 4.4, hide: [2, 0.0]}
+  - {icon: trophy, hl: true, size: 150, x: 1690, y: 330, label: 역대 가장 빨리, 'on': 2, offset: 5.0}
+  narration:
+  - 그리고 Wii U 실패 뒤에 나온 게 닌텐도 스위치예요. TV에 꽂아도 되고 들고 다녀도 되는 게임기. 1억 5천만 대 넘게 팔렸어요.
+  - 2025년에 나온 스위치 2는 나흘 만에 350만 대. 닌텐도 역사상 가장 빨리 팔린 게임기예요.
+# ── 게임 밖 닌텐도 (실물 영상) ──
+- type: media
+  chapter: 슈퍼 닌텐도 월드
+  file: nin14b_snw.mp4
+  fit: cover
+  speed: 1.0
+  kenburns: 0.03
+  credit: "영상: Vacation Request, CC BY 3.0 (Wikimedia Commons)"
+  narration:
+  - 마리오가 쏙 들어가던 초록 파이프. 이걸 지나면, 게임 속 세상이 그대로 펼쳐져요.
+  - 2021년 오사카를 시작으로 할리우드, 올랜도에 슈퍼 닌텐도 월드가 생겼고, 2023년 마리오 영화는 13억 6천만 달러를 벌었어요.
+# ── 비결 정리 ──
+- type: hf
+  template: wreasons
+  chapter: 게임 왕이 된 비결
+  bg: nin_hq.jpg
+  title: 세 번 살아난 비결
+  title_top: 150
+  top: 340
+  cards:
+  - {num: 새 놀이, head: 남들이 안 하는 놀이, text: 화투 → 장난감 → 게임기, 'on': 1, offset: 3.0}
+  - {num: 시든 기술, head: 흔한 기술을 엉뚱한 곳에, text: 계산기 → 게임&워치, 'on': 2, offset: 0.3}
+  - {num: 40년+, head: 늙지 않는 캐릭터, text: 마리오 · 피카츄 아직 현역, 'on': 3, offset: 0.3}
+  pops:
+  - {icon: cards, size: 140, x: 420, y: 860, 'on': 1, offset: 6.0}
+  - {icon: calculator, size: 140, x: 870, y: 860, 'on': 2, offset: 3.0}
+  - {icon: device-gamepad, hl: true, size: 140, x: 1050, y: 860, 'on': 2, offset: 6.0}
+  - {icon: mushroom, size: 140, x: 1420, y: 860, 'on': 3, offset: 3.4}
+  - {icon: pokeball, hl: true, size: 140, x: 1600, y: 860, 'on': 3, offset: 4.6}
+  narration:
+  - 그럼 닌텐도는 어떻게 세 번이나 살아났을까요? 첫째, 늘 남들이 안 하는 놀이를 찾았어요. 화투에서 장난감으로, 장난감에서 게임기로요.
+  - 둘째, 흔한 기술을 엉뚱한 곳에 썼어요. 요코이는 이걸 '시든 기술의 수평 사고'라고 불렀죠. 계산기에서 게임기를 떠올린 것처럼요.
+  - 셋째, 그 놀이에서 태어난 캐릭터는 늙지 않아요. 40년 넘은 마리오도, 서른 살 피카츄도 아직 현역이죠.
+# ── 엔딩 앞 콜백: 1889 화투 가게 ──
+- type: hf
+  template: walbum
+  chapter: 다시, 1889년 교토
+  bg: nin_hanafuda.jpg
+  assets: [nin_1889.jpg, nin_gamewatch.jpg, nin_switch2.jpg]
+  shots:
+  - {img: nin_1889.jpg, year: '1889', label: 교토의 작은 화투 가게, flt: "", 'on': 1, offset: 0.3}
+  - {img: nin_gamewatch.jpg, year: '1980', label: 계산기에서 떠올린 게임기, flt: "", 'on': 1, offset: 2.8}
+  - {img: nin_switch2.jpg, year: '2025', label: 스위치 2, flt: "", 'on': 1, offset: 5.2}
+  narration:
+  - 처음에 본 교토의 작은 화투 가게, 기억나시죠? 그 가게가 130년 넘게 버틴 힘은, 결국 늘 새로운 놀이였어요.
+# ── 엔딩: 경험 공유형 (찬반 아님) ──
+- type: outro
+  chapter: 엔딩
+  heading: '여러분의 첫 닌텐도는?'
+  highlight: 첫 닌텐도는?
+  sub: '게임&워치 · 패미컴 · 게임보이 · Wii · 스위치 — 그때 이야기를 댓글로'
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  signature_on: 3
+  narration:
+  - 여러분의 첫 닌텐도는 뭐였나요? 게임&워치, 패미컴, 게임보이, 아니면 스위치? 그때 이야기를 댓글로 들려주세요.
+  - 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 기업 이야기도 놓치지 않아요.
+  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
