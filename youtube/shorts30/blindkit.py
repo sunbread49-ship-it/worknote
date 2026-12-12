@@ -1,34 +1,37 @@
-"""블라인드 캡처 쇼츠 틀 — '진짜 캡처 피드 + 줄다리기 게이지' (12/12 v3 · 기본 = 원본 캡처 그대로 모드)
-  (v1 참고 쇼츠 판박이 → v2 포스트잇 보드 '너무 가공 · 커뮤니티 핫한 느낌 X · 너무 느림' → v3 사용자 지시)
-  - 댓글 = 원본 블라인드 화면 픽셀을 그대로 크롭(글자 다시 조판 X) · 폭 1000px 로 키움 · 둥근 모서리 + 그림자
-    · 회사 · 닉네임 줄은 원본 픽셀 위에서 모자이크(큰 칸 + 흐림 → 완전히 안 읽힘) · 좋아요/대댓글 줄은 '열기' 있을 때만 남김
-    · 앱 위 메뉴 · 광고 · 연관 회사 · 댓글 입력 줄 · 떠 있는 버튼은 크롭 밖
-    · 핵심 구절 = 반투명 노란 형광펜(새 댓글이 뜨고 0.35초 뒤 왼→오로 칠해짐)
-  - 피드 = 실제 앱처럼 새 댓글이 아래에서 올라오며 쌓이고, 넘치면 위로 스크롤(지난 댓글은 살짝 어둡게) → '댓글창 터지는' 느낌
-  - 틀 = 원글 캡처를 크게 흐리고 어둡게 깐 배경 · 맨 위 우리 글꼴 한 줄 제목 · '블라인드 개인 의견' 작은 라벨
-    · 자막 바로 위 얇은 줄다리기 게이지 '간다 ━●━ 안 간다'(댓글마다 그 쪽으로 움직임) · 자막 = 우리 기본 큰 자막(kit30)
-    · 참고 쇼츠 요소(검은 띠 2줄 제목 · 키워드 벽지 · 캐릭터 · 태그칩) 쓰지 않음
-  - 끝 = 피드가 어두워지고 '여러분은 간다 vs 안 간다?' 카드 + 게이지 가운데 근처 · 구독 · '다시' · 풀영상 안내 없음
-  - 속도 = Puck · tempo 1.10 · 문장 사이 0.12초 · 크롭 하나 2.3~3초 · 15~17장면 · 38~45초
+"""블라인드 캡처 쇼츠 틀 — 진짜 캡처 + 입장별 그룹 + 장면 패턴 4가지 + 줄다리기 게이지 (12/12 v4 · 기본 모드)
+  (v1 참고 쇼츠 판박이 → v2 포스트잇 '너무 가공' → v3 캡처 피드 '나열식 · 댓글읽기 같음' → v4 입장 2~3그룹 + 장면 변주)
+  - 댓글 = 원본 블라인드 화면 픽셀 그대로 크롭(재조판 X) · 회사/닉네임 줄은 원본 픽셀 위 모자이크(큰 칸 + 흐림 + 칸)
+    · 앱 메뉴 · 광고 · 연관 회사 · 댓글 입력 줄 · 떠 있는 버튼은 크롭 밖 · 핵심 구절 = 노란 형광펜(도착 0.35초 뒤 왼→오)
+  - 장면 패턴(같은 패턴 2번 넘게 연속 X)
+      hero  (a) 대표 댓글 하나를 가운데 크게(폭 1040 · 글자만 좁게 자른 크롭은 확대) + 살짝 줌인 — 그룹마다 1개
+      feed  (b) 같은 편 댓글 2~3개가 아래에서 올라와 쌓임(넘치면 스크롤 · 앞 댓글 어둡게)
+      vs    (c) 위아래 반대 의견 2개 + 'VS'
+      punch (d) 위에 작게 질문 댓글 + 웃긴 답글이 가운데로 툭(스케일 바운스 + 쿵)
+      ask       엔딩 질문 카드(뒤에 원글 흐리게 → 첫 장면과 이어짐)
+    · label=("①", "간다파", "실익 때문") → 그룹 첫 장면 앞 0.75초 그룹 라벨 카드(우리 글꼴) · 크롭은 그 뒤부터
+  - 틀 = 원글 크롭 흐림 배경 · 한 줄 제목(우리 글꼴) · '블라인드 개인 의견' 라벨 · 자막 위 얇은 게이지(간다 ━●━ 안 간다)
+    · 자막 = kit30 기본 큰 자막 · 참고 쇼츠 요소(검은 띠 2줄 제목 · 키워드 벽지 · 캐릭터 · 태그칩) 안 씀
+  - 속도 = Puck · tempo 1.10 · 문장 사이 0.12초 · 2.5초 안에 화면 변화 · 38~45초 · FULL_CTA 끔 · 구독/'다시' 없음
 
-새 편 만드는 법 (캡처 파일 · 크롭 칸 · 대사만 바꾸면 됨) — 예시 shorts30/blind_upper.py
+새 편 만드는 법 (캡처 · 크롭 칸 · 대사만) — 예시 shorts30/blind_upper.py
     import blindkit as B
     from blindkit import C, beat, crop
     B.SRC = Path("/root/.claude/uploads/<폴더>")
-    CARDS = {   # 이름: C(캡처 파일 앞부분, 크롭 칸, mosaic=[회사·닉네임 칸], hl=[형광펜 칸]) · 좌표 = 원본 픽셀 (x0, y0, x1, y1)
-        "post": C("1b03702e", (30, 180, 1060, 710), mosaic=[(160, 240, 560, 292)], hl=[(55, 385, 705, 450)]),
-        "c1":   C("3230f67c", (30, 215, 1060, 415), mosaic=[(55, 220, 330, 268)], hl=[(55, 285, 465, 338)]),
+    CARDS = {   # C(캡처 파일 앞부분, 크롭 칸, mosaic=[회사·닉네임 칸], hl=[형광펜 칸]) · 좌표 = 원본 픽셀 (x0, y0, x1, y1)
+        "post": C("1b03702e", (30, 365, 1060, 712), hl=[(300, 555, 990, 620)]),
+        "c1":   C("3230f67c", (30, 212, 1060, 418), mosaic=[(55, 218, 325, 270)], hl=[(55, 284, 465, 340)]),
+        "c1_h": C("3230f67c", (30, 212, 600, 345), mosaic=[(55, 218, 325, 270)]),   # 히어로/펀치용: 글 끝 x 까지만 → 크게
     }
-      · 크롭 칸 = 댓글 한 덩어리(회사·닉네임 줄 + 글 + 필요하면 좋아요 줄) · x 는 30~1060(화면 폭 그대로)
-      · mosaic 칸은 회사 · 닉네임 글자 전체를 넉넉히(별표 * 까지) — --draft 의 mosaic_check.jpg 로 확인
+      · 크롭 = 회사·닉네임 줄 + 글 (+ 반응 있으면 좋아요/대댓글 줄) · mosaic 칸은 별표(*)까지 넉넉히 → --draft 의 mosaic_check.jpg 확인
     BEATS = [
-        beat("이런 글이 올라왔음.", crops=[crop("post")]),
-        beat("첫 댓글은 ~.", crops=[crop("c1", g=-0.3)]),                           # g = 게이지 목표(-1 간다 … +1 안 간다)
-        beat("글쓴이가 또 물어봄.", crops=[crop("q1"), crop("c2", f=0.5, g=0.2)]),  # f = 장면 길이 대비 등장 시점
-        beat("여러분은 간다, 안 간다?", kind="ask", g=0.0, subs=["여러분은", "간다 vs 안 간다?"]),
+        beat("이런 글에 댓글이 터졌음.", kind="hero", crops=[crop("post")]),
+        beat("간다파 논리부터.", kind="feed", label=("①", "간다파", "실익 때문"), crops=[crop("c1", 0.2, g=-0.4), crop("c2", 0.6, g=-0.5)]),
+        beat("~ 아님? 하는 반박.", kind="vs", crops=[crop("c3", g=0.2), crop("c4", 0.5, g=0.5)]),   # f = 장면 길이 대비 등장 시점
+        beat("어디냐니까 ~래.", kind="punch", crops=[crop("q"), crop("answer_h", 0.45)]),         # g = 게이지(-1 간다 … +1 안 간다)
+        beat("여러분은 간다, 안 간다?", kind="ask", g=0.0, crops=[crop("post")], subs=["여러분은", "간다 vs 안 간다?"]),
     ]
-    B.run("blind_<주제>", CARDS, BEATS, title="25억 집으로 가는 진짜 이유?", backdrop="post")
-  python3 shorts30/blind_<주제>.py --draft                     → TTS 0번 · 장면 스틸 + draft_sheet.jpg + mosaic_check.jpg
+    B.run("blind_<주제>", CARDS, BEATS, title="한 줄 제목", backdrop="post")
+  python3 shorts30/blind_<주제>.py --draft                     → TTS 0번 · draft_sheet.jpg + mosaic_check.jpg
   flock /tmp/yt_heavy.lock python3 shorts30/blind_<주제>.py   → 녹음 1번 + 렌더 → out/blind_<주제>/shorts30/short.mp4
 """
 import math
@@ -85,9 +88,10 @@ def _mosaic(im, box, block=24):
 _crop = {}
 
 
-def crop_img(name, hl=True):
-    """(모자이크 · 형광펜 적용) 원본 크롭 → 폭 CROP_W · 둥근 모서리"""
-    key = (name, hl)
+def crop_img(name, hl=True, width=None):
+    """(모자이크 · 형광펜 적용) 원본 크롭 → 폭 width(기본 CROP_W) · 둥근 모서리"""
+    width = width or CROP_W
+    key = (name, hl, width)
     if key in _crop:
         return _crop[key]
     spec = CARDS[name]
@@ -100,8 +104,8 @@ def crop_img(name, hl=True):
             a[y0:y1, x0:x1] *= HLC
         im = Image.fromarray(a.astype(np.uint8))
     c = im.crop(spec.box)
-    s = CROP_W / c.width
-    c = c.resize((CROP_W, int(c.height * s)), Image.LANCZOS).convert("RGBA")
+    s = width / c.width
+    c = c.resize((width, int(c.height * s)), Image.LANCZOS).convert("RGBA")
     m = Image.new("L", c.size, 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 22, fill=255)
     c.putalpha(m)
@@ -193,85 +197,202 @@ def draw_gauge(f, t):
         d.polygon([(kx + dn * (r + 22), y), (kx + dn * (r + 6), y - 11), (kx + dn * (r + 6), y + 11)], fill=kc + (255,))
 
 
-# ── 피드 ─────────────────────────────────────────────────────
-def _at(c, dur):
-    return c["at"] if c["at"] is not None else c["f"] * dur
+# ── 장면 패턴 ───────────────────────────────────────────────
+#   feed  (b) 피드 쌓임: 같은 편 댓글 2~3개가 아래에서 올라와 쌓이고 넘치면 스크롤
+#   hero  (a) 히어로: 대표 댓글 하나를 가운데 크게(폭 1040 · 짧은 크롭은 확대) + 천천히 줌인
+#   vs    (c) 맞대결: 위아래 반대 의견 2개 + 가운데 'VS'
+#   punch (d) 펀치: (위에 작게 깔린 질문 댓글) + 웃긴 답글이 가운데로 툭 튀어나옴(스케일 바운스)
+#   ask       엔딩 질문 카드
+#   공통 옵션 label=("①", "간다파", "실익 때문") → 장면 첫 0.75초 그룹 라벨 카드(우리 글꼴) · 크롭은 그 뒤부터
+HERO_W = 1040
+LABEL_T = 0.75
 
 
-def _feed():
-    """[(이름, 도착 절대시각, 장면 번호)] (장면 시각은 K.run 이 정한 뒤)"""
-    out = []
-    for i, b in enumerate(BEATS):
-        for c in b["vis"].get("crops", []):
-            out.append((c["name"], b["start"] + _at(c, b["dur"]), i))
-    return out
+def _delay(v):
+    return LABEL_T - 0.1 if v.get("label") else 0.0
+
+
+def _at(c, dur, v=None):
+    dl = _delay(v) if v else 0.0
+    return c["at"] if c["at"] is not None else dl + c["f"] * max(0.1, dur - dl)
 
 
 def _fill_events():
     EVENTS.clear()
     for b in BEATS:
-        for c in b["vis"].get("crops", []):
+        v = b["vis"]
+        for c in v.get("crops", []):
             if c["g"] is not None:
-                EVENTS.append((b["start"] + _at(c, b["dur"]) + 0.2, c["g"]))
-        if b["vis"].get("g") is not None:
-            EVENTS.append((b["start"] + 0.3, b["vis"]["g"]))
+                EVENTS.append((b["start"] + _at(c, b["dur"], v) + 0.2, c["g"]))
+        if v.get("g") is not None:
+            EVENTS.append((b["start"] + _delay(v) + 0.3, v["g"]))
     EVENTS.sort()
 
 
-def draw_feed(f, t, beat_i, dim=0.0):
-    feed = [x for x in _feed() if x[1] <= t]
-    if not feed:
+def _shade(im, k):
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.putalpha(Image.fromarray((np.asarray(im.getchannel("A")).astype(np.float32) * k).astype(np.uint8)))
+    return sh
+
+
+def _put(f, name, cx, cy, t, t0, width=None, scale=1.0, dim=0.0, rise=60, wipe=True, bounce=False):
+    """크롭 하나 놓기: 도착(아래서 올라오거나 바운스) + 형광펜 왼→오 + 어둡게"""
+    if t < t0:
         return
-    ys, y = [], 0
-    for nm, _, _ in feed:
-        ys.append(y)
-        y += crop_img(nm).height + GAP
-    ah = AREA[1] - AREA[0]
-
-    def cam(n):     # n번째까지 보일 때 카메라(새 댓글 아래끝 = 영역 아래끝)
-        bot = ys[n] + crop_img(feed[n][0]).height
-        return max(0, bot - ah)
-    n = len(feed) - 1
-    k = K.ease((t - feed[n][1]) / 0.45)
-    cy = cam(n - 1) + (cam(n) - cam(n - 1)) * k if n > 0 else cam(0)
-    layer = Image.new("RGBA", (W, ah), (0, 0, 0, 0))
-    for i, (nm, t0, bi) in enumerate(feed):
-        top = ys[i] - cy
-        im = crop_img(nm)
-        if top > ah or top + im.height < -40:
-            continue
-        x0 = (W - CROP_W) // 2
-        if i == n:      # 새 댓글: 아래에서 살짝 올라오며 나타남 + 형광펜 왼→오
-            kk = K.ease((t - t0) / 0.3)
-            top += (1 - kk) * 60
-            K.K.drop(layer, crop_img(nm, False), (W / 2, top + im.height / 2), "mm", kk, blur=14, alpha=0.55)
-            w = (t - t0 - 0.35) / 0.4
-            if w > 0:
-                hi = crop_img(nm, True)
-                ww = int(hi.width * min(1.0, w))
-                if ww > 0:
-                    layer.alpha_composite(hi.crop((0, 0, ww, hi.height)), (x0, int(top)))
-            continue
-        base = crop_img(nm, bi == beat_i)       # 이번 장면 댓글은 형광펜 유지 · 지난 장면은 형광펜 빼고 어둡게
-        K.K.drop(layer, base, (W / 2, top + im.height / 2), "mm", 1, blur=14, alpha=0.5)
-        if bi != beat_i or dim:
-            sh = Image.new("RGBA", base.size, (0, 0, 0, int(255 * max(0.32 if bi != beat_i else 0, dim))))
-            sh.putalpha(Image.fromarray((np.asarray(base.getchannel("A")).astype(np.float32) * max(0.32 if bi != beat_i else 0, dim)).astype(np.uint8)))
-            layer.alpha_composite(sh, (x0, int(top)))
-    f.alpha_composite(layer, (0, AREA[0]))
+    base = crop_img(name, False, width)
+    if bounce:
+        s, op = K.slam(t, t0, 0.3)      # 1.7배 → 1.0 (튕김)
+        sc, dy = scale * s, 0
+    else:
+        k = K.ease((t - t0) / 0.3)
+        op, sc, dy = k, scale, (1 - k) * rise
+    if op <= 0 or sc <= 0:
+        return
+    im = base
+    w = (t - t0 - 0.35) / 0.4
+    if wipe and w > 0 and CARDS[name].hl:
+        hi = crop_img(name, True, width)
+        ww = int(hi.width * min(1.0, w))
+        im = base.copy()
+        im.alpha_composite(hi.crop((0, 0, ww, hi.height)), (0, 0))
+    if dim:
+        im = im.copy() if im is base else im
+        im.alpha_composite(_shade(im, dim))
+    K.K.drop(f, im if sc == 1 else im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BILINEAR),
+             (cx, cy + dy), "mm", op, blur=16, alpha=0.6)
 
 
-def _beat_of(v):
-    return next(i for i, b in enumerate(BEATS) if b["vis"] is v)
+def _scene_t(v, lt):
+    _fill_events()
+    i = next(j for j, b in enumerate(BEATS) if b["vis"] is v)
+    return i, BEATS[i]["start"] + lt
 
 
 def v_feed(f, lt, d, v):
-    _fill_events()
-    i = _beat_of(v)
-    t = BEATS[i]["start"] + lt
+    i, t = _scene_t(v, lt)
     background(f, t)
-    draw_feed(f, t, i)
+    cs = [(c["name"], _at(c, d, v)) for c in v["crops"]]
+    arrived = [(n, t0) for n, t0 in cs if lt >= t0]
+    tot_all = sum(crop_img(n, False).height for n, _ in cs) + GAP * (len(cs) - 1)
+    if arrived:
+        hs = [crop_img(n, False).height for n, _ in arrived]
+        ys, y = [], 0
+        for h in hs:
+            ys.append(y)
+            y += h + GAP
+        ah = AREA[1] - AREA[0]
+        tot = y - GAP
+
+        def cam(n):     # n번째 아래끝 = 영역 아래끝(넘칠 때만 스크롤)
+            return max(0, ys[n] + hs[n] - ah)
+        n = len(arrived) - 1
+        k = K.ease((lt - arrived[n][1]) / 0.45)
+        cy = cam(n - 1) + (cam(n) - cam(n - 1)) * k if n > 0 else cam(0)
+        off = max(0, (ah - tot_all) / 2)     # 다 들어가면 세로 가운데(자리 고정 → 새 댓글이 와도 안 흔들림)
+        layer = Image.new("RGBA", (W, ah), (0, 0, 0, 0))
+        for j, (nm, t0) in enumerate(arrived):
+            top = ys[j] - cy + off
+            _put(layer, nm, W / 2, top + hs[j] / 2, lt, t0, dim=0.3 if j < n else 0.0)
+        f.alpha_composite(layer, (0, AREA[0]))
+    _label(f, lt, v)
     draw_gauge(f, t)
+
+
+def v_hero(f, lt, d, v):
+    i, t = _scene_t(v, lt)
+    background(f, t)
+    c = v["crops"][0]
+    t0 = _at(c, d, v)
+    im = crop_img(c["name"], False, HERO_W)
+    fit = min(1.0, (AREA[1] - AREA[0] - 20) / im.height)
+    z = fit * (0.96 + 0.06 * K.ease(max(0.0, lt - t0) / max(0.5, d - t0)))   # 살짝 줌인(1040 × 1.02 까지 · 화면 안)
+    _put(f, c["name"], W / 2, (AREA[0] + AREA[1]) / 2, lt, t0, width=HERO_W, scale=z)
+    _label(f, lt, v)
+    draw_gauge(f, t)
+
+
+@lru_cache(maxsize=1)
+def _vs_badge():
+    t = K.T("VS", 64, INK, weight="Black")
+    b = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(b).ellipse((0, 0, 119, 119), fill=YEL + (255,), outline=(20, 20, 24, 255), width=5)
+    b.alpha_composite(t, ((120 - t.width) // 2, (120 - t.height) // 2 + 2))
+    return b
+
+
+def v_vs(f, lt, d, v):
+    i, t = _scene_t(v, lt)
+    background(f, t)
+    (a, b) = v["crops"][:2]
+    ta, tb = _at(a, d, v), _at(b, d, v)
+    ia, ib = crop_img(a["name"], False), crop_img(b["name"], False)
+    ah = AREA[1] - AREA[0]
+    fit = min(1.0, (ah - 120) / (ia.height + ib.height))
+    ya = AREA[0] + 10 + ia.height * fit / 2
+    yb = AREA[1] - 10 - ib.height * fit / 2
+    _put(f, a["name"], W / 2, ya, lt, ta, scale=fit, rise=-60, dim=0.25 if lt >= tb + 0.3 else 0.0)
+    _put(f, b["name"], W / 2, yb, lt, tb, scale=fit)
+    if lt >= tb:
+        s, op = K.slam(lt, tb + 0.05)
+        if op:
+            K.paste(f, _vs_badge(), (W / 2 + 330, (ya + ia.height * fit / 2 + yb - ib.height * fit / 2) / 2), "mm", op, s)
+    _label(f, lt, v)
+    draw_gauge(f, t)
+
+
+def v_punch(f, lt, d, v):
+    i, t = _scene_t(v, lt)
+    background(f, t)
+    cs = v["crops"]
+    setup, pc = cs[:-1], cs[-1]
+    tp = _at(pc, d, v)
+    y = AREA[0] + 20
+    for c in setup:      # 위에 작게: 질문/앞 댓글
+        im = crop_img(c["name"], False, 900)
+        _put(f, c["name"], W / 2, y + im.height / 2, lt, _at(c, d, v), width=900, dim=0.35 if lt >= tp else 0.0)
+        y += im.height + GAP
+    pw = v.get("punch_w", HERO_W)
+    im = crop_img(pc["name"], False, pw)
+    cy = max((y + AREA[1]) / 2, AREA[0] + im.height / 2 + 10)
+    _put(f, pc["name"], W / 2, cy, lt, tp, width=pw, bounce=True)
+    _label(f, lt, v)
+    draw_gauge(f, t)
+
+
+@lru_cache(maxsize=8)
+def _label_card(num, head, sub):
+    n = K.T(num, 84, INK, weight="Black")
+    h = K.T(head, 120, WHITE, weight="Black")
+    s = K.T(sub, 64, YEL, weight="ExtraBold")
+    w = max(h.width, s.width) + 200
+    im = Image.new("RGBA", (w, h.height + s.height + 120), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 40, fill=(22, 24, 32, 238), outline=(255, 255, 255, 60), width=3)
+    c = Image.new("RGBA", (130, 130), (0, 0, 0, 0))
+    ImageDraw.Draw(c).ellipse((0, 0, 129, 129), fill=YEL + (255,))
+    c.alpha_composite(n, ((130 - n.width) // 2, (130 - n.height) // 2 + 4))
+    im.alpha_composite(h, ((w - h.width) // 2, 40))
+    im.alpha_composite(s, ((w - s.width) // 2, 50 + h.height))
+    out = Image.new("RGBA", (im.width, im.height + 80), (0, 0, 0, 0))
+    out.alpha_composite(im, (0, 80))
+    out.alpha_composite(c, (w // 2 - 65, 10))
+    return out
+
+
+def _label(f, lt, v):
+    """그룹 라벨 카드: 오른쪽에서 밀려 들어와 0.75초 머물고 왼쪽으로 빠짐"""
+    lab = v.get("label")
+    if not lab or lt > LABEL_T + 0.15:
+        return
+    im = _label_card(*lab)
+    if lt < 0.15:
+        x = W / 2 + (1 - K.ease(lt / 0.15)) * W
+    elif lt > LABEL_T:
+        x = W / 2 - K.ease((lt - LABEL_T) / 0.15) * W
+    else:
+        x = W / 2
+    dark = Image.new("RGBA", (W, H), (0, 0, 0, int(110 * (1 - max(0.0, (lt - LABEL_T) / 0.15)))))
+    f.alpha_composite(dark)
+    K.paste(f, im, (x, (AREA[0] + AREA[1]) / 2), "mm", 1.0)
 
 
 @lru_cache(maxsize=2)
@@ -290,19 +411,17 @@ def _ask_card(l1, l2):
 
 
 def v_ask(f, lt, d, v):
-    _fill_events()
-    i = _beat_of(v)
-    t = BEATS[i]["start"] + lt
+    i, t = _scene_t(v, lt)
     background(f, t)
-    draw_feed(f, t, i, dim=min(0.6, lt / 0.4 * 0.6))
+    for c in v.get("crops", []):      # 뒤에 흐리게 깔 원글(첫 장면과 이어지게)
+        _put(f, c["name"], W / 2, (AREA[0] + AREA[1]) / 2, lt, 0, width=HERO_W, dim=0.55, wipe=False)
     s, op = K.slam(lt, 0.2)
     if op:
         K.paste(f, _ask_card(*v.get("q", ("여러분은 25억 상급지", "간다 vs 안 간다?"))), (W / 2, (AREA[0] + AREA[1]) / 2), "mm", op, s)
     draw_gauge(f, t)
 
 
-K.VIS["feed"] = v_feed
-K.VIS["ask"] = v_ask
+K.VIS.update(feed=v_feed, hero=v_hero, vs=v_vs, punch=v_punch, ask=v_ask)
 _banner0 = K.banner
 
 
@@ -330,7 +449,12 @@ class _Sfx(list):
 
     def __iter__(self):
         v = self.b["vis"]
-        ev = [(_at(c, self.b["dur"]) + 0.03, "pop", 0.35) for c in v.get("crops", [])]
+        crops = v.get("crops", []) if v["kind"] != "ask" else []
+        ev = [(_at(c, self.b["dur"], v) + 0.03, "pop", 0.35) for c in crops]
+        if v["kind"] == "punch" and crops:
+            ev.append((_at(crops[-1], self.b["dur"], v) + 0.03, "stamp", 0.5))
+        if v.get("label"):
+            ev.append((0.0, "whoosh", 0.4))
         return iter(ev + ([(0.2, "pop", 0.5)] if v["kind"] == "ask" else []))
 
 
