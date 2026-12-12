@@ -1,35 +1,34 @@
-"""블라인드 캡처 '커뮤니티 썰' 쇼츠 틀 (12/12 · 쇼츠 전용 컨셉 · 우리 지식 채널 스타일 아님)
-컨셉 (사용자 12/12: "잡담 시시콜콜 · 논쟁거리 투하 · 사람들 의견 최대한 많이")
-  - 위 검은 띠 = 글 제목 고정 2줄 · 띠 바로 아래 오른쪽 '블라인드 개인 의견' 라벨(영상 내내)
-  - 가운데 = 원본 캡처를 1~2줄 단위로 잘라 '다시 줄바꿈'한 흰 카드(글자 높이 50px 안팎 · 폰에서 읽힘)
-    · 카드 위 닉네임 · 회사 줄은 원본을 쓰지 않고 '가짜 모자이크 칸'으로 그림(실제 글자 0 → 유출 위험 0)
-    · 앱 메뉴 · 광고 · 연관 회사 · 좋아요/시간 줄은 처음부터 크롭 밖
-  - 뒤 = 사선 줄무늬 색 배경 + 키워드 글자 반복 무늬(천천히 흐름) · 단순 플랫 캐릭터/집 아이콘
-  - 컷 1.5~2.5초 · 카드 여러 장은 시차를 두고 툭툭 등장 · 음슴체 내레이션('~라고 함', '~하는 사람도 있음', '근데 반전은')
-  - 끝 = 중립 논쟁 질문(간다 vs 안 간다?) 또는 첫 장면과 같은 그림으로 루프 · 구독 멘트 없음 · FULL_CTA 끔
-  - 목소리 = kit30 그대로(Gemini Puck · 1.12배 · 쇼츠 1편 TTS 요청 1번) · 말투만 '커뮤니티 썰 전달' 지시
+"""블라인드 캡처 쇼츠 틀 — '포스트잇 토론 보드 + 줄다리기 게이지' (12/12 v2 · 우리 고유 디자인)
+  (12/12 사용자: "샘플을 표절하라는 게 아니야 · 속도도 너무 빨라" → 참고 쇼츠의 검은 띠 · 키워드 벽지 · 단색 배경 · 캐릭터 · 태그칩 전부 버림)
+  - 배경 = 코르크 보드(절차 생성 질감 · 천천히 흐름) · 맨 위 종이 띠에 손글씨 제목 · 오른쪽 '블라인드 개인 의견' 빨간 도장
+  - 원글 = 줄 공책 인덱스카드(첫 장면엔 크게 → 이후엔 위에 작게 고정)
+  - 댓글 = 포스트잇(살짝 기울기 · 압정 · 부드러운 그림자 · 툭 꽂히는 움직임) · 글쓴이 되묻기 = 하늘색 말풍선 메모(색 · 모양이 다름)
+  - 아래 = 줄다리기 게이지 '간다 ◀━●━▶ 안 간다' · 댓글이 꽂힐 때마다 그 댓글 쪽으로 움직임(시청 유지 장치: 어디서 끝나나)
+  - 끝 = 게이지가 가운데 근처에 멈추고 '여러분은 간다 vs 안 간다?' 큰 메모 · 구독 멘트 · '다시' · 풀영상 안내 없음
+  - 닉네임 · 회사 줄 = 원본 픽셀 안 씀(가짜 모자이크 칸) · 앱 메뉴 · 광고 · 연관 회사 · 좋아요 줄은 크롭 밖
+  - 속도 = 차분한 수다(Puck · tempo 1.05 · 문장 사이 0.16초 · 컷 번쩍 없음) · 메모 하나 3~4초 · 12~14장면 · 40~50초
 
-새 편 만드는 법 (캡처 파일 · 크롭 칸 · 대사만 바꾸면 됨) — 예시는 shorts30/blind_upper.py
+새 편 만드는 법 (캡처 파일 · 크롭 칸 · 대사만 바꾸면 됨) — 예시 shorts30/blind_upper.py
     import blindkit as B
-    B.SRC = Path("/root/.claude/uploads/<폴더>")            # 캡처 폴더
-    CARDS = {                                                # 이름: B.C(파일 앞부분, [텍스트 칸, ...], 옵션)
-        "post": B.C("1b03702e", [(55, 380, 710, 455), (55, 470, 1000, 705)]),   # 칸 하나 = 문단(여러 줄 OK · 자동 줄 나눔)
-        "q1":   B.C("3230f67c", [(110, 585, 410, 640)], asker=True),          # 글쓴이 댓글 → 헤더에 '글쓴이' 표시
+    from blindkit import C, beat, note
+    B.SRC = Path("/root/.claude/uploads/<폴더>")
+    CARDS = {   # 이름: C(캡처 파일 앞부분, [텍스트 칸, ...], 옵션) · 칸 = 원본 픽셀 (x0, y0, x1, y1) · 텍스트 줄만(닉네임/좋아요 줄 X)
+        "post":  C("1b03702e", [(55, 380, 710, 455), (55, 470, 1000, 705)]),
+        "title": C("1b03702e", [(55, 380, 710, 455)]),                 # 위에 작게 고정될 원글 제목
+        "c1":    C("3230f67c", [(55, 280, 470, 340)]),
+        "q1":    C("3230f67c", [(110, 585, 410, 640)], asker=True),    # 글쓴이 → 하늘색 말풍선 메모
     }
-      · 칸 좌표 = 원본 캡처 픽셀(x0, y0, x1, y1). 텍스트 줄만 감싸고 닉네임/회사 줄 · 좋아요 줄은 넣지 말 것
-      · [칸, 칸]처럼 리스트로 묶으면 한 문단(줄마다 끝 x가 다를 때) · 칸 안의 줄들은 단어 간격으로 잘라 카드 폭에 맞게 다시 줄바꿈 → 원본 줄이 길어도 글자가 작아지지 않음
-      · 옵션: keep_lines=True 원본 줄 유지(목록 등) · mark=[원본 칸] 노란 형광펜 · scale(기본 1.3) · maxs(짧은 댓글 최대 확대, 기본 2.1) · head=False(헤더 없음)
+      · [칸, 칸] 리스트로 묶으면 한 문단(줄 끝 x가 다를 때) · 단어 간격으로 잘라 메모 폭에 맞게 다시 줄바꿈(글자 46px 안팎 유지)
+      · 옵션: keep_lines=True 원본 줄 유지(목록) · under=[원본 칸] 빨간 마커 밑줄 · color="yellow|pink|mint|peach"
     BEATS = [
-        B.beat("25억 상급지, 대체 왜 가는 거임?", kind="move", left="지금 집", right="25억", walk=True),
-        B.beat("첫 댓글은 자산가치 상승.", cards=["c1"], bg="삶의 질", col="navy"),
-        B.beat("글쓴이가 또 물어봄.", cards=["q1", "q2"], at=[0, 0.9], bg="?", tag="글쓴이 또 질문"),
-        B.beat("여러분은 간다, 안 간다?", kind="move", left="안 간다", right="간다", vs=True,
-               subs=["여러분은", "간다 vs 안 간다?"]),
+        beat("이런 글이 올라왔음.", kind="post"),                                   # 원글 크게
+        beat("첫 댓글은 ~라고 함.", notes=[note("c1", g=-0.3)]),                     # g = 게이지 목표(-1 간다 … +1 안 간다)
+        beat("글쓴이가 또 물어봄.", notes=[note("q1"), note("c2", f=0.5, g=0.2)]),  # f = 장면 길이 대비 등장 시점
+        beat("여러분은 간다, 안 간다?", kind="ask", g=0.05, subs=["여러분은", "간다 vs 안 간다?"]),
     ]
-    B.run("blind_<주제>", CARDS, BEATS, title=("윗줄", "아랫줄"), hl=("강조어",))
-  python3 shorts30/blind_<주제>.py --draft   → TTS 0번 · 장면 스틸 + draft_sheet.jpg + 카드 글자 크기 출력
-  python3 shorts30/blind_<주제>.py           → 녹음 1번 + 렌더 → out/blind_<주제>/shorts30/short.mp4
-  (무거운 렌더는 flock /tmp/yt_heavy.lock python3 ... 로)
+    B.run("blind_<주제>", CARDS, BEATS, title="손글씨 제목", post="post", mini="title")
+  python3 shorts30/blind_<주제>.py --draft                     → TTS 0번 · 장면 스틸 + draft_sheet.jpg + 메모 글자 크기 출력
+  flock /tmp/yt_heavy.lock python3 shorts30/blind_<주제>.py   → 녹음 1번 + 렌더 → out/blind_<주제>/shorts30/short.mp4
 """
 import math
 import random
@@ -41,30 +40,35 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kit30 as K  # noqa: E402
-from kit30 import YEL, RED, WHITE, INK, W, H, TOP, BOT  # noqa: E402
-from PIL import Image, ImageDraw  # noqa: E402
+from kit30 import W, H  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 SRC = Path("/root/.claude/uploads")
 K.FULL_CTA[0] = False                      # 롱폼 없음 → '풀영상은 아래 클릭' 끔
-K.STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그대로 읽어 줘. 온라인 커뮤니티 썰을 친구한테 전해 주는 20대 남자 말투로, "
-                  "'이거 봤음?' 하듯 가볍고 능청스럽게. 음슴체 끝말은 툭툭 짧게 끊고, '근데 반전은'에선 살짝 뜸 들이고, "
-                  "마지막 질문은 시청자한테 던지듯. {speed} 숫자는 또렷하게. 톤과 목소리는 처음부터 끝까지 같은 사람으로 일정하게.")
+K.STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그대로 읽어 줘. 카페에서 친구한테 커뮤니티에서 본 썰을 들려주는 20대 남자 말투로, "
+                  "서두르지 말고 차분하고 편안하게 수다 떨듯. 음슴체 끝말은 자연스럽게 내려 주고, 문장 사이엔 짧게 숨을 쉬고, "
+                  "'근데 반전은'에선 살짝 뜸을 들이고, 마지막 질문은 듣는 사람한테 묻듯 부드럽게. {speed} "
+                  "톤과 목소리는 처음부터 끝까지 같은 사람으로 일정하게.")
+TEMPO, PAUSE, CPS = 1.05, 0.16, 5.8
 
-PAL = {"navy": (34, 54, 118), "brown": (92, 68, 50), "teal": (20, 88, 86), "plum": (90, 42, 78), "purple": (60, 44, 118),
-       "green": (32, 84, 54), "maroon": (108, 38, 44), "slate": (48, 58, 78)}
-NAVY_STROKE = (16, 28, 92)
-CARD_MAXW = 1000          # 카드 바깥 폭 최대
-PAD = 30                  # 카드 안 여백
-BORDER = 6
-MIN_GLYPH = 44            # 카드 글자 높이 최소(1080 폭 기준)
+HAND = "Gaegu-Bold.ttf"          # 손글씨(제목 · 게이지 · 마지막 질문)
+SUBF = "Jua-Regular.ttf"         # 자막
+HEAD_Y = (150, 262)              # 제목 종이 띠
+MINI_Y = 280                     # 위에 고정되는 원글 제목 카드 윗변
+AREA = (440, 1180)               # 메모 영역
+SUB_Y = 1196
+GAUGE_Y = 1392                   # 게이지 중심(아래 y>1480 비움)
+MIN_GLYPH = 44
+PAPER = {"yellow": (255, 233, 128), "pink": (255, 205, 214), "mint": (200, 238, 214), "peach": (255, 218, 178)}
+ASK = (196, 226, 255)            # 글쓴이 말풍선 메모
+GO, STAY = (226, 86, 62), (56, 116, 206)
 
 
-# ── 카드 정의 ────────────────────────────────────────────────
+# ── 캡처 → 다시 줄바꿈한 글자 이미지 ──────────────────────────────
 class C:
-    def __init__(self, src, boxes, asker=False, mark=(), scale=1.3, maxs=2.1, head=True, keep_lines=False):
-        self.src, self.boxes, self.asker, self.mark = src, list(boxes), asker, list(mark)
-        self.keep_lines = keep_lines
-        self.scale, self.maxs, self.head = scale, maxs, head
+    def __init__(self, src, boxes, asker=False, under=(), scale=1.33, maxs=2.2, keep_lines=False, color=None):
+        self.src, self.boxes, self.asker, self.under = src, list(boxes), asker, list(under)
+        self.scale, self.maxs, self.keep_lines, self.color = scale, maxs, keep_lines, color
 
 
 def _flat(boxes):
@@ -72,42 +76,33 @@ def _flat(boxes):
 
 
 def _src_path(key):
-    p = SRC / key
-    if p.exists():
-        return p
-    hits = sorted(SRC.glob(f"{key}*"))
+    hits = [SRC / key] if (SRC / key).exists() else sorted(SRC.glob(f"{key}*"))
     if not hits:
         raise SystemExit(f"캡처 없음: {SRC}/{key}*")
     return hits[0]
 
 
 def _normalized(spec):
-    """캡처 → 배경을 흰색으로 맞춘 numpy 배열 + 형광펜"""
+    """캡처 → 칸 안 배경을 흰색으로(회색 대댓글 배경도 같게)"""
     im = np.asarray(Image.open(_src_path(spec.src)).convert("RGB")).astype(np.float32)
     out = im.copy()
     for (x0, y0, x1, y1) in _flat(spec.boxes):
         reg = im[y0:y1, x0:x1]
-        border = np.concatenate([reg[0], reg[-1], reg[:, 0], reg[:, -1]])
-        bg = np.median(border, axis=0)
+        bg = np.median(np.concatenate([reg[0], reg[-1], reg[:, 0], reg[:, -1]]), axis=0)
         out[y0:y1, x0:x1] = np.clip(reg * 255.0 / np.maximum(bg, 1), 0, 255)
-    for (x0, y0, x1, y1) in spec.mark:
-        reg = out[y0:y1, x0:x1]
-        out[y0:y1, x0:x1] = reg * np.array([1.0, 0.90, 0.40]) + np.array([0, 0, 0])
     return out
 
 
 def _lines(arr, box, gap_rows=5):
-    """칸 안 글자 줄 찾기 → [(가운데 y, 잉크 높이, 단어들[(x0, x1)])]"""
+    """칸 안 글자 줄 → [(가운데 y, 잉크 높이, 단어들[(x0, x1)])] · 띄어쓰기(11px~)에서 자름(좁은 조각끼리는 안 자름 → 숫자 '11')"""
     x0, y0, x1, y1 = box
-    lum = arr[y0:y1, x0:x1].mean(axis=2)
-    ink = lum < 150
+    ink = arr[y0:y1, x0:x1].mean(axis=2) < 150
     rows = ink.sum(axis=1)
     on = rows >= 2
     groups, s, off = [], None, 0
     for i, v in enumerate(list(on) + [False]):
         if v:
-            if s is None:
-                s = i
+            s = i if s is None else s
             off = 0
         elif s is not None:
             off += 1
@@ -116,325 +111,369 @@ def _lines(arr, box, gap_rows=5):
                 s, off = None, 0
     out = []
     for a, b in groups:
-        if b - a < 12:      # 점 · 잡티
+        if b - a < 12:
             continue
         rr = rows[a:b]
         core = np.where(rr >= max(2, rr.max() * 0.08))[0]
         top, bot = a + core[0], a + core[-1] + 1
         cols = ink[a:b].any(axis=0)
-        words, ws, gap = [], None, 0
-        for j, v in enumerate(list(cols) + [False] * 12):
-            if v:
-                if ws is None:
-                    ws = j
-                gap = 0
-            elif ws is not None:
-                gap += 1
-                if gap >= 13:      # 띄어쓰기(13px~) · 글자 사이(~12px, 숫자 '11' 포함)는 안 자름
-                    words.append((x0 + ws, x0 + j - gap + 1))
-                    ws, gap = None, 0
+        runs, ws = [], None          # 잉크 덩어리(글자 조각)
+        for j, v in enumerate(list(cols) + [False]):
+            if v and ws is None:
+                ws = j
+            elif not v and ws is not None:
+                runs.append([ws, j])
+                ws = None
+        words = []
+        for r in runs:   # 띄어쓰기(11px~)에서 자름 · 좁은 조각끼리(숫자 '1'과 '1')는 안 자름
+            g = r[0] - words[-1][1] if words else 99
+            if g < 11 or (g < 14 and words[-1][2] <= 20 and r[1] - r[0] <= 20):
+                words[-1][1] = r[1]
+                words[-1][2] = r[1] - r[0]
+            else:
+                words.append([r[0], r[1], r[1] - r[0]])
+        words = [(x0 + w[0], x0 + w[1]) for w in words]
         out.append((y0 + (top + bot) / 2, bot - top, words))
     return out
 
 
-def _synthetic_head(name, asker, s):
-    """닉네임 · 회사 줄 대신 가짜 모자이크 칸(원본 글자 안 씀)"""
-    rnd = random.Random(name)
-    bh = 30
-    parts = [rnd.randint(4, 6), None, rnd.randint(5, 8)]
-    wtot = 52 + sum((p or 1) * (bh - 4) + 14 for p in parts) + (170 if asker else 0)
-    im = Image.new("RGBA", (wtot, 44), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse((0, 2, 40, 42), fill=(205, 208, 216, 255))
-    x = 52
-    for p in parts:
-        if p is None:
-            d.ellipse((x + 2, 19, x + 8, 25), fill=(190, 190, 198, 255))
-            x += 22
-            continue
-        for _ in range(p):
-            g = rnd.randint(150, 205)
-            d.rectangle((x, 7, x + bh - 5, 7 + bh - 1), fill=(g, g, g + 6, 255))
-            g2 = rnd.randint(150, 205)
-            d.rectangle((x, 7 + bh // 2, x + bh - 5, 7 + bh - 1), fill=(g2, g2, g2 + 6, 255))
-            x += bh - 4
-        x += 14
-    if asker:
-        t = K.T("글쓴이", 30, INK)
-        p = Image.new("RGBA", (t.width + 26, t.height + 8), (0, 0, 0, 0))
-        ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, p.height - 1), 12, fill=YEL + (255,))
-        p.alpha_composite(t, (13, 4))
-        im.alpha_composite(p, (x + 4, (44 - p.height) // 2))
-    return im
-
-
-_cards = {}
 REPORT = {}
+_txt = {}
 
 
-def card(name):
-    if name in _cards:
-        return _cards[name]
+def text_img(name, inner):
+    """원본 줄들을 단어 단위로 다시 줄바꿈 → 흰 배경 글자 이미지(RGB) · 배율 적용"""
+    key = (name, inner)
+    if key in _txt:
+        return _txt[key]
     spec = CARDS[name]
     arr = _normalized(spec)
     paras = [[ln for bb in (b if isinstance(b, list) else [b]) for ln in _lines(arr, bb)] for b in spec.boxes]
-    if spec.keep_lines:          # 목록 · 줄바꿈이 뜻을 가진 글: 원본 줄 그대로(길면 그 줄 안에서만 다시 줄바꿈)
+    if spec.keep_lines:
         paras = [[ln] for p in paras for ln in p]
     allL = [ln for p in paras for ln in p]
     if not allL:
         raise SystemExit(f"카드 {name}: 글자 줄을 못 찾음 {spec.boxes}")
-    gh = max(ln[1] for ln in allL)
-    band = int(gh / 2 + 10)
+    pix = arr.copy()
+    for (x0, y0, x1, y1) in spec.under:       # 빨간 마커 밑줄(줄 찾기 뒤에 그림 → 단어 자르기에 영향 없음)
+        pix[y1 - 7:y1 - 1, x0:x1] = (214, 48, 40)
     sp = 15
-    inner = CARD_MAXW - 2 * (PAD + BORDER)
     wrap = int(inner / spec.scale)
-    # 문단마다 단어를 이어 붙여 wrap 폭으로 다시 줄바꿈
-    rows = []
+    rows, bands = [], []          # 문단마다 줄 높이(제목처럼 큰 글자 문단만 넓게)
     for p in paras:
+        if not p:
+            continue
+        band = int(max(ln[1] for ln in p) / 2 + 10)
+        n0 = len(rows)
         cur, cw = [], 0
         for cy, _, words in p:
             for (a, b) in words:
                 ww = b - a + 4
-                if cur and cw + sp + ww > wrap:
+                g = (a - cur[-1][2] + 4) if cur and cur[-1][0] == cy else sp   # 원본에서 이어지던 단어 = 원래 간격
+                if cur and cw + g + ww > wrap:
                     rows.append(cur)
                     cur, cw = [], 0
-                g = (a - cur[-1][2] + 4) if cur and cur[-1][0] == cy else sp   # 원본에서 붙어 있던 단어 = 원래 간격 그대로
+                cw += (g if cur else 0) + ww
                 cur.append((cy, a - 2, b + 2))
-                cw += (g if len(cur) > 1 else 0) + ww
         if cur:
             rows.append(cur)
-    lh = 2 * band
+        bands += [band] * (len(rows) - n0)
+
     def gaps(r):
         return [0] + [(r[i][1] - r[i - 1][2]) if r[i][0] == r[i - 1][0] else sp for i in range(1, len(r))]
-    widths = [sum(b - a for _, a, b in r) + sum(gaps(r)) for r in rows]
-    tw = max(widths)
-    txt = Image.new("RGB", (tw, lh * len(rows) + 8 * (len(rows) - 1)), (255, 255, 255))
-    src = Image.fromarray(arr.astype(np.uint8))
+    tw = max(sum(b - a for _, a, b in r) + sum(gaps(r)) for r in rows)
+    txt = Image.new("RGB", (tw, sum(2 * bd for bd in bands) + 8 * (len(rows) - 1)), (255, 255, 255))
+    src = Image.fromarray(pix.astype(np.uint8))
     y = 0
-    for r in rows:
+    for r, band in zip(rows, bands):
         x = 0
         for (cy, a, b), g in zip(r, gaps(r)):
             x += g
-            piece = src.crop((a, int(cy - band), b, int(cy + band)))
-            txt.paste(piece, (x, y))
+            txt.paste(src.crop((a, int(cy - band), b, int(cy + band))), (x, y))
             x += b - a
-        y += lh + 8
-    s = min(max(spec.scale, 560 / tw), spec.maxs, inner / tw)
+        y += 2 * band + 8
+    s = min(max(spec.scale, 520 / tw), spec.maxs, inner / tw)
     txt = txt.resize((int(tw * s), int(txt.height * s)), Image.LANCZOS)
-    head = _synthetic_head(name, spec.asker, s) if spec.head else None
-    hh = (head.height + 12) if head else 0
-    cw_, ch_ = txt.width + 2 * (PAD + BORDER), txt.height + hh + 2 * (PAD + BORDER) - 6
-    bimg = Image.new("RGBA", (cw_, ch_), (0, 0, 0, 0))
-    d = ImageDraw.Draw(bimg)
-    d.rounded_rectangle((0, 0, cw_ - 1, ch_ - 1), 30, fill=(14, 14, 18, 255))
-    d.rounded_rectangle((BORDER, BORDER, cw_ - 1 - BORDER, ch_ - 1 - BORDER), 25, fill=(255, 255, 255, 255))
+    REPORT[name] = round(min(ln[1] for ln in allL if ln[1] > 20) * s)   # 가장 작은 줄 기준
+    _txt[key] = txt
+    return txt
+
+
+def _tint(txt, col):
+    """흰 배경 글자 → 종이 색 위 글자(곱하기)"""
+    a = np.asarray(txt).astype(np.float32) * (np.array(col, np.float32) / 255.0)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def _fake_head(name, asker):
+    """닉네임 · 회사 줄 대신 가짜 모자이크 칸(원본 글자 안 씀) · 글쓴이는 손글씨 '글쓴이'"""
+    rnd = random.Random(name)
+    im = Image.new("RGBA", (440, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x = 0
+    for n in (rnd.randint(4, 6), 0, rnd.randint(5, 8)):
+        if n == 0:
+            d.ellipse((x + 2, 18, x + 8, 24), fill=(0, 0, 0, 70))
+            x += 20
+            continue
+        for _ in range(n):
+            d.rectangle((x, 8, x + 24, 35), fill=(0, 0, 0, rnd.randint(26, 66)))
+            x += 26
+        x += 10
+    if asker:
+        t = K.T("글쓴이", 42, (30, 70, 150), weight=HAND, stroke=1, sf=(30, 70, 150))
+        im.alpha_composite(t, (x + 6, (44 - t.height) // 2 + 2))
+    return im
+
+
+def _pin(col=(214, 52, 52)):
+    p = Image.new("RGBA", (44, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(p)
+    d.ellipse((4, 4, 40, 40), fill=col + (255,))
+    d.ellipse((12, 9, 22, 19), fill=(255, 255, 255, 150))
+    return p
+
+
+_notes = {}
+
+
+def note_img(name):
+    """포스트잇(댓글) · 하늘색 말풍선 메모(글쓴이) — 기울기 포함 · 한 번만 그림"""
+    if name in _notes:
+        return _notes[name]
+    spec = CARDS[name]
+    rnd = random.Random(name + "rot")
+    pad = 34
+    txt = text_img(name, 880)
+    col = ASK if spec.asker else PAPER[spec.color or ["yellow", "pink", "mint", "peach"][rnd.randint(0, 3)]]
+    head = _fake_head(name, spec.asker)
+    w = max(txt.width, 380) + 2 * pad
+    h = txt.height + head.height + 2 * pad + 6
+    tail = 40 if spec.asker else 0
+    im = Image.new("RGBA", (w + 20, h + 30 + tail), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if spec.asker:   # 말풍선: 둥근 모서리 + 왼쪽 아래 꼬리
+        d.rounded_rectangle((10, 18, 10 + w, 18 + h), 40, fill=col + (255,), outline=(70, 110, 170, 255), width=4)
+        d.polygon([(70, 18 + h - 4), (120, 18 + h - 4), (56, 18 + h + tail)], fill=col + (255,))
+        d.line([(70, 18 + h - 1), (56, 18 + h + tail), (120, 18 + h - 1)], fill=(70, 110, 170, 255), width=4)
+    else:            # 포스트잇: 각진 종이 + 아래로 갈수록 살짝 진해짐 + 위 접착띠 그늘
+        paper = np.zeros((h, w, 3), np.float32) + np.array(col, np.float32)
+        paper *= (1.0 - 0.06 * np.linspace(0, 1, h))[:, None, None]
+        paper[:16] *= 0.96
+        im.paste(Image.fromarray(paper.astype(np.uint8)), (10, 18))
+    im.paste(_tint(txt, col), (10 + pad, 18 + pad + head.height + 6))
+    im.alpha_composite(head, (10 + pad, 18 + pad - 6))
+    if not spec.asker:
+        im.alpha_composite(_pin(), (10 + w // 2 - 22, 0))
+    _notes[name] = im.rotate(rnd.uniform(-2.6, 2.6), expand=True, resample=Image.BICUBIC)
+    return _notes[name]
+
+
+@lru_cache(maxsize=4)
+def index_card(name, big):
+    """원글 = 줄 공책 인덱스카드 + 위 마스킹테이프"""
+    txt = text_img(name, 880 if big else 1400)
+    if not big:     # 위 고정 카드 = 한 줄 · 작게
+        txt = K.fitw(txt.resize((int(txt.width * 0.72), int(txt.height * 0.72)), Image.LANCZOS), 900)
+    pad = 30 if big else 18
+    head = _fake_head(name, False) if big else None
+    hh = head.height + 8 if head else 0
+    w, h = max(txt.width + 2 * pad, 520), txt.height + 2 * pad + hh + (14 if big else 6)
+    card = Image.new("RGBA", (w, h), (252, 250, 243, 255))
+    d = ImageDraw.Draw(card)
+    if big:
+        for y in range(pad + hh + 60, h - 6, 58):
+            d.line((0, y, w, y), fill=(190, 212, 236, 255), width=2)
+    d.line((0, 14 if big else 8, w, 14 if big else 8), fill=(230, 120, 120, 255), width=3)
+    ca = np.asarray(card).astype(np.float32)          # 글자를 카드 종이에 곱하기(흰 네모 안 보이게 · 줄도 비침)
+    x0, y0 = pad, pad + hh + (8 if big else 2)
+    ta = np.asarray(txt).astype(np.float32) / 255.0
+    ca[y0:y0 + txt.height, x0:x0 + txt.width, :3] *= ta
+    card = Image.fromarray(ca.astype(np.uint8))
     if head:
-        bimg.alpha_composite(head, (PAD + BORDER, PAD + BORDER - 8))
-    bimg.paste(txt, (PAD + BORDER, PAD + BORDER + hh - 6))
-    REPORT[name] = (round(gh * s), len(rows), bimg.size)
-    _cards[name] = bimg
-    return bimg
+        card.alpha_composite(head, (pad, pad - 4))
+    out = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    out.alpha_composite(card, (20, 26))
+    tape = Image.new("RGBA", (170, 44), (236, 222, 178, 200)).rotate(-4, expand=True, resample=Image.BICUBIC)
+    out.alpha_composite(tape, (out.width // 2 - tape.width // 2, 2))
+    return out.rotate(0.8 if big else -1.0, expand=True, resample=Image.BICUBIC)
 
 
-# ── 배경 · 아이콘 ─────────────────────────────────────────────
-def _col(c):
-    return PAL[c] if isinstance(c, str) else tuple(c)
+# ── 보드 배경 · 제목 띠 · 게이지 ───────────────────────────────
+@lru_cache(maxsize=1)
+def board():
+    """코르크 보드: 따뜻한 갈색 + 잔 알갱이 + 큰 얼룩 + 가장자리 어둡게 (화면보다 조금 크게 → 천천히 흐름)"""
+    BW, BH = W + 80, H + 80
+    rng = np.random.default_rng(7)
+    base = np.array((191, 146, 98), np.float32)
+    low = rng.normal(0, 1, (BH // 40 + 2, BW // 40 + 2)).astype(np.float32)
+    low = np.asarray(Image.fromarray(((low * 30) + 128).clip(0, 255).astype(np.uint8)).resize((BW, BH), Image.BICUBIC)).astype(np.float32) - 128
+    grain = rng.normal(0, 1, (BH, BW)).astype(np.float32)
+    grain = np.asarray(Image.fromarray(((grain * 40) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32) - 128
+    spots = (rng.random((BH, BW)) > 0.985).astype(np.float32) * -40
+    yy, xx = np.mgrid[0:BH, 0:BW]
+    vig = 1 - 0.14 * (((xx - BW / 2) / (BW / 2)) ** 2 + ((yy - BH / 2) / (BH / 2)) ** 2)
+    a = (base[None, None, :] + (low * 0.5 + grain * 0.35 + spots)[..., None]) * vig[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-@lru_cache(maxsize=40)
-def _bg_layer(word, col):
-    """사선 줄무늬 + 키워드 반복 글자 (화면보다 크게 · 프레임마다 잘라서 흐르게)"""
-    base = np.array(col, np.float32)
-    LW, LH = W + 240, H + 240
-    yy, xx = np.mgrid[0:LH, 0:LW]
-    stripe = ((xx + yy) // 46) % 2
-    shade = 1.0 - 0.35 * (yy / LH)
-    arr = base[None, None, :] * shade[..., None] * (1 + 0.07 * stripe[..., None])
-    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
-    if word:
-        rnd = random.Random(word)
-        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        y = 20
-        while y < LH:
-            sz = rnd.choice((70, 96, 130, 84))
-            t = K.T(word, sz, (255, 255, 255))
-            x = rnd.randint(-t.width // 2, 60)
-            while x < LW:
-                a = rnd.choice((0.10, 0.14, 0.20))
-                tt = t.copy()
-                tt.putalpha(tt.getchannel("A").point(lambda v, a=a: int(v * a)))
-                lay.alpha_composite(tt, (int(x), int(y)))
-                x += t.width + rnd.randint(50, 160)
-            y += t.height + rnd.randint(18, 50)
-        im.alpha_composite(lay)
-    return im
+def background(f, t):
+    ox, oy = int(40 + 30 * math.sin(t * 0.21)), int(40 + 30 * math.cos(t * 0.17))
+    f.alpha_composite(board().crop((ox, oy, ox + W, oy + H)), (0, 0))
 
 
-def background(f, lt, d, word, col):
-    lay = _bg_layer(word, _col(col))
-    k = lt / max(d, 0.1)
-    ox, oy = int(200 - 140 * k), int(200 - 110 * k)      # 천천히 사선으로 흐름
-    f.alpha_composite(lay.crop((ox, oy, ox + W, oy + H)), (0, 0))
-
-
-SKIN = (255, 218, 182)
-
-
-@lru_cache(maxsize=12)
-def person(color, size=1.0):
-    s = size
-    im = Image.new("RGBA", (int(150 * s), int(230 * s)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    cx = 75 * s
-    d.rounded_rectangle((cx - 52 * s, 112 * s, cx + 52 * s, 228 * s), int(30 * s), fill=tuple(color) + (255,), outline=(20, 20, 26, 255), width=max(2, int(4 * s)))
-    d.ellipse((cx - 46 * s, 8 * s, cx + 46 * s, 100 * s), fill=SKIN + (255,), outline=(20, 20, 26, 255), width=max(2, int(4 * s)))
-    d.chord((cx - 46 * s, 6 * s, cx + 46 * s, 76 * s), 180, 360, fill=(40, 34, 30, 255))
-    for ex in (-17, 17):
-        d.ellipse((cx + ex * s - 5 * s, 56 * s, cx + ex * s + 5 * s, 68 * s), fill=(20, 20, 26, 255))
-    return im
-
-
-@lru_cache(maxsize=8)
-def house(kind, w):
-    """flat 집: 'small' 빌라 · 'tower' 아파트 단지"""
-    if kind == "small":
-        h = int(w * 0.9)
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        d.polygon([(0, h * 0.42), (w / 2, 0), (w, h * 0.42)], fill=(200, 92, 70, 255), outline=(20, 20, 26, 255))
-        d.rectangle((w * 0.1, h * 0.42, w * 0.9, h - 1), fill=(236, 226, 208, 255), outline=(20, 20, 26, 255), width=5)
-        d.rectangle((w * 0.42, h * 0.66, w * 0.58, h - 1), fill=(120, 84, 60, 255))
-        for x in (0.2, 0.66):
-            d.rectangle((w * x, h * 0.52, w * (x + 0.14), h * 0.64), fill=(150, 200, 240, 255))
-        return im
-    h = int(w * 1.75)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    for i, (x0, x1, top) in enumerate(((0.0, 0.46, 0.12), (0.5, 1.0, 0.0))):
-        d.rectangle((w * x0, h * top, w * x1 - 1, h - 1), fill=(228, 234, 246, 255), outline=(20, 20, 26, 255), width=5)
-        for r in range(int((1 - top) * 11)):
-            for c in range(3):
-                xx = w * x0 + w * 0.06 + c * w * 0.13
-                yy = h * top + 24 + r * h * 0.085
-                if yy + 26 < h - 6:
-                    d.rectangle((xx, yy, xx + w * 0.08, yy + 26), fill=(255, 214, 90, 255) if (r * 3 + c + i) % 4 == 0 else (130, 170, 220, 255))
-    return im
-
-
-def bubble(text, size=70):
-    t = K.T(text, size, INK)
-    b = Image.new("RGBA", (t.width + 50, t.height + 50), (0, 0, 0, 0))
-    d = ImageDraw.Draw(b)
-    d.rounded_rectangle((0, 0, b.width - 1, b.height - 22), 26, fill=(255, 255, 255, 255), outline=(20, 20, 26, 255), width=5)
-    d.polygon([(30, b.height - 26), (54, b.height - 26), (30, b.height - 1)], fill=(255, 255, 255, 255))
-    b.alpha_composite(t, (25, 12))
+@lru_cache(maxsize=2)
+def header(title):
+    """맨 위 종이 띠(손글씨 제목) + 오른쪽 '블라인드 개인 의견' 빨간 도장"""
+    b = Image.new("RGBA", (W, HEAD_Y[1] + 60), (0, 0, 0, 0))
+    strip = Image.new("RGBA", (W - 90, HEAD_Y[1] - HEAD_Y[0]), (250, 246, 232, 255))
+    d = ImageDraw.Draw(strip)
+    for x in range(0, strip.width, 7):
+        d.line((x, strip.height - 3, x + 3, strip.height), fill=(220, 212, 190, 255))
+    t = K.fitw(K.T(title, 120, (28, 28, 34), weight=HAND, stroke=3, sf=(28, 28, 34)), strip.width - 230)
+    strip.alpha_composite(t, (34, (strip.height - t.height) // 2 + 2))
+    strip = strip.rotate(-0.7, expand=True, resample=Image.BICUBIC)
+    K.K.drop(b, strip, (W / 2 - 12, HEAD_Y[0] + strip.height / 2), "mm", 1, blur=10, alpha=0.45)
+    for x in (120, W - 330):
+        tape = Image.new("RGBA", (120, 38), (236, 224, 186, 190)).rotate(8 if x < 500 else -8, expand=True, resample=Image.BICUBIC)
+        b.alpha_composite(tape, (x, HEAD_Y[0] - 22))
+    st = Image.new("RGBA", (190, 82), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(st)
+    ds.rounded_rectangle((2, 2, 187, 79), 22, outline=(176, 46, 46, 230), width=4)
+    for i, line in enumerate(("블라인드", "개인 의견")):
+        tt = K.T(line, 30, (176, 46, 46), weight="Bold")
+        st.alpha_composite(tt, ((190 - tt.width) // 2, 8 + i * 34))
+    st = st.rotate(9, expand=True, resample=Image.BICUBIC)
+    b.alpha_composite(st, (W - st.width - 30, HEAD_Y[0] + 8))
     return b
+
+
+def gauge_value(t):
+    """지금까지 꽂힌 메모들의 g 를 따라 부드럽게 이동 + 살짝 흔들림(줄다리기 긴장감)"""
+    v, prev, t0 = 0.0, 0.0, 0.0
+    for at, g in EVENTS:
+        if at > t:
+            break
+        prev, v, t0 = v, g, at
+    k = K.ease((t - t0) / 0.8)
+    x = prev + (v - prev) * k
+    return x + 0.012 * math.sin(t * 5.3), (v - prev) if k < 0.98 else 0.0
+
+
+def draw_gauge(f, t):
+    x, moving = gauge_value(t)
+    x = max(-1.0, min(1.0, x))
+    L, R = 270, W - 310
+    y = GAUGE_Y
+    base = Image.new("RGBA", (W - 60, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(base).rounded_rectangle((0, 0, W - 61, 119), 34, fill=(250, 246, 232, 240))
+    K.K.drop(f, base, (W / 2, y), "mm", 1, blur=10, alpha=0.4)
+    d = ImageDraw.Draw(f)
+    for i in range(L, R, 3):      # 밧줄: 왼쪽(간다) 빨강 ↔ 오른쪽(안 간다) 파랑 · 꼬인 무늬
+        u = (i - L) / (R - L)
+        c = tuple(int(GO[j] * (1 - u) + STAY[j] * u) for j in range(3))
+        dy = 7 if (i // 9) % 2 else -7
+        d.line((i, y - dy, i + 6, y + dy), fill=c + (255,), width=5)
+    d.line((W / 2, y - 30, W / 2, y + 30), fill=(60, 60, 60, 255), width=3)
+    lg = K.T("간다", 80, GO, weight=HAND, stroke=2, sf=GO)
+    rg = K.T("안 간다", 70, STAY, weight=HAND, stroke=2, sf=STAY)
+    f.alpha_composite(lg, (int((60 + L) / 2 - lg.width / 2 + 10), int(y - lg.height / 2)))
+    f.alpha_composite(rg, (int((R + W - 60) / 2 - rg.width / 2 - 6), int(y - rg.height / 2)))
+    kx = W / 2 + x * (R - L) / 2
+    r = 32
+    d.ellipse((kx - r + 3, y - r + 6, kx + r + 3, y + r + 6), fill=(0, 0, 0, 70))
+    u = (x + 1) / 2
+    kc = tuple(int(GO[j] * (1 - u) + STAY[j] * u) for j in range(3))
+    d.ellipse((kx - r, y - r, kx + r, y + r), fill=kc + (255,), outline=(30, 30, 30, 255), width=4)
+    d.ellipse((kx - 14, y - 20, kx - 3, y - 9), fill=(255, 255, 255, 150))
+    if abs(moving) > 0.01:      # 움직이는 동안 방향 화살표(손글씨)
+        ar = K.T("<<" if moving < 0 else ">>", 54, GO if moving < 0 else STAY, weight=HAND)
+        f.alpha_composite(ar, (int(kx - ar.width / 2), int(y - r - ar.height + 4)))
 
 
 # ── 장면 ─────────────────────────────────────────────────────
-def v_cards(f, lt, d, v):
-    background(f, lt, d, v.get("bg", ""), v.get("col", "navy"))
-    names = v["cards"]
-    ats = v.get("at") or [0.0] + [round(d * (i + 1) / (len(names) + 0.4), 2) for i in range(len(names) - 1)]
-    ims = [card(n) for n in names]
-    if v.get("swap"):            # 긴 카드 여러 장: 한 장씩 갈아 끼움(글자 크기 유지)
-        i = max(j for j, t0 in enumerate(ats) if lt >= t0 or j == 0)
-        names, ims, ats = names[i:i + 1], ims[i:i + 1], [ats[i]]
-    gap = 34
-    top = TOP + (120 if (v.get("tag") or v.get("asker")) else 80)
-    avail = BOT - 30 - top
+def _t(v, lt):
+    _fill_events()
+    return next(b["start"] for b in BEATS if b["vis"] is v) + lt
+
+
+def _mini(f):
+    im = index_card(POST["mini"], False)
+    K.paste(f, im, (W / 2, MINI_Y + im.height / 2), "mm", 1.0, 1.0)
+
+
+def _drop(f, im, cx, cy, lt, t0, scale=1.0):
+    """툭 꽂히는 움직임: 살짝 크게 → 제자리"""
+    if lt < t0:
+        return
+    k = K.ease((lt - t0) / 0.32)
+    K.paste(f, im, (cx, cy - 30 * (1 - k)), "mm", min(1.0, k * 2.2), scale * (1.10 - 0.10 * k))
+
+
+def v_post(f, lt, d, v):
+    t = _t(v, lt)
+    background(f, t)
+    im = index_card(POST["big"], True)
+    _drop(f, im, W / 2, (AREA[0] + AREA[1]) / 2 - 80, lt, 0.0, 1.0 + 0.03 * lt / max(d, 0.1))
+    draw_gauge(f, t)
+
+
+def v_notes(f, lt, d, v):
+    t = _t(v, lt)
+    background(f, t)
+    _mini(f)
+    ns = v["notes"]
+    ims = [note_img(n["name"]) for n in ns]
+    gap = 6
     tot = sum(im.height for im in ims) + gap * (len(ims) - 1)
+    avail = AREA[1] - AREA[0]
     fit = min(1.0, avail / tot)
-    y = top + (avail - tot * fit) / 2 - 16 * K.ease(lt / max(d, 0.1))
-    z = 1.0 + 0.045 * (lt / max(d, 0.1))
-    for im, t0 in zip(ims, ats):
+    y = AREA[0] + (avail - tot * fit) / 2
+    rnd = random.Random(str([n["name"] for n in ns]))
+    for n, im in zip(ns, ims):
         hh = im.height * fit
-        if lt >= t0:
-            k = K.ease((lt - t0) / 0.24)
-            K.paste(f, im, (W / 2, y + hh / 2 + (1 - k) * 70), "mm", k, fit * z * (0.92 + 0.08 * k))
+        cx = W / 2 + (rnd.uniform(-30, 30) if im.width < W - 120 else 0)
+        _drop(f, im, cx, y + hh / 2, lt, _at(n, d), fit)
         y += hh + gap * fit
-    tag = v.get("tag") or ("글쓴이 또 질문" if v.get("asker") else "")
-    if tag:
-        s, op = K.slam(lt, v.get("tag_at", 0.15))
-        if op:
-            K.pill(f, tag, (W / 2 - 80, TOP + 62), v.get("tag_color", YEL), size=50, op=op)
-    for t0, txt, colr in v.get("pops", []):     # 긴 장면 중간에 새로 뜨는 한 줄(멈춘 화면 방지)
-        s, op = K.slam(lt, t0)
-        if op:
-            K.pill(f, txt, (W / 2, BOT - 70), colr, size=62, op=op)
-    if v.get("asker"):          # 글쓴이 캐릭터(태그 왼쪽 · 통통 튐) — 계속 되묻는 줄기 표시
-        k = K.ease(lt / 0.25)
-        p = person((70, 140, 235), 0.45)
-        bob = -abs(math.sin(lt * 8)) * 8
-        tw_ = K.T(tag, 50, INK).width + 48
-        K.paste(f, p, (W / 2 - 80 - tw_ / 2 - 50, TOP + 106 + bob), "mb", k)
+    draw_gauge(f, t)
 
 
-def v_move(f, lt, d, v):
-    """첫 장면 · 마지막 장면 같은 그림(루프): 왼쪽 빌라 ↔ 오른쪽 25억 단지 + 사람"""
-    background(f, lt, d, v.get("bg", "상급지"), v.get("col", "navy"))
-    base = BOT - 80
-    sm, tw = house("small", 300), house("tower", 380)
-    k0 = K.ease(lt / 0.25)
-    K.paste(f, sm, (250, base), "mb", k0, 0.97 + 0.03 * k0)
-    K.paste(f, tw, (790, base + 6), "mb", k0, 0.97 + 0.03 * k0)
-    lc, rc = v.get("lcol", (235, 235, 240)), v.get("rcol", YEL)
-    K.pill(f, v.get("left", "지금 집"), (250, base - sm.height - 40), lc, size=56, op=k0)
-    s, op = K.slam(lt, 0.25)
-    if op:
-        K.pill(f, v.get("right", "25억"), (790, TOP + 135), rc, size=72, op=op)
-    p = person((70, 140, 235), 1.0)
-    if v.get("walk"):
-        k = K.ease((lt - 0.35) / max(0.6, d - 0.6))
-        x = 250 + (560 - 250) * k
-        hop = -abs(math.sin(lt * 10)) * 26 * (0 < k < 1)
-    else:
-        x, hop = 520, -abs(math.sin(lt * 6)) * 12
-    K.paste(f, p, (x, base + 4 + hop), "mb", 1.0)
-    if lt > 0.3:
-        K.paste(f, bubble("?", 70), (x + 40, base - p.height - 4 + hop), "lb", K.ease((lt - 0.3) / 0.2))
-    if v.get("vs"):
-        s, op = K.slam(lt, 0.5, 0.2)
-        if op:
-            t = K.T("VS", 150, YEL, stroke=10, sf=(14, 14, 18))
-            dx, dy = K.shake(lt, 0.7, 10)
-            K.paste(f, t, (480 + dx, TOP + 260 + dy), "mm", op, s)
+def v_ask(f, lt, d, v):
+    t = _t(v, lt)
+    background(f, t)
+    _mini(f)
+    q = v.get("q", "여러분은 간다\nvs 안 간다?")
+    key = ("ask", q)
+    if key not in _notes:
+        tx = K.T(q, 112, (30, 30, 36), weight=HAND, stroke=3, sf=(30, 30, 36))
+        w, h = tx.width + 130, tx.height + 120
+        im = Image.new("RGBA", (w, h + 20), (0, 0, 0, 0))
+        im.paste(Image.new("RGBA", (w, h), PAPER["yellow"] + (255,)), (0, 20))
+        im.alpha_composite(tx, (65, 80))
+        im.alpha_composite(_pin(), (w // 2 - 22, 0))
+        _notes[key] = im.rotate(-1.8, expand=True, resample=Image.BICUBIC)
+    _drop(f, _notes[key], W / 2, (AREA[0] + AREA[1]) / 2, lt, 0.2)
+    draw_gauge(f, t)
 
 
-K.VIS["cards"] = v_cards
-K.VIS["move"] = v_move
+K.VIS["post"] = v_post
+K.VIS["notes"] = v_notes
+K.VIS["ask"] = v_ask
 
 
-# ── 위 띠 · 라벨 · 자막 ───────────────────────────────────────
-@lru_cache(maxsize=4)
 def banner(l1, l2, theme):
-    b = Image.new("RGBA", (W, TOP + 80), (0, 0, 0, 0))
-    ImageDraw.Draw(b).rectangle((0, 0, W, TOP), fill=(0, 0, 0, 255))
-    a = K.fitw(K.T(l1, 86, WHITE), W - 70)
-    c = K.fitw(K.T(l2, 96, YEL), W - 70)
-    y0 = K.BAN_Y + (TOP - K.BAN_Y - a.height - c.height - 14) / 2 - 6
-    K.G.blit(b, a, (W / 2, y0), 1, "mt")
-    K.G.blit(b, c, (W / 2, y0 + a.height + 14), 1, "mt")
-    t = K.T("블라인드 개인 의견", 32, (40, 40, 48), weight="Bold")
-    p = Image.new("RGBA", (t.width + 30, t.height + 14), (0, 0, 0, 0))
-    ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, p.height - 1), 14, fill=(240, 240, 244, 235), outline=(30, 30, 36, 255), width=3)
-    p.alpha_composite(t, (15, 7))
-    b.alpha_composite(p, (W - p.width - 22, TOP + 14))
-    return b
+    return header(l2)
 
 
 _subc = {}
 
 
 def subtitle(f, text, hl):
+    """자막: 진한 글자 + 흰 테두리(보드 위 메모 느낌) · 강조어는 빨강"""
     if text not in _subc:
         h = next((w for w in hl if w in text), "")
-        if not h:
-            import re
-            m = re.search(r"[0-9][0-9,.]*\s?(억|%|배|년|월)?", text)
-            h = m.group(0).strip() if m else ""
-        _subc[text] = K.fitw(K.T(text, 104, WHITE, stroke=12, sf=NAVY_STROKE, hl=h, hlc=YEL), W - 60)
-    K.K.drop(f, _subc[text], (W / 2, K.SUB_Y + 10), "mt", 1, blur=12, alpha=0.7)
+        _subc[text] = K.fitw(K.T(text, 92, (24, 24, 30), weight=SUBF, stroke=12, sf=(255, 255, 255), hl=h, hlc=(206, 40, 40)), W - 60)
+    K.K.drop(f, _subc[text], (W / 2, SUB_Y), "mt", 1, blur=10, alpha=0.35)
 
 
 K.banner = banner
@@ -442,34 +481,64 @@ K.subtitle = subtitle
 
 
 # ── 조립 ─────────────────────────────────────────────────────
-CARDS = {}
+CARDS, BEATS, EVENTS, POST = {}, [], [], {}
 
 
-def beat(say, kind="cards", subs=None, sfx=None, key=False, **vis):
-    b = {"say": say, "vis": dict(kind=kind, **vis), "key": key}
+def note(name, f=0.0, g=None, at=None):
+    """메모 하나: f = 장면 길이 대비 등장 시점(0~1 · 대사 위치에 맞춤) 또는 at = 초 · g = 꽂힐 때 게이지 목표(-1 간다 … +1 안 간다 · None = 그대로)"""
+    return {"name": name, "f": f, "at": at, "g": g}
+
+
+def _at(n, dur):
+    return n["at"] if n["at"] is not None else n["f"] * dur
+
+
+def beat(say, kind="notes", notes=(), subs=None, g=None, **vis):
+    b = {"say": say, "vis": dict(kind=kind, notes=list(notes), g=g, **vis), "key": False}
     if subs:
         b["subs"] = subs
-    ev = list(sfx or [])
-    if kind == "cards":   # 두 번째 카드부터 등장할 때 '뽁'
-        ats = vis.get("at")
-        if ats:
-            ev += [(a, "pop", 0.45) for a in ats[1:]]
-    ev += [(t0, "pop", 0.5) for t0, _, _ in vis.get("pops", [])]
-    if kind == "move" and vis.get("vs"):
-        ev.append((0.5, "stamp", 0.6))
-    b["sfx"] = ev
+    b["sfx"] = _Sfx(b)
     return b
 
 
-def run(name, cards, beats, title, hl=(), argv=None, mood=("drive", "drive")):
+class _Sfx(list):
+    """메모가 꽂힐 때 '뽁' — 장면 길이(dur)가 정해진 뒤(K.run 안) 계산"""
+    def __init__(self, b):
+        super().__init__()
+        self.b = b
+
+    def __iter__(self):
+        v = self.b["vis"]
+        ev = [(_at(n, self.b["dur"]) + 0.05, "pop", 0.4) for n in v.get("notes", [])]
+        return iter(ev + ([(0.25, "pop", 0.5)] if v["kind"] == "ask" else []))
+
+
+def _fill_events():
+    """게이지 이벤트 = (꽂히는 절대 시각, 목표) · 장면 시각은 K.run 이 정한 뒤라 그릴 때 계산(가벼움)"""
+    EVENTS.clear()
+    for b in BEATS:
+        for n in b["vis"].get("notes", []):
+            if n["g"] is not None:
+                EVENTS.append((b["start"] + _at(n, b["dur"]) + 0.25, n["g"]))
+        if b["vis"].get("g") is not None:
+            EVENTS.append((b["start"] + 0.3, b["vis"]["g"]))
+    EVENTS.sort()
+
+
+def run(name, cards, beats, title, post, mini, hl=(), argv=None, mood=("hope",)):
     CARDS.clear()
     CARDS.update(cards)
-    used = {n for b in beats for n in b["vis"].get("cards", [])}
-    for n in sorted(used):
-        card(n)
-    small = {n: r for n, r in REPORT.items() if r[0] < MIN_GLYPH}
-    print("카드 글자 높이(px · 1080폭):", " ".join(f"{n}={r[0]}" for n, r in sorted(REPORT.items())))
+    BEATS[:] = beats
+    POST.update(big=post, mini=mini)
+    for b in beats:
+        for n in b["vis"].get("notes", []):
+            note_img(n["name"])
+    index_card(post, True)
+    index_card(mini, False)
+    print("메모 글자 높이(px · 1080폭):", " ".join(f"{n}={r}" for n, r in sorted(REPORT.items()) if n != mini))
+    small = {n: r for n, r in REPORT.items() if r < MIN_GLYPH and n != mini}
     if small:
         print("  주의 · 글자 작음:", small)
     out = K.ROOT / "out" / name / "shorts30"
-    return K.run(beats, tuple(title), out, theme="stock", hl=tuple(hl), mood=mood, argv=argv if argv is not None else sys.argv[1:])
+    return K.run(beats, ("", title), out, theme="stock", hl=tuple(hl), mood=mood,
+                 argv=argv if argv is not None else sys.argv[1:], tempo=TEMPO, pause=PAUSE, cps=CPS, flash=False, speed="보통")

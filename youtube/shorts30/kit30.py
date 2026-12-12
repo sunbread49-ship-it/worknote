@@ -586,7 +586,9 @@ def chunks_of(text, maxlen=11):
 
 
 # ── 실행 ─────────────────────────────────────────────────────
-def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "drive"), argv=None):
+def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "drive"), argv=None,
+        tempo=1.12, pause=0.09, cps=None, flash=True, speed="빠르게"):
+    """tempo · pause(문장 사이 쉼) · cps(초안 길이 어림) · flash(컷 번쩍) — 기본값 = 기존 쇼츠 그대로 (12/12 블라인드 보드: 1.03 · 0.2 · 끔)"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", action="store_true")
     a = ap.parse_args(argv)
@@ -595,7 +597,7 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     out.mkdir(parents=True, exist_ok=True)
     say = " ".join(b["say"] for b in beats)
     if a.draft:
-        lens = [max(0.9, len(b["say"].replace(" ", "")) / CPS) for b in beats]
+        lens = [max(0.9, len(b["say"].replace(" ", "")) / (cps or CPS)) for b in beats]
         bounds = [0.0]
         for L in lens:
             bounds.append(bounds[-1] + L)
@@ -603,11 +605,11 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     else:
         cache = out / "tts_cache"
         cache.mkdir(exist_ok=True)
-        gem = {"voice": VOICE, "speed": "빠르게", "tempo": 1.12}
+        gem = {"voice": VOICE, "speed": speed, "tempo": tempo}
         if STYLE == "cheeky":
             K.TTS.GEMINI_STYLE = STYLE_CHEEKY
         voice = K._gemini_line(say, gem, {}, cache)
-        voice = tighten(voice)
+        voice = tighten(voice, keep=pause)
         voice = np.concatenate([np.zeros(int(0.12 * 48000), np.float32), voice])
         words = [(w, s + 0.12, e + 0.12) for w, s, e in K.line_words(voice[int(0.12 * 48000):], cache)]
         total = len(voice) / 48000 + 0.25
@@ -631,7 +633,7 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         lt = t - b["start"]
         f = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         VIS[b["vis"]["kind"]](f, lt, b["dur"], b["vis"])
-        if lt < 0.07 and b is not beats[0]:   # 컷 번쩍
+        if flash and lt < 0.07 and b is not beats[0]:   # 컷 번쩍
             f.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - lt / 0.07)))))
         f.alpha_composite(banner(banner_lines[0], banner_lines[1], theme), (0, 0))
         cue = next((c for c in subs if c[0] <= t < c[1]), None)
