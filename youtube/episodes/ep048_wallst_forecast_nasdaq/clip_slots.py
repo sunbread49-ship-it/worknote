@@ -20,9 +20,10 @@ SLOTS = {1: ("현장 ① 자리", "그랜섬 · 2022.1 '슈퍼버블' 인터뷰"
          10: ("현장 ⑩ 자리", "2022 급락 날 · 뉴욕 거래소 트레이더"),
          11: ("현장 ⑪ 자리", "2023 챗GPT · AI 열풍 뉴스"),
          12: ("현장 ⑫ 자리", "2022.10.27 크레이머 메타 사과")}
+REAL = {1, 2, 3, 4, 5, 7, 8}   # 12/12 v3: 사용자 영상에서 잘라 넣은 진짜 클립 (episode.yaml 머리말 '현장 클립 12자리' 참고) → 자리표시로 덮지 않음
 for k, (a, b) in SLOTS.items():
     out = ROOT / "assets/media" / f"wf_clip{k}.mp4"
-    if out.exists() and out.stat().st_size > 200_000:   # 진짜 클립이 이미 있으면 건드리지 않음
+    if k in REAL or (out.exists() and out.stat().st_size > 200_000):   # 진짜 클립이 이미 있으면 건드리지 않음
         continue
     im = Image.new("RGB", (640, 360), (38, 40, 48))
     d = ImageDraw.Draw(im)

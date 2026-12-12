@@ -464,8 +464,9 @@ def t_wman(v, th, dur):
         ye = Y(d.values[-1]) + (ch.get("end_dy", [0, 0, 0])[k] if ch.get("end_dy") else 0)
         tags += f'<div id="wme{k}" class="abs wme" style="left:{X1 + 22}px;top:{ye - 34:.0f}px;color:{col}"><b>{d.values[-1]:+.1f}%</b><small>{_esc(lab_)}</small></div>'
         js += f'tl.fromTo("#wme{k}",{{opacity:0,x:-10}},{{opacity:1,x:0,duration:.35}},{TH + D:.3f});\n'
-    svg += (f'<text x="{X0}" y="{Y1 + 46}" font-size="25" fill="{SUB}">{_esc(ch.get("d0", ch["start"]))}</text>'
-            f'<text x="{X1}" y="{Y1 + 46}" font-size="25" fill="{SUB}" text-anchor="end">{_esc(ch.get("d1", ch["end"]))}</text>')
+    svg += (f'<text class="wmdd" x="{X0}" y="{Y1 + 46}" font-size="25" fill="{SUB}" opacity="0">{_esc(ch.get("d0", ch["start"]))}</text>'
+            f'<text class="wmdd" x="{X1}" y="{Y1 + 46}" font-size="25" fill="{SUB}" text-anchor="end" opacity="0">{_esc(ch.get("d1", ch["end"]))}</text>')
+    js += f'tl.to(".wmdd",{{opacity:1,duration:.3}},{TH - 0.2:.3f});\n'
     js += (f'tl.fromTo("#wmH",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.4}},{TH - 0.3:.3f});\n'
            f'tl.to(["#wmz","#wmzl"],{{opacity:1,duration:.3}},{TH - 0.2:.3f});\n')
     body += f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>{tags}'
@@ -475,8 +476,8 @@ def t_wman(v, th, dur):
         js += f'tl.fromTo("#wmr",{{opacity:0,scale:1.6,rotation:-12}},{{opacity:1,scale:1,rotation:-5,duration:.35,ease:"back.out(2)"}},{TR:.3f});\n'
     css = _CAL_CSS + _PH_CSS + f"""
 svg text{{{F}}}
-.wmK{{left:110px;top:852px;{F};font-size:44px;font-weight:900;color:#fff;background:{PEN};padding:2px 18px;opacity:0}}
-.wmw{{left:110px;top:798px;width:1060px;{F};font-size:30px;font-weight:800;color:#EDEDED;opacity:0}}
+.wmK{{left:110px;top:866px;{F};font-size:44px;font-weight:900;color:#fff;background:{PEN};padding:2px 18px;opacity:0}}
+.wmw{{left:110px;top:812px;width:1060px;{F};font-size:30px;font-weight:800;color:#EDEDED;opacity:0}}
 .wmP{{left:1000px;top:0;width:920px;height:1080px;opacity:0;clip-path:polygon(300px 0,920px 0,920px 1080px,0 1080px)}}
 .wmph{{position:absolute;inset:0;background:#1A1B1E}}
 .wmph img{{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.78)}}

@@ -631,28 +631,46 @@ def ep048_buffett():
                 "2021.2", "+79%", "버핏 \"미국에 반대로 걸지 마라\" 그 뒤", "나스닥 5년 만에 +79%")
 
 
-def ep048_burry():
-    """B · 사진 없음(자유 라이선스 없음) → 인용 종이 카드 'Sell' + 결과 숫자"""
-    im = photo("wf_nasdaq_site.jpg", dark=0.55, blur=6, sat=0.0)
+def _credit_tr(im, s):
+    """오른쪽 위 작은 출처 (영상 캡처 사진)"""
     d = ImageDraw.Draw(im)
-    card = Image.new("RGB", (500, 300), (232, 223, 201))
+    f = font(FB, 20)
+    tw = f.getlength(s)
+    d.rectangle((W - tw - 28, 10, W - 10, 40), fill=(0, 0, 0))
+    d.text((W - 19, 25), s, font=f, fill=(225, 225, 225), anchor="rm")
+
+
+def ep048_burry():
+    """B · 버리 얼굴(영상 캡처 · 오른쪽) + 'Sell' 인용 종이 카드 + '나스닥 +30%' (12/12 v3: 이니셜 → 얼굴)"""
+    im = Image.new("RGB", (W, H), (14, 14, 16))
+    bg = photo("wf_nasdaq_site.jpg", dark=0.6, blur=6, sat=0.0)
+    im = Image.blend(im, bg, 0.85)
+    fw = 560
+    ph = photo("wf_burry_face.jpg", focus=(0.5, 0.3), size=(fw, H), sat=0.95)
+    m = Image.new("L", (fw, H), 255)
+    md = ImageDraw.Draw(m)
+    for i in range(140):
+        md.line([(i, 0), (i, H)], fill=int(255 * i / 140))
+    im.paste(ph, (W - fw, 0), m)
+    card = Image.new("RGB", (460, 270), (232, 223, 201))
     cd = ImageDraw.Draw(card)
-    cd.text((30, 22), "마이클 버리 · 2023.1.31", font=font(FB, 30), fill=(70, 62, 50))
-    cd.text((30, 62), "트윗(곧 삭제) · 보도: Fortune", font=font(FB, 22), fill=(120, 110, 95))
-    cd.text((250, 190), "\u201cSell\u201d", font=ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf", 150), fill=(20, 18, 14), anchor="mm")
-    cd.line((100, 262, 400, 262), fill=(232, 54, 43), width=9)
-    card = card.rotate(4, expand=True, fillcolor=(0, 0, 0))
-    m = Image.new("L", (500, 300), 255).rotate(4, expand=True)
-    im.paste(card, (740, 30), m)
-    text(im, (70, 380), "\'빅쇼트\'가 팔라고 한 뒤", 72, WHT, stroke=11)
-    text(im, (60, 660), "나스닥", 150, WHT, fnt=FH, stroke=14, anchor="ls")
+    cd.text((26, 20), "마이클 버리 · 2023.1.31", font=font(FB, 28), fill=(70, 62, 50))
+    cd.text((26, 56), "트윗(곧 삭제) · 보도: Fortune", font=font(FB, 21), fill=(120, 110, 95))
+    cd.text((230, 170), "\u201cSell\u201d", font=ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf", 128), fill=(20, 18, 14), anchor="mm")
+    cd.line((100, 232, 360, 232), fill=(232, 54, 43), width=8)
+    card = card.rotate(-4, expand=True, fillcolor=(0, 0, 0))
+    mk = Image.new("L", (460, 270), 255).rotate(-4, expand=True)
+    im.paste(card, (150, 50), mk)
+    text(im, (70, 420), "\'빅쇼트\'가 팔라고 한 뒤", 70, WHT, stroke=11)
+    text(im, (60, 680), "나스닥", 150, WHT, fnt=FH, stroke=14, anchor="ls")
     bb = ImageDraw.Draw(im).textbbox((0, 0), "나스닥", font=font(FH, int(150 * 1.05)))
     x = 60 + bb[2] + 30
-    f = font(FH, int(190 * 1.05))
+    f = font(FH, int(180 * 1.05))
     tw = f.getlength("+30%")
     d = ImageDraw.Draw(im)
-    d.rectangle((x - 14, 470, x + tw + 14, 690), fill=YEL)
-    d.text((x, 660), "+30%", font=f, fill=(10, 10, 10), anchor="ls")
+    d.rectangle((x - 14, 500, x + tw + 14, 706), fill=YEL)
+    d.text((x, 680), "+30%", font=f, fill=(10, 10, 10), anchor="ls")
+    _credit_tr(im, "사진: 영상 캡처 · YouTube 'Michael Burry says SELL everything'")
     logo(im, "stock")
     return im
 
@@ -666,7 +684,7 @@ def ep048_D():
 def ep048_E():
     """E · 라인업: 사선 패널 7명(흑백) · 다이먼만 컬러 + '대가 7명의 한마디 / 그 뒤 나스닥은?'"""
     im = Image.new("RGB", (W, H), (14, 14, 16))
-    ppl = [("G", None), ("머스크", "wf_musk_face.jpg"), ("다이먼", "wf_dimon.jpg"), ("B", None), ("우드", "wf_wood.jpg"), ("달리오", "wf_dalio_face.jpg"), ("버핏", "wf_buffett.jpg")]
+    ppl = [("그랜섬", "wf_grantham_face.jpg"), ("다이먼", "wf_dimon.jpg"), ("머스크", "wf_musk_face.jpg"), ("버리", "wf_burry_face.jpg"), ("우드", "wf_wood.jpg"), ("달리오", "wf_dalio_face.jpg"), ("버핏", "wf_buffett.jpg")]
     n, sk, top, h = len(ppl), 50, 30, 400
     w = (W - 60 + sk * (n - 1)) / n
     for i, (nm, img) in enumerate(ppl):
@@ -683,6 +701,7 @@ def ep048_E():
         im.paste(p, (x, top), m)
         if i:
             ImageDraw.Draw(im).line((x + sk, top - 10, x, top + h + 10), fill=(232, 54, 43), width=6)
+    _credit_tr(im, "사진: Wikimedia Commons · 영상 캡처(Bloomberg · YouTube)")
     text(im, (70, 470), "대가 7명의 한마디", 76, WHT, stroke=11)
     bb = text(im, (60, 690), "그 뒤 나스닥은", 130, WHT, fnt=FH, stroke=14, anchor="ls")
     text(im, (bb[2] + 16, 690), "?", 150, YEL, fnt=FH, stroke=14, anchor="ls")
