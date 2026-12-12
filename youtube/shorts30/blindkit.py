@@ -54,9 +54,15 @@ K.STYLE_CHEEKY = ("다음 한국어 대본을 한 글자도 바꾸지 말고 그
 TEMPO, PAUSE, CPS = 1.10, 0.12, 6.4
 
 CROP_W = 1000                    # 크롭 폭(화면 1080)
-TITLE_Y = 158                    # 한 줄 제목 윗변
-AREA = (322, 1112)               # 피드 영역
-GAUGE_Y = 1150                   # 얇은 게이지(자막 1205 바로 위)
+# v5 레이아웃(12/12 사용자: 헤드라인 더 크고 강하게 · 메인 화면 아래로 확장 · 자막도 내려도 됨)
+#   쇼츠 UI 안전 영역: 위 ~140(검색 · 메뉴) · 아래 17%(y>1594 채널명 · 설명) · 오른쪽 10%(x>972 버튼) 에 핵심 글자 X
+TITLE_Y = 140                    # 헤드라인(두 줄 · 124px · 테두리) 윗변
+TITLE_PX = 124                   # v4 78px 의 1.6배
+SAFE_R = 972                     # 오른쪽 버튼 줄 시작
+CX = W / 2 - 12                  # 캡처 가로 중심(왼쪽으로 12 → 글 끝이 버튼 줄 밖)
+AREA = (508, 1342)               # 캡처 영역(v4 322~1112 → 위는 두 줄 헤드라인 · 아래로 +230)
+GAUGE_Y = 1380                   # 게이지(자막 바로 위)
+SUB_Y = 1410                     # 자막 이미지 윗변 → 글자 ≈ 1430~1545 (기준선 ≈ 1535 · 화면 80%) · 아래 17%(1594) 위
 GAP = 16
 GO, STAY = (240, 92, 70), (78, 140, 236)
 HLC = np.array([1.0, 0.92, 0.45], np.float32)   # 형광펜(곱하기)
@@ -138,20 +144,49 @@ def background(f, t):
     f.alpha_composite(bd.crop((ox, oy, ox + W, oy + H)), (0, 0))
 
 
+def _tight(im):
+    bb = im.getchannel("A").getbbox()
+    return im.crop(bb) if bb else im
+
+
+def title_lines(title):
+    """두 줄 나누기: '/' 가 있으면 그 자리 · 없으면 띄어쓰기 기준 가운데(단어는 안 쪼갬)"""
+    if "/" in title:
+        return [x.strip() for x in title.split("/", 1)]
+    ws = title.split()
+    if len(ws) < 2:
+        return [title]
+    k = min(range(1, len(ws)), key=lambda i: abs(len(" ".join(ws[:i])) - len(" ".join(ws[i:]))))
+    return [" ".join(ws[:k]), " ".join(ws[k:])]
+
+
 @lru_cache(maxsize=2)
 def top_layer(title):
-    """맨 위 한 줄 제목(우리 글꼴) + 오른쪽 작은 '블라인드 개인 의견' 라벨 · 피드 위 가장자리 그늘"""
-    b = Image.new("RGBA", (W, AREA[0] + 30), (0, 0, 0, 0))
-    g = np.zeros((AREA[0] + 30, W, 4), np.uint8)
-    g[..., 3] = (np.clip(1 - (np.arange(AREA[0] + 30) - (AREA[0] - 40)) / 70, 0, 1) * 150).astype(np.uint8)[:, None]
+    """헤드라인 두 줄(흰 글자 · 검은 테두리 · 강조어 노랑) + 진한 띠 + '블라인드 개인 의견' 라벨
+    title = "25억 집으로 / 가는 [진짜 이유?]"  ([..] = 노란 강조어 · 없으면 마지막 줄 마지막 두 단어)"""
+    hl = ""
+    if "[" in title:
+        hl = title[title.index("[") + 1:title.index("]")]
+        title = title.replace("[", "").replace("]", "")
+    lines = title_lines(title)
+    if not hl:
+        hl = " ".join(lines[-1].split()[-2:])
+    ims = [_tight(K.fitw(K.T(ln, TITLE_PX, WHITE, weight="Black", stroke=11, hl=hl if hl in ln else "", hlc=YEL), W - 90)) for ln in lines]
+    band = AREA[0] - 16
+    b = Image.new("RGBA", (W, AREA[0] + 40), (0, 0, 0, 0))
+    g = np.zeros((AREA[0] + 40, W, 4), np.uint8)
+    yy = np.arange(AREA[0] + 40)
+    g[..., 3] = (np.clip(1 - (yy - band) / 60, 0, 1) * 225).astype(np.uint8)[:, None]   # v4 150 → 225 (더 진하게)
     b.alpha_composite(Image.fromarray(g))
-    t = K.fitw(K.T(title, 78, WHITE, weight="Black"), W - 80)
-    K.K.drop(b, t, (W / 2, TITLE_Y), "mt", 1, blur=12, alpha=0.8)
+    y = TITLE_Y
+    for im in ims:
+        K.K.drop(b, im, (W / 2, y), "mt", 1, blur=10, alpha=0.95)
+        y += im.height + 14
     lab = K.T("블라인드 개인 의견", 30, (225, 225, 232), weight="Bold")
     p = Image.new("RGBA", (lab.width + 26, lab.height + 12), (0, 0, 0, 0))
     ImageDraw.Draw(p).rounded_rectangle((0, 0, p.width - 1, p.height - 1), 12, fill=(255, 255, 255, 40), outline=(225, 225, 232, 160), width=2)
     p.alpha_composite(lab, (13, 6))
-    b.alpha_composite(p, (W - p.width - 34, TITLE_Y + t.height + 6))
+    b.alpha_composite(p, (SAFE_R - p.width, y + 2))
     return b
 
 
@@ -167,18 +202,19 @@ def gauge_value(t):
 
 @lru_cache(maxsize=1)
 def _gauge_base():
-    L, R = 230, W - 250
+    X0, X1 = W - SAFE_R + 12, SAFE_R - 12          # 오른쪽 버튼 줄 피해 좌우 대칭(가운데 = 중립)
+    L, R = X0 + 150, X1 - 150
     im = Image.new("RGBA", (W, 70), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((30, 4, W - 30, 66), 31, fill=(0, 0, 0, 120))
+    d.rounded_rectangle((X0, 4, X1, 66), 31, fill=(0, 0, 0, 150))
     for i in range(L, R):
         u = (i - L) / (R - L)
         c = tuple(int(GO[j] * (1 - u) + STAY[j] * u) for j in range(3))
         d.line((i, 30, i, 40), fill=c + (255,))
     d.line((W / 2, 22, W / 2, 48), fill=(240, 240, 240, 200), width=3)
     lg, rg = K.T("간다", 40, GO, weight="Black"), K.T("안 간다", 40, STAY, weight="Black")
-    im.alpha_composite(lg, (int((30 + L) / 2 - lg.width / 2 + 6), int(35 - lg.height / 2)))
-    im.alpha_composite(rg, (int((R + W - 30) / 2 - rg.width / 2 - 4), int(35 - rg.height / 2)))
+    im.alpha_composite(lg, (int((X0 + L) / 2 - lg.width / 2 + 4), int(35 - lg.height / 2)))
+    im.alpha_composite(rg, (int((R + X1) / 2 - rg.width / 2 - 2), int(35 - rg.height / 2)))
     return im, L, R
 
 
@@ -292,7 +328,7 @@ def v_feed(f, lt, d, v):
         layer = Image.new("RGBA", (W, ah), (0, 0, 0, 0))
         for j, (nm, t0) in enumerate(arrived):
             top = ys[j] - cy + off
-            _put(layer, nm, W / 2, top + hs[j] / 2, lt, t0, dim=0.3 if j < n else 0.0)
+            _put(layer, nm, CX, top + hs[j] / 2, lt, t0, dim=0.3 if j < n else 0.0)
         f.alpha_composite(layer, (0, AREA[0]))
     _label(f, lt, v)
     draw_gauge(f, t)
@@ -305,8 +341,8 @@ def v_hero(f, lt, d, v):
     t0 = _at(c, d, v)
     im = crop_img(c["name"], False, HERO_W)
     fit = min(1.0, (AREA[1] - AREA[0] - 20) / im.height)
-    z = fit * (0.96 + 0.06 * K.ease(max(0.0, lt - t0) / max(0.5, d - t0)))   # 살짝 줌인(1040 × 1.02 까지 · 화면 안)
-    _put(f, c["name"], W / 2, (AREA[0] + AREA[1]) / 2, lt, t0, width=HERO_W, scale=z)
+    z = fit * (0.95 + 0.05 * K.ease(max(0.0, lt - t0) / max(0.5, d - t0)))   # 살짝 줌인(1040 까지 · 화면 안)
+    _put(f, c["name"], CX, (AREA[0] + AREA[1]) / 2, lt, t0, width=HERO_W, scale=z)
     _label(f, lt, v)
     draw_gauge(f, t)
 
@@ -330,8 +366,8 @@ def v_vs(f, lt, d, v):
     fit = min(1.0, (ah - 120) / (ia.height + ib.height))
     ya = AREA[0] + 10 + ia.height * fit / 2
     yb = AREA[1] - 10 - ib.height * fit / 2
-    _put(f, a["name"], W / 2, ya, lt, ta, scale=fit, rise=-60, dim=0.25 if lt >= tb + 0.3 else 0.0)
-    _put(f, b["name"], W / 2, yb, lt, tb, scale=fit)
+    _put(f, a["name"], CX, ya, lt, ta, scale=fit, rise=-60, dim=0.25 if lt >= tb + 0.3 else 0.0)
+    _put(f, b["name"], CX, yb, lt, tb, scale=fit)
     if lt >= tb:
         s, op = K.slam(lt, tb + 0.05)
         if op:
@@ -349,12 +385,12 @@ def v_punch(f, lt, d, v):
     y = AREA[0] + 20
     for c in setup:      # 위에 작게: 질문/앞 댓글
         im = crop_img(c["name"], False, 900)
-        _put(f, c["name"], W / 2, y + im.height / 2, lt, _at(c, d, v), width=900, dim=0.35 if lt >= tp else 0.0)
+        _put(f, c["name"], CX, y + im.height / 2, lt, _at(c, d, v), width=900, dim=0.35 if lt >= tp else 0.0)
         y += im.height + GAP
     pw = v.get("punch_w", HERO_W)
     im = crop_img(pc["name"], False, pw)
     cy = max((y + AREA[1]) / 2, AREA[0] + im.height / 2 + 10)
-    _put(f, pc["name"], W / 2, cy, lt, tp, width=pw, bounce=True)
+    _put(f, pc["name"], CX, cy, lt, tp, width=pw, bounce=True)
     _label(f, lt, v)
     draw_gauge(f, t)
 
@@ -414,7 +450,7 @@ def v_ask(f, lt, d, v):
     i, t = _scene_t(v, lt)
     background(f, t)
     for c in v.get("crops", []):      # 뒤에 흐리게 깔 원글(첫 장면과 이어지게)
-        _put(f, c["name"], W / 2, (AREA[0] + AREA[1]) / 2, lt, 0, width=HERO_W, dim=0.55, wipe=False)
+        _put(f, c["name"], CX, (AREA[0] + AREA[1]) / 2, lt, 0, width=HERO_W, dim=0.55, wipe=False)
     s, op = K.slam(lt, 0.2)
     if op:
         K.paste(f, _ask_card(*v.get("q", ("여러분은 25억 상급지", "간다 vs 안 간다?"))), (W / 2, (AREA[0] + AREA[1]) / 2), "mm", op, s)
@@ -429,7 +465,28 @@ def banner(l1, l2, theme):
     return top_layer(l2)
 
 
-K.banner = banner          # 자막은 kit30 기본(큰 흰 글자 + 검은 테두리) 그대로
+K.banner = banner
+K.SUB_Y = SUB_Y
+_subc = {}
+
+
+def subtitle(f, text, hl):
+    """kit30 큰 자막(112px · 흰 글자 · 검은 테두리 · 숫자 노랑) · 폭은 오른쪽 버튼 줄 안쪽(가운데 기준 x 108~972)"""
+    if text not in _subc:
+        _subc[text] = K.fitw(_sub_img(text, hl), 2 * (SAFE_R - W // 2))
+    K.K.drop(f, _subc[text], (W / 2, SUB_Y), "mt", 1, blur=14, alpha=0.8)
+
+
+def _sub_img(text, hl):
+    import re
+    h = next((w for w in hl if w in text), "")
+    if not h:
+        m = re.search(r"[0-9][0-9,.]*\s?(%p|%|배|만|억|조|원|개|년|초|분|번|명|일)?", text)
+        h = m.group(0).strip() if m else ""
+    return K.T(text, 112, WHITE, stroke=12, hl=h, hlc=YEL)
+
+
+K.subtitle = subtitle
 
 
 # ── 조립 ─────────────────────────────────────────────────────
