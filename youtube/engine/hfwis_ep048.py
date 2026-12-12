@@ -498,7 +498,12 @@ svg text{{{F}}}
 .wmH{{left:200px;top:150px;{F};font-size:44px;font-weight:900;color:#F2F2F2;opacity:0}} .wmH small{{display:block;font-size:26px;font-weight:700;color:{SUB};margin-top:6px}}
 .wmshl{{width:320px;text-align:center;{F};font-size:46px;font-weight:900;color:{PEN};opacity:0}}
 .wme{{{F};opacity:0;white-space:nowrap}} .wme b{{display:block;font-size:54px;font-weight:900}} .wme small{{display:block;font-size:24px;font-weight:700}}
-.wmr{{right:120px;top:{v.get("res_top", 140)}px;{F};font-size:50px;font-weight:900;border:6px solid;border-radius:12px;padding:4px 22px;background:rgba(14,15,18,.85);opacity:0;white-space:nowrap}}"""
+.wmr{{right:120px;top:{v.get("res_top", 140)}px;{F};font-size:50px;font-weight:900;border:6px solid;border-radius:12px;padding:4px 22px;background:rgba(14,15,18,.85);opacity:0;white-space:nowrap}}
+.wmst{{{F};font-size:44px;font-weight:900;border:6px solid;border-radius:10px;padding:2px 18px;background:rgba(14,15,18,.88);opacity:0;white-space:nowrap}}"""
+    for i, n in enumerate(v.get("notes", [])):   # 12/12 도장(멈춘 화면 방지 · 내레이션 그 말에 맞춰 찍힘)
+        nc = PEN if n.get("col", "red") == "red" else YEL
+        body += f'<div id="wmst{i}" class="abs wmst" style="left:{n["x"]}px;top:{n["y"]}px;color:{nc};border-color:{nc};transform:rotate({n.get("rot", -4)}deg)">{_esc(n["text"])}</div>'
+        js += f'tl.fromTo("#wmst{i}",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:.3,ease:"back.out(2)"}},{n["T"]:.3f});\n'
     return body, css, js
 
 
@@ -581,9 +586,9 @@ def t_wboard(v, th, dur):
 .wbn{{{F};font-size:30px;font-weight:900;color:#1E1E1E;margin-top:10px;text-align:center}}
 .wbc{{{F};font-size:21px;font-weight:700;color:#5E5A52;text-align:center;margin-top:2px}}
 .wbpin{{position:absolute;left:50%;top:-22px;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:{PEN};color:#fff;{F};font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px rgba(0,0,0,.5)}}
-.wbt{{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);{F};font-size:38px;font-weight:900;border:5px solid;border-radius:10px;padding:0 14px;background:rgba(18,18,20,.92);white-space:nowrap;opacity:0}}
-.wbnote{{background:{PAPER};color:#25221C;padding:16px 20px;{F};font-size:27px;font-weight:800;line-height:1.35;transform:rotate(var(--r));box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0}}
-.wbnote small{{display:block;font-size:19px;color:#7A705F;font-weight:700;margin-bottom:4px}} .wbnote .nk{{color:{PEN}}}
+.wbt{{position:absolute;left:50%;bottom:{v.get("tag_dy", -70)}px;transform:translateX(-50%);{F};font-size:38px;font-weight:900;border:5px solid;border-radius:10px;padding:0 14px;background:rgba(18,18,20,.92);white-space:nowrap;opacity:0}}
+.wbnote{{background:{PAPER};color:#25221C;padding:{v.get("note_pad", "16px 20px")};{F};font-size:{v.get("note_fs", 27)}px;font-weight:800;line-height:1.3;transform:rotate(var(--r));box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0}}
+.wbnote small{{display:block;font-size:{v.get("kick_fs", 19)}px;color:#7A705F;font-weight:700;margin-bottom:4px}} .wbnote .nk{{color:{PEN}}}
 .wbq{{left:0;right:0;top:{v.get("q_top", 800)}px;text-align:center;{F};font-size:60px;font-weight:900;color:#F2F2F2;opacity:0}} .wbq .qk{{color:{YEL}}}"""
     return body, css, js
 

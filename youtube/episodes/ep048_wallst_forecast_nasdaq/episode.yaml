@@ -88,15 +88,14 @@
 #       crop=2730:1536:555:80 (채널 테두리 · 자막 제거) · 실제 발언 "Things are doing fine… That hurricane is right out there down the road coming our way."
 #   ④ wf_clip4 버리 — burry.webm 'Michael Burry says SELL everything, February 2023 update'(해설 영상) 0:09.0~0:16.5 (7.5초) · 'Sell.' 트윗 화면 → 버리 얼굴
 #   ⑤ wf_clip5 캐시 우드 — cathie.webm DOAC 'Invest in This – It'll Be Worth $1.5 Million by 2030' 50:44~50:51 (7초) · 본인 정면 · 손짓하며 말하는 장면
-#   ⑥ wf_clip6 달리오 — 자리표시 그대로 (2020.1.21 다보스 CNBC 'cash is trash' · 검색: "Ray Dalio cash is trash Davos 2020 CNBC")
-#   ⑦ wf_clip7 버핏 — buffett.webm 'Warren Buffett: Never Bet Against America'(Buffett Archive) 5:28.5~5:36.5 (8초) · 2017 CNBC 인터뷰
-#       "We have no idea where they're going to be in ten days or a year or two years. But over time we'll do very well… You can't really miss with America"
-#       (1:18 부근 정치 발언 구간은 일부러 안 씀)
-#   ⑧ wf_clip8 나스닥 벨 — nasdaq_bell.webm 'Closing Bell Ceremony from NASDAQ Tower' 8:59~9:07 (8초) · 마켓사이트 타워 마감 카운트다운 09→01
-#   자리표시 그대로: ⑨ 2026.12 2027 전망 뉴스 — 검색: "2027 S&P 500 outlook strategist December 2026"
-#     ⑩ 2022년 급락 날 뉴욕증권거래소 트레이더 표정(장면 02 끝) — 검색: "NYSE traders stocks plunge 2022"
-#     ⑪ 2023년 챗GPT 열풍 · AI 랠리 뉴스(장면 05 끝) — 검색: "ChatGPT AI stock rally 2023 news"
-#     ⑫ 짐 크레이머 2022.10.27 CNBC Squawk on the Street 메타 추천 사과(장면 09 끝 · Fortune 2022-10-27 보도) — 검색: "Jim Cramer apologizes Meta October 27 2022"
+#   12/12 v4 (사용자 클립 5개 추가 · 전부 무음 1280x720 30fps · crf18 · 원본 webm 삭제):
+#   ⑥ wf_clip6 = dalio.webm [tZyWVxGXPHo] 0:24.0–0:31.5 (7.5초) "you can't jump into cash. Cash is trash" · crop=640:358:0:2 · 장면 07 문장1
+#     얼굴 wf_dalio_cnbc.jpg = 0:37 프레임 (195,0)-(475,255) → 보드 · 인용 카드 · 라인업 · 엔딩
+#   ⑨ wf_clip9 = tomlee2027.webm [ZDxLU9gbQ1U] 6:41–6:49 (8초) "next year … one of the best years to possibly see even 20% gains for the S&P" · 장면 11 문장1 · 라벨 'Fundstrat 톰 리 · CNBC'(증권사 6곳 목록과 별개)
+#   ⑩ wf_clip10 = nyse_plunge.webm [OKAF2NIzsl0] 0:20–0:27 (7초) NYSE Briefs '러시아 침공' 급락일 · crop=576:324:32:18 · 장면 02 문장4 · 태그 2022.2.24 · 뉴욕 거래소
+#   ⑪ wf_clip11 = ai2023.webm [ZWKIIJ1Ed-g] 0:09–0:16 (7초) Yahoo Finance 'Chart of the Day' JP모건 그래프 · 영상 안 날짜 표기 없음 → '2023'만 · 장면 05 문장4
+#   ⑫ wf_clip12 = cramer.webm [5N1hTOWQ8lQ] 0:24.5–0:31.5 (7초) "I made a mistake here. I was wrong." · crop=608:342:28:4 · 화면 META 시간외 −23% · 주간 차트 끝 THU → 2022.10.27(목) 일치 · 0:45 이후 영화 장면은 안 씀 · 장면 09 문장5
+#   명령 예: ffmpeg -ss <시작> -i <원본>.webm -t <길이> -vf "[crop,]scale=1280:720:flags=lanczos,fps=30,format=yuv420p" -an -c:v libx264 -crf 18 assets/media/wf_clipN.mp4
 #   얼굴 사진(이니셜 카드 대체): wf_grantham_face.jpg = grantham.webm 3:53 화면(Bloomberg 'Front Row') · wf_burry_face.jpg = burry.webm 0:22 화면(영상 속 2015 '빅쇼트' 시사회 사진)
 #     → 자유 라이선스 아님 · 화면 오른쪽 위 src_tr 과 오른쪽 아래 credit 에 '영상 캡처' 출처 표기 · 공개 전 사용 범위 확인
 #   원본 cathie.webm · grantham.webm · dimon.webm 은 자른 뒤 삭제(디스크 확보)
@@ -165,9 +164,12 @@ scenes:
 - type: hf
   template: wboard
   chapter: 인트로
-  src_tr: "발언: Fortune · GMO · Bloomberg · Reuters · CNBC · 버크셔 주주 서한 / 지수: FRED / 영상 캡처: Bloomberg 'Front Row' · YouTube 해설"
+  src_tr: "발언: Fortune · GMO · Bloomberg · Reuters · CNBC · 버크셔 주주 서한 / 지수: FRED / 영상 캡처: Bloomberg 'Front Row' · CNBC · YouTube 해설"
   title: 대가들의 한마디, 그 뒤 나스닥은?
   title_top: 60
+  note_fs: 48
+  kick_fs: 32
+  note_pad: 20px 30px
   people:
   - {img: wf_burry_face.jpg, name: 마이클 버리, cap: '2023.1 · "Sell"', x: 820, 'y': 230, w: 260, rot: -2, pin: 1, tag: '+29.6%', tag_col: yel, 'on': 1, offset: 0.3}
   - {img: wf_grantham_face.jpg, name: 제러미 그랜섬, cap: '2022.1 · 슈퍼버블', x: 100, 'y': 260, w: 215, rot: 3, pin: 2, tag: '−26.1%', 'on': 2, offset: 1.4}
@@ -175,11 +177,11 @@ scenes:
   - {img: wf_musk_face.jpg, name: 일론 머스크, cap: '2022.6 · 나쁜 예감', x: 580, 'y': 270, w: 215, rot: 2, pin: 4, tag: '−15.0%', 'on': 2, offset: 2.6}
   - {img: wf_wood.jpg, name: 캐시 우드, cap: '2021.11 · 5년 4배', x: 1110, 'y': 260, w: 215, rot: -2, pin: 5, tag: '−34.6%', 'on': 3, offset: 0.4}
   - {img: wf_buffett.jpg, name: 워런 버핏, cap: '2021.2 · 미국', x: 1350, 'y': 235, w: 215, rot: 3, pin: 6, tag: '+78.8%', tag_col: yel, 'on': 3, offset: 2.2}
-  - {img: wf_dalio_face.jpg, name: 레이 달리오, cap: '2020.1 · 현금', x: 1590, 'y': 270, w: 215, rot: -3, pin: 7, tag: '+37.5%', tag_col: yel, 'on': 3, offset: 3.8}
+  - {img: wf_dalio_cnbc.jpg, name: 레이 달리오, cap: '2020.1 · 현금', x: 1590, 'y': 270, w: 215, rot: -3, pin: 7, tag: '+37.5%', tag_col: yel, 'on': 3, offset: 3.8}
   notes:
-  - {kick: '월가 평균 전망 · 2016~2025', text: '5% 안쪽 적중 10번 중 2번', key: '10번 중 2번', x: 430, 'y': 720, w: 470, rot: -2, 'on': 4, offset: 2.6}
-  - {kick: '2027년 말 S&P500 · 증권사 6곳', text: '하락 전망 0곳', key: '0곳', x: 1020, 'y': 730, w: 420, rot: 2, 'on': 4, offset: 4.6}
-  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_face.jpg]
+  - {kick: '월가 평균 전망 · 2016~2025', text: '5% 안쪽 적중 10번 중 2번', key: '10번 중 2번', x: 170, 'y': 700, w: 760, rot: -2, 'on': 4, offset: 2.6}
+  - {kick: '2027년 말 S&P500 · 증권사 6곳', text: '하락 전망 0곳', key: '0곳', x: 1040, 'y': 712, w: 620, rot: 2, 'on': 4, offset: 4.6}
+  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_cnbc.jpg]
   bg: ev_wallst.jpg
   bw: true
   narration:
@@ -193,7 +195,7 @@ scenes:
   chapter: 그랜섬
   bg: ev_wallst.jpg
   bw: true
-  src_tr: "발언: GMO 보고서 2022.1.20 · 영상: Bloomberg 'Front Row' / 지수: FRED 나스닥 종합"
+  src_tr: "발언: GMO 보고서 2022.1.20 · 영상: Bloomberg 'Front Row' · NYSE Briefs 2022.2.24 / 지수: FRED 나스닥 종합"
   assets: [wf_grantham_face.jpg]
   cal: [2022, 1, 20]
   where: 'GMO 공동 창업자 · 분기 보고서'
@@ -208,12 +210,12 @@ scenes:
   at_res: [4, 0.2]
   clips:
   - {file: wf_clip1.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ① 그랜섬 · Bloomberg 'Front Row' 인터뷰"}
-  - {file: wf_clip10.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.2, label: '현장 ⑩ 2022년 · 뉴욕 거래소 급락 날'}
+  - {file: wf_clip10.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.1, label: '현장 ⑩ 2022.2.24 · 뉴욕 거래소 (NYSE Briefs)'}
   narration:
   - 첫 번째, 거품 감별사로 불리는 제러미 그랜섬. 2022년 1월 20일, 자기가 세운 운용사 GMO에 보고서 하나를 올렸어요.
   - 지금 미국은 지난 100년 동안 네 번째 슈퍼버블 안에 있다. 역사에 남을 거품이 또 왔다는 거죠.
   - 그날 나스닥은 14,154. 그해 마지막 날엔 10,466이었어요. 26% 넘게 떨어졌죠.
-  - 적어도 2022년엔, 그랜섬의 경고가 맞아떨어졌어요. 그해 뉴욕 거래소엔 이런 표정이 자주 찍혔죠.
+  - 적어도 2022년엔, 그랜섬의 경고가 맞아떨어졌어요.
 # ── 03 다이먼 (2022.6.1) ──
 - type: hf
   template: wman
@@ -234,7 +236,7 @@ scenes:
   at_chart: [3, 0.0]
   at_res: [4, 0.2]
   clips:
-  - {file: wf_clip3.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ③ 다이먼 · 2022.6.1 번스타인 Strategic Decisions Conference"}
+  - {file: wf_clip3.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ③ 다이먼 · 2022.6.1 번스타인 콘퍼런스"}
   narration:
   - 두 번째, 미국 최대 은행 JP모건의 제이미 다이먼. 2022년 6월 1일, 뉴욕의 한 투자 콘퍼런스였어요.
   - 그 허리케인이 바로 저 길 아래서 우리 쪽으로 오고 있다. 경제 허리케인에 대비하라는 말이었죠.
@@ -272,7 +274,7 @@ scenes:
   chapter: 버리
   bg: wf_nasdaq_site.jpg
   bw: true
-  src_tr: "발언: 트윗(삭제) · Fortune 2023.2.1 보도 · 영상: YouTube 해설 'Michael Burry says SELL everything' / 지수: FRED"
+  src_tr: "발언: 트윗(삭제) · Fortune 2023.2.1 보도 · 영상: YouTube 해설 'Michael Burry says SELL everything' · Yahoo Finance / 지수: FRED"
   assets: [wf_burry_face.jpg]
   cal: [2023, 1, 31]
   where: "'빅쇼트' 실제 주인공 · 사이온 자산운용"
@@ -289,7 +291,7 @@ scenes:
   at_res: [4, 0.2]
   clips:
   - {file: wf_clip4.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ④ 'Sell' 트윗 화면 · YouTube 해설 영상"}
-  - {file: wf_clip11.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.2, label: '현장 ⑪ 2023년 · 챗GPT 열풍 뉴스'}
+  - {file: wf_clip11.mp4, box: [430, 300, 1000, 562], 'on': 4, offset: 0.1, label: '현장 ⑪ 2023 · JP모건 "챗GPT가 상승분 절반" (Yahoo Finance)'}
   narration:
   - 그런데 여기서 반전. 2023년 1월 31일, 영화 빅쇼트의 실제 주인공 마이클 버리가 트위터에 단 한 단어를 올렸어요.
   - Sell, 팔아라. 글은 곧 지워졌지만, 뉴스는 퍼졌죠.
@@ -326,21 +328,25 @@ scenes:
   chapter: 달리오
   bg: wf_dalio_face.jpg
   bw: true
-  src_tr: '발언: CNBC 다보스 인터뷰 2020.1.21 / 지수: FRED 나스닥 종합'
+  src_tr: '발언·영상: CNBC 다보스 인터뷰 2020.1.21 / 지수: FRED 나스닥 종합'
   cal: [2020, 1, 21]
   where: '스위스 다보스 · CNBC 인터뷰'
   alert: {when: '2020.1.21', title: '달리오 "현금은 쓰레기… 현금에서 나와라"', body: '세계경제포럼(다보스)에서', outlet: 'CNBC'}
-  quote: {img: wf_dalio_face.jpg, pos: '50% 25%', name: 레이 달리오, role: '브리지워터 어소시에이츠 창업자', date: '2020.1.21', where: '다보스 · CNBC', quote: 'Cash is trash.', key: 'trash', ko: '현금은 쓰레기다.', ko_key: '쓰레기', src: 'CNBC 인터뷰 (2020.1.21, 다보스)', qfs: 110}
+  quote: {img: wf_dalio_cnbc.jpg, pos: '50% 30%', name: 레이 달리오, role: '브리지워터 어소시에이츠 창업자', date: '2020.1.21', where: '다보스 · CNBC', quote: 'Cash is trash.', key: 'trash', ko: '현금은 쓰레기다.', ko_key: '쓰레기', src: 'CNBC 인터뷰 (2020.1.21, 다보스)', qfs: 110}
   chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2020-01-21', end: '2020-12-31', d0: '2020.1.21 발언', d1: '2020.12.31', shade: [['2020-01-21', '2020-03-23']]}
   head: '"현금은 쓰레기" 뒤 · 2020년'
   res_text: '두 달 −26.8% · 1년 +37.5%'
   res_col: yel
-  assets: [wf_dalio_face.jpg]
+  assets: [wf_dalio_cnbc.jpg]
+  draw: 8.0
+  notes:
+  - {text: '두 달 → 틀림', x: 180, 'y': 300, col: red, rot: -5, 'on': 4, offset: 0.2}
+  - {text: '1년 → 맞음', x: 1180, 'y': 520, col: yel, rot: 4, 'on': 4, offset: 1.6}
   at_card: [2, 0.0]
   at_chart: [3, 0.0]
   at_res: [4, 0.2]
   clips:
-  - {file: wf_clip6.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ⑥ 달리오 · 2020.1 다보스"}
+  - {file: wf_clip6.mp4, box: [110, 205, 1060, 596], 'on': 1, offset: 0.3, hide: [2, 0.0], label: "현장 ⑥ 달리오 · CNBC 다보스 2020 인터뷰"}
   narration:
   - 시간을 조금 돌려 2020년 1월, 스위스 다보스. 세계 최대 헤지펀드 브리지워터의 레이 달리오가 CNBC 인터뷰를 했어요.
   - 현금은 쓰레기다. 현금 말고 주식 같은 자산을 들고 있으라는 말이었죠.
@@ -378,7 +384,7 @@ scenes:
   chapter: 한 줄로 세우면
   bg: ev_wallst.jpg
   bw: true
-  src_tr: "지수: FRED · ARKK 수정주가 / 사진: Wikimedia Commons · 영상 캡처: Bloomberg 'Front Row' · YouTube 해설 영상"
+  src_tr: "지수: FRED · ARKK 수정주가 / 사진: Wikimedia Commons · 영상 캡처: Bloomberg 'Front Row' · CNBC · YouTube 해설 영상 / 영상: CNBC 2022.10.27"
   title: 일곱 명을 한 줄로 세우면
   title_top: 40
   top: 230
@@ -389,7 +395,7 @@ scenes:
   - {img: wf_musk_face.jpg, name: 머스크, sub: '2022 · −15.0%', group: bear, 'on': 1, offset: 1.0}
   - {img: wf_burry_face.jpg, name: 버리, sub: '2023 · +29.6%', group: bear, 'on': 1, offset: 1.3}
   - {img: wf_wood.jpg, name: 캐시 우드, sub: 'ARKK −34.6%', group: bull, 'on': 1, offset: 2.6}
-  - {img: wf_dalio_face.jpg, name: 달리오, sub: '2020 · +37.5%', group: bull, 'on': 1, offset: 2.9}
+  - {img: wf_dalio_cnbc.jpg, name: 달리오, sub: '2020 · +37.5%', group: bull, 'on': 1, offset: 2.9}
   - {img: wf_buffett.jpg, name: 버핏, sub: '5년 · +78.8%', group: bull, 'on': 1, offset: 3.2}
   groups:
   - {name: bear, label: '비관 · 떨어진다', col: red, x: 120, w: 960}
@@ -399,10 +405,10 @@ scenes:
   - {group: bull, 'on': 3, offset: 0.1}
   concl: '1년짜리 한마디 · 결과는 반반'
   clips:
-  - {file: wf_clip12.mp4, box: [480, 250, 960, 540], 'on': 5, offset: 0.2, label: '현장 ⑫ 2022.10.27 CNBC · 크레이머 메타 사과'}
+  - {file: wf_clip12.mp4, box: [480, 250, 960, 540], 'on': 5, offset: 0.1, label: '현장 ⑫ 크레이머 · CNBC 2022.10.27'}
   concl_top: 820
   at_n: [4, 0.3]
-  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_musk_face.jpg, wf_dimon.jpg, wf_wood.jpg, wf_dalio_face.jpg, wf_buffett.jpg]
+  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_musk_face.jpg, wf_dimon.jpg, wf_wood.jpg, wf_dalio_cnbc.jpg, wf_buffett.jpg]
   narration:
   - 일곱 명을 한 줄로 세워 볼게요. 왼쪽 넷은 떨어진다, 오른쪽 셋은 오른다 쪽이었어요.
   - 비관 쪽은 2022년엔 셋 다 맞았지만, 2023년 버리는 정반대였어요.
@@ -434,7 +440,7 @@ scenes:
   chapter: 2027 전망
   bg: wf_ms_hq.jpg
   bw: true
-  src_tr: '증권사 목표: 로이터 팩트박스(2026.12) · 중앙값: 로이터 설문 42명(2026.11) / 지금: 12/11 종가'
+  src_tr: '증권사 목표: 로이터 팩트박스(2026.12) · 중앙값: 로이터 설문 42명(2026.11) / 지금: 12/11 종가 · 영상: CNBC (Fundstrat 톰 리 · 6곳 목록과 별개)'
   title: 2027년 말 S&P500 · 증권사 목표
   title_top: 40
   top: 260
@@ -455,7 +461,7 @@ scenes:
   concl_top: 790
   at_n: [2, 4.4]
   clips:
-  - {file: wf_clip9.mp4, box: [480, 250, 960, 540], 'on': 1, offset: 0.2, hide: [2, 0.0], label: '현장 ⑨ 2026년 12월 · 2027 전망 뉴스'}
+  - {file: wf_clip9.mp4, box: [480, 250, 960, 540], 'on': 1, offset: 0.1, hide: [2, 0.6], label: 'Fundstrat 톰 리 · CNBC'}
   narration:
   - 그리고 지금, 2027년 전망이 또 나왔어요.
   - 가장 낮은 뱅크오브아메리카가 7,800, 가장 높은 도이체방크가 9,000. 로이터가 전략가 42명에게 물은 중간값은 8,150이에요.
@@ -466,21 +472,27 @@ scenes:
   chapter: 결론
   bg: ev_wallst.jpg
   bw: true
-  src_tr: "발언 출처: 각 장면 · 지수: FRED / 영상 캡처: Bloomberg 'Front Row' · YouTube 해설 영상"
+  src_tr: "발언 출처: 각 장면 · 지수: FRED / 영상 캡처: Bloomberg 'Front Row' · CNBC · YouTube 해설 영상"
   people:
   - {img: wf_grantham_face.jpg, name: 그랜섬, cap: '슈퍼버블', x: 130, 'y': 170, w: 190, rot: 3, pin: 2, 'on': 1, offset: 0.2}
   - {img: wf_musk_face.jpg, name: 머스크, cap: '나쁜 예감', x: 365, 'y': 200, w: 190, rot: -2, pin: 4, 'on': 1, offset: 0.4}
   - {img: wf_dimon.jpg, name: 다이먼, cap: '허리케인', x: 600, 'y': 170, w: 190, rot: 2, pin: 3, 'on': 1, offset: 0.6}
   - {img: wf_burry_face.jpg, name: 버리, cap: '"Sell"', x: 835, 'y': 150, w: 250, rot: -2, pin: 1, tag: '+29.6%', tag_col: yel, 'on': 1, offset: 0.2}
   - {img: wf_wood.jpg, name: 캐시 우드, cap: '5년 4배', x: 1130, 'y': 200, w: 190, rot: 3, pin: 5, 'on': 1, offset: 0.8}
-  - {img: wf_dalio_face.jpg, name: 달리오, cap: '현금은 쓰레기', x: 1365, 'y': 170, w: 190, rot: -3, pin: 7, 'on': 1, offset: 1.0}
+  - {img: wf_dalio_cnbc.jpg, name: 달리오, cap: '현금은 쓰레기', x: 1365, 'y': 170, w: 190, rot: -3, pin: 7, 'on': 1, offset: 1.0}
   - {img: wf_buffett.jpg, name: 버핏, cap: '미국', x: 1600, 'y': 200, w: 190, rot: 2, pin: 6, 'on': 1, offset: 1.2}
   q: '여러분은 누구 말을 믿으세요?'
   q_key: '누구 말'
-  q_top: 640
+  q_top: 790
   at_qt: [3, 0.0]
+  note_fs: 40
+  kick_fs: 26
+  note_pad: 16px 26px
+  notes:
+  - {kick: '월가 평균 전망 · 2016~2025', text: '±5% 안 적중 10번 중 2번', key: '10번 중 2번', x: 250, 'y': 610, w: 640, rot: -2, 'on': 2, offset: 0.3}
+  - {kick: '2027년 말 S&P500 · 증권사 6곳', text: '또 나온 전망 · 하락 0곳', key: '하락 0곳', x: 1030, 'y': 620, w: 620, rot: 2, 'on': 2, offset: 3.2}
   at_colorize: [2, 0.2]
-  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_face.jpg]
+  assets: [wf_grantham_face.jpg, wf_burry_face.jpg, wf_dimon.jpg, wf_musk_face.jpg, wf_wood.jpg, wf_buffett.jpg, wf_dalio_cnbc.jpg]
   narration:
   - 처음에 본 한 단어, Sell 기억나시죠? 그 뒤 나스닥은 29.6% 올랐고, 1년 전 경고들은 맞았어요.
   - 대가도, 월가 평균도, 1년 뒤는 자주 빗나갔어요. 그래도 내년 전망은 또 나오죠.
