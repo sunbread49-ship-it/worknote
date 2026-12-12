@@ -42,6 +42,16 @@
 #   영상 assets/media/nin14b_snw.mp4 = assets/video/nin_snw_pipe.mp4 + nin_snw_tour1.mp4 이어 붙임(Vacation Request, CC BY 3.0) · 만드는 법:
 #     ffmpeg -i assets/video/nin_snw_pipe.mp4 -i assets/video/nin_snw_tour1.mp4 -filter_complex "[0:v]fps=30,scale=1920:1080,setsar=1[a];[1:v]fps=30,scale=1920:1080,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -an assets/media/nin14b_snw.mp4
 #   ※ 공식 트레일러 · 플레이 영상은 쓰지 않음(콘텐츠 ID) · 창업자 · 요코이 사진은 자유 라이선스를 못 찾아 쓰지 않음(원본과 같음)
+# ── 12/12 렌더 전 추가: 사용자가 Drive로 준 광고 · 시연 영상 4개 (개인 시청용 · 업로드 안 함 · 자유 라이선스 아님 → 공개 시 교체 필요) ──
+#   원본 파일명(YouTube ID): ウルトラハンド実演（横井軍平 作）[Xy1X0ySHcKc] · Mego "Time-Out" Toss-Up (1980) [4xVT5i1muxE]
+#     · NES R.O.B Commercial 1985 [i5ApMCiho1I] · Wii Would Like to Play (2006) [QBOFhmjTgvY]
+#   클립 하나당 5~8초 · 소리 없음(-an, 내레이션 우선) · hf 장면 위에 작은 액자로 겹침(engine/hfscene.py clips) · 만드는 법(N = 내려받은 폴더):
+#     ffmpeg -ss 14 -t 8 -i $N/uhand.mkv -vf "fps=30,scale=500:400:flags=lanczos,eq=saturation=0.85" -an -c:v libx264 -crf 18 -pix_fmt yuv420p assets/media/nin14b_uhand.mp4
+#     ffmpeg -i $N/gw.webm -filter_complex "[0:v]trim=17:22,setpts=PTS-STARTPTS[a];[0:v]trim=37.5:40.5,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,crop=2200:1600:360:230,fps=30,scale=800:580:flags=lanczos[v]" -map "[v]" -an -c:v libx264 -crf 18 -pix_fmt yuv420p assets/media/nin14b_gw.mp4
+#     ffmpeg -ss 0.3 -t 7.5 -i $N/rob.webm -vf "crop=360:280:140:4,fps=30,scale=330:256:flags=lanczos" -an -c:v libx264 -crf 18 -pix_fmt yuv420p assets/media/nin14b_rob.mp4
+#     ffmpeg -ss 43.5 -t 8 -i $N/wii.webm -vf "fps=30,scale=560:316:flags=lanczos" -an -c:v libx264 -crf 18 -pix_fmt yuv420p assets/media/nin14b_wii.mp4
+#   화면 라벨 '1980년 · 미국에선 다른 이름으로 팔린 게임&워치' 근거: 미국 Mego사가 게임&워치 일부를 'Time-Out' 이름으로 판매
+#     — en.wikipedia.org/wiki/Game_%26_Watch · 영상 원제 'First US Nintendo commercial? Mego "Time-Out" Toss-Up (1980)'
 title: "닌텐도, 화투 가게가 게임 왕이 되기까지 | 망할 뻔한 세 번의 위기"
 series_tag: 기업 이야기 · 닌텐도
 clip_theme: science
@@ -113,7 +123,7 @@ scenes:
   template: wpromise
   chapter: 인트로
   bg: nin_hanafuda.jpg
-  assets: [chr_mario.png, chr_pikachu.png, nin_hanafuda_old.jpg, nin_nes.jpg, nin_switch.jpg, nin_museum.jpg]
+  assets: [chr_mario.png, chr_pikachu.png, nin_hanafuda_old.jpg, nin_nes.jpg, nin_switch.jpg, nin_museum.jpg, yl_taxi.jpg, nin_atari.jpg, nin_iwata.jpg]
   shots:
   - {img: chr_mario.png, cut: true, group: 0, box: [110, 190, 420, 640], 'on': 1, offset: 0.2}
   - {img: chr_pikachu.png, cut: true, group: 0, box: [500, 360, 320, 470], 'on': 1, offset: 1.4}
@@ -129,7 +139,10 @@ scenes:
   - {card: 1, 'on': 2, offset: 2.0}
   - {card: 1, 'on': 2, offset: 2.5}
   - {card: 1, 'on': 2, offset: 3.0}
-  pops:
+  pops:   # 12/12 렌더 전: 세 번째 카드 자리가 15초 가까이 비어 있던 것 → 위기 3번 사진이 ✕와 함께 차례로 (카드 ③ 직전에 퇴장)
+  - {img: yl_taxi.jpg, size: 190, x: 1080, y: 760, label: 1960년대 · 새 사업 실패, 'on': 2, offset: 2.0, hide: [3, 5.1]}
+  - {img: nin_atari.jpg, size: 190, x: 1350, y: 760, label: 1983년 · 아타리 쇼크, 'on': 2, offset: 2.5, hide: [3, 5.1]}
+  - {img: nin_iwata.jpg, size: 190, x: 1620, y: 760, label: 2012년 · 3년 적자, 'on': 2, offset: 3.0, hide: [3, 5.1]}
   - {icon: tools, hl: true, size: 170, x: 790, y: 770, 'on': 4, offset: 2.4}
   narration:
   - 마리오와 피카츄를 낳은 회사, 닌텐도. 1889년 처음 문을 열었을 땐, 화투를 파는 작은 가게였어요.
@@ -196,9 +209,10 @@ scenes:
   cars_text: 닌텐도 첫 장난감 대박
   pops:
   - {icon: tools, hl: true, size: 170, x: 1300, y: 470, label: 공장 기계를 고치던 직원, 'on': 1, offset: 3.8, hide: [2, 0.2]}
-  - {icon: hand-grab, size: 170, x: 1150, y: 470, label: 쭉 늘어나는 장난감 손, 'on': 2, offset: 0.2, hide: [3, 0.6]}
-  - {icon: user-check, hl: true, size: 170, x: 1500, y: 470, label: "사장: 당장 상품으로", 'on': 2, offset: 3.6, hide: [3, 0.6]}
-  - {icon: sparkles, size: 150, x: 1325, y: 790, label: 울트라 핸드, 'on': 2, offset: 6.2, hide: [3, 0.6]}
+  - {icon: user-check, hl: true, size: 120, x: 1160, y: 790, label: "사장: 당장 상품으로", 'on': 2, offset: 3.6, hide: [3, 0.6]}
+  - {icon: sparkles, size: 120, x: 1480, y: 790, label: 울트라 핸드, 'on': 2, offset: 6.2, hide: [3, 0.6]}
+  clips:   # 12/12: 울트라 핸드 시연 (200x160 저화질 → 옛날 TV 작은 액자)
+  - {file: nin14b_uhand.mp4, style: tv, box: [1000, 245, 500, 400], label: 울트라 핸드 실제 시연, credit: "영상: YouTube Xy1X0ySHcKc", 'on': 2, offset: 0.2, hide: [3, 0.7]}
   narration:
   - 이때 회사를 살린 건 사장도, 개발자도 아니었어요. 공장에서 기계를 고치던 직원, 요코이 군페이였죠.
   - 쉬는 시간에 재미로 만든, 쭉 늘어나는 장난감 손. 이걸 본 사장이 당장 상품으로 만들라고 해요. 이름은 울트라 핸드.
@@ -213,11 +227,13 @@ scenes:
   - {label: 1980 · 게임&워치, num: '4,340만 대', sub: 손바닥 게임기, 'on': 2, offset: 0.2}
   - {label: 1982 · 처음 단 버튼, num: 십자 버튼, sub: 지금 거의 모든 게임 패드에, color: white, 'on': 3, offset: 0.3}
   pops:
-  - {icon: train, size: 200, x: 540, y: 470, label: 신칸센 안, 'on': 1, offset: 0.3, hide: [2, 0.0]}
-  - {icon: calculator, size: 200, x: 960, y: 470, label: 계산기로 노는 회사원, 'on': 1, offset: 3.0, hide: [2, 0.0]}
-  - {icon: bulb, hl: true, size: 200, x: 1380, y: 470, label: '저걸로 게임을?', 'on': 1, offset: 5.6, hide: [2, 0.0]}
+  - {icon: train, size: 170, x: 1170, y: 470, label: 신칸센 안, 'on': 1, offset: 0.8, hide: [2, 0.0]}
+  - {icon: calculator, size: 170, x: 1440, y: 470, label: 계산기로 노는 회사원, 'on': 1, offset: 3.0, hide: [2, 0.0]}
+  - {icon: bulb, hl: true, size: 170, x: 1710, y: 470, label: '저걸로 게임을?', 'on': 1, offset: 5.6, hide: [2, 0.0]}
   - {img: nin_gamewatch.jpg, size: 420, x: 960, y: 790, 'on': 2, offset: 1.8}
   - {icon: device-gamepad, hl: true, size: 170, x: 1330, y: 790, 'on': 3, offset: 3.4}
+  clips:   # 12/12: 1980 미국 Mego 'Time-Out' Toss-Up 광고 (게임&워치 'Ball')
+  - {file: nin14b_gw.mp4, box: [130, 250, 800, 580], label: "1980년 · 미국에선 다른 이름으로 팔린 게임&워치", label_size: 32, credit: "영상: 1980 Mego 광고 · YouTube 4xVT5i1muxE", 'on': 1, offset: 0.2, hide: [2, 0.0]}
   narration:
   - 1980년, 요코이는 신칸센 기차에서 계산기를 만지작거리며 노는 회사원을 봐요. 저걸로 게임을 하면 어떨까?
   - 그렇게 나온 손바닥 게임기, 게임&워치는 4,340만 대가 팔렸어요.
@@ -264,7 +280,9 @@ scenes:
   - {icon: building-store, size: 170, x: 860, y: 640, label: 미국 장난감 가게, 'on': 1, offset: 1.2, hide: [2, 0.0]}
   - {icon: circle-x, hl: true, size: 170, x: 1060, y: 640, label: 게임기 사절, 'on': 1, offset: 3.6, hide: [2, 0.0]}
   - {icon: door, size: 150, x: 960, y: 880, label: 문턱도 못 넘는다, 'on': 1, offset: 5.8, hide: [2, 0.0]}
-  - {img: nin_nes.jpg, size: 400, x: 960, y: 760, 'on': 2, offset: 3.4, hide: [3, 2.9]}
+  - {img: nin_nes.jpg, size: 400, x: 960, y: 760, 'on': 2, offset: 3.4, hide: [3, 0.1]}
+  clips:   # 12/12: 1985 NES 광고 · 로봇 장난감 R.O.B.
+  - {file: nin14b_rob.mp4, box: [795, 572, 330, 256], credit: "영상: 1985 NES 광고 · YouTube i5ApMCiho1I", credit_side: true, 'on': 3, offset: 0.3}
   narration:
   - 미국 가게들은 이제 게임기라면 손사래를 쳤어요. 만약 그대로 '게임기'라고 들고 갔다면? 문턱도 못 넘었겠죠.
   - 그래서 닌텐도는 꾀를 내요. 이름을 엔터테인먼트 시스템, 줄여서 NES로 바꾼 거예요.
@@ -294,7 +312,7 @@ scenes:
   template: wnum
   chapter: 그 뒤 이야기는 빠르게
   bg: nin_gameboy.jpg
-  assets: [nin_gameboy.jpg, pk_gbc.jpg, chr_pikachu.png, nin_wii_bowling.jpg]
+  assets: [nin_gameboy.jpg, pk_gbc.jpg, chr_pikachu.png]
   items:
   - {label: 1989 · 요코이 팀, num: 게임보이, 'on': 1, offset: 3.4}
   - {label: 흑백 화면 · 낮은 성능인데, num: '1억 1,869만 대', sub: 게임보이 컬러 포함, 'on': 2, offset: 2.6}
@@ -306,8 +324,9 @@ scenes:
   - {img: pk_gbc.jpg, size: 320, x: 860, y: 830, 'on': 3, offset: 0.4, hide: [4, 0.0]}
   - {img: chr_pikachu.png, cut: true, size: 210, x: 1150, y: 760, 'on': 3, offset: 2.4, hide: [4, 0.0]}
   - {icon: battery-2, size: 150, x: 1310, y: 770, label: 흑백 · 낮은 성능, 'on': 2, offset: 0.4, hide: [3, 0.0]}
-  - {icon: users-group, hl: true, size: 150, x: 1340, y: 770, label: 온 가족이 거실로, 'on': 4, offset: 3.2}
-  - {img: nin_wii_bowling.jpg, size: 380, x: 960, y: 830, 'on': 4, offset: 0.5}
+  - {icon: users-group, hl: true, size: 150, x: 1420, y: 720, label: 온 가족이 거실로, 'on': 4, offset: 3.2}
+  clips:   # 12/12: 2006 Wii 광고 'Wii Would Like to Play' (4K → 축소)
+  - {file: nin14b_wii.mp4, box: [680, 555, 560, 316], credit: "영상: 2006 Wii 광고 · YouTube QBOFhmjTgvY", 'on': 4, offset: 0.4}
   narration:
   - 그 뒤 이야기는 빠르게 갈게요. 1989년엔 요코이 팀이 만든 게임보이가 나와요.
   - 흑백 화면에 성능도 낮았지만, 컬러판까지 1억 1,869만 대가 팔렸죠.

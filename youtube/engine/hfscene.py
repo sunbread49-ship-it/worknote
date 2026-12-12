@@ -618,8 +618,78 @@ class HFScene(Editorial):
         if im.size != f.size:
             im = im.resize(f.size, Image.LANCZOS)
         f.paste(im, (0, 0))
+        if self.spec.get("clips"):
+            self._draw_clips(f, t)
         self.paper = self.spec.get("theme", "paper") == "paper"
         self.finish(f, t)
+
+    def _draw_clips(self, f, t):
+        """12/12 닌텐도 편 리메이크: hf 장면 위에 짧은 실물 영상 클립을 작은 액자로 겹침 (HyperFrames에 video 없음 → 파이썬 합성).
+        clips: [{file: assets/media/<파일>, box: [x, y, w, h](화면 영역), on, offset, hide: [문장, 초]?, style: tv|frame,
+                 label?: 위쪽 한 줄, credit?: 아래 작은 출처}] · 소리는 쓰지 않음(내레이션 우선)"""
+        from . import draw as G
+        from .cutaways import _PipeFrames
+        from PIL import ImageDraw, ImageFilter
+        if not hasattr(self, "_clipc"):
+            self._clipc = {}
+        for k, c in enumerate(self.spec["clips"]):
+            T = self.line_start(c.get("on", 1)) + c.get("offset", 0.2)
+            X = self.line_start(c["hide"][0]) + c["hide"][1] if c.get("hide") else self.dur + 1
+            if not (T <= t < X + 0.3):
+                continue
+            a = min(1.0, (t - T) / 0.35, max(0.0, (X + 0.3 - t) / 0.3))
+            x, y, w, h = c["box"]
+            if k not in self._clipc:
+                fr = _PipeFrames(ROOT / "assets/media" / c["file"], w, h, S.FPS)
+                tv = c.get("style", "frame") == "tv"
+                pad, side = (30, 120) if tv else (6, 0)
+                W2, H2 = w + pad * 2 + side, h + pad * 2
+                deco = Image.new("RGBA", (W2 + 80, H2 + 80), (0, 0, 0, 0))
+                d = ImageDraw.Draw(deco)
+                d.rounded_rectangle((40, 52, 40 + W2, 52 + H2), 34 if tv else 12, fill=(0, 0, 0, 150))
+                deco = deco.filter(ImageFilter.GaussianBlur(16))
+                d = ImageDraw.Draw(deco)
+                if tv:   # 옛날 브라운관 TV: 나무색 몸통 · 오른쪽 손잡이 2개 · 스피커 줄
+                    d.rounded_rectangle((40, 40, 40 + W2, 40 + H2), 34, fill=(92, 66, 44, 255), outline=(60, 42, 28, 255), width=4)
+                    d.rounded_rectangle((40 + pad - 10, 40 + pad - 10, 40 + pad + w + 10, 40 + pad + h + 10), 30, fill=(24, 22, 20, 255))
+                    kx = 40 + pad * 2 + w + side // 2 - 4
+                    for ky in (40 + pad + 50, 40 + pad + 150):
+                        d.ellipse((kx - 30, ky - 30, kx + 30, ky + 30), fill=(200, 190, 170, 255), outline=(40, 30, 20, 255), width=4)
+                        d.line((kx, ky - 22, kx, ky - 4), fill=(40, 30, 20, 255), width=5)
+                    for ly in range(40 + pad + 230, 40 + pad + h - 10, 16):
+                        d.line((kx - 34, ly, kx + 34, ly), fill=(60, 42, 28, 255), width=5)
+                else:
+                    d.rounded_rectangle((40, 40, 40 + W2, 40 + H2), 12, fill=(237, 237, 237, 255))
+                mask = Image.new("L", (w, h), 0)
+                ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), 26 if tv else 6, fill=255)
+                scan = None
+                if tv:   # 주사선 + 가장자리 어둡게
+                    scan = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+                    sd = ImageDraw.Draw(scan)
+                    for ly in range(0, h, 4):
+                        sd.line((0, ly, w, ly), fill=(0, 0, 0, 46), width=1)
+                    vg = Image.new("L", (w, h), 0)
+                    ImageDraw.Draw(vg).rounded_rectangle((-40, -40, w + 40, h + 40), 90, outline=150, width=70)
+                    scan.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (w, h)).split(), vg.filter(ImageFilter.GaussianBlur(30)))))
+                lab = G.text_img(c["label"], "Bold", c.get("label_size", 34), (245, 197, 66), stroke=4) if c.get("label") else None
+                cr = G.text_img(c["credit"], "Medium", 20, (205, 205, 205), stroke=3) if c.get("credit") else None
+                self._clipc[k] = (fr, deco, pad, mask, scan, lab, cr)
+            fr, deco, pad, mask, scan, lab, cr = self._clipc[k]
+            n = len(fr)
+            i = int((t - T) * S.FPS * c.get("speed", 1.0))
+            im = fr[min(i, n - 1) if c.get("hold", True) else i % n].copy()
+            if scan is not None:
+                im.alpha_composite(scan)
+            im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size, 0), mask))
+            dy = int(16 * (1 - min(1.0, (t - T) / 0.35)))
+            G.blit(f, deco, (x - pad - 40, y - pad - 40 + dy), a)
+            G.blit(f, im, (x, y + dy), a)
+            if lab:
+                G.blit(f, lab, (int(x + c.get("label_dx", 0) + w / 2), y - pad - 18 + dy), a, "mb")
+            if cr and c.get("credit_side"):   # 아래가 좁을 때: 액자 오른쪽 아래 옆에
+                G.blit(f, cr, (x + w + pad + 14, y + h + pad + dy), a, "lb")
+            elif cr:
+                G.blit(f, cr, (x + w + pad, y + h + pad + 10 + dy), a, "rt")
 
     def extra_sfx(self):
         sp = self.spec
