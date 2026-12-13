@@ -1,0 +1,210 @@
+"""sci28 불닭 · 삼양식품 썸네일 6안 (12/14 · THUMB_PATTERNS 12/13: 답이 아니라 '질문' · 위성 B컷 '맞아떨어짐' · 6안 서로 다른 구도/장치)
+  A 봉지 뒷면 크래프트(영상 첫 화면과 같은 그림 · 기본)   B 두 봉지 크기 다르게(1963 작게 · 불닭 크게)
+  C 진열대 30봉지 그래픽(다섯 봉지 중 네 봉지)          D 한 줄 박스(thumb_onebox · 익명 댓글 카드)
+  E 잉크젯 도트 날짜(1989.11.3 · 날짜 = 조건)           F 불닭 한 그릇 클로즈업 + 매운맛 계량 막대
+  python3 tools/thumb_sci28.py → out/sci28_buldak/thumbs_v2/A..F.png + 비교표.jpg
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import thumb_def as T
+import thumb_onebox as OB
+from thumb_v2 import vign
+
+ROOT, W, H = T.ROOT, T.W, T.H
+EP = "sci28_buldak"
+KRAFT, INK, CHILI, MUST = (241, 234, 223), (30, 26, 22), (211, 38, 28), (242, 178, 0)
+FW = str(ROOT / "assets/fonts/WantedSans-Black.otf")
+PKG = "bd_pkg.jpg" if (ROOT / "assets/photos/bd_pkg.jpg").exists() else "bd_pack3.jpg"
+
+
+def kraft_bg():
+    im = Image.new("RGB", (W, H), KRAFT)
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 24):   # 위아래 봉지 열봉합 톱니 띠
+        c = (220, 207, 184) if (x // 12) % 2 == 0 else (233, 223, 205)
+        d.rectangle((x, 0, x + 11, 24), fill=c)
+        d.rectangle((x + 12, 0, x + 23, 24), fill=(233, 223, 205))
+        d.rectangle((x, H - 24, x + 11, H), fill=c)
+        d.rectangle((x + 12, H - 24, x + 23, H), fill=(233, 223, 205))
+    return im
+
+
+def sticker(im, name, box, rot=-2.0, border=14, focus=(0.5, 0.5)):
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    ph = T.photo(name, focus=focus, size=(w - 2 * border, h - 2 * border))
+    card = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    card.paste(ph, (border, border))
+    card = card.rotate(rot, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    m = card.getchannel("A").point(lambda a: 120 if a else 0)
+    sh.paste((60, 40, 20, 255), (x0 + 8, y0 + 16), m)
+    base = Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14)))
+    base.alpha_composite(card, (x0, y0))
+    return base.convert("RGB")
+
+
+def ink_text(im, xy, s, size, color=INK, fnt=FW, marker=None):
+    d = ImageDraw.Draw(im)
+    f = T.font(fnt, size)
+    if marker:
+        bb = d.textbbox(xy, s, font=f)
+        d.rectangle((bb[0] - 8, bb[3] - int(size * .34), bb[2] + 8, bb[3] + 2), fill=marker)
+    d.text(xy, s, font=f, fill=color)
+    return d.textbbox(xy, s, font=f)
+
+
+def pill(im, xy, s, size=40, bg=CHILI, fg=(255, 255, 255)):
+    d = ImageDraw.Draw(im)
+    f = T.font(FW, size)
+    bb = d.textbbox(xy, s, font=f)
+    d.rectangle((bb[0] - 14, bb[1] - 10, bb[2] + 14, bb[3] + 12), fill=bg)
+    d.text(xy, s, font=f, fill=fg)
+
+
+def credit(im, s, dark=True, left=False):
+    d = ImageDraw.Draw(im)
+    f = T.font(T.FB, 17)
+    tw = f.getlength(s)
+    d.text((40 if left else W - tw - 20, H - 52), s, font=f, fill=(90, 80, 70) if dark else (220, 220, 220))
+
+
+DOT = {"0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+       "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"], "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+       "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"], ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"]}
+
+
+def dots(im, xy, s, p, col):
+    d = ImageDraw.Draw(im)
+    x, y = xy
+    for ch in s:
+        g = DOT[ch]
+        for r in range(7):
+            for c in range(5):
+                if g[r][c] == "1":
+                    d.ellipse((x + c * p, y + r * p, x + c * p + p * .8, y + r * p + p * .8), fill=col)
+        x += 6 * p
+    return x
+
+
+# ── A: 영상 첫 화면과 같은 그림 (기본) ──
+def A():
+    im = kraft_bg()
+    im = sticker(im, PKG, (60, 60, 600, 670), rot=-2.5)
+    pill(im, (660, 200), "불닭볶음면 만든 회사, 원래는", 44)
+    ink_text(im, (650, 300), "망하기", 150, CHILI)
+    ink_text(im, (650, 460), "직전?", 150, CHILI, marker=MUST)
+    credit(im, "사진: Wikimedia Commons · CC BY-SA 4.0")
+    T.logo(im, "science")
+    return im
+
+
+# ── B: 두 봉지 크기 다르게 ──
+def B():
+    im = Image.new("RGB", (W, H), (24, 22, 20))
+    im = sticker(im, PKG, (700, 50, 1230, 670), rot=3)
+    im = sticker(im, "bd_samyang.jpg", (520, 380, 820, 690), rot=-6, border=10)
+    d = ImageDraw.Draw(im)
+    d.rectangle((540, 360, 690, 410), fill=MUST)
+    d.text((556, 364), "1963", font=T.font(FW, 40), fill=INK)
+    T.text(im, (60, 210), "한국 첫 라면 회사", 62, T.YEL, stroke=10)
+    T.text(im, (54, 320), "왜 1등을", 120, T.WHT, fnt=T.FH, stroke=14)
+    T.text(im, (54, 460), "뺏겼을까?", 120, T.WHT, fnt=T.FH, stroke=14)
+    credit(im, "사진: Wikimedia Commons · CC BY-SA 4.0", dark=False, left=True)
+    T.logo(im, "science")
+    return im
+
+
+# ── C: 진열대 30봉지 ──
+def C():
+    im = kraft_bg()
+    d = ImageDraw.Draw(im)
+    x0, y0, pw, ph, gx, gy = 640, 90, 52, 92, 9, 150
+    for r in range(3):
+        d.rectangle((x0 - 18, y0 + r * gy + ph + 2, x0 + 10 * (pw + gx) + 8, y0 + r * gy + ph + 12), fill=(191, 174, 146))
+        for c in range(10):
+            k = r * 10 + c
+            col = (232, 163, 58) if k < 24 else (216, 205, 187)
+            d.rounded_rectangle((x0 + c * (pw + gx), y0 + r * gy, x0 + c * (pw + gx) + pw, y0 + r * gy + ph), 6, fill=col, outline=(150, 135, 110), width=2)
+    d.text((x0, y0 + 3 * gy + 6), "■ 1960년대 삼양라면 = 다섯 봉지 중 네 봉지", font=T.font(T.FB, 26), fill=(120, 100, 70))
+    pill(im, (70, 200), "한국 라면 1등이었던 회사", 42)
+    ink_text(im, (60, 300), "그 1등은", 116)
+    ink_text(im, (60, 440), "어디로?", 140, CHILI, marker=MUST)
+    T.logo(im, "science")
+    return im
+
+
+# ── D: 한 줄 박스 (익명 댓글 카드) ──
+OB.SPEC[EP] = dict(
+    key="D", bg="bd_fair2.jpg", bg_focus=(0.5, 0.5),
+    hero=PKG, hero_box=(690, 40, 1250, 600), hero_crop=(0, 0, 1, 1),
+    line="망한 라면 회사가 살아난 이유",
+    comment=("어릴 때 먹던 삼양라면…\n불닭이 같은 회사였어요?", "좋아요 1.4천", "답글 92"),
+    card_xy=(60, 70))
+
+
+def D():
+    im = OB.render(EP)
+    T.logo(im, "science")
+    return im
+
+
+# ── E: 잉크젯 도트 날짜 ──
+def E():
+    im = kraft_bg()
+    xe = dots(im, (70, 120), "1989.11.3", 21, CHILI)
+    d = ImageDraw.Draw(im)
+    d.text((70, 290), "잉크젯 제조일자처럼 · 검찰 발표일", font=T.font(T.FB, 24), fill=(140, 120, 95))
+    im = sticker(im, "bd_samyang.jpg", (900, 330, 1220, 680), rot=4, border=10)
+    pill(im, (80, 380), "이날, 한국 라면 1등 회사에", 44)
+    ink_text(im, (70, 470), "무슨 일이?", 150, INK, marker=MUST)
+    credit(im, "사진: Wikimedia Commons · CC BY-SA 4.0", left=True)
+    T.logo(im, "science")
+    return im
+
+
+# ── F: 불닭 한 그릇 + 매운맛 계량 막대 ──
+def F():
+    im = vign(T.photo("bd_pack4.jpg", focus=(0.5, 0.55), dark=0.35), 0.6)
+    d = ImageDraw.Draw(im)
+    gx, gy, gh = 1150, 90, 500
+    d.rounded_rectangle((gx, gy, gx + 56, gy + gh), 28, fill=(250, 246, 240), outline=INK, width=5)
+    for i in range(int(gh * 0.85)):
+        t = i / (gh * 0.85)
+        col = tuple(int(MUST[k] * (1 - t) + CHILI[k] * t) for k in range(3))
+        d.line((gx + 8, gy + gh - 8 - i, gx + 48, gy + gh - 8 - i), fill=col)
+    d.ellipse((gx - 22, gy + gh - 40, gx + 78, gy + gh + 60), fill=CHILI, outline=INK, width=5)
+    T.text(im, (60, 230), "회사도 '사람이 못 먹는다'던", 58, T.YEL, stroke=10)
+    T.text(im, (54, 340), "이 라면의", 118, T.WHT, fnt=T.FH, stroke=14)
+    T.text(im, (54, 480), "운명은?", 118, T.WHT, fnt=T.FH, stroke=14)
+    credit(im, "사진: Mobius6 · CC BY-SA 4.0", dark=False)
+    T.logo(im, "science")
+    return im
+
+
+SET = dict(A=A, B=B, C=C, D=D, E=E, F=F)
+NOTE = {"A": "A · 첫 화면 같은 그림(기본)", "B": "B · 두 봉지 크기차", "C": "C · 진열대 그래픽", "D": "D · 한 줄 박스", "E": "E · 도트 날짜", "F": "F · 그릇+계량 막대"}
+
+
+def build():
+    out = ROOT / "out" / EP / "thumbs_v2"
+    out.mkdir(parents=True, exist_ok=True)
+    for k, fn in SET.items():
+        fn().save(out / f"{k}.png")
+    tw, th = 640, 360
+    sh = Image.new("RGB", (tw * 3 + 40, (th + 60) * 2 + 20), (245, 245, 245))
+    d = ImageDraw.Draw(sh)
+    for i, k in enumerate(SET):
+        x, y = 10 + (i % 3) * (tw + 10), 10 + (i // 3) * (th + 60)
+        sh.paste(Image.open(out / f"{k}.png").convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
+        d.text((x, y + th + 8), NOTE[k], font=T.font(T.FB, 30), fill=(20, 20, 20))
+    sh.save(out / "비교표.jpg", quality=88)
+    print("✔", out)
+
+
+if __name__ == "__main__":
+    build()

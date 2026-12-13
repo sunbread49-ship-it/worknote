@@ -460,3 +460,4 @@ if not getattr(_HF, "_sci27r", False):
 
     _HF._vars = _vars_r27
     _HF._sci27r = True
+from . import hfwis_sci28  # noqa: E402,F401  12/14 sci28 불닭 · 삼양식품(라면 봉지 뒷면 · 포장 인쇄 콘셉트 p28*)
