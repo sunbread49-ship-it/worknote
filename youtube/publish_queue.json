@@ -3007,6 +3007,13 @@
   "id": "GqRQditlTVg",
   "at": "2027-01-04T18:20",
   "note": "ep049_newyear_first_week 전용쇼츠1",
+  "done": "replaced 12/13 소수점 한 자리 재렌더 · 삭제"
+ },
+ {
+  "channel": "stock",
+  "id": "KzgcRDi6Eso",
+  "at": "2027-01-04T18:20",
+  "note": "ep049_newyear_first_week 전용쇼츠1",
   "done": null
  },
  {
@@ -3019,6 +3026,13 @@
  {
   "channel": "stock",
   "id": "ixAsfiaQYpM",
+  "at": "2027-01-04T21:20",
+  "note": "ep049_newyear_first_week 전용쇼츠2",
+  "done": "replaced 12/13 소수점 한 자리 재렌더 · 삭제"
+ },
+ {
+  "channel": "stock",
+  "id": "0nLI2eEq9vo",
   "at": "2027-01-04T21:20",
   "note": "ep049_newyear_first_week 전용쇼츠2",
   "done": null
