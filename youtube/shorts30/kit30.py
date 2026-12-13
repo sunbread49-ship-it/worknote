@@ -645,6 +645,9 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     out.mkdir(parents=True, exist_ok=True)
     # (12/12 ep048) orig 장면 = 실제 발언 원음 구간(TTS 안 읽음) · 앞뒤 TTS 사이에 그대로 끼워 넣음
     all_beats, beats = beats, [b for b in beats if not b.get("orig")]
+    for b in all_beats:   # (12/13 사용자) 원음 장면 = 자막만 · '○○ 실제 목소리' 같은 태그 상자 기본으로 없음
+        if b.get("orig") and isinstance(b.get("vis"), dict):
+            b["vis"].pop("tag", None)
     say = " ".join(b["say"] for b in beats)
     if a.draft:
         lens = [max(0.9, len(b["say"].replace(" ", "")) / (cps or CPS)) for b in beats]

@@ -2993,6 +2993,13 @@
   "id": "6-uwHPDkmFw",
   "at": "2027-01-01T12:20",
   "note": "ep048_wallst_forecast_nasdaq 전용쇼츠3",
+  "done": "replaced 12/13 ③ 루프 엔딩 재렌더 · 삭제"
+ },
+ {
+  "channel": "stock",
+  "id": "Av1g7yJCCds",
+  "at": "2027-01-01T12:20",
+  "note": "ep048_wallst_forecast_nasdaq 전용쇼츠3",
   "done": null
  },
  {
@@ -3047,6 +3054,13 @@
  {
   "channel": "stock",
   "id": "3Rxi6QLBLTE",
+  "at": "2027-01-05T12:20",
+  "note": "ep049_newyear_first_week 전용쇼츠3",
+  "done": "replaced 12/13 ③ 루프 엔딩 재렌더 · 삭제"
+ },
+ {
+  "channel": "stock",
+  "id": "rpI7UF4hZFY",
   "at": "2027-01-05T12:20",
   "note": "ep049_newyear_first_week 전용쇼츠3",
   "done": null
