@@ -87,6 +87,7 @@ def click():
 SFX.BANK["swish"] = swish
 SFX.BANK["click"] = click
 FULL_CTA = [True]   # 12/6 사용자: '풀영상은 아래 클릭' + 화살표 · 12/12: 첫 프레임부터 고정
+CTA_Y = 1525        # 12/13 사용자: 자막(SUB_Y 1205 ~ 약 1368)과 너무 붙음 → 1400 → 1525 (자막과 한 줄 넘게 띄움 · 화살표 끝 약 1640, 유튜브 아래 글씨 위)
 CPS = 7.6                     # 초안 길이 어림: 초당 글자 수(빠르게)
 
 
@@ -407,7 +408,7 @@ def full_cta(f, lt):
     if not op:
         return
     tx = T("풀영상은 아래 클릭", 80, YEL, stroke=9)
-    paste(f, tx, (W / 2, 1400), "mm", op, 1 + (s - 1) * 0.5)
+    paste(f, tx, (W / 2, CTA_Y), "mm", op, 1 + (s - 1) * 0.5)
     lay = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
     dr = ImageDraw.Draw(lay)
     for k in range(3):   # 갈매기 3개가 위→아래로 차례로 켜짐 (반복)
@@ -417,7 +418,7 @@ def full_cta(f, lt):
             continue
         cy = 14 + k * 28
         dr.line([(W / 2 - 46, cy), (W / 2, cy + 30), (W / 2 + 46, cy)], fill=YEL + (a,), width=12, joint="curve")
-    f.alpha_composite(lay, (0, 1434))
+    f.alpha_composite(lay, (0, CTA_Y + 34))
 
 
 def v_bars(f, lt, d, v):
