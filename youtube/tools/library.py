@@ -21,6 +21,10 @@ def pick3(ep, keys):
     return {(k + " · 기본" if i == 0 else k + " · 테스트"): f"out/{ep}/thumbs_{'abc' if k in 'ABC' else 'def'}/{k}.png" for i, k in enumerate(keys)}
 
 EPS = [
+    ("sci08_light_speed", "지식", "빛의 속도 우주선을 탄다면 어디까지 갈까?", {"R1 · 재도전": "out/sci08_light_speed/thumbs_v2/R1.png", "R2 · 재도전": "out/sci08_light_speed/thumbs_v2/R2.png", "R3 · 재도전": "out/sci08_light_speed/thumbs_v2/R3.png"}, "12/13 상위 편 썸네일 재도전(CTR 2~3% → 4%+ 목표) · 영상 그대로 · 스튜디오 Test & Compare에 직접 교체 · 질문형 · 편마다 장치 다르게"),
+    ("sci05_earth_tunnel", "지식", "지구를 뚫고 뛰어내리면 반대편까지 몇 분?", {"R1 · 재도전": "out/sci05_earth_tunnel/thumbs_v2/R1.png", "R2 · 재도전": "out/sci05_earth_tunnel/thumbs_v2/R2.png", "R3 · 재도전": "out/sci05_earth_tunnel/thumbs_v2/R3.png"}, "12/13 상위 편 썸네일 재도전(CTR 2~3% → 4%+ 목표) · 영상 그대로 · 스튜디오 Test & Compare에 직접 교체 · 질문형 · 편마다 장치 다르게"),
+    ("sci01_seoul25", "지식", "서울 25개 구 한 번에 정리", {"R1 · 재도전": "out/sci01_seoul25/thumbs_v2/R1.png", "R2 · 재도전": "out/sci01_seoul25/thumbs_v2/R2.png", "R3 · 재도전": "out/sci01_seoul25/thumbs_v2/R3.png"}, "12/13 상위 편 썸네일 재도전(CTR 2~3% → 4%+ 목표) · 영상 그대로 · 스튜디오 Test & Compare에 직접 교체 · 질문형 · 편마다 장치 다르게"),
+    ("sci04_mbti", "지식", "당신의 MBTI는 가짜일 수 있다", {"R1 · 재도전": "out/sci04_mbti/thumbs_v2/R1.png", "R2 · 재도전": "out/sci04_mbti/thumbs_v2/R2.png", "R3 · 재도전": "out/sci04_mbti/thumbs_v2/R3.png"}, "12/13 상위 편 썸네일 재도전(CTR 2~3% → 4%+ 목표) · 영상 그대로 · 스튜디오 Test & Compare에 직접 교체 · 질문형 · 편마다 장치 다르게"),
     ("ep049_newyear_first_week", "주식", "새해 첫 주 폭락한 해, 5천만 원 넣은 사람들의 결말", {"G · 기본": "out/ep049_newyear_first_week/thumbs_v2/G.png", "I · 테스트": "out/ep049_newyear_first_week/thumbs_v2/I.png", "J · 테스트": "out/ep049_newyear_first_week/thumbs_v2/J.png"}, "12/13 썸네일 v2(위성 B컷 기준 · 질문+반전) G~L 6안 → 사용자 선택 G·I·J · 1/4(월) 17:50 주식 · 드래프트(승인 대기) · S&P500 76년(1950~2025) 첫 5거래일 vs 그해 결말 · 주인공 2016(첫 주 −5.96%) vs 2008 · 반전 첫 주 하락 27번 중 15번 상승 · 5천만 원 중앙값 5,242만 · 엔딩 콜백+경험 질문 · 클립 13자리(자리표시) · 새 도안 4종(hfwis_ep049) · 썸네일 A(DOAC 소로스+2016 차트 · 기본)·D(5천만 원)·F(한 줄 박스) 테스트 · 12/13 v2 연출(전광판·티커) · 소수점 한 자리 · 쇼츠 3개 비공개 KzgcRDi6Eso · 0nLI2eEq9vo(재렌더 교체) · 3Rxi6QLBLTE · 큐 1/4 18:20 · 21:20 · 1/5 12:20"),
     ("sci27_lost_newyear", "지식", "1월 1일, 원래는 사흘 쉬었다? 사라진 신정 연휴의 비밀", {"H · 기본": "out/sci27_lost_newyear/thumbs_v2/H.png", "K · 테스트(한 줄 박스)": "out/sci27_lost_newyear/thumbs_v2/K.png", "L · 테스트": "out/sci27_lost_newyear/thumbs_v2/L.png"}, "12/13 썸네일 v2(위성 B컷 기준 · 질문+반전) G~L 6안 → 사용자 선택 H·K·L · 1/4(월) 17:50 지식 · 드래프트(승인 대기) · 서울·생활 궁금증 '사라진 ○○' · 주인공 음력설과 귀성객 · 반전(약 33%) 쉬라는 신정은 조용, 평일 구정에 기차역 폭발 · 1985 민속의 날 · 1989 설 부활 · 엔딩 1984 달력 콜백+신정파/구정파 경험 질문 · 클립 12자리(자리표시) · 12/13 v2 연출(80년대 대한뉴스 필름 · hfwis_sci27r) · 원음 10곳 · 약 7분 · 썸네일 D(달력 · 기본)·E(서울역)·F(한 줄 박스) 테스트 · 쇼츠 3개 비공개 UI2bv87B5gg · ecagKeNEWxg · GCLX_gbzvD0 · 큐 1/4 18:20 · 21:20 · 1/5 12:20"),
     ("ep048_wallst_forecast_nasdaq", "주식", "버핏 · 다이먼 · 버리의 한마디, 그 뒤 나스닥은 어떻게 됐을까?", pick3("ep048_wallst_forecast_nasdaq", "ABF"), "12/13 업로드 jaTMMbhBVS4(사용자 OK) · 쇼츠 JxqCxgRdcUU · YAHfRV0xSlw · 6-uwHPDkmFw(③ 버핏 원음) · 큐 12/31 18:20 · 21:20 · 1/1 12:20 · 12/31(목) 17:50 공개 목표 · 인물 중심: 그랜섬 · 다이먼 · 머스크(6.2 이메일 → −15.0%) · 버리(반전) · 캐시 우드 · 달리오 · 버핏 실제 발언 → 그 뒤 나스닥(FRED) + 월가 평균 10번 중 2번 + 2027 하락 0곳 · 벤치마킹 9항목 새 도안 4종(wman · wdoc · wboard · wlineup) · 현장 클립 12자리 모두 실제 영상(12/12 v4 · 달리오 다보스 · 톰 리 2027 · NYSE 2022.2.24 · JP모건 AI · 크레이머 사과) · 썸네일 A(버핏 인물+차트+두 줄 띠 · 기본)·B(버리 'Sell' +30%)·F(다이먼 한 줄 박스) 테스트 · 2026 숫자는 12/30 종가로 갱신 필요"),
@@ -109,7 +113,7 @@ def main():
             d["shorts"].append({"id": s["id"], "at": s["at"], "mp4": mp4})
         for k, src in (th or {}).items():
             if P(src).exists():
-                n = f"{short}_{k[0]}.jpg"   # 라벨(예: 'E · 기본') 대신 글자 하나로 파일명
+                n = f"{short}_{k.split()[0]}.jpg"   # 라벨(예: 'E · 기본') 대신 글자 하나로 파일명
                 jpg(P(src), F / n)
                 z.write(F / n, f"{ch}_{short}_{title[:14].strip()}_{k}.jpg")
                 d["thumbs"][k] = "files/" + n
