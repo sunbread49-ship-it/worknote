@@ -282,6 +282,25 @@ def sci24_J():
     return im
 
 
+def sci21_C2():
+    """12/13 테라 C 다시: 아랄해 2000 vs 2026 위성 사진 두 장 크게 + '이 바다, 어디로 사라졌을까?'"""
+    im = Image.new("RGB", (W, H), (10, 14, 24))
+    d = ImageDraw.Draw(im)
+    for i, (name, tag) in enumerate((("terra_aral_2000.jpg", "2000년"), ("terra_aral_2026.jpg", "2026년"))):
+        x0 = 40 + i * 610
+        ph = photo(name, focus=(0.5, 0.5), size=(580, 440))
+        im.paste(ph, (x0, 250))
+        d = ImageDraw.Draw(im)
+        d.rectangle((x0, 250, x0 + 580, 690), outline=(240, 240, 240), width=5)
+        d.rounded_rectangle((x0 + 18, 268, x0 + 268, 344), 14, fill=YEL)
+        text(im, (x0 + 143, 306), tag, 54, (20, 20, 24), anchor="mm", stroke=0, shadow=False)
+    text(im, (130, 40), "NASA 위성이 27년 찍은 바다", 66, WHT, stroke=11)
+    text(im, (125, 118), "어디로 사라졌을까?", 120, YEL, fnt=FH, stroke=14)
+    text(im, (W - 20, 700), "사진: NASA Terra/MODIS", 22, (200, 200, 200), anchor="rd", stroke=0, shadow=False)
+    logo(im, "science")
+    return im
+
+
 # ── sci25 정전기 ───────────────────────────────────────────
 def sci25_D():
     """대결형: 전봇대 전선 22,900V vs 문고리 '딱' ?V · '누가 더 셀까?'"""
