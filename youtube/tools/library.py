@@ -126,7 +126,8 @@ def main():
                 jpg(s, F / n, 1600)
                 d["sheets"].append("files/" + n)
         pdf = ROOT / f"out/{ep}/draft.pdf"
-        if pdf.exists() and ((str(long.get("at") or "")[:10] >= __import__("datetime").date.today().isoformat()) or ("초안" in memo and not long.get("id"))):   # 12/8 큐 등록 전 초안도 PDF 포함 · 12/13 이미 공개된 편은 PDF 뺌(자료실 256MB 한도)
+        if pdf.exists() and not long.get("id") and "재도전" not in memo:   # 12/14 업로드(큐 등록)된 편은 PDF 뺌 · 승인 대기 초안만(256MiB 한도)
+            # 12/8 큐 등록 전 초안도 PDF 포함 · 12/13 이미 공개된 편은 PDF 뺌(자료실 256MB 한도)
             shutil.copy(pdf, F / f"{short}_draft.pdf")
             d["pdf"] = f"files/{short}_draft.pdf"
         eps.append(d)
