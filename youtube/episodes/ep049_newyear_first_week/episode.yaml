@@ -133,6 +133,7 @@ chapter_titles:
   5천만 원: 27번 넣어 봤다면
   결론: 오늘 밤 2027년 첫 주 · 여러분의 새해 첫 주는?
 scenes:
+# (12/13 최종 렌더 맞춤: 2008 컷 = 목소리 '2008년은' 11.1초 · 1991 컷 = '1991년은' 12.75초 → offset 6.2 · 7.85)
 # ── 01 인트로 (20초 안: 맥락 · 판돈 5천만 원 · 결말 미공개) · 첫 화면 = 썸네일 A와 같은 그림(소로스 + 2016 −6.0% 전광판) · 첫 문장 = 제목 ──
 - type: hf
   template: nwcount
@@ -140,8 +141,8 @@ scenes:
   src_tr: '지수: S&P500 일간 종가(Yahoo · FRED) 1950~2025 · 우리 계산 / 사진: World Economic Forum(CC BY-SA 2.0) · Wikimedia Commons / 영상: CNBC 2026.1.2'
   shots:
   - {img: nw_soros.jpg, pos: '50% 25%', year: '2016', label: '새해 첫 주 · S&P500', val: '−6.0%', bars: [-1.53, 0.20, -1.31, -2.37, -1.08], stamp: '1928년 이후 최악', stamp_at: 3.4, cap: "조지 소로스 · 2016.1.7 \"2008년 위기가 떠오른다\"", 'on': 1, offset: 0.0}
-  - {img: ev_lehman.jpg, year: '2008', label: '새해 첫 주 · S&P500', val: '−5.3%', stamp: '그해 연말 → ?', col: red, stamp_at: 0.7, cap: '2008.9 리먼 브러더스 본사', 'on': 2, offset: 4.9}
-  - {img: nw_desert.jpg, year: '1991', label: '전쟁 공포 · 새해 첫 주', val: '−4.6%', stamp: '그해 연말 → ?', stamp_at: 0.7, cap: '1991 걸프전 · 미 공군', 'on': 2, offset: 6.4}
+  - {img: ev_lehman.jpg, year: '2008', label: '새해 첫 주 · S&P500', val: '−5.3%', stamp: '그해 연말 → ?', col: red, stamp_at: 0.7, cap: '2008.9 리먼 브러더스 본사', 'on': 2, offset: 6.2}
+  - {img: nw_desert.jpg, year: '1991', label: '전쟁 공포 · 새해 첫 주', val: '−4.6%', stamp: '그해 연말 → ?', stamp_at: 0.7, cap: '1991 걸프전 · 미 공군', 'on': 2, offset: 7.85}
   - {img: nw_ball.jpg, year: '76년', label: '1950~2025 · 19,121거래일 전부 계산', val: '5,000만 → ?', col: amb, vfs: 92, stamp: '첫 주가 빠진 27번 · 그해 연말은?', stamp_at: 2.6, cap: '타임스스퀘어 새해 볼 드롭', 'on': 3, offset: 0.0}
   assets: [nw_soros.jpg, ev_lehman.jpg, nw_desert.jpg, nw_ball.jpg]
   clips:
@@ -218,6 +219,7 @@ scenes:
   end: 13.95
   source: "YouTube · Sam Stovall & Jeffrey Hirsch 대담"
   who: "제프리 허시 · '주식 트레이더 연감' 편집자"
+  who_early: 4.4
   width: 0.78
   subs:
   - [0.0, 5.05, "'1월이 가는 대로 한 해가 간다'는 말, 들어 보셨죠? 이것도 예일 허시가 만든 말이고요."]
@@ -315,6 +317,7 @@ scenes:
   notes:
   - {kick: '그해 하락 20번 중 첫 주부터 하락', num: '12', unit: '번', col: red, x: 170, 'y': 680, 'on': 2, offset: 1.6}
   - {kick: '가장 크게 빠진 4해 중 첫 주부터 하락', num: '3', unit: '해', col: red, x: 760, 'y': 680, 'on': 2, offset: 6.0}
+  - {kick: '2000.1.4 · Y2K 지나고 첫 주 하루', num: '−3.8', unit: '%', col: red, x: 1350, 'y': 680, 'on': 3, offset: 0.6}
   clips:
   narration:
   - 그럼 반대로, 진짜 크게 빠진 해들은 어땠을까요? 76년 중 그해 S&P500이 떨어진 건 20번이에요.
@@ -402,6 +405,13 @@ scenes:
   at_r16: [2, 1.6]
   fin_text: '오늘 밤 23:30 · 2027 개장'
   at_fin: [4, 5.4]
+  mid1_text: '첫 주 하락 27번 중 15번 · 연말엔 상승'
+  mid1_key: '15번'
+  at_m1: [2, 5.9]
+  mid2_text: '확률이지, 결말은 아니다'
+  mid2_key: '확률'
+  at_m2: [3, 0.4]
+  at_mend: [4, 0.0]
   q_top: 760
   clips:
   - {file: nw_first_close.mp4, box: [460, 230, 1000, 562], 'on': 4, offset: 0.05, hide: [4, 3.2], credit: 'CNBC · 2026.1.2 새해 첫 거래일 · 1년 전'}
@@ -419,7 +429,7 @@ scenes:
   source: "NYSE 개장 벨 · 2026.11.23"
   who: "뉴욕증권거래소 · 오전 9시 30분 개장 벨"
   subs:
-  - [1.6, 12.4, "(개장 벨 소리)"]
+  - [2.4, 13.0, "(개장 벨 소리)"]
   narration:
   - 뉴욕증권거래소에선 아침 9시 반, 이 벨 소리와 함께 장이 열려요.
 - type: outro

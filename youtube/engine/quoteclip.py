@@ -167,9 +167,10 @@ class QuoteClip(Scene):
                 G.blit(f, _badge("출처 · " + str(sp["source"])), (self.vx + 22, by), 0.95, "lt")
             else:
                 G.blit(f, _badge("출처 · " + str(sp["source"])), (self.vx + self.vw - 22, by), 0.95, "rt")
-        if sp.get("who") and tau >= 0:
+        we = sp.get("who_early")   # 선택(12/13): 내레이션 도중 이 초(장면 시작 기준)부터 이름표를 미리 띄움 → 긴 도입 동안 정지 화면 방지
+        if sp.get("who") and (tau >= 0 or (we is not None and t >= float(we))):
             wd = float(sp.get("who_dur", 3.5))
-            o = G.appear(tau, 0.25, 0.35) * (1 - G.appear(tau, 0.25 + wd, 0.4))
+            o = (G.appear(tau, 0.25, 0.35) if we is None else G.appear(t, float(we), 0.35)) * (1 - G.appear(tau, 0.25 + wd, 0.4))
             if o > 0:
                 G.blit(f, _who(str(sp["who"])), (self.vx + 40 - (1 - o) * 30, self.vy + self.vh - 190), o, "lb")
 

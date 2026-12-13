@@ -529,6 +529,14 @@ def t_nwend(v, th, dur):
         js += f'tl.to("#ner{k2}",{{borderColor:"{AMB}",duration:.6,ease:"power1.out"}},{ft:.3f});\n'
         if v.get("q"):
             js += _unscan("#nef", v.get("qt", ft + 4) - 0.35)
+    for k_ in (1, 2):   # 12/13 최종: 엔딩 느린 구간 가운데 한 줄 (mid1_text → mid2_text → 하이노트 전에 사라짐) · 멈춘 화면 방지
+        mt, mT = v.get(f"mid{k_}_text"), v.get(f"m{k_}")
+        if not mt or mT is None:
+            continue
+        body += f'<div id="nem{k_}" class="abs nwh" style="left:0;right:0;top:{v.get("q_top", 790)}px;text-align:center;font-size:{v.get("mid_fs", 58)}px;color:{WHT};opacity:0">{_mark(mt, v.get(f"mid{k_}_key"), "nwk")}</div>'
+        js += _scan(f"#nem{k_}", mT, 0.45, 8)
+        nxt = v.get("m2") if k_ == 1 and v.get("mid2_text") and v.get("m2") is not None else v.get("mend", v.get("fin", mT + 4) - 0.35)
+        js += _unscan(f"#nem{k_}", nxt - 0.05, 0.3)
     if v.get("q"):
         body += f'<div id="neq" class="abs nwh" style="left:0;right:0;top:{v.get("q_top", 790)}px;text-align:center;font-size:62px;color:{WHT};opacity:0">{_mark(v["q"], v.get("q_key"), "nwk")}</div>'
         js += _scan("#neq", v.get("qt", 1), 0.5, 8)
