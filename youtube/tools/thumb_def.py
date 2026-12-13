@@ -242,6 +242,46 @@ def sci24_F():
     return im
 
 
+# 12/13 사용자: 답을 말하지 않는 질문형 3종 (주어 명확 · 궁금증 명확) → H(기본) · I · J
+def sci24_H():
+    """질문형 · 산타 그림 오른쪽 + '산타가 선물을 다 돌리려면 / 1초에 몇 집?'"""
+    im = _nast_right(x=700)
+    text(im, (60, 210), "산타가 선물을 다 돌리려면", 72, WHT, stroke=12)
+    bb = text(im, (50, 320), "1초에", 170, WHT, fnt=FH, stroke=16)
+    text(im, (50, bb[3] - 10), "몇 집?", 210, YEL, fnt=FH, stroke=18)
+    logo(im, "science")
+    return im
+
+
+def sci24_I():
+    """질문형 · 1905년 영화 지붕 위 산타 + '선물 다 싣고 날려면 / 루돌프 몇 마리?'"""
+    im = photo("sci24_film_roof.jpg", focus=(0.5, 0.4), sat=1.0)
+    im = grad(im, "left", 0.88, 0.85)
+    text(im, (60, 200), "산타 썰매에 선물을 다 실으면", 70, WHT, stroke=12)
+    bb = text(im, (50, 300), "루돌프", 190, WHT, fnt=FH, stroke=16)
+    text(im, (50, bb[3] - 6), "몇 마리?", 190, YEL, fnt=FH, stroke=18)
+    logo(im, "science")
+    return im
+
+
+def sci24_J():
+    """질문형 · 별똥별 밤하늘 + 작은 산타 + '산타가 진짜 하룻밤에 날면 / 벌어지는 일'"""
+    im = photo("gem_fireball_alma.jpg", dark=0.45, blur=2, sat=0.8)
+    s = Image.open(ROOT / "assets/photos/sci24_nast.jpg").convert("RGB")
+    s = s.resize((int(s.width * 400 / s.height), 400), Image.LANCZOS)
+    fr = Image.new("RGB", (s.width + 24, s.height + 24), (245, 240, 230)); fr.paste(s, (12, 12))
+    fr = fr.rotate(-6, expand=True, fillcolor=(0, 0, 0))
+    m = fr.convert("L").point(lambda v: 255 if v > 3 else 0)
+    im.paste(fr, (W - fr.width - 40, H - fr.height - 30), m)
+    text(im, (60, 210), "산타가 하룻밤에 전 세계를 날면", 64, WHT, stroke=11)
+    d = ImageDraw.Draw(im)
+    f = font(FH, int(165 * 1.05)); bb = d.textbbox((60, 320), "벌어지는 일", font=f, stroke_width=0)
+    d.rounded_rectangle((bb[0] - 16, bb[1] - 10, bb[2] + 16, bb[3] + 10), 22, fill=YEL)
+    text(im, (60, 320), "벌어지는 일", 165, (20, 20, 24), fnt=FH, stroke=0, shadow=False)
+    logo(im, "science")
+    return im
+
+
 # ── sci25 정전기 ───────────────────────────────────────────
 def sci25_D():
     """대결형: 전봇대 전선 22,900V vs 문고리 '딱' ?V · '누가 더 셀까?'"""
