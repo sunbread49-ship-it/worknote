@@ -52,12 +52,9 @@ def _unscan(sel, t, d=0.3):
     return f'tl.to("{sel}",{{clipPath:"inset(100% 0% 0% 0%)",duration:{d},ease:"steps(6)"}},{t:.3f});\n'
 
 
-def _roll(eid, final, t, d=0.7):
-    """숫자 슬롯: 숫자 자리만 굴리다 final 에서 멈춤 (진행률로 정해지는 값 → 프레임마다 결정적)"""
-    f = final.replace("\\", "\\\\").replace('"', '\\"')
-    return (f'{{const e=document.getElementById("{eid}");const o={{p:0}};'
-            f'tl.to(o,{{p:1,duration:{d},ease:"power1.out",onUpdate:()=>{{const k=Math.floor(o.p*26);'
-            f'e.textContent=o.p>=0.999?"{f}":"{f}".replace(/[0-9]/g,(c,i)=>String((k*7+i*3+(+c))%10));}}}},{t:.3f});}}\n')
+def _roll(eid, final, t, d=0.35):
+    """숫자 켜짐: 처음부터 최종 값만 보여 주고 LED 깜빡임으로 강조 (12/13 검수: 굴리는 중간 숫자가 프레임에 찍혀 값이 틀려 보임 → 중간 숫자 없음)"""
+    return f'tl.fromTo("#{eid}",{{opacity:.25}},{{opacity:1,duration:{d / 4:.3f},repeat:3,yoyo:true,ease:"steps(1)"}},{t:.3f});tl.set("#{eid}",{{opacity:1}},{t + d + 0.02:.3f});\n'
 
 
 @lru_cache(None)
@@ -119,14 +116,14 @@ def t_nwcount(v, th, dur):
                  f'<div id="ncv{i}" class="ld" style="--c:{col};--d:7px;font-size:{s.get("vfs", 104)}px;margin-top:14px">{_esc(s.get("val", ""))}</div>'
                  f'<div id="ncs{i}" class="lg" style="{O};font-size:34px;color:{col};margin-top:10px;opacity:0">{_esc(s.get("stamp", ""))}</div></div></div>')
         T = s["T"]
-        js += _scan(f"#nc{i}", T, 0.5, 10) + _roll(f"ncy{i}", s["year"], T + 0.05, 0.6)
+        js += _scan(f"#nc{i}", T, 0.4, 10) + _roll(f"ncy{i}", s["year"], T + 0.4, 0.3)
         if s.get("val"):
             js += _roll(f"ncv{i}", s["val"], T + 0.5, 0.6)
         if s.get("stamp"):
             ts = T + s.get("stamp_at", 1.2)
             js += f'tl.fromTo("#ncs{i}",{{opacity:0}},{{opacity:1,duration:.05,repeat:3,yoyo:true}},{ts:.3f});tl.set("#ncs{i}",{{opacity:1}},{ts + 0.25:.3f});\n'
-        if i + 1 < len(shots):
-            js += _unscan(f"#nc{i}", shots[i + 1]["T"] - 0.3)
+        if i + 1 < len(shots):   # 다음 컷이 켜지는 동안 같은 방향으로 지움 → 빈 화면 없는 닦아 내기
+            js += _unscan(f"#nc{i}", shots[i + 1]["T"], 0.4)
     return body, css, js
 
 

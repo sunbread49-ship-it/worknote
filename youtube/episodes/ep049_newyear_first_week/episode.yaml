@@ -135,8 +135,8 @@ scenes:
   src_tr: '지수: S&P500 일간 종가(Yahoo · FRED) 1950~2025 · 우리 계산 / 사진: World Economic Forum(CC BY-SA 2.0) · Wikimedia Commons / 영상: 자리표시 ①'
   shots:
   - {img: nw_soros.jpg, pos: '50% 25%', year: '2016', label: '새해 첫 주 · S&P500', val: '−6.0%', stamp: '1928년 이후 최악', stamp_at: 3.4, cap: "조지 소로스 · 2016.1.7 \"2008년 위기가 떠오른다\"", 'on': 1, offset: 0.0}
-  - {img: ev_lehman.jpg, year: '2008', label: '새해 첫 주 · S&P500', val: '−5.3%', stamp: '그해 연말 → ?', col: red, stamp_at: 0.9, cap: '2008.9 리먼 브러더스 본사', 'on': 2, offset: 4.2}
-  - {img: nw_desert.jpg, year: '1991', label: '전쟁 공포 · 새해 첫 주', val: '−4.6%', stamp: '그해 연말 → ?', stamp_at: 0.9, cap: '1991 걸프전 · 미 공군', 'on': 2, offset: 5.6}
+  - {img: ev_lehman.jpg, year: '2008', label: '새해 첫 주 · S&P500', val: '−5.3%', stamp: '그해 연말 → ?', col: red, stamp_at: 0.7, cap: '2008.9 리먼 브러더스 본사', 'on': 2, offset: 4.9}
+  - {img: nw_desert.jpg, year: '1991', label: '전쟁 공포 · 새해 첫 주', val: '−4.6%', stamp: '그해 연말 → ?', stamp_at: 0.7, cap: '1991 걸프전 · 미 공군', 'on': 2, offset: 6.4}
   - {img: nw_ball.jpg, year: '76년', label: '1950~2025 · 19,121거래일 전부 계산', val: '5,000만 → ?', col: amb, vfs: 92, stamp: '첫 주가 빠진 27번 · 그해 연말은?', stamp_at: 2.6, cap: '타임스스퀘어 새해 볼 드롭', 'on': 3, offset: 0.0}
   assets: [nw_soros.jpg, ev_lehman.jpg, nw_desert.jpg, nw_ball.jpg]
   clips:
