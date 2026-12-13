@@ -92,7 +92,7 @@ def C():
     d = ImageDraw.Draw(im)
     s = pd.read_csv(ROOT / "episodes" / EP / "data/ORCL.csv", parse_dates=["date"]).set_index("date").close["2025-01-01":]
     s = s.resample("W-FRI").last().dropna()
-    x0, x1, y0, y1 = 500, 1230, 70, 500
+    x0, x1, y0, y1 = 500, 1230, 80, 400
     hi, lo = s.max(), 80
     pts = [(x0 + (x1 - x0) * i / (len(s) - 1), y0 + (y1 - y0) * (hi - v) / (hi - lo)) for i, v in enumerate(s.values)]
     k = int(s.values.argmax())
@@ -107,8 +107,8 @@ def C():
         by = y - 70 if y < 300 else y + 20
         d.rounded_rectangle((bx - 10, by, bx + tw + 10, by + 50), 8, fill=YEL)
         d.text((bx, by + 25), t, font=f, fill=(14, 14, 16), anchor="lm")
-    T._band(im, 566, "세계 1위 부자 만든 주식", 56, (8, 8, 10))
-    T._band(im, 640, "오라클 -70%, 이번엔?", 64, (226, 30, 30))
+    T._band(im, 494, "세계 1위 부자 만든 주식", 76, (8, 8, 10))   # 12/14 사용자: 아래 두 줄 크게
+    T._band(im, 590, "오라클 -70%, 이번엔?", 92, (226, 30, 30))
     T._credit_tr(im, "사진: Oracle PR · CC BY 2.0")
     T.logo(im, "stock")
     return im

@@ -99,6 +99,7 @@ def A():
     ink_text(im, (650, 300), "망하기", 150, CHILI)
     ink_text(im, (650, 460), "직전?", 150, CHILI, marker=MUST)
     credit(im, "사진: Wikimedia Commons · CC BY-SA 4.0")
+    im = sy_logo(im, (1010, 70), 210)
     T.logo(im, "science")
     return im
 
@@ -147,8 +148,55 @@ OB.SPEC[EP] = dict(
     card_xy=(60, 70))
 
 
+LOGO = ROOT / "assets/photos/bd_logo.png"
+
+
+def sy_logo(im, xy, w, plate=True):
+    """12/14 사용자: A·D에 삼양 로고 · 회사를 가리킬 때만 · 변형 없이(비율 유지) · 흰 판 위"""
+    if not LOGO.exists():
+        return im
+    lg = Image.open(LOGO).convert("RGBA")
+    lg = lg.resize((w, int(lg.height * w / lg.width)), Image.LANCZOS)
+    im = im.convert("RGBA")
+    x, y = xy
+    if plate:
+        pad = 18
+        pl = Image.new("RGBA", (lg.width + pad * 2, lg.height + pad * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(pl).rounded_rectangle((0, 0, pl.width - 1, pl.height - 1), 14, fill=(255, 255, 255, 255))
+        OB.shadow_paste(im, pl.convert("RGB"), (x - pad, y - pad), radius=14, alpha=150, r=12)
+    im.alpha_composite(lg, (x, y))
+    return im.convert("RGB")
+
+
+def bubble(lines, size=54):
+    """12/14 사용자: 댓글창 양식일 필요 없음 → 크게 읽히는 말풍선(작성자 표시 없음)"""
+    f = T.font(T.FH, size)
+    w = int(max(f.getlength(t) for t in lines)) + 90
+    h = int(len(lines) * size * 1.32) + 70
+    b = Image.new("RGBA", (w, h + 46), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 36, fill=(255, 255, 255, 255))
+    d.polygon([(w * .68, h - 4), (w * .82, h - 4), (w * .86, h + 44)], fill=(255, 255, 255, 255))
+    y = 38
+    for i, t in enumerate(lines):
+        d.text((45, y), t, font=f, fill=CHILI if i == len(lines) - 1 else (20, 20, 24))
+        y += size * 1.32
+    return b
+
+
 def D():
-    im = OB.render(EP)
+    im = OB.render(EP)            # 배경 · 봉지 · 아래 한 줄 박스
+    im = im.convert("RGBA")
+    # 댓글 카드 자리(60,70)를 말풍선으로 덮는다
+    bg = OB.cover(Image.open(ROOT / "assets/photos" / OB.SPEC[EP]["bg"]).convert("RGB"), (W, H), (0.5, 0.5)).filter(ImageFilter.GaussianBlur(10))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
+    im.paste(bg.crop((0, 0, 680, 470)), (0, 0))
+    bb = bubble(["어릴 때 먹던 삼양라면,", "불닭이랑", "같은 회사?"], 62)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 170), (68, 134), bb.getchannel("A"))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+    im.alpha_composite(bb, (60, 120))
+    im = sy_logo(im.convert("RGB"), (1020, 70), 190)
     T.logo(im, "science")
     return im
 
