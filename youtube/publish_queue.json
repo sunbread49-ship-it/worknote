@@ -2688,6 +2688,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "1BOXQHnNe4k",
+  "at": "2026-12-15T20:20",
+  "note": "sci05_earth_tunnel 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "Hi3cnilX62I",
   "at": "2026-12-15T21:20",
@@ -2699,6 +2706,13 @@
   "id": "1K1ZCaaMq74",
   "at": "2026-12-16T12:20",
   "note": "ep047_pension_december 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "pUz8ICzMc40",
+  "at": "2026-12-16T20:20",
+  "note": "sci08_light_speed 전용쇼츠1",
   "done": null
  },
  {
@@ -2745,6 +2759,13 @@
  },
  {
   "channel": "stock",
+  "id": "XJFQcmKHz4k",
+  "at": "2026-12-17T20:20",
+  "note": "ep023_nasdaq_minus20 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "UMflpmB6ZhA",
   "at": "2026-12-17T21:20",
   "note": "ep043_zeberg_sequence 전용쇼츠2",
@@ -2769,6 +2790,13 @@
   "id": "uwM4vluKkAo",
   "at": "2026-12-18T12:20",
   "note": "sci22_solstice_cold 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "TA6dE0u3lRA",
+  "at": "2026-12-20T20:20",
+  "note": "ep030_soxl_sim 전용쇼츠1",
   "done": null
  },
  {
@@ -3003,6 +3031,20 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "q0b-MQyeyPo",
+  "at": "2027-01-04T17:50",
+  "note": "ep049_newyear_first_week long",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "-XnCrgnWVTA",
+  "at": "2027-01-04T17:50",
+  "note": "sci27_lost_newyear long",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "UI2bv87B5gg",
   "at": "2027-01-04T18:20",
@@ -3047,6 +3089,13 @@
  {
   "channel": "science",
   "id": "GCLX_gbzvD0",
+  "at": "2027-01-05T12:20",
+  "note": "sci27_lost_newyear 전용쇼츠3",
+  "done": "replaced 12/13 ③ 루프 엔딩 재렌더 · 삭제"
+ },
+ {
+  "channel": "science",
+  "id": "KR4FspsXs8I",
   "at": "2027-01-05T12:20",
   "note": "sci27_lost_newyear 전용쇼츠3",
   "done": null

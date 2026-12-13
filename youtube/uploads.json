@@ -1206,9 +1206,28 @@
       "publish_at": "2027-01-04T21:20"
     },
     "sci27_lost_newyear_s30_3": {
-      "id": "GCLX_gbzvD0",
+      "id": "KR4FspsXs8I",
       "title": "쉬라는 신정엔 조용, 평일 구정엔 기차역이 터졌다 #설날 #신정 #구정 #공휴일 #shorts",
       "publish_at": "2027-01-05T12:20"
+    },
+    "sci27_lost_newyear_s30_3_v1": {
+      "id": "GCLX_gbzvD0",
+      "title": "쉬라는 신정엔 조용, 평일 구정엔 기차역이 터졌다 #설날 #신정 #구정 #공휴일 #shorts",
+      "publish_at": "2027-01-05T12:20",
+      "deleted": true,
+      "note": "12/13 쇼츠 규칙(③ 루프 · 행동 유도 멘트 금지)으로 끝줄 교체 재렌더 · 교체 삭제"
+    },
+    "sci05_earth_tunnel_s30_1": {
+      "id": "1BOXQHnNe4k",
+      "title": "서울에서 지구 뚫고 뛰어내리면, 반대편까지 몇 분? #지구관통 #상상실험 #과학 #지구 #shorts",
+      "publish_at": "2026-12-15T20:20",
+      "long_id": "bBsz04filjU"
+    },
+    "sci08_light_speed_s30_1": {
+      "id": "pUz8ICzMc40",
+      "title": "인류가 49년 날아간 거리, 빛으로는 얼마나 걸릴까? #보이저1호 #빛의속도 #우주 #과학 #shorts",
+      "publish_at": "2026-12-16T20:20",
+      "long_id": "AoQ50wH_7BU"
     }
   },
   "ep010_korea_us": {
@@ -1608,6 +1627,12 @@
       "id": "1NuuBipi528",
       "title": "한 번에 vs 나눠서 9번 중 7번은? #나스닥 #미국주식 #폭락장 #shorts",
       "publish_at": "2026-11-23T19:50:00+09:00"
+    },
+    "s30_1": {
+      "id": "XJFQcmKHz4k",
+      "title": "나스닥 -20% 날 1,000만 원 샀다면? 40년 9번의 결말 #나스닥 #나스닥폭락 #미국주식 #백테스트 #shorts",
+      "publish_at": "2026-12-17T20:20",
+      "long_id": "mKgNwz--Qe8"
     }
   },
   "sci04_mbti": {
@@ -3026,6 +3051,12 @@
       "publish_at": "2027-01-05T12:20",
       "deleted": true,
       "note": "12/13 ③도 루프 엔딩으로 다시 렌더 · 교체 삭제"
+    },
+    "long": {
+      "id": "q0b-MQyeyPo",
+      "title": "새해 첫 주 폭락한 해, 5천만 원 넣은 사람들의 결말",
+      "at": "2026-12-13T22:54:38.900982+09:00",
+      "publish_at": "2027-01-04T17:50:00+09:00"
     }
   },
   "ep048_wallst_forecast_nasdaq": {
@@ -3056,6 +3087,14 @@
       "publish_at": "2027-01-01T12:20",
       "deleted": true,
       "note": "12/13 '버핏 실제 목소리' 태그 상자 제거 · 루프 엔딩 재렌더 · 교체 삭제"
+    }
+  },
+  "sci27_lost_newyear": {
+    "long": {
+      "id": "-XnCrgnWVTA",
+      "title": "1월 1일, 원래는 사흘 쉬었다? 사라진 신정 연휴의 비밀",
+      "at": "2026-12-13T22:54:46.484299+09:00",
+      "publish_at": "2027-01-04T17:50:00+09:00"
     }
   }
 }
