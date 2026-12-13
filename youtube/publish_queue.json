@@ -3130,6 +3130,27 @@
  },
  {
   "channel": "stock",
+  "id": "s-NEIUO1lac",
+  "at": "2027-01-07T18:20",
+  "note": "ep050_oracle_minus70 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "-eT-HjvktJk",
+  "at": "2027-01-07T21:20",
+  "note": "ep050_oracle_minus70 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "ukvmYI0wBzg",
+  "at": "2027-01-08T12:20",
+  "note": "ep050_oracle_minus70 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex long · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T17:50)",

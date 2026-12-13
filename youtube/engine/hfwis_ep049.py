@@ -549,3 +549,4 @@ TEMPLATES.update({"nwcount": t_nwcount, "nwboard": t_nwboard, "nwdots": t_nwdots
 SFX.update({"nwcount": [], "nwboard": [("total", "pop", 0.45)], "nwdots": [("fw", "whoosh", 0.35), ("m", "pop", 0.4), ("res", "pop", 0.45)],
             "nwwall": [("f5", "whoosh", 0.35), ("flip", "whoosh", 0.4)], "nwmeter": [("n", "pop", 0.4)],
             "nwstack": [("hit", "pop", 0.4)], "nwzip": [], "nwend": []})
+from . import hfwis_ep050  # noqa: E402,F401  ep050 오라클 -70% 편 (12/14 새 도안 8종 · 측량 노트)

@@ -136,6 +136,14 @@ TITLES = {
         1: "새해 첫 주 -6%에 다 팔았다면? 그해 연말",
         2: "전쟁 앞둔 새해 첫 주, 주식 샀다면?",
         3: "새해 첫 주 폭락 때 5천만 원, 연말엔 얼마?"},
+    "ep050_oracle_minus70": {   # 12/14 오라클 -70% 편 · 공개 1/7 18:20 · 21:20 · 1/8 12:20
+        "long": "오라클 -70%, 지금 사면? 과거 2번의 결말",
+        "tags": "#오라클 #ORCL #미국주식 #백테스트 #shorts",
+        "foot": "※ 과거 데이터 계산이며 매수 · 매도 추천이 아닙니다.",
+        "credit": "사진: The White House · Thomas J. O'Halloran(퍼블릭 도메인) · Oracle PR · Oracle PR Hartmann Studios · Håkan Dahlström (CC BY 2.0) · Derrick Coetzee (CC0) · 모두 Wikimedia Commons",
+        1: "세계 1위 부자가 된 날, 그 주식을 샀다면?",
+        2: "오라클 -70% 날 5천만 원, 5년 뒤 8억 vs 5,239만",
+        3: "하루 +36% 오른 오라클, 따라 산 사람은?"},
     "ep048_wallst_forecast_nasdaq": {
         "long": "버핏 · 다이먼 · 버리의 한마디, 그 뒤 나스닥은 어떻게 됐을까?",
         "tags": "#나스닥 #마이클버리 #제이미다이먼 #워런버핏 #월가전망 #shorts",
