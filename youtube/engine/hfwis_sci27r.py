@@ -173,7 +173,7 @@ def t_r27cal(v, th, dur):
                    f'tl.to("{sel} span",{{color:"#fff",duration:.1}},{T:.3f});\n')
             body += f'<div id="cs{k}" class="abs seal" style="opacity:{op0};transform:rotate(-10deg)">{ch}</div>'
             js += f'tl.fromTo("#cs{k}",{{opacity:0,scale:2.2,rotation:-24}},{{opacity:1,scale:1,rotation:-10,duration:{z(.2)},ease:"back.out(2)"}},{T + z(.18):.3f});\n'
-            js += f'(function(){{var c=document.querySelector("{sel}"),pg=document.getElementById("cp{p}"),s=document.getElementById("cs{k}");s.style.left=(c.offsetParent.offsetLeft+c.offsetLeft+c.offsetWidth-46)+"px";s.style.top=(c.offsetParent.offsetTop+c.offsetTop-14)+"px";}})();\n'
+            js += f'(function(){{var c=document.querySelector("{sel}"),pg=document.getElementById("cp{p}"),s=document.getElementById("cs{k}");var z=Math.min(58,Math.round(c.offsetHeight*.46));s.style.width=s.style.height=s.style.lineHeight=z+"px";s.style.fontSize=Math.round(z*.68)+"px";s.style.left=(c.offsetParent.offsetLeft+c.offsetLeft+c.offsetWidth-z*.62)+"px";s.style.top=(c.offsetParent.offsetTop+c.offsetTop-z*.42)+"px";}})();\n'
         elif kind == "plain":
             body += f'<div id="cs{k}" class="abs inkst" style="opacity:{op0 * .95};transform:rotate(-8deg)">{_esc(m.get("seal", "평일"))}</div>'
             js += f'tl.fromTo("#cs{k}",{{opacity:0,scale:2.4,rotation:4}},{{opacity:.95,scale:1,rotation:-8,duration:{z(.2)},ease:"back.out(2)"}},{T:.3f});\n'
