@@ -792,50 +792,40 @@ EP49 = "ep049_newyear_first_week"
 SPX49 = f"episodes/{EP49}/data/SPX.csv"
 
 
-ORB = str(ROOT / "assets/fonts/Orbit-Regular.ttf")
-AMB49, RED49, GRN49 = (255, 178, 26), (255, 59, 78), (43, 255, 136)
+PRB = str(ROOT / "assets/fonts/Pretendard-Black.otf")
+AMB49, RED49, GRN49 = (245, 197, 66), (240, 96, 93), (93, 187, 138)   # 12/13 v3: wisdom 노랑 · 빨강 · 차분한 초록
 
 
 def _led49(im, xy, s, size, col, pitch=8, anchor="la", fnt=None):
-    """LED 전광판 글씨(점으로 찍힘 + 번짐) — 롱폼 ep049 전광판 콘셉트와 같은 결"""
-    L = Image.new("L", im.size, 0)
-    ImageDraw.Draw(L).text(xy, s, font=font(fnt or FH, size), fill=255, anchor=anchor, stroke_width=max(2, size // 40), stroke_fill=255)
-    dots = Image.new("L", im.size, 0)
-    dd = ImageDraw.Draw(dots)
-    r = pitch * 0.42
-    bb = L.getbbox() or (0, 0, 0, 0)
-    for yy in range(bb[1] - pitch, bb[3] + pitch, pitch):
-        for xx in range(bb[0] - pitch, bb[2] + pitch, pitch):
-            dd.ellipse((xx - r, yy - r, xx + r, yy + r), fill=255)
-    m = Image.composite(L, Image.new("L", im.size, 0), dots)
-    glow = L.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.55))
-    base = im.convert("RGB")
-    base = Image.composite(Image.new("RGB", im.size, col), base, glow)
-    base = Image.composite(Image.new("RGB", im.size, tuple(min(255, c + 40) for c in col)), base, m)
-    im.paste(base)
+    """v3: 크고 깨끗한 숫자(Pretendard Black) · 점 글씨 · 빛 번짐 없음 (이름은 v2 호환용)"""
+    ImageDraw.Draw(im).text(xy, s, font=font(fnt or PRB, size), fill=col, anchor=anchor)
 
 
 def _board49(im):
-    """검정 LED 판 + 점 격자"""
-    d = ImageDraw.Draw(im)
-    for yy in range(4, H, 10):
-        for xx in range(4, W, 10):
-            d.point((xx, yy), fill=(30, 32, 38))
+    """v3: 차분한 차콜 바탕(점 격자 없음)"""
+    ImageDraw.Draw(im).rectangle((0, 0, W, H), fill=(17, 18, 21))
 
 
 def ep049_A():
-    """A · 인물 + 숫자 + 아래 두 줄 띠(DOAC 구조) × LED 전광판 = 롱폼 첫 화면(장면 01 첫 컷)과 같은 그림
+    """A · 인물 + 숫자 + 아래 두 줄 띠(DOAC 구조) · v3 차분한 wisdom 톤 = 롱폼 첫 화면(장면 01 첫 컷)과 같은 그림
     소로스(왼쪽 베젤 안) + '2016' 호박색 · '-6.0%' 빨강 LED · 소로스 원문 'reminds me of the crisis we had in 2008' → '2008년 위기 떠올라'"""
     im = Image.new("RGB", (W, H), (7, 8, 10))
     _board49(im)
     d = ImageDraw.Draw(im)
     px, py, pw, ph_ = 40, 112, 560, 420
-    d.rectangle((px - 8, py - 8, px + pw + 8, py + ph_ + 8), fill=(42, 45, 53))
-    d.rectangle((px - 3, py - 3, px + pw + 3, py + ph_ + 3), fill=(10, 10, 12))
+    d.rectangle((px - 4, py - 4, px + pw + 4, py + ph_ + 4), outline=(90, 92, 98), width=2)
     im.paste(photo("nw_soros.jpg", focus=(0.5, 0.22), size=(pw, ph_), sat=0.95), (px, py))
-    _led49(im, (640, 96), "2016", 170, AMB49, pitch=9)
-    text(im, (648, 300), "새해 첫 주 · S&P500", 40, (242, 244, 248), stroke=6)
-    _led49(im, (630, 360), "-6.0%", 150, RED49, pitch=9)
+    _led49(im, (640, 110), "2016", 128, AMB49)
+    text(im, (648, 290), "새해 첫 주 · S&P500", 40, (242, 244, 248), stroke=6)
+    _led49(im, (636, 345), "-6.0%", 140, RED49)
+    # 첫 주 5일 누적 가는 막대(롱폼 장면 01 첫 컷과 같은 그림) · 실제 값
+    v = _wk(SPX49, 2016)[1:]
+    d = ImageDraw.Draw(im)
+    bx0, by0 = 1000, 128
+    d.line((bx0 - 10, by0, bx0 + 250, by0), fill=(150, 152, 158), width=2)
+    for j, p in enumerate(v):
+        hgt = abs(p) * 20
+        d.rectangle((bx0 + j * 46, by0, bx0 + j * 46 + 24, by0 + hgt), fill=RED49)
     _band(im, 560, "소로스 \"2008년 위기 떠올라\"", 60, (8, 8, 10))
     _band(im, 636, "그해 연말은?", 66, (226, 30, 30))
     _credit_tr(im, "사진: WEF · CC BY-SA 2.0 (Wikimedia Commons)")
@@ -858,19 +848,17 @@ def ep049_B():
     d = ImageDraw.Draw(im)
     for k, (img, y, tag) in enumerate((("nw_sse.jpg", 2016, "-6.0%"), ("ev_lehman.jpg", 2008, "-5.3%"))):
         x0 = 30 + k * 625
-        d.rectangle((x0 - 6, 24, x0 + 600 + 6, 530), fill=(42, 45, 53))
-        d.rectangle((x0, 30, x0 + 600, 524), fill=(7, 8, 10))
+        d.rounded_rectangle((x0 - 2, 28, x0 + 602, 526), 12, fill=(24, 25, 28), outline=(70, 72, 78), width=2)
         im.paste(photo(img, focus=(0.5, 0.4), size=(600, 230), dark=0.25), (x0, 30))
         _led49(im, (x0 + (90 if k == 0 else 24), 40), str(y), 110, AMB49, pitch=8)
         v = _wk(SPX49, y)[1:]
         d = ImageDraw.Draw(im)
-        for i, p in enumerate(v):   # 하루 등락을 LED 점 기둥으로 (아래로 = 하락)
-            cx = x0 + 60 + i * 64
-            n = max(1, round(abs(p) / 0.25))
-            col = RED49 if p < 0 else GRN49
-            for j in range(n):
-                yy = 285 + j * 12 if p < 0 else 285 - j * 12
-                d.ellipse((cx - 5, yy - 5, cx + 5, yy + 5), fill=col)
+        d.line((x0 + 30, 285, x0 + 340, 285), fill=(120, 122, 128), width=2)
+        for i, p in enumerate(v):   # 하루 등락 = 가는 막대 (아래로 = 하락 · 빨강)
+            cx = x0 + 60 + i * 60
+            hgt = abs(p) * 30
+            col = RED49 if p < 0 else (150, 152, 158)
+            d.rectangle((cx - 12, 285, cx + 12, 285 + hgt) if p < 0 else (cx - 12, 285 - hgt, cx + 12, 285), fill=col)
         text(im, (x0 + 360, 262), "새해 첫 주", 34, (242, 244, 248), stroke=5)
         _led49(im, (x0 + 340, 320), tag, 92, RED49, pitch=7)
     _band(im, 560, "똑같이 폭락한 새해 첫 주", 60, (8, 8, 10))
@@ -892,8 +880,10 @@ def ep049_C():
     for i, y in enumerate(range(1950, 2026)):
         x, yy = X0 + (i % cols) * (tw + g), 140 + (i // cols) * (th + g)
         dn = R[str(y)]["f5"] < 0
-        d.rounded_rectangle((x, yy, x + tw, yy + th), 5, fill=(40, 8, 12) if dn else (16, 17, 20), outline=RED49 if dn else (44, 46, 54), width=3)
-        d.text((x + tw / 2, yy + th / 2), f"'{y % 100:02d}", font=font(ORB, 22), fill=RED49 if dn else (90, 94, 104), anchor="mm")
+        d.rounded_rectangle((x, yy, x + tw, yy + th), 6, fill=(30, 31, 35))
+        if dn:
+            d.ellipse((x + tw - 16, yy + 6, x + tw - 6, yy + 16), fill=RED49)
+        d.text((x + tw / 2, yy + th / 2), f"'{y % 100:02d}", font=font(FB, 22), fill=(240, 240, 240) if dn else (110, 112, 118), anchor="mm")
     text(im, (70, 470), "새해 첫 주 빠진 27번", 74, WHT, stroke=11)
     bb = text(im, (60, 690), "1년도 망했을까", 130, WHT, fnt=FH, stroke=14, anchor="ls")
     text(im, (bb[2] + 14, 690), "?", 150, YEL, fnt=FH, stroke=14, anchor="ls")
@@ -926,10 +916,7 @@ def ep049_D():
 
 def ep049_E():
     """E · 2027 첫 주 LED 빈 5칸(깜빡이는 '?') + '오늘 밤 시작' / '1년을 맞힐까?' — 롱폼 엔딩(nwend)과 같은 결"""
-    im = Image.new("RGB", (W, H), (7, 8, 10))
-    bg = photo("nw_ball.jpg", focus=(0.5, 0.4), dark=0.6, blur=5)
-    im = Image.blend(im, bg, 0.7)
-    _board49(im)
+    im = photo("nw_ball.jpg", focus=(0.5, 0.4), dark=0.72, blur=10, sat=0.6)
     d = ImageDraw.Draw(im)
     days = ["1/4", "1/5", "1/6", "1/7", "1/8"]
     cw, gap, y0 = 200, 24, 150
@@ -938,8 +925,8 @@ def ep049_E():
     d = ImageDraw.Draw(im)
     for i, dt in enumerate(days):
         x = x0 + i * (cw + gap)
-        d.rounded_rectangle((x, y0, x + cw, y0 + 220), 8, fill=(7, 8, 10), outline=AMB49, width=5)
-        d.text((x + cw / 2, y0 + 34), dt, font=font(ORB, 34), fill=(138, 143, 154), anchor="mm")
+        d.rounded_rectangle((x, y0, x + cw, y0 + 220), 12, fill=(24, 25, 28), outline=(110, 112, 118), width=2)
+        d.text((x + cw / 2, y0 + 34), dt, font=font(FB, 34), fill=(163, 166, 173), anchor="mm")
         _led49(im, (x + cw / 2, y0 + 140), "?", 120, AMB49, pitch=8, anchor="mm")
         d = ImageDraw.Draw(im)
     text(im, (70, 470), "오늘 밤 시작하는 새해 첫 주", 70, WHT, stroke=11)

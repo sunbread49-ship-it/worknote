@@ -1,15 +1,16 @@
-"""wisdom 스타일 · ep049 새해 첫 주 편 — 이번 편 시각 콘셉트: '타임스스퀘어 새해 전광판 + 월가 티커 테이프' (12/13 v2 · 연출 전면 교체)
-  직전 편(월가 전망: 흑백+빨간 사선 인물 · 종이 카드 · 폴라로이드 보드 · 라인업 · 달력 동그라미 · 폰 알림 / 반등일 · 200일선: 선 차트)과 겹치는 도안 없음
-  공통: 검정 LED 판(점 격자) · 금속 베젤 · 호박색(#FFB21A) / LED 초록 · LED 빨강 · 숫자 = 점으로 찍힌 LED 글자 · 제목 글꼴 = Orbit(전자 간판체)
-        · 등장 = 위→아래 줄 단위로 켜지는 '스캔' · 숫자 = 슬롯처럼 굴러서 멈춤 · 위쪽 티커 테이프(76년 첫 주 성적)가 계속 흐름
-  nwcount  인트로 전광판: 왼쪽 베젤 사진 · 오른쪽 LED 연도(굴러서 멈춤) + 한 줄 + 숫자 → 다음 해로 스캔 교체
-  nwboard  시세판: 날짜 | 그날 등락 | 누적 LED 막대 | 누적 값 | 뉴스 칸 · 1판 또는 2판(위아래) · 값 null = 깜빡이는 '?'
-  nwdots   LED 점 차트: 주마다 한 줄의 점 기둥(0선 위 초록 · 아래 빨강 · 첫 주 호박색) · 1판 또는 2판(좌우) · 끝 값 · 5천만 원 계산기
-  nwwall   76칸 연도 전광판: 칸이 켜지고(첫 주 하락 = 빨강) → 나머지 꺼짐 → 그해 결말 색으로 바뀜 · LED 계수기
-  nwmeter  LED 눈금 막대(0.5%p 한 칸) + 결론 한 줄
-  nwstack  5천만 원 결말 칸 쌓기(250만 원 구간) · 처음 호박색 → 이익 초록 / 손실 빨강
-  nwzip    뉴스 전광판 띠(타임스스퀘어 뉴스 자막띠 오마주): 헤드라인이 오른쪽에서 흘러와 멈춤 · 아래 날짜 · 한 줄 · LED 계수기
-  nwend    엔딩: 2016 첫 주 다섯 칸(켜짐) → 연말 / 2027 첫 주 다섯 칸(깜빡이는 ?) + 질문
+"""wisdom 스타일 · ep049 새해 첫 주 편 — 12/13 v3: '위즈덤 톤 안에서 콘셉트만 다르게' (사용자: v2 전광판은 너무 화려함)
+  콘셉트 = '새해 첫 주 다섯 칸 성적표' — 얇은 선 5칸 띠 · 조용한 회색 76칸 연도 격자(빨강 · 초록 점만) · 차분한 막대(빨간 음영 + % 라벨)
+  공통: 차콜 바탕(wisdom 기본) · 글꼴 = Pretendard(위즈덤 기본) · 큰 숫자 = 깨끗한 Pretendard 800 · 강조 = 노랑 · 빨강 한두 군데
+        · 얇은 선 상자 · 전환 = 조용한 페이드업 · 슬라이드 · 깜빡임 · 숫자 굴림 · 흐르는 티커 · 빛 번짐 없음
+  직전 편(월가 전망: 흑백+빨간 사선 인물 · 폴라로이드 보드 · 라인업 · 종이 카드 · 달력 동그라미)과 겹치는 도안 없음
+  nwcount  인트로: 왼쪽 얇은 액자 사진 · 오른쪽 큰 연도 + 한 줄 + 숫자 → 다음 해로 겹쳐 페이드
+  nwboard  5칸 성적표: 날짜 | 그날 등락 | 누적 막대 | 누적 값 | 뉴스 칸 · 1판 또는 2판
+  nwdots   주간 막대 차트: 주마다 가는 막대(오른 주 회색 · 빠진 주 빨강 · 첫 주 노랑) · 0선 아래 빨간 음영 · 끝 값 % · 5천만 원 계산
+  nwwall   76칸 연도 격자(회색 칸) · 첫 주 하락 = 빨간 점 → 그해 결말 = 초록 점 · 숫자 상자
+  nwmeter  가는 가로 막대 + 결론 한 줄
+  nwstack  5천만 원 결말 칸 쌓기(250만 원 구간) · 회색 → 이익 초록 / 손실 빨강 테두리
+  nwzip    뉴스 한 줄 띠: 헤드라인이 오른쪽에서 미끄러져 들어옴 · 아래 날짜 · 한 줄 · 숫자 상자
+  nwend    엔딩: 2016 첫 주 다섯 칸 → 연말 / 2027 첫 주 빈 다섯 칸(?) + 질문
 """
 import base64
 import json
@@ -21,15 +22,14 @@ from .hfstock import SFX
 from .hfwis_ep048 import _mark
 
 ROOT = Path(__file__).resolve().parents[1]
-AMB, GRN, RED, CYA, WHT, DIM = "#FFB21A", "#2BFF88", "#FF3B4E", "#3FD8FF", "#F2F4F8", "#8A8F9A"
+AMB, GRN, RED, CYA, WHT, DIM = "#F5C542", "#5DBB8A", "#F0605D", "#8FB8DE", "#F4F2EE", "#A3A6AD"   # v3: wisdom 노랑 · 차분한 초록 · 빨강
 P = 'font-family:Pretendard'
-O = 'font-family:NWO,Pretendard'
+O = 'font-family:Pretendard'
 
 
 @lru_cache(None)
 def _font():
-    b = base64.b64encode((ROOT / "assets/fonts/Orbit-Regular.ttf").read_bytes()).decode()
-    return f'@font-face{{font-family:"NWO";src:url(data:font/ttf;base64,{b});}}'
+    return ""   # v3: 전자 간판체 안 씀 (wisdom 기본 Pretendard)
 
 
 def _pc(x, d=1):
@@ -45,16 +45,17 @@ def _c(name):
 
 
 def _scan(sel, t, d=0.45, steps=9):
-    return f'tl.fromTo("{sel}",{{opacity:1,clipPath:"inset(0% 0% 100% 0%)"}},{{clipPath:"inset(0% 0% 0% 0%)",duration:{d},ease:"steps({steps})"}},{t:.3f});\n'
+    """v3: 조용한 페이드업"""
+    return f'tl.fromTo("{sel}",{{opacity:0,y:16}},{{opacity:1,y:0,duration:{max(0.45, d):.2f},ease:"power2.out"}},{t:.3f});\n'
 
 
 def _unscan(sel, t, d=0.3):
-    return f'tl.to("{sel}",{{clipPath:"inset(100% 0% 0% 0%)",duration:{d},ease:"steps(6)"}},{t:.3f});\n'
+    return f'tl.to("{sel}",{{opacity:0,y:-10,duration:{max(0.35, d):.2f},ease:"power1.in"}},{t:.3f});\n'
 
 
 def _roll(eid, final, t, d=0.35):
-    """숫자 켜짐: 처음부터 최종 값만 보여 주고 LED 깜빡임으로 강조 (12/13 검수: 굴리는 중간 숫자가 프레임에 찍혀 값이 틀려 보임 → 중간 숫자 없음)"""
-    return f'tl.fromTo("#{eid}",{{opacity:.25}},{{opacity:1,duration:{d / 4:.3f},repeat:3,yoyo:true,ease:"steps(1)"}},{t:.3f});tl.set("#{eid}",{{opacity:1}},{t + d + 0.02:.3f});\n'
+    """v3: 숫자 굴림 · 깜빡임 없음 (부모가 페이드업으로 등장)"""
+    return ""
 
 
 @lru_cache(None)
@@ -72,21 +73,21 @@ def _base(v, dur):
     """전 장면 공통: LED 점 격자 바탕 + 위쪽 티커 테이프"""
     body = '<div class="abs nwgrid"></div>'
     js = ""
-    if v.get("ticker", True):
+    if v.get("ticker", False):   # v3: 티커 기본 끔
         tt = _ticker_text(v.get("tsrc", "episodes/ep049_newyear_first_week/data/result.json"))
         body += f'<div class="abs nwtk"><div class="nwtki" id="nwtki">{tt}{tt}</div></div>'
         x0 = v.get("tick_x0", 0)
         js += f'tl.fromTo("#nwtki",{{x:{-x0}}},{{x:{-x0 - 95 * dur:.0f},duration:{dur:.2f},ease:"none"}},0);\n'
     css = _font() + f"""
-.nwgrid{{inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.3px,transparent 1.9px);background-size:9px 9px;opacity:.9}}
-.nwtk{{left:170px;right:0;top:112px;height:46px;background:#050507;border-top:2px solid #2A2D35;border-bottom:2px solid #2A2D35;overflow:hidden}}
-.nwtki{{position:absolute;left:0;top:0;white-space:nowrap;{O};font-size:27px;line-height:46px;color:{AMB};text-shadow:0 0 8px rgba(255,178,26,.55)}}
-.nwtki span{{margin-right:38px}} .nwtki b{{font-weight:400}} .nwtki .tkh{{color:{WHT};background:#B3121F;padding:2px 14px;margin-right:30px}}
-.ld{{color:transparent;background-image:radial-gradient(circle,var(--c) 56%,transparent 63%);background-size:var(--d,8px) var(--d,8px);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 9px var(--c));{P};font-weight:900;white-space:nowrap;letter-spacing:2px}}
-.lg{{text-shadow:0 0 10px currentColor;white-space:nowrap}}
-.bz{{background:rgba(6,7,9,.94);border:4px solid #30333B;border-radius:14px;outline:2px solid #0B0C0F;outline-offset:-10px}}
-.bzd{{background-image:radial-gradient(rgba(255,255,255,.055) 1.2px,transparent 1.8px);background-size:12px 12px}}
-.nwh{{{O};color:{AMB};text-shadow:0 0 12px rgba(255,178,26,.6);white-space:nowrap}}
+.nwgrid{{display:none}}
+.nwtk{{left:170px;right:0;top:118px;height:34px;border-bottom:1px solid rgba(255,255,255,.12);overflow:hidden}}
+.nwtki{{position:absolute;left:0;top:0;white-space:nowrap;{P};font-size:20px;line-height:34px;color:{DIM}}}
+.nwtki span{{margin-right:34px}} .nwtki b{{font-weight:600}} .nwtki .tkh{{color:{WHT};margin-right:26px}}
+.ld{{color:var(--c);{P};font-weight:800;white-space:nowrap;letter-spacing:-1px;font-variant-numeric:tabular-nums}}
+.lg{{white-space:nowrap}}
+.bz{{background:rgba(24,25,28,.78);border:1.5px solid rgba(255,255,255,.14);border-radius:12px}}
+.bzd{{}}
+.nwh{{{P};font-weight:800;color:{AMB};white-space:nowrap}}
 .nwk{{color:{AMB}}}"""
     return body, css, js
 
@@ -111,17 +112,26 @@ def t_nwcount(v, th, dur):
                  f'<img src="assets/{s["img"]}" style="width:100%;height:100%;object-fit:cover;object-position:{s.get("pos", "50% 50%")};filter:saturate(.85) contrast(1.05)"></div>'
                  f'<div class="abs" style="left:130px;top:692px;width:740px;{P};font-size:22px;color:{DIM};text-align:left">{_esc(s.get("cap", ""))}</div>'
                  f'<div class="abs" style="left:950px;top:205px;width:860px">'
-                 f'<div id="ncy{i}" class="ld" style="--c:{AMB};--d:9px;font-size:200px;line-height:1">{_esc(s["year"])}</div>'
+                 f'<div id="ncy{i}" class="ld" style="--c:{AMB};--d:9px;font-size:{s.get("yfs", 180)}px;line-height:1">{_esc(s["year"])}</div>'
                  f'<div class="lg" style="{O};font-size:40px;color:{WHT};margin-top:18px">{_esc(s.get("label", ""))}</div>'
                  f'<div id="ncv{i}" class="ld" style="--c:{col};--d:7px;font-size:{s.get("vfs", 104)}px;margin-top:14px">{_esc(s.get("val", ""))}</div>'
                  f'<div id="ncs{i}" class="lg" style="{O};font-size:34px;color:{col};margin-top:10px;opacity:0">{_esc(s.get("stamp", ""))}</div></div></div>')
+        if s.get("bars"):   # 첫 주 5일 누적 가는 막대(썸네일 A와 같은 그림) · 0선 아래 = 빨강
+            cum, bx = 1.0, ""
+            for j, dv in enumerate(s["bars"]):
+                cum *= 1 + dv / 100
+                hgt = abs(cum - 1) * 100 * 26
+                bx += (f'<div class="abs" style="left:{j * 62}px;top:{40 if cum < 1 else 40 - hgt:.0f}px;width:30px;height:{hgt:.0f}px;background:{RED if cum < 1 else "#8E9199"};border-radius:2px"></div>'
+                       f'<div class="abs" style="left:{j * 62 - 10}px;top:{44 + hgt if cum < 1 else 48:.0f}px;width:50px;text-align:center;{P};font-size:20px;color:{DIM}">{j + 1}일</div>')
+            body = body[:-6] + (f'<div class="abs" style="left:1540px;top:236px;width:300px;height:230px">'
+                                f'<div class="abs" style="left:-10px;top:38px;width:300px;height:2px;background:rgba(255,255,255,.35)"></div>{bx}</div></div>')
         T = s["T"]
         js += _scan(f"#nc{i}", T, 0.4, 10) + _roll(f"ncy{i}", s["year"], T + 0.4, 0.3)
         if s.get("val"):
             js += _roll(f"ncv{i}", s["val"], T + 0.5, 0.6)
         if s.get("stamp"):
             ts = T + s.get("stamp_at", 1.2)
-            js += f'tl.fromTo("#ncs{i}",{{opacity:0}},{{opacity:1,duration:.05,repeat:3,yoyo:true}},{ts:.3f});tl.set("#ncs{i}",{{opacity:1}},{ts + 0.25:.3f});\n'
+            js += _scan(f"#ncs{i}", ts, 0.45)
         if i + 1 < len(shots):   # 다음 컷이 켜지는 동안 같은 방향으로 지움 → 빈 화면 없는 닦아 내기
             js += _unscan(f"#nc{i}", shots[i + 1]["T"], 0.4)
     return body, css, js
@@ -176,7 +186,7 @@ def t_nwboard(v, th, dur):
             t = r["T"] + i * st
             js += _scan(f"#nr{b}_{i}", t, 0.3, 5)
             if val is None:
-                js += f'tl.fromTo("#nbq{b}_{i}",{{opacity:.15}},{{opacity:1,duration:.45,repeat:{int(dur * 1.1)},yoyo:true,ease:"steps(1)"}},{t + 0.3:.3f});\n'
+                pass
         if r.get("total"):
             tc = _c(r.get("total_col", "red"))
             ty = y + 4 if two else y + bh + 18
@@ -192,8 +202,7 @@ def t_nwboard(v, th, dur):
             rc = _c(r.get("res_col", "amb"))
             ry = y + bh + 8 if two else y + bh + 40
             body += f'<div id="nbg{b}" class="abs nbg" style="right:{1920 - X0 - W}px;top:{ry}px;color:{rc};border-color:{rc}">{_esc(r["res"])}</div>'
-            js += (f'tl.fromTo("#nbg{b}",{{opacity:0}},{{opacity:1,duration:.06,repeat:5,yoyo:true}},{r["TG"]:.3f});'
-                   f'tl.set("#nbg{b}",{{opacity:1}},{r["TG"] + 0.4:.3f});\n')
+            js += (f'tl.fromTo("#nbg{b}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5,ease:"power2.out"}},{r["TG"]:.3f});\n')
     for k, nt in enumerate(v.get("notes", [])):   # 뉴스 칸 글: {text, key, row, day, on, offset}
         ny = ys[nt.get("row", 0)] + hh + 10 + nt.get("day", 0) * rh + nt.get("dy", 0)
         body += (f'<div id="nbn{k}" class="abs nbnt" style="left:{xs[4] + nt.get("dx", 0)}px;top:{ny}px;'
@@ -203,11 +212,11 @@ def t_nwboard(v, th, dur):
         body += f'<div id="nbk" class="abs nwh" style="left:0;right:0;top:{v.get("concl_top", 830)}px;text-align:center;font-size:48px;color:{WHT};opacity:0">{_mark(v["concl"], v.get("concl_key"), "nwk")}</div>'
         js += _scan("#nbk", v.get("n", dur - 2), 0.4, 6)
     css += f"""
-.nbr{{opacity:0;border-bottom:1px solid rgba(255,255,255,.07)}} .nbr.hl{{background:rgba(255,178,26,.10);outline:2px solid rgba(255,178,26,.55)}}
+.nbr{{opacity:0;border-bottom:1px solid rgba(255,255,255,.07)}} .nbr.hl{{background:rgba(245,197,66,.08);border-left:3px solid {AMB}}}
 .nbc{{position:absolute;top:0;height:100%;display:flex;align-items:center}}
-.nbbar{{height:{max(14, rh - 34)}px;background-image:radial-gradient(circle,var(--c) 55%,transparent 62%);background-size:{max(8, (rh - 34) // 2)}px {max(8, (rh - 34) // 2)}px;filter:drop-shadow(0 0 6px var(--c))}}
-.nbnt{{{O};color:{WHT};display:flex;align-items:center;line-height:1.15;opacity:0;text-shadow:0 0 8px rgba(255,255,255,.35)}}
-.nbg{{{O};font-size:{40 if two else 56}px;border:4px solid;border-radius:8px;padding:2px 20px;background:#060709;opacity:0;text-shadow:0 0 12px currentColor;white-space:nowrap}}"""
+.nbbar{{height:{max(10, rh - 40)}px;background:var(--c);opacity:.75;border-radius:3px}}
+.nbnt{{{O};color:{WHT};display:flex;align-items:center;line-height:1.15;opacity:0}}
+.nbg{{{O};font-size:{40 if two else 56}px;border:2px solid;border-radius:10px;padding:2px 20px;background:rgba(15,16,18,.85);opacity:0;white-space:nowrap}}"""
     return body, css, js
 
 
@@ -247,10 +256,11 @@ def t_nwdots(v, th, dur):
         prev = p.get("base", "prev") == "prev"
         n = len(vals)
         cw = (X1 - X0 - 40) / max(1, n - 1)
-        r = max(2.6, min(5.2, cw * 0.36))
+        bw_ = max(4, min(14, cw * 0.62))
         body += f'<div id="nd{k}" class="abs bz bzd" style="left:{X0 - 30}px;top:{Y0 - 30}px;width:{X1 - X0 + 60}px;height:{Y1 - Y0 + 60}px;opacity:0"></div>'
         js += _scan(f"#nd{k}", 0.15 + 0.2 * k, 0.4, 8)
         z = R(0)
+        svg += f'<rect x="{X0}" y="{Y0 + z * pitch}" width="{X1 - X0}" height="{max(0, (Y1 - Y0) - z * pitch)}" fill="{RED}" fill-opacity=".07"/>'   # 0선 아래 빨간 음영
         svg += f'<line x1="{X0}" x2="{X1}" y1="{Y0 + z * pitch}" y2="{Y0 + z * pitch}" stroke="{WHT}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>'
         svg += f'<text x="{X0 - 4}" y="{Y0 + z * pitch - 10}" font-size="20" fill="{DIM}">{_esc(p.get("zlab", "0%"))}</text>'
         fw = p.get("fw", 1)
@@ -261,12 +271,12 @@ def t_nwdots(v, th, dur):
         for i, val in enumerate(vals):
             ri = R(val)
             a, b2 = sorted((ri, z))
-            col = AMB if (prev and 0 < i <= fw) or i in shade else (GRN if val >= 0 else RED)
+            col = AMB if (prev and 0 < i <= fw) or i in shade else ("#8E9199" if val >= 0 else RED)
             x = X0 + 20 + i * cw
-            dots = "".join(f'<circle cx="{x:.1f}" cy="{Y0 + q * pitch}" r="{r:.1f}"/>' for q in range(a, b2 + 1))
-            svg += f'<g id="dc{k}_{i}" fill="{col}" opacity="0" style="filter:drop-shadow(0 0 4px {col})">{dots}</g>'
+            y0_, y1_ = Y0 + a * pitch, Y0 + b2 * pitch
+            svg += f'<rect id="dc{k}_{i}" x="{x - bw_ / 2:.1f}" y="{y0_}" width="{bw_:.1f}" height="{max(3, y1_ - y0_)}" rx="2" fill="{col}" opacity="0"/>'
         if prev:
-            js += "".join(f'tl.to("#dc{k}_{i}",{{opacity:1,duration:.05}},{v["fw"] + 0.1 * i + 0.4 * k:.3f});\n' for i in range(0, fw + 1))
+            js += "".join(f'tl.to("#dc{k}_{i}",{{opacity:1,duration:.35}},{v["fw"] + 0.1 * i + 0.4 * k:.3f});\n' for i in range(0, fw + 1))
             if p.get("fw_label"):
                 body += (f'<div id="ndf{k}" class="abs" style="left:{X0 - 10}px;top:{Y0 + R(vals[fw]) * pitch + 22}px;{O};font-size:30px;color:#120c00;background:{AMB};padding:2px 12px;opacity:0;white-space:nowrap">{_esc(p["fw_label"])}</div>')
                 js += _scan(f"#ndf{k}", v["fw"] + 0.4 * k + 0.4, 0.25, 4)
@@ -276,7 +286,7 @@ def t_nwdots(v, th, dur):
         TA = v.get(p.get("draw_at", "a" if k == 0 else "b"), 1.0)
         D = v.get("draw", 2.4)
         rest = n - start_i
-        js += "".join(f'tl.to("#dc{k}_{i}",{{opacity:1,duration:.05}},{TA + D * (i - start_i) / max(1, rest):.3f});\n' for i in range(start_i, n))
+        js += "".join(f'tl.to("#dc{k}_{i}",{{opacity:1,duration:.35}},{TA + D * (i - start_i) / max(1, rest):.3f});\n' for i in range(start_i, n))
         for j, lab in shade.items():
             x = X0 + 20 + j * cw
             body += f'<div id="nds{k}_{j}" class="abs lg" style="left:{x + 14 + p.get("shade_dx", 0):.0f}px;top:{Y0 + R(vals[j]) * pitch + p.get("shade_dy", 16)}px;{O};font-size:34px;color:{AMB};opacity:0">{_esc(lab)}</div>'
@@ -309,8 +319,8 @@ def t_nwdots(v, th, dur):
     if v.get("res_text") and v.get("res") is not None:
         rc = _c(v.get("res_col", "amb"))
         body += f'<div id="ndr" class="abs nbg2" style="right:{v.get("res_r", 230)}px;top:{v.get("res_y", 360)}px;color:{rc};border-color:{rc}">{_esc(v["res_text"])}</div>'
-        js += f'tl.fromTo("#ndr",{{opacity:0}},{{opacity:1,duration:.06,repeat:5,yoyo:true}},{v["res"]:.3f});tl.set("#ndr",{{opacity:1}},{v["res"] + 0.4:.3f});\n'
-    css += f"\nsvg text{{{O}}}\n.nbg2{{{O};font-size:54px;border:4px solid;border-radius:8px;padding:2px 22px;background:#060709;opacity:0;text-shadow:0 0 12px currentColor;white-space:nowrap}}"
+        js += f'tl.fromTo("#ndr",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5,ease:"power2.out"}},{v["res"]:.3f});\n'
+    css += f"\nsvg text{{{O}}}\n.nbg2{{{O};font-size:54px;border:2px solid;border-radius:10px;padding:2px 22px;background:rgba(15,16,18,.85);opacity:0;white-space:nowrap}}"
     return body, css, js
 
 
@@ -334,26 +344,29 @@ def t_nwwall(v, th, dur):
         x, yy = X0 + (i % cols) * (tw + g), Y0 + (i // cols) * (th_ + g)
         res = f'{"▲" if not bad else "▼"}{abs(round(r["yr"])):.0f}%'
         body += (f'<div id="wl{y}" class="abs {cls}" style="left:{x:.0f}px;top:{yy:.0f}px;width:{tw}px;height:{th_}px">'
-                 f'<b>{y}</b><i class="a">{"첫 주▼" if dn else ""}</i><i class="b">{res}</i></div>')
+                 f'<s></s><b>{y}</b><i class="a">{"첫 주▼" if dn else ""}</i><i class="b">{res}</i></div>')
     T0 = v.get("show", 0.3)
-    js += f'tl.fromTo(".wl",{{opacity:0}},{{opacity:1,duration:.05,stagger:{v.get("stagger", 0.012)},ease:"steps(1)"}},{T0:.3f});\n'
-    if v.get("f5") is not None:
-        js += (f'tl.to(".wl.dn",{{backgroundColor:"#3A0910",borderColor:"{RED}",color:"{RED}",duration:.05,stagger:.03,ease:"steps(1)"}},{v["f5"]:.3f});\n'
-               f'tl.to(".wl.dn i.a",{{opacity:1,duration:.05,stagger:.03}},{v["f5"]:.3f});\n')
+    js += f'tl.fromTo(".wl",{{opacity:0}},{{opacity:1,duration:.35,stagger:{v.get("stagger", 0.012)},ease:"power1.out"}},{T0:.3f});\n'
+    if v.get("f5") is not None:   # v3: 첫 주 하락 = 빨간 점 (칸 색은 그대로 · 조용하게)
+        js += (f'tl.to(".wl.dn s",{{opacity:1,backgroundColor:"{RED}",duration:.3,stagger:.03}},{v["f5"]:.3f});\n'
+               f'tl.to(".wl.dn",{{color:"{WHT}",borderColor:"rgba(240,96,93,.45)",duration:.3,stagger:.03}},{v["f5"]:.3f});\n'
+               f'tl.to(".wl.dn i.a",{{opacity:1,duration:.35,stagger:.03}},{v["f5"]:.3f});\n')
     if v.get("dim") is not None:
         sel = ".wl.up" if mode == "f5" else ".wl.good"
-        js += f'tl.to("{sel}",{{opacity:.14,duration:.3,ease:"steps(3)"}},{v["dim"]:.3f});\n'
-    if v.get("flip") is not None:   # 첫 주 하락 칸 → 그해 결말 색 (오른 해 = 초록)
-        js += (f'tl.to(".wl.dn.good",{{backgroundColor:"#062A17",borderColor:"{GRN}",color:"{GRN}",duration:.05,stagger:.06,ease:"steps(1)"}},{v["flip"]:.3f});\n'
-               f'tl.to(".wl.dn i.a",{{opacity:0,duration:.05,stagger:.04}},{v["flip"]:.3f});\n'
-               f'tl.to(".wl.dn i.b",{{opacity:1,duration:.05,stagger:.04}},{v["flip"]:.3f});\n')
-    if v.get("bad") is not None:
-        js += f'tl.to(".wl.bad",{{borderColor:"{AMB}",color:"{AMB}",duration:.05,stagger:.04,ease:"steps(1)"}},{v["bad"]:.3f});\n'
+        js += f'tl.to("{sel}",{{opacity:.14,duration:.3,ease:"power1.out"}},{v["dim"]:.3f});\n'
+    if v.get("flip") is not None:   # 첫 주 하락 칸 → 그해 결말: 오른 해 = 초록 점
+        js += (f'tl.to(".wl.dn.good s",{{backgroundColor:"{GRN}",duration:.35,stagger:.05}},{v["flip"]:.3f});\n'
+               f'tl.to(".wl.dn.good",{{borderColor:"rgba(93,187,138,.5)",duration:.35,stagger:.05}},{v["flip"]:.3f});\n'
+               f'tl.to(".wl.dn i.a",{{opacity:0,duration:.3,stagger:.03}},{v["flip"]:.3f});\n'
+               f'tl.to(".wl.dn i.b",{{opacity:1,duration:.35,stagger:.03}},{v["flip"]:.3f});\n')
+    if v.get("bad") is not None:   # 그해 하락 = 빨간 점
+        js += (f'tl.to(".wl.bad s",{{opacity:1,backgroundColor:"{RED}",duration:.35,stagger:.04}},{v["bad"]:.3f});\n'
+               f'tl.to(".wl.bad",{{color:"{WHT}",borderColor:"rgba(240,96,93,.45)",duration:.35,stagger:.04}},{v["bad"]:.3f});\n')
     if v.get("t4") is not None:
         js += (f'tl.to(".wl:not(.t4)",{{opacity:.12,duration:.3}},{v["t4"]:.3f});\n'
-               f'tl.to(".wl.t4",{{scale:1.2,zIndex:5,duration:.25,ease:"steps(3)"}},{v["t4"]:.3f});\n'
-               f'tl.to(".wl.t4 i.a",{{opacity:0,duration:.05}},{v["t4"]:.3f});\n'
-               f'tl.to(".wl.t4 i.b",{{opacity:1,duration:.05}},{v["t4"]:.3f});\n')
+               f'tl.to(".wl.t4",{{scale:1.2,zIndex:5,duration:.25,ease:"power1.out"}},{v["t4"]:.3f});\n'
+               f'tl.to(".wl.t4 i.a",{{opacity:0,duration:.35}},{v["t4"]:.3f});\n'
+               f'tl.to(".wl.t4 i.b",{{opacity:1,duration:.35}},{v["t4"]:.3f});\n')
     for k, nt in enumerate(v.get("notes", [])):   # LED 계수기 {kick, num, unit, col, x, y, on, offset}
         nc = _c(nt.get("col", "amb"))
         body += (f'<div id="wln{k}" class="abs bz" style="left:{nt["x"]}px;top:{nt["y"]}px;padding:12px 26px;opacity:0;white-space:nowrap">'
@@ -362,8 +375,9 @@ def t_nwwall(v, th, dur):
                  f'<span style="{O};font-size:34px;color:{nc};margin-left:10px">{_esc(nt.get("unit", ""))}</span></div>')
         js += _scan(f"#wln{k}", nt["T"], 0.3, 5) + _roll(f"wlv{k}", nt["num"], nt["T"] + 0.05, 0.5)
     css += f"""
-.wl{{opacity:0;background:#0B0C10;border:2px solid #2A2D35;border-radius:4px;color:#6E737D;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;box-sizing:border-box;{O}}}
-.wl b{{font-weight:400;font-size:{v.get("yfs", 27)}px;text-shadow:0 0 8px currentColor}}
+.wl{{opacity:0;background:#1A1B1F;border:1px solid rgba(255,255,255,.08);border-radius:8px;color:#6E7178;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;box-sizing:border-box;{O}}}
+.wl b{{font-weight:600;font-size:{v.get("yfs", 25)}px}}
+.wl s{{position:absolute;top:9px;right:9px;width:12px;height:12px;border-radius:50%;opacity:0;background:{RED}}}
 .wl i{{font-style:normal;{P};font-weight:800;font-size:20px;opacity:0;position:absolute;bottom:10px;left:0;right:0;text-align:center}}"""
     return body, css, js
 
@@ -374,7 +388,7 @@ def t_nwmeter(v, th, dur):
     hb, hj = _head(v)
     body += hb; js += hj
     seg = v.get("seg", 0.5)
-    X0, sw, sg = v.get("x0", 640), 34, 8
+    X0, sw, sg = v.get("x0", 640), 34, 0   # v3: 칸 사이 틈 없이 한 막대로 자람
     for i, it in enumerate(v["items"]):
         y = v.get("top", 330) + i * v.get("gap", 190)
         col = _c(it.get("col", "amb"))
@@ -387,13 +401,13 @@ def t_nwmeter(v, th, dur):
         T = it["T"]
         js += _scan(f"#nm{i}", T - 0.2, 0.3, 5) + f'tl.to("#nml{i}",{{opacity:1,duration:.2}},{T - 0.1:.3f});\n'
         stg = min(0.06, 1.4 / n)
-        js += f'tl.to("#nms{i} i",{{opacity:1,duration:.03,stagger:{stg:.3f},ease:"steps(1)"}},{T:.3f});\n'
+        js += f'tl.to("#nms{i} i",{{opacity:1,duration:.2,stagger:{stg:.3f},ease:"power1.out"}},{T:.3f});\n'
         tv = T + n * stg
-        js += f'tl.to("#nmv{i}",{{opacity:1,duration:.05}},{tv:.3f});\n' + _roll(f"nmv{i}", it["text"], tv, 0.4)
+        js += f'tl.to("#nmv{i}",{{opacity:1,duration:.35}},{tv:.3f});\n' + _roll(f"nmv{i}", it["text"], tv, 0.4)
     if v.get("concl"):
         body += f'<div id="nmk" class="abs nwh" style="left:0;right:0;top:{v.get("concl_top", 760)}px;text-align:center;font-size:54px;color:{WHT};opacity:0">{_mark(v["concl"], v.get("concl_key"), "nwk")}</div>'
         js += _scan("#nmk", v.get("n", dur - 2), 0.45, 7)
-    css += f"\n.nms i{{position:absolute;top:0;width:{sw}px;height:76px;border-radius:3px;background:var(--c);opacity:0;filter:drop-shadow(0 0 7px var(--c))}}"
+    css += f"\n.nms i{{position:absolute;top:0;width:{sw}px;height:56px;border-radius:0;background:var(--c);opacity:0}}"
     return body, css, js
 
 
@@ -427,14 +441,14 @@ def t_nwstack(v, th, dur):
         y = base - (lvl + 1) * (ch_ + cg)
         good = c["val"] >= v.get("mark", 5000)
         body += f'<div id="ns{i}" class="abs nsc {"g" if good else "r"}{" hi" if c.get("hi") else ""}" style="left:{x:.0f}px;top:{y}px;width:{bw - 8:.0f}px;height:{ch_}px">{_esc(c["t"])}</div>'
-        js += f'tl.fromTo("#ns{i}",{{opacity:0}},{{opacity:1,duration:.05,ease:"steps(1)"}},{T0 + i * stg:.3f});\n'
+        js += f'tl.fromTo("#ns{i}",{{opacity:0}},{{opacity:1,duration:.35,ease:"power1.out"}},{T0 + i * stg:.3f});\n'
         if c.get("note"):
             nc = GRN if good else RED
             body += f'<div id="nsn{i}" class="abs lg" style="left:{x + c.get("note_dx", 0) - 80:.0f}px;width:{bw + 152:.0f}px;text-align:center;top:{y - 44 + c.get("note_dy", 0)}px;{O};font-size:28px;color:{nc};opacity:0">{_esc(c["note"])}</div>'
-            js += f'tl.to("#nsn{i}",{{opacity:1,duration:.05}},{v.get(c.get("note_at", "hit"), T0 + i * stg + 0.2):.3f});\n'
+            js += f'tl.to("#nsn{i}",{{opacity:1,duration:.35}},{v.get(c.get("note_at", "hit"), T0 + i * stg + 0.2):.3f});\n'
     if v.get("hit") is not None:
-        js += (f'tl.to(".nsc.g",{{backgroundColor:"#062A17",borderColor:"{GRN}",color:"{GRN}",duration:.05,stagger:.04,ease:"steps(1)"}},{v["hit"]:.3f});\n'
-               f'tl.to(".nsc.r",{{backgroundColor:"#2A060B",borderColor:"{RED}",color:"{RED}",duration:.05,stagger:.04,ease:"steps(1)"}},{v["hit"] + 0.3:.3f});\n')
+        js += (f'tl.to(".nsc.g",{{backgroundColor:"#17251E",borderColor:"{GRN}",color:"{GRN}",duration:.35,stagger:.04,ease:"power1.out"}},{v["hit"]:.3f});\n'
+               f'tl.to(".nsc.r",{{backgroundColor:"#2A1819",borderColor:"{RED}",color:"{RED}",duration:.35,stagger:.04,ease:"power1.out"}},{v["hit"] + 0.3:.3f});\n')
     for k, nt in enumerate(v.get("notes", [])):   # LED 계수기
         nc = _c(nt.get("col", "amb"))
         body += (f'<div id="nsx{k}" class="abs bz" style="left:{nt["x"]}px;top:{nt["y"]}px;padding:10px 24px;opacity:0;white-space:nowrap">'
@@ -444,8 +458,8 @@ def t_nwstack(v, th, dur):
     body += f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>'
     css += f"""
 svg text{{{O}}}
-.nsc{{opacity:0;background:#2A1F05;border:2px solid {AMB};color:{AMB};border-radius:3px;{O};font-size:22px;display:flex;align-items:center;justify-content:center;text-shadow:0 0 6px currentColor;box-sizing:border-box}}
-.nsc.hi{{outline:3px solid {WHT};outline-offset:2px}}"""
+.nsc{{opacity:0;background:#1C1D21;border:1.5px solid rgba(255,255,255,.22);color:{WHT};border-radius:3px;{O};font-size:22px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}}
+.nsc.hi{{outline:2px solid {AMB};outline-offset:2px}}"""
     return body, css, js
 
 
@@ -455,7 +469,7 @@ def t_nwzip(v, th, dur):
     hb, hj = _head(v)
     body += hb; js += hj
     zy, zh = v.get("zy", 300), v.get("zh", 150)
-    body += f'<div id="nzb" class="abs bz" style="left:60px;top:{zy}px;width:1800px;height:{zh}px;overflow:hidden;opacity:0;background:#030304">'
+    body += f'<div id="nzb" class="abs bz" style="left:60px;top:{zy}px;width:1800px;height:{zh}px;overflow:hidden;opacity:0">'
     for i, it in enumerate(v["items"]):
         col = _c(it.get("col", "amb"))
         fs = it.get("fs", 72)
@@ -498,27 +512,27 @@ def t_nwend(v, th, dur):
             body += (f'<div id="nec{k}_{i}" class="abs nec" style="left:{x}px;top:{y + 84}px;border-color:{col}">'
                      f'<span id="neq{k}_{i}" class="ld" style="--c:{col};--d:5px;font-size:{60 if val is None else 46}px">{_esc(txt)}</span></div>')
             t = rw["T"] + 0.4 + i * 0.18
-            js += f'tl.fromTo("#nec{k}_{i}",{{opacity:0}},{{opacity:1,duration:.05,ease:"steps(1)"}},{t:.3f});\n'
+            js += f'tl.fromTo("#nec{k}_{i}",{{opacity:0}},{{opacity:1,duration:.35,ease:"power1.out"}},{t:.3f});\n'
             if val is None:
-                js += f'tl.fromTo("#neq{k}_{i}",{{opacity:.15}},{{opacity:1,duration:.5,repeat:{int(dur)},yoyo:true,ease:"steps(1)"}},{t + 0.2:.3f});\n'
+                pass
         rc = _c(rw.get("res_col", "amb"))
         body += (f'<div id="nes{k}" class="abs" style="left:1240px;top:{y + 44}px;width:540px;text-align:center;opacity:0">'
                  f'<div style="{O};font-size:28px;color:{DIM}">{_esc(rw.get("res_label", "그해 연말"))}</div>'
                  f'<span class="ld" style="--c:{rc};--d:7px;font-size:96px">{_esc(rw.get("res", "?"))}</span></div>')
         ts = v.get(rw["res_at"]) if rw.get("res_at") and v.get(rw["res_at"]) is not None else rw["T"] + 1.6
-        js += f'tl.fromTo("#nes{k}",{{opacity:0}},{{opacity:1,duration:.06,repeat:5,yoyo:true}},{ts:.3f});tl.set("#nes{k}",{{opacity:1}},{ts + 0.4:.3f});\n'
+        js += f'tl.fromTo("#nes{k}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5,ease:"power2.out"}},{ts:.3f});\n'
     if v.get("fin_text"):   # 하이노트: 2027 줄 강조 + 큰 LED 한 줄 → 질문이 뜨면 내려감
         ft = v.get("fin", 1)
         body += f'<div id="nef" class="abs" style="left:0;right:0;top:{v.get("q_top", 790) - 20}px;text-align:center;opacity:0"><span class="ld" style="--c:{AMB};--d:8px;font-size:{v.get("fin_fs", 96)}px">{_esc(v["fin_text"])}</span></div>'
         js += _scan("#nef", ft, 0.5, 10)
         k2 = len(v["rows"]) - 1
-        js += f'tl.to("#ner{k2}",{{borderColor:"{AMB}",duration:.08,repeat:7,yoyo:true}},{ft:.3f});\n'
+        js += f'tl.to("#ner{k2}",{{borderColor:"{AMB}",duration:.6,ease:"power1.out"}},{ft:.3f});\n'
         if v.get("q"):
             js += _unscan("#nef", v.get("qt", ft + 4) - 0.35)
     if v.get("q"):
         body += f'<div id="neq" class="abs nwh" style="left:0;right:0;top:{v.get("q_top", 790)}px;text-align:center;font-size:62px;color:{WHT};opacity:0">{_mark(v["q"], v.get("q_key"), "nwk")}</div>'
         js += _scan("#neq", v.get("qt", 1), 0.5, 8)
-    css += "\n.nec{opacity:0;width:190px;height:100px;border:3px solid;border-radius:6px;background:#07080A;display:flex;align-items:center;justify-content:center}"
+    css += "\n.nec{opacity:0;width:190px;height:100px;border:1.5px solid;border-radius:10px;background:rgba(15,16,18,.6);display:flex;align-items:center;justify-content:center}"
     return body, css, js
 
 
