@@ -394,8 +394,9 @@ def t_wman(v, th, dur):
         ph = f'<img src="assets/{q["img"]}" style="object-position:{q.get("pos", "50% 25%")}">'
     else:
         ph = f'<div class="wmi">{_esc(q.get("initial", q["name"][:1]))}</div><div class="wmn">자유 라이선스 사진 없음 · 이름 카드</div>'
+    PX, PK = v.get("panel_x", 1000), v.get("panel_skew", 300)   # 12/12: 빨간 사선 = 사진 패널 사선 경계와 같은 두 점(아래 PX · 위 PX+PK) — 전엔 170px 오른쪽으로 어긋남
     body += (f'<div id="wmP" class="abs wmP"><div class="wmph">{ph}</div></div>'
-             f'<svg id="wmS" class="abs" style="left:0;top:0;opacity:0" width="1920" height="1080"><line id="wmSl" x1="1170" y1="1080" x2="1470" y2="0" stroke="{PEN}" stroke-width="9"/></svg>')
+             f'<svg id="wmS" class="abs" style="left:0;top:0;opacity:0" width="1920" height="1080"><line id="wmSl" x1="{PX}" y1="1080" x2="{PX + PK}" y2="0" stroke="{PEN}" stroke-width="9"/></svg>')
     lab = (f'<div class="wml"><b>{_esc(q["name"])}</b><span>{_esc(q["role"])}</span></div>'
            f'<div class="wmd">{_esc(q["date"])} · {_esc(q.get("where", ""))}</div>')
     if q.get("doc"):   # 원문이 기사 제목일 때
@@ -410,7 +411,7 @@ def t_wman(v, th, dur):
     TKO = TKO or TK + 0.9
     js += (f'tl.fromTo("#wmP",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.55,ease:"power3.out"}},{TC:.3f});\n'
            f'tl.fromTo("#wmS",{{opacity:0}},{{opacity:1,duration:.3}},{TC + 0.2:.3f});\n'
-           f'tl.fromTo("#wmSl",{{attr:{{x2:1170,y2:1080}}}},{{attr:{{x2:1470,y2:0}},duration:.45,ease:"power2.out"}},{TC + 0.2:.3f});\n'
+           f'tl.fromTo("#wmSl",{{attr:{{x2:{PX},y2:1080}}}},{{attr:{{x2:{PX + PK},y2:0}},duration:.45,ease:"power2.out"}},{TC + 0.2:.3f});\n'
            f'tl.fromTo("#wmQ",{{opacity:0}},{{opacity:1,duration:.3}},{TC + 0.3:.3f});\n'
            f'tl.fromTo("#wmQ .wml,#wmQ .wmd",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.35,stagger:.15}},{TC + 0.3:.3f});\n')
     if q.get("doc"):
@@ -478,7 +479,7 @@ def t_wman(v, th, dur):
 svg text{{{F}}}
 .wmK{{left:110px;top:866px;{F};font-size:44px;font-weight:900;color:#fff;background:{PEN};padding:2px 18px;opacity:0}}
 .wmw{{left:110px;top:812px;width:1060px;{F};font-size:30px;font-weight:800;color:#EDEDED;opacity:0}}
-.wmP{{left:1000px;top:0;width:920px;height:1080px;opacity:0;clip-path:polygon(300px 0,920px 0,920px 1080px,0 1080px)}}
+.wmP{{left:{PX}px;top:0;width:{1920 - PX}px;height:1080px;opacity:0;clip-path:polygon({PK}px 0,{1920 - PX}px 0,{1920 - PX}px 1080px,0 1080px)}}
 .wmph{{position:absolute;inset:0;background:#1A1B1E}}
 .wmph img{{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.78)}}
 .wmi{{position:absolute;left:300px;right:0;top:300px;text-align:center;font-family:{SERIF};font-size:260px;font-weight:700;color:#4A4D53}}

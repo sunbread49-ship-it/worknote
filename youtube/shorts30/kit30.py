@@ -538,7 +538,55 @@ def v_gauge(f, lt, d, v):
         paste(f, im, (W / 2 + dx, v.get("y", 700) + dy), "mm", op, s)
 
 
-VIS = {"bars": v_bars, "years": v_years, "gauge": v_gauge, "photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta}
+@lru_cache(maxsize=3)
+def _clip_frames(file, ss, dur):
+    """(12/12 ep048) 현장 클립 mp4 → 가로 1080 프레임 묶음 (30fps · 필요한 구간만)"""
+    src = file if "/" in file else str(ROOT / "assets" / "media" / file)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ss:.3f}", "-i", src, "-t", f"{dur + 0.2:.3f}",
+                          "-vf", f"fps={FPS},scale={W}:-2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    hh = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src],
+                            capture_output=True, text=True).stdout.strip().split(",")[1])
+    ww = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", src],
+                            capture_output=True, text=True).stdout.strip())
+    h = int(round(W * hh / ww / 2) * 2)
+    n = len(raw) // (W * h * 3)
+    return np.frombuffer(raw[: n * W * h * 3], np.uint8).reshape(n, h, W, 3)
+
+
+def v_clip(f, lt, d, v):
+    """(12/12 ep048) 현장 클립: 뒤 = 같은 화면 흐림 · 앞 = 클립 가로 꽉 · 위 작은 출처 꼬리표 · 큰 글씨(선택)"""
+    fr = _clip_frames(v["file"], float(v.get("ss", 0.0)), round(max(d, 0.5) + 0.3, 1))
+    i = min(len(fr) - 1, int(lt * FPS))
+    im = Image.fromarray(fr[i])
+    k = ease(lt / max(d, 0.1))
+    bh = BOT - TOP + 200
+    bw_ = int(bh * im.width / im.height)
+    bk = im.resize((bw_, bh), Image.BILINEAR).filter(ImageFilter.GaussianBlur(26))
+    from PIL import ImageEnhance
+    bk = ImageEnhance.Brightness(bk).enhance(0.45)
+    f.alpha_composite(bk.convert("RGBA"), (int((W - bw_) / 2), TOP - 100))
+    sc = v.get("scale", 1.16) + 0.04 * k
+    fg = im.resize((int(W * sc), int(im.height * sc)), Image.BILINEAR).convert("RGBA")
+    cy = v.get("cy", (TOP + BOT) / 2 - 20)
+    f.alpha_composite(fg, (int((W - fg.width) / 2), int(cy - fg.height / 2)))
+    if v.get("src"):   # 출처 꼬리표 (클립 위 왼쪽)
+        tg = T(v["src"], 40, WHITE)
+        b = Image.new("RGBA", (tg.width + 30, tg.height + 14), (0, 0, 0, 0))
+        ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 10, fill=(14, 14, 18, 215))
+        b.alpha_composite(tg, (15, 7))
+        paste(f, b, (24, max(TOP + 14, int(cy - fg.height / 2) + 14)), "lt", 1.0, shadow=False)
+    if v.get("tag"):
+        s_, op = slam(lt, v.get("tag_at", 0.3))
+        if op:
+            pill(f, v["tag"], (W / 2, min(BOT - 40, int(cy + fg.height / 2) + 50)), v.get("tag_color", YEL), size=60, op=op)
+    if v.get("big"):
+        s_, op = slam(lt, v.get("big_at", 0.2))
+        if op:
+            t_ = fitw(T(v["big"], v.get("size", 150), v.get("color", WHITE), stroke=12, hl=v.get("hl", ""), hlc=v.get("hlc", YEL)), W - 80)
+            paste(f, t_, (W / 2, v.get("big_y", TOP + 110)), "mm", op, s_)
+
+
+VIS = {"bars": v_bars, "years": v_years, "gauge": v_gauge, "photo": v_photo, "num": v_num, "vs": v_vs, "dots": v_dots, "list": v_list, "cal": v_cal, "cta": v_cta, "clip": v_clip}
 
 
 # ── 위 띠 · 자막 ────────────────────────────────────────────────
@@ -595,6 +643,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     if os.environ.get("SHORTS_OUT_SUFFIX"):
         out = out.parent / (out.name + os.environ["SHORTS_OUT_SUFFIX"])
     out.mkdir(parents=True, exist_ok=True)
+    # (12/12 ep048) orig 장면 = 실제 발언 원음 구간(TTS 안 읽음) · 앞뒤 TTS 사이에 그대로 끼워 넣음
+    all_beats, beats = beats, [b for b in beats if not b.get("orig")]
     say = " ".join(b["say"] for b in beats)
     if a.draft:
         lens = [max(0.9, len(b["say"].replace(" ", "")) / (cps or CPS)) for b in beats]
@@ -618,11 +668,65 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
         bounds[-1] = total
     for i, b in enumerate(beats):
         b["start"], b["dur"] = bounds[i], bounds[i + 1] - bounds[i]
+    if len(all_beats) != len(beats):   # 원음 장면 끼우기: 그 자리 뒤의 시각 · 목소리 · 단어를 원음 길이만큼 뒤로
+        def _gap(t0):   # 끼울 자리: 말하던 단어가 끝난 뒤 첫 조용한 곳 (12/12: 받아쓰기 경계가 일러 '말했어|요'가 잘림)
+            t = max([t0] + [we for w_, ws, we in words if ws < t0])
+            if voice is None:
+                return t
+            win = int(0.06 * 48000)
+            for k in range(int(t * 48000), min(len(voice) - win, int((t + 1.2) * 48000)), int(0.01 * 48000)):
+                if float(np.sqrt(np.mean(voice[k:k + win] ** 2))) < 0.015:
+                    return k / 48000 + 0.03
+            return t
+        for b in all_beats:
+            b["_end0"] = b.get("start", 0) + b.get("dur", 0)
+        shift, ins, j, prev, floor = 0.0, [], 0, None, 0.0
+        for b in all_beats:
+            if b.get("orig"):
+                o = b["orig"]
+                at = _gap(beats[j]["start"]) if j < len(beats) else total - 0.25
+                if prev is not None:
+                    prev["dur"] = at + shift - prev["start"]
+                b["start"], b["dur"] = at + shift, float(o["dur"])
+                ins.append((at, o))
+                shift += float(o["dur"])
+                floor = at + shift
+            else:
+                st = b["start"] + shift
+                if ins and j < len(beats) and b is beats[j] and st < floor:
+                    st = floor
+                b["dur"] = b["_end0"] + shift - st
+                b["start"] = st
+                j += 1
+                floor = 0.0
+            prev = b
+        if voice is not None:
+            rms = float(np.sqrt(np.mean(voice[np.abs(voice) > 0.01] ** 2))) if np.any(np.abs(voice) > 0.01) else 0.1
+            parts, last = [], 0
+            for at, o in ins:
+                src = o["file"] if "/" in o["file"] else str(ROOT / "assets" / "media" / o["file"])
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{o['ss']:.3f}", "-i", src, "-t", f"{o['dur']:.3f}",
+                                      "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+                oa = np.frombuffer(raw, np.float32).copy()
+                n = int(float(o["dur"]) * 48000)
+                oa = np.pad(oa, (0, max(0, n - len(oa))))[:n]
+                orms = float(np.sqrt(np.mean(oa[np.abs(oa) > 0.01] ** 2))) if np.any(np.abs(oa) > 0.01) else rms
+                oa *= min(4.0, rms / max(orms, 1e-4)) * o.get("gain", 1.0)
+                fade = int(0.04 * 48000)
+                oa[:fade] *= np.linspace(0, 1, fade); oa[-fade:] *= np.linspace(1, 0, fade)
+                cut = int(at * 48000)
+                parts += [voice[last:cut], oa.astype(np.float32)]
+                last = cut
+            parts.append(voice[last:])
+            voice = np.concatenate(parts)
+            words = [(w, ws + sum(float(o["dur"]) for at, o in ins if ws >= at), we + sum(float(o["dur"]) for at, o in ins if ws >= at)) for w, ws, we in words]
+        total += shift
+        beats = all_beats
     # 자막 조각 (장면 안에서 다시 받아쓰기 시각 비율로)
     subs = []
     for b in beats:
         cs = b.get("subs") or chunks_of(b["say"])   # 12/11: 자막 조각 직접 지정(숫자 · 단위가 혼자 떨어질 때)
-        bw = [w for w in words if b["start"] - 0.05 <= w[1] < b["start"] + b["dur"]] if words else []
+        bw = [w for w in words if b["start"] - 0.05 <= w[1] < b["start"] + b["dur"]] if words and not b.get("orig") else []
         bb = K._bounds(cs, b["start"], b["start"] + b["dur"], bw) if bw else [b["start"] + b["dur"] * k / len(cs) for k in range(len(cs) + 1)]
         subs += [(bb[k], bb[k + 1], c) for k, c in enumerate(cs)]
     print(f"길이 {total:.1f}초 · 장면 {len(beats)}개 · 글자 {len(say)}")
