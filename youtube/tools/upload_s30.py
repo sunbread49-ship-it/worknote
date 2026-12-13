@@ -164,18 +164,55 @@ TITLES = {
         1: "배당 8.6% 받고 다음 날 팔면? 진실 or 거짓",
         2: "배당 막차 10년, 기업은행 vs 삼성전자",
         3: "12월 28일에 사도 배당 0원인 종목"},
+    "sci05_earth_tunnel": {   # 12/13 복귀 쇼츠 1개 (shorts30/sci_back.py tunnel) · 롱폼 bBsz04filjU
+        "long": "지구를 뚫고 뛰어내리면 반대편까지 몇 분? | 42분의 비밀 · 도착해도 끝이 아니다",
+        "tags": "#지구관통 #상상실험 #과학 #지구 #shorts",
+        "foot": "세상의 지식, 악어새가 쏙쏙 골라 드릴게요. 더 신기한 지식은 @악어새지식창고",
+        "credit": "사진: NASA(퍼블릭 도메인) · 바다 ATSB, photo by ABIS Chris Beerens, RAN. (CC BY 4.0, Wikimedia Commons)",
+        1: "서울에서 지구 뚫고 뛰어내리면, 반대편까지 몇 분?"},
+    "sci08_light_speed": {   # 12/13 복귀 쇼츠 1개 (sci_back.py light) · 롱폼 AoQ50wH_7BU
+        "long": "빛의 속도 우주선을 탄다면 어디까지 갈까? | 달 1.3초 · 태양 8분 · 보이저 하루",
+        "tags": "#보이저1호 #빛의속도 #우주 #과학 #shorts",
+        "foot": "세상의 지식, 악어새가 쏙쏙 골라 드릴게요. 더 신기한 지식은 @악어새지식창고",
+        1: "인류가 49년 날아간 거리, 빛으로는 얼마나 걸릴까?"},
+    "sci01_seoul25": {   # 12/13 복귀 쇼츠 1개 (sci_back.py seoul) · 롱폼 Fmnafknigiw
+        "long": "서울 25개 구 한 번에 정리 | 구의 족보로 보는 서울, 강남 3구의 엄마는 성동구?",
+        "tags": "#서울 #강남3구 #성동구 #서울25개구 #shorts",
+        "foot": "세상의 지식, 악어새가 쏙쏙 골라 드릴게요. 더 신기한 지식은 @악어새지식창고",
+        "credit": "사진: Sean Young (@assanges) (CC BY 4.0) · CHO woohyuck (CC BY-SA 4.0) · craig.rohn (CC BY-SA 2.0) · Jean & Nathalie (CC BY 2.0) · cloud.shepherd (CC BY 2.0) · 모두 Wikimedia Commons",
+        1: "강남, 서초, 송파… 강남 3구의 엄마는 누구?"},
+    "sci04_mbti": {   # 12/13 복귀 쇼츠 1개 (sci_back.py mbti) · 롱폼 0VgPvPFeD7k
+        "long": "당신의 MBTI는 가짜일 수 있다 | 할 때마다 바뀌는 진짜 이유 3가지",
+        "tags": "#MBTI #심리학 #성격검사 #지식 #shorts",
+        "foot": "세상의 지식, 악어새가 쏙쏙 골라 드릴게요. 더 신기한 지식은 @악어새지식창고",
+        1: "MBTI, 5주 뒤에 또 하면 똑같이 나올까?"},
+    "ep023_nasdaq_minus20": {   # 12/13 복귀 쇼츠 1개 (shorts30/stock_back.py nasdaq) · 롱폼 mKgNwz--Qe8
+        "long": "나스닥 -20%, 지금 사면? 과거 9번 이때 산 사람들의 결말",
+        "tags": "#나스닥 #나스닥폭락 #미국주식 #백테스트 #shorts",
+        "foot": "※ 과거 데이터 계산이며 매수 · 매도 추천이 아닙니다.",
+        "credit": "사진: Thomas J. O'Halloran(퍼블릭 도메인) · Acediscovery (CC BY 4.0, Wikimedia Commons) · Maxim Hopman (Unsplash)",
+        1: "나스닥 -20% 날 1,000만 원 샀다면? 40년 9번의 결말"},
+    "ep030_soxl_sim": {   # 12/13 복귀 쇼츠 1개 (stock_back.py soxl) · 롱폼 qAVLsmwwEso
+        "long": "SOXL -88%, 지금 5,000만 원 넣으면? | 과거 폭락 세 번, 실제로 돌려봤다",
+        "tags": "#SOXL #반도체 #레버리지ETF #미국주식 #shorts",
+        "foot": "※ 과거 데이터 계산이며 매수 · 매도 추천이 아닙니다.",
+        1: "SOXL -70%에 같은 5,000만 원, 결과는 20배 차이"},
 }
 
 
 def desc(ep, n, long_id=None):
     m = TITLES[ep]
     link = f"https://youtu.be/{long_id}" if long_id else ""
-    return f"{m[n]}\n\n▶ 풀버전: {m['long']}\n화면 아래 '관련 동영상' 버튼을 눌러 보세요.\n{link}\n\n{m['foot']}\n\n{m['tags']}"
+    cr = f"\n{m['credit']}" if m.get("credit") else ""   # 12/13: CC BY 사진 출처
+    return f"{m[n]}\n\n▶ 풀버전: {m['long']}\n화면 아래 '관련 동영상' 버튼을 눌러 보세요.\n{link}\n\n{m['foot']}{cr}\n\n{m['tags']}"
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("ep"); ap.add_argument("--channel", default="stock"); ap.add_argument("--at", required=True)
+    ap.add_argument("--n", default="1,2,3")   # 12/13: 한 편에 쇼츠 1개만 올릴 때 --n 1
+    ap.add_argument("--long", default=None)   # 롱폼이 이미 있으면 설명란에 링크를 바로 넣음
+    ap.add_argument("--schedule", action="store_true")   # 비공개 + publishAt 예약(대기열도 같이 기록)
     a = ap.parse_args()
     U.CHANNEL = "SCIENCE" if a.channel == "science" else ""
     tok = U.access_token()
@@ -183,26 +220,28 @@ if __name__ == "__main__":
     rec = log.setdefault("science" if a.channel == "science" else a.ep, {})
     pre = f"{a.ep}_s30_" if a.channel == "science" else "s30_"
     m = TITLES[a.ep]
-    for n, when in zip((1, 2, 3), a.at.split(",")):
+    import datetime as dt
+    for n, when in zip([int(x) for x in a.n.split(",")], a.at.split(",")):
         key = pre + str(n)
         if key in rec and not rec[key].get("deleted"):
             print("이미 올림", key, rec[key]["id"]); continue
         title = f"{m[n]} {m['tags']}"
-        vid, pv = U.upload_video(tok, ROOT / "out" / a.ep / "shorts30" / f"s{n}" / "short.mp4", title, desc(a.ep, n), [])
-        rec[key] = {"id": vid, "title": title, "publish_at": when}
+        vid, pv = U.upload_video(tok, ROOT / "out" / a.ep / "shorts30" / f"s{n}" / "short.mp4", title, desc(a.ep, n, a.long), [],
+                                 dt.datetime.fromisoformat(when).replace(tzinfo=PQ.KST) if a.schedule else None)
+        rec[key] = {"id": vid, "title": title, "publish_at": when, **({"long_id": a.long} if a.long else {})}
         (ROOT / "uploads.json").write_text(json.dumps(log, ensure_ascii=False, indent=1))
         PQ.add(a.channel, vid, when, f"{a.ep} 전용쇼츠{n}")
         print("✔", key, vid, when)
 
 
-def fix_links(ep, channel, long_id):
+def fix_links(ep, channel, long_id, ns=(1, 2, 3)):
     """롱폼 업로드 뒤: 전용 쇼츠 설명란에 롱폼 링크 채우기"""
     U.CHANNEL = "SCIENCE" if channel == "science" else ""
     tok = U.access_token()
     log = json.loads((ROOT / "uploads.json").read_text())
     rec = log["science" if channel == "science" else ep]
     pre = f"{ep}_s30_" if channel == "science" else "s30_"
-    for n in (1, 2, 3):
+    for n in ns:
         vid = rec[pre + str(n)]["id"]
         sn = U.call("GET", f"{U.API}/youtube/v3/videos?part=snippet&id={vid}", tok)["items"][0]["snippet"]
         body = {"id": vid, "snippet": {"title": sn["title"], "description": desc(ep, n, long_id), "categoryId": sn["categoryId"],
