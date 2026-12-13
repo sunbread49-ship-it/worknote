@@ -220,3 +220,4 @@ if not getattr(_HF, "_sci27_pages", False):
 
     _HF._vars = _vars_pages
     _HF._sci27_pages = True
+from . import hfwis_sci27r  # noqa: E402,F401  12/13 v2 필름 · TV 뉴스 콘셉트(r27cal · r27flip · r27doc · r27strip · r27multi · r27photo)

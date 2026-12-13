@@ -352,13 +352,12 @@ def _calpage(im, box, year, month, start, ndays, reds, ring=None, ring_col=YEL):
 
 
 def sci27_D():
-    """달력 두 장: 1984년 1월(빨간 1·2·3) vs 2월(까만 2일 = 설날) · '설날이 평일?'"""
-    im = Image.new("RGB", (W, H), (12, 14, 20))
-    im = Image.blend(im, photo("sl_station_bw.jpg", dark=0.72, blur=8, sat=0.0), 0.75)
-    _calpage(im, (70, 200, 600, 640), 1984, 1, 0, 31, {1, 2, 3}, ring=None)
-    _calpage(im, (680, 200, 1210, 640), 1984, 2, 3, 29, set(), ring=2, ring_col=(216, 41, 47))
-    d = ImageDraw.Draw(im)
-    text(im, (640, 40), "설날이 평일?", 120, YEL, fnt=FH, anchor="ma", stroke=14)
+    """12/13 v2 · 첫 화면(장면 01 첫 프레임: 1984년 1월 休 1·2·3 vs 2월 2일 '평일') 그대로 + '설날이 평일?'"""
+    fr = ROOT / "out" / "sci27_lost_newyear" / "hf" / "01_r27cal" / "frames" / "000001.jpg"
+    if not fr.exists():
+        raise SystemExit("먼저 render.py episodes/sci27_lost_newyear --draft 로 장면 01 프레임을 만드세요")
+    im = Image.open(fr).convert("RGB").resize((W, H), Image.LANCZOS)
+    text(im, (640, 596), "설날이 평일?", 118, YEL, fnt=FH, anchor="ma", stroke=14)
     logo(im, "science")
     return im
 

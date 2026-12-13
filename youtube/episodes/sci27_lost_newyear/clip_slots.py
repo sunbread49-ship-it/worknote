@@ -1,4 +1,4 @@
-"""현장 클립 자리표시 (12/13 사라진 신정 연휴 편) → assets/media/sl_clip1~12.mp4 (8초 · 1280x720 · 소리 없음)
+"""현장 클립 자리표시 (12/13 사라진 신정 연휴 편) → assets/media/sl_clip1~12.mp4 (1280x720 · 원음 자리는 무음 소리 트랙 포함 · 길이 = LEN)
 진짜 클립을 받으면 같은 파일명으로 덮어쓰면 된다(닌텐도 리메이크 · 월가 편과 같은 ffmpeg 방식 · episode.yaml 머리말 · 클립목록.txt 참고)."""
 import subprocess
 import tempfile
@@ -20,6 +20,7 @@ SLOTS = {1: ("클립 ① 자리", "1980년대 구정 귀성 · 기차역 인파 
          10: ("클립 ⑩ 자리", "중국 춘절 귀성 · 기차역 인파(춘윈)"),
          11: ("클립 ⑪ 자리", "2026 설 연휴 귀성길 고속도로 뉴스"),
          12: ("클립 ⑫ 자리", "1980년대 설날 세배 · 떡국 옛 영상")}
+LEN = {1: 14, 4: 12, 5: 15, 6: 12, 7: 12, 8: 14, 9: 10, 10: 8, 11: 10, 12: 10}   # 원음(quote) 구간 길이(초) · 나머지는 8초 무음 겹침 클립
 REAL = set()   # 진짜 클립으로 바꾼 번호를 여기에 → 자리표시로 덮지 않음
 for k, (a, b) in SLOTS.items():
     out = ROOT / "assets/media" / f"sl_clip{k}.mp4"
@@ -35,6 +36,8 @@ for k, (a, b) in SLOTS.items():
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "f.png"
         im.save(p)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-i", str(p), "-t", "8", "-r", "30", "-c:v", "libx264",
-                        "-pix_fmt", "yuv420p", "-an", str(out)], check=True)
+        ln = LEN.get(k, 8)
+        aud = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"] if k in LEN else []
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-i", str(p)] + aud + ["-t", str(ln), "-r", "30", "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p"] + (["-c:a", "aac", "-shortest"] if aud else ["-an"]) + [str(out)], check=True)
     print("자리표시 →", out)
