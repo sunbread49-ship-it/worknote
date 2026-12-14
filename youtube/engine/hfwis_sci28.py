@@ -399,3 +399,5 @@ if not getattr(_HF, "_sci28", False):
 
     _HF._vars = _vars_r28
     _HF._sci28 = True
+
+from . import hfwis_sci29  # noqa: E402,F401  12/15 sci29 해외여행 자유화(여권 사증면 · 출입국 도장 콘셉트 v29*)

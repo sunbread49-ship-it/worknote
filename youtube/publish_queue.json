@@ -3178,6 +3178,27 @@
   "done": "deleted 12/8 (합병 결렬 · 사용자 승인)"
  },
  {
+  "channel": "science",
+  "id": "l4pIRT5_JOM",
+  "at": "2027-01-11T18:20",
+  "note": "sci29_travel_ban 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "nnmP_c8Skos",
+  "at": "2027-01-11T21:20",
+  "note": "sci29_travel_ban 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "U5wENZ0SE5w",
+  "at": "2027-01-12T12:20",
+  "note": "sci29_travel_ban 전용쇼츠3",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "866SQBOdzG8",
   "at": "2099-12-31T00:00",
