@@ -390,7 +390,51 @@ def t_nfend(v, th, dur):
     return body, css, js
 
 
+# ── nfnext: 다음 한 수 카드 (12/14 피드백 · 미래 사업) ───────────────────
+def t_nfnext(v, th, dur):
+    """위: 지난 한 수 줄(칩) 콜백 · 아래: 카드 2장(사진 · 숫자 · '되면 / 안 되면' 두 줄)"""
+    body, css, js = _base(v)
+    chips = v.get("chips", [])
+    if chips:
+        body += f'<div class="abs" style="left:{v.get("chips_x", 150)}px;top:{v.get("chips_y", 300)}px;display:flex;align-items:center;gap:14px">'
+        for k, c in enumerate(chips):   # {d, t, now?, T}
+            now = c.get("now")
+            body += (f'<div id="xc{k}" style="height:52px;padding:0 20px;border:2px solid {AMB if now else LINE};border-radius:26px;'
+                     f'display:flex;align-items:center;gap:10px;background:#141417;opacity:0">'
+                     f'<span class="nsb" style="font-size:22px;color:{AMB if now else DIM}">{_esc(c["d"])}</span>'
+                     f'<span class="ntl" style="font-size:28px;color:{AMB if now else WHT}">{_esc(c["t"])}</span></div>')
+            js += _rise(f"#xc{k}", c["T"], 0.35)
+            if k < len(chips) - 1:
+                body += f'<div id="xa{k}" class="nsb" style="font-size:28px;opacity:0">→</div>'
+                js += _fade(f"#xa{k}", c["T"] + 0.2, 0.3)
+        body += '</div>'
+    cards = v["cards"]
+    n = len(cards)
+    CW, G = v.get("cw", 790), v.get("gap", 40)
+    x0 = (1920 - (n * CW + (n - 1) * G)) / 2
+    Y, IH = v.get("top", 385), v.get("ih", 190)
+    for k, c in enumerate(cards):   # {img?, pos, kick, num, ncol, sub, yes, no, yes_at, no_at, T}
+        cx = x0 + k * (CW + G)
+        ih = IH if c.get("img") else 0
+        img = (f'<div class="abs" style="left:0;top:0;width:{CW}px;height:{ih}px;overflow:hidden">'
+               f'<img src="assets/{c["img"]}" style="width:100%;height:100%;object-fit:cover;object-position:{c.get("pos", "50% 40%")}"></div>'
+               f'<div class="abs" style="left:0;top:{ih - 70}px;width:{CW}px;height:70px;background:linear-gradient(transparent,#18181C)"></div>') if ih else ""
+        body += (f'<div id="xk{k}" class="abs ntile" style="left:{cx:.0f}px;top:{Y}px;width:{CW}px;height:{v.get("ch", 450)}px;opacity:0">{img}'
+                 f'<div class="abs" style="left:28px;top:{ih + 14}px;width:{CW - 56}px">'
+                 f'<div class="nkick" style="font-size:24px;color:{AMB};letter-spacing:1px">{_esc(c.get("kick", ""))}</div>'
+                 f'<div class="nnum" style="font-size:{c.get("nfs", 60)}px;color:{_c(c.get("ncol", "wht"))};margin-top:2px">{_esc(c["num"])}</div>'
+                 f'<div class="nsb" style="font-size:24px;white-space:normal;line-height:1.3">{_esc(c.get("sub", ""))}</div>'
+                 f'<div id="xy{k}" class="ntl" style="font-size:28px;margin-top:14px;opacity:0"><span style="color:{GRN}">되면 ·</span> {_esc(c.get("yes", ""))}</div>'
+                 f'<div id="xn{k}" class="ntl" style="font-size:28px;margin-top:8px;opacity:0"><span style="color:{RED}">안 되면 ·</span> {_esc(c.get("no", ""))}</div>'
+                 f'</div></div>')
+        js += _rise(f"#xk{k}", c["T"], 0.45)
+        ty = v.get(c.get("yes_at", ""), c["T"] + 1.2)
+        tn = v.get(c.get("no_at", ""), ty + 0.9)
+        js += _rise(f"#xy{k}", ty, 0.35) + _rise(f"#xn{k}", tn, 0.35)
+    return body, css, js
+
+
 TEMPLATES.update({"nfhero": t_nfhero, "nfrow": t_nfrow, "nfcard": t_nfcard, "nfscrub": t_nfscrub,
-                  "nfep": t_nfep, "nfcount": t_nfcount, "nfpivot": t_nfpivot, "nfend": t_nfend})
+                  "nfep": t_nfep, "nfcount": t_nfcount, "nfpivot": t_nfpivot, "nfend": t_nfend, "nfnext": t_nfnext})
 SFX.update({"nfhero": [], "nfrow": [], "nfcard": [("b", "pop", 0.4)], "nfscrub": [("b", "whoosh", 0.35)],
-            "nfep": [], "nfcount": [], "nfpivot": [], "nfend": [("n", "pop", 0.4)]})
+            "nfep": [], "nfcount": [], "nfpivot": [], "nfend": [("n", "pop", 0.4)], "nfnext": []})
