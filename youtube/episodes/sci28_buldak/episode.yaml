@@ -124,12 +124,12 @@ scenes:
   template: p28photo
   chapter: 인트로
   still0: true
-  img: bd_pkg.jpg
+  img: bdn_pack.jpg
   box: [110, 90, 900, 900]
   pos: center
   zoom: 1.06
-  assets: [bd_pkg.jpg]
-  src: '사진: LR0725 · CC BY-SA 4.0 (Wikimedia Commons)'
+  assets: [bdn_pack.jpg]
+  src: '사진: 불닭볶음면 제품 이미지(삼양식품)'
   items_x: 1110
   items_top: 180
   items_gap: 170
@@ -171,11 +171,11 @@ scenes:
   - {k: '가격', v: '한 봉지 10원', red: true, 'on': 2, offset: 2.2, box: [2, 2.6]}
   - {k: '기록', v: '한국 최초의 라면', 'on': 1, offset: 3.2}
   seal: {text: "국내 최초", x: 900, y: 120, 'on': 1, offset: 3.8}
-  img: bd_samyang.jpg
+  img: bdn_1963ad.jpg
   box: [1230, 160, 560, 560]
   at_img_T: [1, 1.0]
-  assets: [bd_samyang.jpg]
-  src: '출시 · 가격: 서울신문 2003.7.21 · 삼양식품 연혁 / 사진: 오늘의 삼양라면 · Mobius6 · CC BY-SA 4.0'
+  assets: [bdn_1963ad.jpg]
+  src: '출시 · 가격: 서울신문 2003.7.21 · 삼양식품 연혁 / 사진: 옛 삼양라면 광고(네이버 이미지 검색)'
   items_x: 1230
   items_top: 790
   items:
@@ -344,14 +344,14 @@ scenes:
   template: p28photo
   chapter: 명동 찜닭집
   tag: '서울 명동'
-  img: bd_namdaemun.jpg
+  img: bdn_myeongdong.jpg
   box: [110, 130, 1000, 640]
   zoom: 1.07
-  img2: bd_cooked.jpg
+  img2: bdn_jjimdak.jpg
   box2: [760, 560, 440, 360]
   at_img2_T: [1, 1.4]
-  assets: [bd_namdaemun.jpg, bd_cooked.jpg]
-  src: "착안: 뉴시스 2022.4.15 / 발언: 김정수 · 헤럴드경제 인터뷰 2026.5.28 / 사진: 서울 남대문 시장 골목 · 자료 사진(Sgroey, CC BY-SA 4.0) · 불닭(金色黎明, CC BY-SA 4.0)"
+  assets: [bdn_myeongdong.jpg, bdn_jjimdak.jpg]
+  src: "착안: 뉴시스 2022.4.15 / 발언: 김정수 · 헤럴드경제 인터뷰 2026.5.28 / 사진: 명동 거리 · 찜닭(네이버 블로그 · 자료 사진)"
   items_x: 1260
   items_top: 240
   items_gap: 150
@@ -379,11 +379,11 @@ scenes:
   - {k: '닭', v: '1,200마리', 'on': 1, offset: 5.6}
   - {k: '출시', v: '2012년 4월', 'on': 2, offset: 0.4}
   seal: {text: "출시", x: 960, y: 110, 'on': 2, offset: 1.4, size: 56}
-  img: bd_pack2.jpg
+  img: bdn_back.jpg
   box: [1240, 170, 560, 560]
   at_img_T: [2, 0.6]
-  assets: [bd_pack2.jpg]
-  src: '개발 기록: 뉴시스 장수브랜드 탄생비화(2022.4.15) / 사진: Mobius6 · CC BY-SA 4.0'
+  assets: [bdn_back.jpg]
+  src: '개발 기록: 뉴시스 장수브랜드 탄생비화(2022.4.15) / 사진: 불닭볶음면 봉지 뒷면(네이버 블로그)'
   items_x: 1240
   items_top: 790
   items:
@@ -404,11 +404,11 @@ scenes:
   - {v: 3400, label: '신라면', num: '약 3,400', dy: 28, 'on': 1, offset: 1.6}
   - {v: 4404, label: '불닭볶음면', num: '4,404', red: true, dy: -26, size: 60, 'on': 1, offset: 3.4}
   - {v: 10000, label: '핵불닭', num: '약 1만', 'on': 2, offset: 0.6}
-  img: bd_cooked.jpg
+  img: bdn_bowl.jpg
   box: [1240, 170, 540, 620]
   at_img_T: [1, 0.4]
-  assets: [bd_cooked.jpg]
-  src: '스코빌: 언론 보도 기준(측정 방식 · 제품마다 다름) · 뉴시스 2023.4.20 / 사진: 金色黎明 · CC BY-SA 4.0'
+  assets: [bdn_bowl.jpg]
+  src: '스코빌: 언론 보도 기준(측정 방식 · 제품마다 다름) · 뉴시스 2023.4.20 / 사진: 네이버 블로그'
   items_x: 1240
   items_top: 805
   items:
@@ -422,11 +422,11 @@ scenes:
   template: p28photo
   chapter: 불을 붙인 건 바다 건너
   tag: '2014 · 유튜브'
-  img: bd_noodles.jpg
+  img: bdn_shelf.jpg
   box: [120, 130, 760, 820]
   zoom: 1.08
-  assets: [bd_noodles.jpg]
-  src: '영국남자 영상(2017) 속 2014 첫 도전 표기 / 사진: Jem2013 · CC BY 4.0'
+  assets: [bdn_shelf.jpg]
+  src: '영국남자 영상(2017) 속 2014 첫 도전 표기 / 사진: 뉴스1'
   items_x: 1000
   items_top: 230
   items_gap: 160
@@ -474,11 +474,11 @@ scenes:
   template: p28photo
   chapter: 덴마크 리콜
   tag: '2024년 6월 · 덴마크'
-  img: bd_pack4.jpg
+  img: bdn_export.jpg
   box: [120, 140, 820, 780]
   zoom: 1.07
-  assets: [bd_pack4.jpg]
-  src: '덴마크 수의식품청 리콜 2024.6.12 · 7월 2종 해제: NBC · 코리아중앙데일리 2024.7.16 / 사진: Mobius6 · CC BY-SA 4.0'
+  assets: [bdn_export.jpg]
+  src: '덴마크 수의식품청 리콜 2024.6.12 · 7월 2종 해제: NBC · 코리아중앙데일리 2024.7.16 / 사진: 수출용 불닭 봉지(네이버 블로그)'
   items_x: 1060
   items_top: 220
   items_gap: 160
@@ -523,12 +523,12 @@ scenes:
   template: p28split
   chapter: 36년 만의 우지 라면
   cards:
-  - {img: bd_samyang.jpg, year: '1963 · 삼양라면', cap: '한국 첫 라면', 'on': 1, offset: 0.4}
-  - {img: bd_pkg.jpg, year: '2012 · 불닭볶음면', cap: '회사를 살린 빨간 봉지', 'on': 1, offset: 2.6}
+  - {img: bdn_1963ad.jpg, year: '1963 · 삼양라면', cap: '한국 첫 라면', 'on': 1, offset: 0.4}
+  - {img: bdn_pack.jpg, year: '2012 · 불닭볶음면', cap: '회사를 살린 빨간 봉지', 'on': 1, offset: 2.6}
   mid: '2025년 11월'
   at_mid_T: [1, 4.6]
-  assets: [bd_samyang.jpg, bd_pkg.jpg]
-  src: "'삼양1963' 출시 2025.11.3: 한국경제 · KBS 2025.11.8 / 사진: Mobius6 · LR0725, CC BY-SA 4.0"
+  assets: [bdn_1963ad.jpg, bdn_pack.jpg]
+  src: "'삼양1963' 출시 2025.11.3: 한국경제 · KBS 2025.11.8 / 사진: 옛 삼양라면 광고 · 불닭볶음면 제품 이미지"
   credit: ' '   # 사진 출처는 src 줄에 이미 표기(중복 줄 제거)
   items_x: 470
   items_top: 70
@@ -557,11 +557,11 @@ scenes:
   box: [110, 120, 900, 820]
   zoom: 1.05
   pan: -10
-  img2: bd_pkg.jpg
+  img2: bdn_pack.jpg
   box2: [720, 520, 420, 420]
   at_img2_T: [2, 0.4]
-  assets: [bd_seoul50.jpg, bd_pkg.jpg]
-  src: '사진: 1950년대 서울(USAG-Humphreys, CC BY 2.0) · 불닭볶음면(LR0725, CC BY-SA 4.0)'
+  assets: [bd_seoul50.jpg, bdn_pack.jpg]
+  src: '사진: 1950년대 서울(USAG-Humphreys, CC BY 2.0) · 불닭볶음면 제품 이미지(삼양식품)'
   items_x: 1240
   items_top: 230
   items_gap: 160
