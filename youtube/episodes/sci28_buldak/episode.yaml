@@ -474,11 +474,11 @@ scenes:
   template: p28photo
   chapter: 덴마크 리콜
   tag: '2024년 6월 · 덴마크'
-  img: bdn_export.jpg
+  img: bd_real_red.jpg
   box: [120, 140, 820, 780]
   zoom: 1.07
-  assets: [bdn_export.jpg]
-  src: '덴마크 수의식품청 리콜 2024.6.12 · 7월 2종 해제: NBC · 코리아중앙데일리 2024.7.16 / 사진: 수출용 불닭 봉지(네이버 블로그)'
+  assets: [bd_real_red.jpg]
+  src: '덴마크 수의식품청 리콜 2024.6.12 · 7월 2종 해제: NBC · 코리아중앙데일리 2024.7.16 / 사진: 리콜 대상이던 불닭 2배 매운맛 봉지(제품 이미지)'
   items_x: 1060
   items_top: 220
   items_gap: 160
