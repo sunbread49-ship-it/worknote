@@ -1,236 +1,257 @@
-"""sci29 해외여행 자유화 썸네일 6안 (12/15 · THUMB_PATTERNS: 답이 아니라 '질문' · 모두 아는 것 + 누가/왜? + 반전 · 6안 서로 다른 구도/장치)
-  A 녹색 여권 + '허락받고 갔다?'(영상 첫 화면과 같은 그림 · 기본)   B 나이 문턱 계단 그래픽(50 → 45 → 40 → ?)
-  C 관광여권 신청서 체크리스트(✓ ✓ ✓ · 빈칸 하나)                   D 한 줄 박스(thumb_onebox · 말풍선)
-  E 출입국 도장 날짜(1989.1.1)                                       F 김포공항 가족 사진 꽉 채움(배웅 30명?)
-  python3 tools/thumb_sci29.py → out/sci29_travel_ban/thumbs_v2/A..F.png + 비교표.jpg
+"""sci29 해외여행 자유화 썸네일 v2 6안 G~L (12/14 사용자 "썸네일 6개 다시" · v1 A~F 는 git 이력 · out/.../thumbs_v2)
+  v1 문제: 민트 여권 속지 배경 4개 · 그린 여권 일러스트 · 왼쪽 그림+오른쪽 얇은 명조 반복 · 도표 2개 · 실사 1개뿐
+  v2 원칙: 실사 사진이 주인공(6안 모두) · 굵은 고딕 + 어두운 사진 위 흰/노랑 · 2~3단어 큰 글씨 · 6안 구도 모두 다르게 · 질문을 판다
+  G 김포공항 가족 사진 꽉 채움 + 왼쪽 아래 큰 글씨       '배웅만 30명?'
+  H 옛 단체관광 사진(세피아) + 한 줄 박스                 '단체사진, 왜 다 50대?'
+  I 80년대 제주 신혼여행 사진(오른쪽) + 큰 말풍선 · 답글   '신혼여행 왜 다 제주도?'
+  J 실물 여권 출국 도장 클로즈업 + 노란 동그라미 + 빨강 띠 '이 도장이 귀했다?'
+  K 좌우 사선 대비(1988 김포공항 흑백 | 1989 필리핀 컬러)  '하룻밤에 풀렸다?'
+  L 검정 바탕 + 실물 옛 여권(1986) 기울여 놓기 + 형광펜     '반공교육 먼저?'
+  python3 tools/thumb_sci29.py [비교표 복사 경로] → out/sci29_travel_ban/thumbs/G..L.png + 비교표.jpg
 """
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import thumb_def as T
-import thumb_onebox as OB
 from thumb_v2 import vign
+from thumb_onebox import cover
 
 ROOT, W, H = T.ROOT, T.W, T.H
 EP = "sci29_travel_ban"
-PAGE, PGREEN, INK = (234, 241, 235), (31, 77, 58), (27, 36, 48)
-SRED, SVIO, GOLD = (194, 49, 59), (90, 62, 158), (184, 150, 62)
-FS = str(ROOT / "assets/fonts/NotoSerifKR-Black.otf")
-FP = str(ROOT / "assets/fonts/IBMPlexSansKR-Bold.ttf")
-FW = str(ROOT / "assets/fonts/WantedSans-Black.otf")
+P = ROOT / "assets/photos"
+YEL, WHT, RED, BLK = T.YEL, T.WHT, (214, 30, 38), (10, 10, 12)
+FH, FB = T.FH, T.FB
 
 
-def page_bg():
-    """여권 속지: 옅은 민트 + 물결 무늬"""
-    import math
-    im = Image.new("RGB", (W, H), PAGE)
+def load(name):
+    return Image.open(P / name).convert("RGB")
+
+
+def sharpen(im, k=1.4):
+    return im.filter(ImageFilter.UnsharpMask(radius=2, percent=int(120 * k), threshold=2))
+
+
+def credit(im, s):
+    T._credit_tr(im, s)   # 오른쪽 위 작은 출처(기존 썸네일 방식 · 오른쪽 아래는 재생 시간 자리)
+
+
+def fit(s, fnt, size, maxw):
+    while T.font(fnt, size).getlength(s) > maxw and size > 30:
+        size -= 2
+    return size
+
+
+def big(im, xy, s, size, color=WHT, fnt=FH, stroke=12, maxw=None, anchor="la", shadow=True):
+    """굵은 고딕 + 검정 외곽선 (T.text 는 자동 확대가 있어 여기선 크기 그대로)"""
+    if maxw:
+        size = fit(s, fnt, size, maxw - 2 * stroke)
+    f = T.font(fnt, size)
+    if shadow:
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((xy[0] + 6, xy[1] + 8), s, font=f, fill=(0, 0, 0, 190), anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0, 190))
+        im.paste(Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(7))).convert("RGB"))
     d = ImageDraw.Draw(im)
-    for k in range(0, H + 40, 22):
-        pts = [(x, k + 7 * math.sin(x / 55 + k / 40)) for x in range(0, W + 10, 10)]
-        d.line(pts, fill=(200, 222, 207), width=2)
-    return im
+    d.text(xy, s, font=f, fill=color, anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0))
+    return d.textbbox(xy, s, font=f, anchor=anchor, stroke_width=stroke)
 
 
-def sticker(im, name, box, rot=-2.0, border=12, focus=(0.5, 0.5), outline=True):
-    x0, y0, x1, y1 = box
-    w, h = x1 - x0, y1 - y0
-    ph = T.photo(name, focus=focus, size=(w - 2 * border, h - 2 * border))
-    card = Image.new("RGBA", (w, h), (255, 255, 255, 255))
-    card.paste(ph, (border, border))
-    if outline:
-        ImageDraw.Draw(card).rectangle((4, 4, w - 5, h - 5), outline=PGREEN, width=3)
-    card = card.rotate(rot, expand=True, resample=Image.BICUBIC)
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    m = card.getchannel("A").point(lambda a: 130 if a else 0)
-    sh.paste((20, 40, 30, 255), (x0 + 8, y0 + 16), m)
-    base = Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14)))
-    base.alpha_composite(card, (x0, y0))
+def tag(im, xy, s, size=40, fg=BLK, bg=YEL, pad=(18, 10)):
+    d = ImageDraw.Draw(im)
+    f = T.font(FB, size)
+    bb = d.textbbox(xy, s, font=f)
+    box = (bb[0] - pad[0], bb[1] - pad[1], bb[2] + pad[0], bb[3] + pad[1])
+    d.rectangle(box, fill=bg)
+    d.text(xy, s, font=f, fill=fg)
+    return box
+
+
+def paste_shadow(base, im, xy, r=22, alpha=200, off=(10, 16)):
+    base = base.convert("RGBA")
+    im = im.convert("RGBA")
+    sh = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    m = im.getchannel("A").point(lambda a: alpha if a else 0)
+    sh.paste((0, 0, 0, 255), (xy[0] + off[0], xy[1] + off[1]), m)
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(r)))
+    base.alpha_composite(im, xy)
     return base.convert("RGB")
 
 
-def serif(im, xy, s, size, color=INK, underline=None, fnt=FS, maxw=None):
-    d = ImageDraw.Draw(im)
-    maxw = maxw or (W - 40 - xy[0])   # 오른쪽 끝 40px 안에 들어오게 자동 축소
-    while T.font(fnt, size).getlength(s) > maxw and size > 40:
-        size -= 2
-    f = T.font(fnt, size)
-    bb = d.textbbox(xy, s, font=f)
-    d.text(xy, s, font=f, fill=color)
-    if underline:
-        d.rounded_rectangle((bb[0] - 4, bb[3] + 6, bb[2] + 4, bb[3] + 6 + max(8, size // 12)), 4, fill=underline)
-    return bb
+def bottom_dark(im, start=0.5, k=200, p=1.4):
+    g = Image.new("L", (W, H), 0)
+    gd = ImageDraw.Draw(g)
+    y0 = int(H * start)
+    for y in range(y0, H):
+        gd.line([(0, y), (W, y)], fill=int(k * ((y - y0) / (H - y0)) ** p))
+    return Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
 
 
-def kicker(im, xy, s, size=34, col=PGREEN, bg=(255, 255, 255)):
-    d = ImageDraw.Draw(im)
-    f = T.font(FP, size)
-    bb = d.textbbox(xy, s, font=f)
-    d.rectangle((bb[0] - 14, bb[1] - 10, bb[2] + 14, bb[3] + 12), fill=bg, outline=col, width=4)
-    d.text(xy, s, font=f, fill=col)
-
-
-def stamp(size, top, text, bot, col=SRED, rot=-10, tsize=None):
-    """둥근 출입국 도장(RGBA)"""
-    S = 2
-    D = size * S
-    st = Image.new("RGBA", (D, D), (0, 0, 0, 0))
-    d = ImageDraw.Draw(st)
-    d.ellipse((6, 6, D - 7, D - 7), outline=col + (235,), width=14 * S)
-    d.ellipse((30 * S, 30 * S, D - 30 * S, D - 30 * S), outline=col + (235,), width=4 * S)
-    d.text((D / 2, D * .30), top, font=T.font(FP, int(size * .09 * S)), fill=col + (235,), anchor="mm")
-    d.text((D / 2, D * .52), text, font=T.font(FS, int((tsize or size * .2) * S)), fill=col + (240,), anchor="mm")
-    d.text((D / 2, D * .72), bot, font=T.font(FP, int(size * .075 * S)), fill=col + (235,), anchor="mm")
-    st = st.resize((size, size), Image.LANCZOS).rotate(rot, expand=True, resample=Image.BICUBIC)
-    return st
-
-
-def credit(im, s, dark=True, left=False):
-    d = ImageDraw.Draw(im)
-    f = T.font(T.FB, 17)
-    tw = f.getlength(s)
-    d.text((40 if left else W - tw - 20, H - 40), s, font=f, fill=(80, 95, 88) if dark else (220, 220, 220))
-
-
-# ── A: 영상 첫 화면과 같은 그림 (기본) ──
-def A():
-    im = page_bg()
-    im = sticker(im, "tv_pass_green.jpg", (70, 70, 500, 650), rot=-3, border=0, outline=False)
-    kicker(im, (575, 120), "1988년까지 한국에선", 40)
-    serif(im, (560, 205), "해외여행,", 128)
-    serif(im, (560, 380), "허락받고 갔다?", 118, SRED, underline=SRED)
+# ── G: 김포공항 가족 사진 꽉 채움 (v1 F 강화) ──
+def G():
+    ph = cover(load("tv_family_gimpo.jpg"), (int(W * 1.06), int(H * 1.06)), (0.5, 0.3))
+    im = sharpen(ImageEnhance.Contrast(ph).enhance(1.1)).crop((40, 10, 40 + W, 10 + H))
+    im = vign(im, 0.5)
+    im = T.grad(im, "left", 0.88, 0.62)
+    im = bottom_dark(im, 0.5, 200)
+    tag(im, (58, 300), "1980년대 김포공항 출국", 40)
+    big(im, (50, 375), "한 명 떠나는데", 84, WHT, stroke=10)
+    big(im, (42, 478), "배웅만 30명?", 168, YEL, stroke=14, maxw=760)
+    credit(im, "사진: 1980년대 김포공항 가족 사진 · 네이버 블로그 경유")
     T.logo(im, "science")
     return im
 
 
-# ── B: 나이 문턱 계단 ──
-def B():
-    im = Image.new("RGB", (W, H), (18, 40, 31))
-    d = ImageDraw.Draw(im)
-    base, x0, step, bw = 620, 70, 165, 125
-    for i, (age, yr) in enumerate([(50, "1983"), (45, "1987"), (40, "1988")]):
-        h = 360 * age / 50
-        x = x0 + i * step
-        for k in range(0, int(h), 26):   # 사선 줄무늬 막대
-            d.rectangle((x, base - k - 13, x + bw, base - k), fill=(232, 228, 214) if (k // 26) % 2 else PGREEN)
-        d.rectangle((x, base - h, x + bw, base), outline=(250, 250, 245), width=5)
-        d.text((x + bw / 2, base - h - 46), f"{age}세↑", font=T.font(FS, 44), fill=(250, 246, 230), anchor="mm")
-        d.text((x + bw / 2, base + 36), yr, font=T.font(FP, 36), fill=(200, 215, 205), anchor="mm")
-    x = x0 + 3 * step
-    d.rounded_rectangle((x, base - 170, x + bw, base), 14, outline=T.YEL, width=7)
-    d.text((x + bw / 2, base - 85), "?", font=T.font(FS, 130), fill=T.YEL, anchor="mm")
-    d.text((x + bw / 2, base + 36), "1989", font=T.font(FP, 36), fill=T.YEL, anchor="mm")
-    d.rectangle((x0 - 30, base, x0 + 4 * step, base + 8), fill=(250, 250, 245))
-    T.text(im, (760, 150), "옛날 해외여행", 64, T.YEL, stroke=10)
-    T.text(im, (750, 260), "몇 살부터", 104, T.WHT, fnt=T.FH, stroke=13)
-    T.text(im, (750, 400), "갔을까?", 104, T.WHT, fnt=T.FH, stroke=13)
+# ── H: 옛 단체관광 사진(세피아) + 한 줄 박스 ──
+def H_():
+    src = load("tv_tour80.jpg")
+    src = src.crop((0, int(src.height * 0.30), src.width, src.height))   # 탑 끝 덜어 내고 사람 위주
+    ph = cover(src, (W, H), (0.5, 0.55))
+    ph = sharpen(ImageEnhance.Contrast(ph).enhance(1.25), 1.6)
+    ph = ImageOps.colorize(ph.convert("L"), (24, 16, 8), (250, 236, 206))
+    im = vign(ph, 0.55)
+    tag(im, (130, 40), "1980년대 해외 단체관광", 40)
+    head, tail = "단체사진, 왜 다 ", "50대?"
+    line = head + tail
+    size = fit(line, FH, 104, W - 180)
+    f = T.font(FH, size)
+    tw = f.getlength(line)
+    bw, bh = int(tw + 90), int(size * 1.5)
+    box = Image.new("RGB", (bw, bh), RED)
+    bd = ImageDraw.Draw(box)
+    bd.rectangle((10, 10, bw - 11, bh - 11), fill=(255, 255, 255))
+    x0 = (bw - tw) / 2
+    bd.text((x0, bh // 2 + 4), head, font=f, fill=(12, 12, 14), anchor="lm")
+    bd.text((x0 + f.getlength(head), bh // 2 + 4), tail, font=f, fill=RED, anchor="lm")
+    im = paste_shadow(im, box.convert("RGBA"), ((W - bw) // 2, H - bh - 52), r=16, alpha=220, off=(0, 10))
+    credit(im, "사진: 1980년대 단체 해외관광(방콕) · 네이버 블로그 경유")
     T.logo(im, "science")
     return im
 
 
-# ── C: 관광여권 신청서 체크리스트 ──
-def C():
-    im = page_bg()
-    im = im.convert("RGBA")
-    fx, fy, fw, fh = 60, 120, 640, 520
-    card = Image.new("RGBA", (fw, fh), (253, 253, 249, 255))
-    d = ImageDraw.Draw(card)
-    d.rectangle((0, 0, fw - 1, fh - 1), outline=PGREEN, width=5)
-    d.text((30, 26), "관광여권 발급 조건 · 1983", font=T.font(FS, 44), fill=PGREEN)
-    d.line((0, 104, fw, 104), fill=PGREEN, width=4)
-    rows = [("만 50세 이상", True), ("200만 원 1년 예치", True), ("1년에 딱 한 번", True), ("그리고 하나 더…", False)]
-    for i, (s, ok) in enumerate(rows):
-        y = 130 + i * 96
-        d.rectangle((30, y + 12, 92, y + 74), outline=INK, width=5, fill=(255, 255, 255))
-        if ok:
-            d.text((26, y - 22), "✓", font=T.font(FS, 100), fill=SRED)
-        d.text((122, y + 14), s, font=T.font(FS, 50), fill=SRED if i == 1 else INK)
-        d.line((30, y + 90, fw - 30, y + 90), fill=(185, 203, 191), width=2)
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    sh.paste((20, 40, 30, 150), (fx + 10, fy + 18), card.getchannel("A"))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
-    im.alpha_composite(card.rotate(-2, expand=True, resample=Image.BICUBIC), (fx, fy - 10))
-    im = im.convert("RGB")
-    kicker(im, (770, 150), "옛날 한국", 40, SRED)
-    serif(im, (750, 240), "이거 다", 120)
-    serif(im, (750, 400), "돼야 해외?", 120, SRED, underline=SRED)
-    T.logo(im, "science")
-    return im
-
-
-# ── D: 한 줄 박스 (말풍선) ──
-OB.SPEC[EP] = dict(
-    key="D", bg="tv_kal_gimpo.jpg", bg_focus=(0.5, 0.5),
-    hero="tv_pass_green.jpg", hero_box=(800, 30, 1230, 600), hero_crop=(0, 0, 1, 1),
-    line="해외여행이 금지였던 이유",
-    comment=("부모님 젊을 땐\n해외여행 못 갔다던데 진짜예요?", "좋아요 1.6천", "답글 104"),
-    card_xy=(60, 70))
-
-
-def bubble(lines, size=58):
-    f = T.font(T.FH, size)
-    w = int(max(f.getlength(t) for t in lines)) + 90
-    h = int(len(lines) * size * 1.32) + 70
-    b = Image.new("RGBA", (w, h + 46), (0, 0, 0, 0))
+# ── I: 옛 여객기 탑승 사진(흐림) + 큰 말풍선 · 답글 말풍선 ──
+def bubble(lines, fill, tail_x=0.22, pad=(56, 40), radius=44):
+    """lines = [(text, font, size, color)] · 꼬리는 아래쪽 tail_x 위치"""
+    ws = [T.font(fn, sz).getlength(t) for t, fn, sz, _ in lines]
+    hs = [int(sz * 1.18) for _, _, sz, _ in lines]
+    w = int(max(ws)) + pad[0] * 2
+    h = sum(hs) + pad[1] * 2
+    b = Image.new("RGBA", (w, h + 60), (0, 0, 0, 0))
     d = ImageDraw.Draw(b)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), 36, fill=(255, 255, 255, 255))
-    d.polygon([(w * .68, h - 4), (w * .82, h - 4), (w * .86, h + 44)], fill=(255, 255, 255, 255))
-    y = 38
-    for i, t in enumerate(lines):
-        d.text((45, y), t, font=f, fill=SRED if i == len(lines) - 1 else (20, 20, 24))
-        y += size * 1.32
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=fill)
+    tx = w * tail_x
+    d.polygon([(tx - 34, h - 6), (tx + 34, h - 6), (tx - 46, h + 56)], fill=fill)
+    y = pad[1]
+    for (t, fn, sz, col), hh in zip(lines, hs):
+        d.text((pad[0], y), t, font=T.font(fn, sz), fill=col)
+        y += hh
     return b
 
 
-def D():
-    im = OB.render(EP).convert("RGBA")
-    bg = OB.cover(Image.open(ROOT / "assets/photos" / OB.SPEC[EP]["bg"]).convert("RGB"), (W, H), (0.5, 0.5)).filter(ImageFilter.GaussianBlur(10))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
-    im.paste(bg.crop((0, 0, 790, 480)), (0, 0))
-    bb = bubble(["부모님 젊을 땐", "해외여행", "못 갔다고?"], 66)
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 170), (78, 134), bb.getchannel("A"))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
-    im.alpha_composite(bb, (70, 110))
+def I_():
+    src = load("tv_honey.jpg")   # 740×1079 세로 · 80년대 제주 신혼여행
+    bg = cover(src, (W, H), (0.5, 0.7)).filter(ImageFilter.GaussianBlur(18))
+    im = vign(Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45), 0.5)
+    ph = sharpen(ImageEnhance.Color(src.crop((0, int(src.height * 0.30), src.width, src.height))).enhance(1.15))
+    ph = cover(ph, (560, H), (0.5, 0.5))
+    im.paste(ph, (W - ph.width, 0))
+    g = Image.new("L", (W, H), 0)   # 사진 왼쪽 끝을 바탕에 녹이기
+    gd = ImageDraw.Draw(g)
+    for i in range(140):
+        gd.line([(W - ph.width + i, 0), (W - ph.width + i, H)], fill=int(255 * (1 - i / 140)))
+    im = Image.composite(vign(Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45), 0.5), im, g)
+    b1 = bubble([("엄마 아빠 신혼여행", FB, 52, (60, 60, 66)),
+                 ("왜 다", FH, 132, (14, 14, 16)),
+                 ("제주도?", FH, 132, RED)], (255, 255, 255, 255), tail_x=0.75)
+    im = paste_shadow(im, b1, (90, 70))
+    b2 = bubble([("↳ 그땐 해외가 막혀 있었대", FB, 42, (14, 14, 16))], YEL + (255,), pad=(34, 22), radius=28)
+    b2 = b2.crop((0, 0, b2.width, b2.height - 60))   # 답글은 꼬리 없이 둥근 상자만
+    im = paste_shadow(im, b2, (60, H - b2.height - 40))
+    credit(im, "사진: 1980년대 제주 신혼여행 · 네이버 블로그 경유")
+    T.logo(im, "science")
+    return im
+
+
+# ── J: 실물 여권 출국 도장 클로즈업 + 노란 동그라미 + 빨강 띠 ──
+def J():
+    src = load("tv_stamp1989.jpg")   # 480×640 · 여권 사증면 펼침
+    cy0, cy1 = int(src.height * 0.36), int(src.height * 0.80)
+    crop = src.crop((0, cy0, src.width, cy1))
+    s = W / crop.width
+    oy = (crop.height * s - H) * 0.4
+    ph = cover(crop, (W, H), (0.5, 0.4))
+    ph = sharpen(ImageEnhance.Contrast(ph).enhance(1.2), 1.8)
+    ph = ImageEnhance.Color(ph).enhance(1.25)
+    im = vign(ph, 0.45)
+    # 노란 동그라미: 왼쪽 페이지 'DEPARTED 1989 JUN 8 KIMPO' 도장(원본 x 40~170 · y 262~335)
+    d = ImageDraw.Draw(im)
+    e = (int(30 * s), int((255 - cy0) * s - oy), int(180 * s), int((345 - cy0) * s - oy))
+    d.ellipse(e, outline=YEL, width=16)
+    # 빨강 띠(살짝 기울임)
+    by0, by1 = H - 230, H - 60
+    band = Image.new("RGBA", (W + 60, by1 - by0), RED + (245,))
+    im = im.convert("RGBA")
+    im.alpha_composite(band.rotate(-2, expand=True, resample=Image.BICUBIC), (-30, by0 - 20))
     im = im.convert("RGB")
+    tag(im, (70, by0 - 86), "1989년 김포공항 출국 도장", 40)
+    big(im, (W // 2, by0 + 78), "이 도장이 귀했다?", 132, WHT, stroke=10, maxw=W - 120, anchor="mm")
+    credit(im, "사진: 1989년 출국 도장 찍힌 옛 여권 · 네이버 카페 경유")
     T.logo(im, "science")
     return im
 
 
-# ── E: 출입국 도장 날짜 ──
-def E():
-    im = page_bg().convert("RGBA")
-    st = stamp(560, "대한민국 · 출국", "1989.1.1", "해외여행 전면 자유화", SRED, rot=-12, tsize=104)
-    im.alpha_composite(st, (40, 70))
-    st2 = stamp(250, "1983", "50세↑", "관광여권", SVIO, rot=14, tsize=54)
-    im.alpha_composite(st2, (520, 430))
-    im = im.convert("RGB")
-    kicker(im, (790, 150), "이날 전까지", 40, PGREEN)
-    serif(im, (775, 240), "한국인은", 108)
-    serif(im, (775, 390), "못 놀러 갔다?", 92, SRED, underline=SRED)
+# ── K: 좌우 사선 대비(1988 흑백 김포공항 | 1989 컬러 필리핀 여행) ──
+def K():
+    left = cover(load("tv_gimpo1980.jpg").crop((0, 0, 500, 292)), (W, H), (0.5, 0.5))   # 아래 설명 글씨 띠 제외
+    left = Image.blend(sharpen(ImageOps.grayscale(left).convert("RGB")), Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
+    r2 = cover(load("tv_ph1989.jpg"), (int(W * 0.62), H), (0.42, 0.3))
+    r2 = sharpen(ImageEnhance.Color(r2).enhance(1.2))
+    canvas = left.copy()
+    canvas.paste(r2, (W - r2.width, 0))
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([(W * 0.50, 0), (W, 0), (W, H), (W * 0.40, H)], fill=255)
+    im = Image.composite(canvas, left, m)
+    ImageDraw.Draw(im).line([(W * 0.50, 0), (W * 0.40, H)], fill=YEL, width=14)
+    im = bottom_dark(im, 0.45, 225, 1.2)
+    tag(im, (130, 40), "1988.12.31 · 40세 이상만", 38, WHT, (40, 40, 44))
+    tag(im, (720, 360), "1989.1.1 · 나이 제한 끝", 38)
+    big(im, (W // 2, 520), "하룻밤에 풀렸다?", 150, WHT, stroke=13, maxw=W - 100, anchor="mm")
+    credit(im, "사진: 김포공항 국제선(1980) · 1989년 필리핀 여행 · 네이버 블로그 경유")
     T.logo(im, "science")
     return im
 
 
-# ── F: 김포공항 가족 사진 꽉 채움 ──
-def F():
-    im = vign(T.photo("tv_family_gimpo.jpg", focus=(0.5, 0.35), dark=0.25), 0.55)
-    im = T.grad(im, "left", 0.8, 0.6)
-    T.text(im, (60, 190), "1980년대 김포공항", 60, T.YEL, stroke=10)
-    T.text(im, (54, 300), "한 명 떠나는데", 100, T.WHT, fnt=T.FH, stroke=13)
-    T.text(im, (54, 440), "30명이 왜?", 120, T.WHT, fnt=T.FH, stroke=14)
+# ── L: 검정 바탕 + 실물 옛 여권(1986) 기울여 놓기 + 형광펜 글씨 ──
+def L():
+    im = Image.new("RGB", (W, H), (16, 18, 22))
+    d = ImageDraw.Draw(im)
+    for r in range(700, 0, -6):   # 오른쪽 스포트라이트
+        a = int(46 * (1 - r / 700))
+        d.ellipse((900 - r, 380 - r, 900 + r, 380 + r), fill=(16 + a, 18 + a, 22 + a))
+    pp = load("tv_pass1986.jpg").crop((40, 10, 840, 960))
+    pp = sharpen(ImageEnhance.Contrast(pp).enhance(1.1))
+    pp.thumbnail((560, 660), Image.LANCZOS)
+    pp = pp.convert("RGBA").rotate(-8, expand=True, resample=Image.BICUBIC)
+    im = paste_shadow(im, pp, (W - pp.width - 40, (H - pp.height) // 2 + 10), r=26, alpha=230)
+    tag(im, (64, 150), "해외여행 가려면", 46, BLK, WHT)
+    d = ImageDraw.Draw(im)
+    bb = d.textbbox((64, 250), "반공교육", font=T.font(FH, 150))
+    d.rectangle((bb[0] - 16, bb[1] - 14, bb[2] + 16, bb[3] + 14), fill=YEL)
+    big(im, (64, 250), "반공교육", 150, BLK, stroke=0, shadow=False)
+    big(im, (60, 430), "먼저?", 150, WHT, stroke=12)
+    credit(im, "사진: 1986년 발급 옛 여권(원 게시자 모자이크) · 네이버 블로그 경유")
     T.logo(im, "science")
     return im
 
 
-SET = dict(A=A, B=B, C=C, D=D, E=E, F=F)
-NOTE = {"A": "A · 첫 화면 녹색 여권(기본)", "B": "B · 나이 문턱 계단", "C": "C · 신청서 체크", "D": "D · 한 줄 박스", "E": "E · 출국 도장 날짜", "F": "F · 공항 가족 사진"}
+SET = dict(G=G, H=H_, I=I_, J=J, K=K, L=L)
+NOTE = {"G": "G · 김포공항 가족 사진(배웅 30명)", "H": "H · 한 줄 박스(옛 단체관광)", "I": "I · 말풍선(제주 신혼여행)",
+        "J": "J · 출국 도장 클로즈업 + 빨강 띠", "K": "K · 좌우 대비 1988 | 1989", "L": "L · 실물 옛 여권 + 형광펜"}
 
 
-def build():
-    out = ROOT / "out" / EP / "thumbs_v2"
+def build(sheet_to=None):
+    out = ROOT / "out" / EP / "thumbs"
     out.mkdir(parents=True, exist_ok=True)
     for k, fn in SET.items():
         fn().save(out / f"{k}.png")
@@ -242,8 +263,10 @@ def build():
         sh.paste(Image.open(out / f"{k}.png").convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
         d.text((x, y + th + 8), NOTE[k], font=T.font(T.FB, 30), fill=(20, 20, 20))
     sh.save(out / "비교표.jpg", quality=88)
+    if sheet_to:
+        sh.save(sheet_to, quality=88)
     print("✔", out)
 
 
 if __name__ == "__main__":
-    build()
+    build(sys.argv[1] if len(sys.argv) > 1 else None)
