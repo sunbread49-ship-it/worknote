@@ -50,6 +50,13 @@ def _pack(v, dur, body, css, js):
               f'tl.fromTo("#tearc",{{top:0}},{{top:1080,duration:.42,ease:"power2.in"}},0);'
               'tl.set("#tear,#tearc",{opacity:0},.43);\n') + js
     body = lay + f'<div id="p28st" class="abs" style="inset:0">{body}</div>' + over
+    if not v.get("nocam"):   # 12/14 static_check: 8초+ 멈춘 화면 → 4초마다 카메라를 살짝 밀어 넣음(자막 자리 아래 15%는 안 건드림)
+        k, t = 0, 4.0
+        while t < dur - 1.0:
+            k += 1
+            js += (f'tl.to("#p28st",{{scale:{min(1 + .022 * k, 1.12):.3f},x:{(-1) ** k * 14},y:{-6 * k},'
+                   f'duration:.9,ease:"power2.inOut"}},{t:.2f});\n')
+            t += 4.0
     return body, faces + css + _SUP_CSS, js
 
 
