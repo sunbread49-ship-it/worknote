@@ -389,3 +389,4 @@ TEMPLATES.update({"ordive": t_ordive, "orrank": t_orrank, "orline": t_orline, "o
                   "orfork": t_orfork, "ordepth": t_ordepth, "orclock": t_orclock, "orend": t_orend})
 SFX.update({"ordive": [], "orrank": [], "orline": [("e", "pop", 0.4)], "orghost": [("m", "whoosh", 0.35)],
             "orfork": [], "ordepth": [], "orclock": [], "orend": [("n", "pop", 0.4)]})
+from . import hfwis_ep051  # noqa: E402,F401  ep051 넷플릭스 -50% 편 (12/14 새 도안 8종 · 스트리밍 앱 화면)

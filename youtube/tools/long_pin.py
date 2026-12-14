@@ -59,6 +59,7 @@ OPINION = {
     "ep045_dividend_exday": "배당 받으려고 연말에 사는 건 손해다",
     "ep046_sector_first_last": "내년에도 반도체가 1등 업종이다",
     "ep047_pension_december": "연금저축은 1월에 한 번에 넣는 게 낫다",
+    "ep051_netflix_minus50": "넷플릭스, 여섯 번째 반토막도 결국 꼭대기를 되찾는다",
     # 지식
     "sci02_subway_colors": "새 지하철 노선 색깔은 9호선처럼 시민 투표로 정하는 게 좋다",
     "sci03_banknotes": "10만 원권 지폐, 이제라도 만들어야 한다",
