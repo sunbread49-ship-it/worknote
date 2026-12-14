@@ -95,7 +95,7 @@ def dots(im, xy, s, p, col):
 def A():
     im = kraft_bg()
     im = sticker(im, PKG, (40, 50, 520, 560), rot=-2.5)
-    im = put_pouch(im, (330, 250), 270, 390, 7)
+    im = put_pouch(im, (215, 360), 380, 0, 6)
     pill(im, (660, 200), "불닭볶음면 만든 회사, 원래는", 44)
     ink_text(im, (650, 300), "망하기", 150, CHILI)
     ink_text(im, (650, 460), "직전?", 150, CHILI, marker=MUST)
@@ -197,9 +197,16 @@ def pouch(w=280, h=400, rot=6):
     return b
 
 
+REAL = ROOT / "assets/photos/bd_real_black_cut.png"   # 12/14 사용자 제공 실제 봉지 사진(흰 배경 오려냄)
+
+
 def put_pouch(im, xy, w=280, h=400, rot=6):
     im = im.convert("RGBA")
-    pc = pouch(w, h, rot)
+    if REAL.exists():
+        pc = Image.open(REAL).convert("RGBA")
+        pc = pc.resize((w, int(pc.height * w / pc.width)), Image.LANCZOS).rotate(rot, expand=True, resample=Image.BICUBIC)
+    else:
+        pc = pouch(w, h, rot)
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
     sh.paste((0, 0, 0, 190), (xy[0] + 10, xy[1] + 18), pc.getchannel("A"))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
@@ -235,7 +242,7 @@ def D():
     sh.paste((0, 0, 0, 170), (68, 134), bb.getchannel("A"))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
     im.alpha_composite(bb, (60, 120))
-    im = put_pouch(im.convert("RGB"), (1000, 30), 230, 330, 8)
+    im = put_pouch(im.convert("RGB"), (880, 20), 400, 0, -5)
     T.logo(im, "science")
     return im
 
