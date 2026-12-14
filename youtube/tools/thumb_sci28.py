@@ -94,12 +94,12 @@ def dots(im, xy, s, p, col):
 # ── A: 영상 첫 화면과 같은 그림 (기본) ──
 def A():
     im = kraft_bg()
-    im = sticker(im, PKG, (60, 60, 600, 670), rot=-2.5)
+    im = sticker(im, PKG, (40, 50, 520, 560), rot=-2.5)
+    im = put_pouch(im, (330, 250), 270, 390, 7)
     pill(im, (660, 200), "불닭볶음면 만든 회사, 원래는", 44)
     ink_text(im, (650, 300), "망하기", 150, CHILI)
     ink_text(im, (650, 460), "직전?", 150, CHILI, marker=MUST)
     credit(im, "사진: Wikimedia Commons · CC BY-SA 4.0")
-    im = sy_logo(im, (1010, 70), 210)
     T.logo(im, "science")
     return im
 
@@ -168,6 +168,45 @@ def sy_logo(im, xy, w, plate=True):
     return im.convert("RGB")
 
 
+def pouch(w=280, h=400, rot=6):
+    """12/14 사용자: '불닭봉지나 그런거 더 확실하게' → 검은 봉지 일러스트(자유 라이선스 봉지 사진이 없어 직접 그림 · 실제 로고·디자인 복제 아님)"""
+    S = 3
+    b = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    W2, H2 = w * S, h * S
+    c = 26 * S
+    d.rectangle((0, c, W2, H2 - c), fill=(18, 16, 16))
+    for x in range(0, W2, 12 * S):   # 위아래 톱니 봉합
+        d.polygon([(x, c), (x + 6 * S, 0), (x + 12 * S, c)], fill=(34, 30, 30))
+        d.polygon([(x, H2 - c), (x + 6 * S, H2), (x + 12 * S, H2 - c)], fill=(34, 30, 30))
+    d.rectangle((0, c, W2, c + 10 * S), fill=(42, 38, 38))
+    import math
+    for i, (cx, hh, col) in enumerate([(.18, .42, CHILI), (.42, .55, (240, 90, 20)), (.66, .46, CHILI), (.88, .38, (240, 90, 20)), (.3, .3, MUST), (.6, .28, MUST)]):
+        x0 = cx * W2; base = H2 - c; top = base - hh * H2
+        pts = [(x0 - .16 * W2, base)]
+        for k in range(9):
+            t = k / 8
+            pts.append((x0 - .16 * W2 * (1 - t) + .02 * W2 * math.sin(t * 9 + i), base - (base - top) * math.sin(t * math.pi / 2)))
+        pts += [(x0 + .02 * W2, top), (x0 + .16 * W2, base)]
+        d.polygon(pts, fill=col)
+    f1 = T.font(str(ROOT / "assets/fonts/BagelFatOne-Regular.ttf"), int(118 * S * w / 280))
+    d.text((W2 / 2, H2 * .24), "불닭", font=f1, fill=CHILI, anchor="mm", stroke_width=5 * S, stroke_fill=(255, 255, 255))
+    f2 = T.font(T.FH, int(46 * S * w / 280))
+    d.text((W2 / 2, H2 * .50), "볶음면", font=f2, fill=(255, 255, 255), anchor="mm")
+    b = b.resize((w, h), Image.LANCZOS).rotate(rot, expand=True, resample=Image.BICUBIC)
+    return b
+
+
+def put_pouch(im, xy, w=280, h=400, rot=6):
+    im = im.convert("RGBA")
+    pc = pouch(w, h, rot)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 190), (xy[0] + 10, xy[1] + 18), pc.getchannel("A"))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    im.alpha_composite(pc, xy)
+    return im.convert("RGB")
+
+
 def bubble(lines, size=54):
     """12/14 사용자: 댓글창 양식일 필요 없음 → 크게 읽히는 말풍선(작성자 표시 없음)"""
     f = T.font(T.FH, size)
@@ -196,7 +235,7 @@ def D():
     sh.paste((0, 0, 0, 170), (68, 134), bb.getchannel("A"))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
     im.alpha_composite(bb, (60, 120))
-    im = sy_logo(im.convert("RGB"), (1020, 70), 190)
+    im = put_pouch(im.convert("RGB"), (1000, 30), 230, 330, 8)
     T.logo(im, "science")
     return im
 
