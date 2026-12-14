@@ -45,11 +45,12 @@
 #   or_ellison_wh(The White House · 2025.1.21 · Public domain) · or_ellison_stage · or_ellison_face(Oracle PR · CC BY 2.0) · or_ellison_2010(Ilan Costica · CC BY-SA 3.0)
 #   or_hq(Håkan Dahlström · CC BY 2.0) · or_altman(TechCrunch · CC BY 2.0) · 기존 musk · server_rack · nyse_floor · ev_wallst
 #   or_gates(Kees de Vos · 2004 · CC BY-SA 2.0)
-# ── 원음 클립 (사용자 드라이브로 받을 것 · 지금은 assets/foreign_raw/or_raw_*.mp4 자리표시 · clip_slots.py) ──
+# ── 원음 클립 (12/14 사용자 드라이브 원본 → assets/foreign_raw/or/*.webm · whisper small 단어 시각으로 잘라 or_raw_*.mp4 · 1280x720 30fps) ──
 #   ① Bloomberg 'Oracle Shares Skyrocket on a Strong Cloud Outlook' https://www.youtube.com/watch?v=gXH504LFmXc (2025.9.10)
-#   ② 'Trump, Larry Ellison unveil AI project that'll get start in Texas' https://www.youtube.com/watch?v=6A6ugvydgXQ (2025.1.21 · 엘리슨 발언 구간)
+#   ② 'Trump, Larry Ellison unveil AI project that'll get start in Texas' https://www.youtube.com/watch?v=6A6ugvydgXQ (2025.1.21 · WFAA 34초 리포트 — 엘리슨 육성 없음 → 안 씀)
+#      → 대신 Forbes Breaking News 'President Trump Announces Project Stargate' 전체 중계(사용자 드라이브 예비본) 4:54~5:07 엘리슨 육성
 #   ③ BG2 'All things AI w @altcap @sama & @satyanadella' https://www.youtube.com/watch?v=Gnl833wXRz0 (2025.10.31 · 'Enough' 구간)
-#   ④ 'Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report' https://www.youtube.com/watch?v=Ikv7TeaEgJY (2026.12 · 날짜 확인 필요)
+#   ④ CNBC 'Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report' https://www.youtube.com/watch?v=Ikv7TeaEgJY (2026.10.9 Squawk on the Street — 12월 아님 · 화면 속 시세로 확인 · 12/14)
 #   ⑤ (예비) FRANCE 24 'Oracle co-founder Ellison briefly overtakes Musk as world's richest man' https://www.youtube.com/watch?v=ymYI57iljJE (2025.9.10)
 # 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 인물 발언은 확인된 원문만 · 인물이 채널을 지지하는 듯한 연출 없음 · 오픈AI · 오라클 재무는 보도 · 신용평가사 문서 표현 그대로
 title: "오라클 -70%, 지금 사면? 과거 2번의 결말"
@@ -150,12 +151,13 @@ scenes:
   chapter: 세계 1위 부자
   file: assets/foreign_raw/or_raw_bloomberg.mp4
   start: 0.0
-  end: 11.5
-  source: "Bloomberg · 2025.9.10"
-  who: "블룸버그 · 오라클 급등 보도"
+  end: 10.45
+  source: "Bloomberg Tech · 2025.9.10"
+  who: "블룸버그 테크 · 오라클 급등 보도"
+  # 12/14 원본 1:30.45~1:40.95 · "There is the backlog, right, of business, the order book. It's like $450 billion. Then there's the outlook for cloud this year, and then there's the trajectory through to the end of the decade."
   subs:
-  - [0.3, 5.5, "(자리표시) 오라클 주가가 클라우드 전망에 치솟고 있습니다"]
-  - [5.5, 11.0, "(자리표시) 받으면 원문 STT 그대로 번역 · **4,550억 달러** 언급 구간"]
+  - [0.0, 5.1, "수주 잔고, 그러니까 주문 장부가 있고요. **4,500억 달러**쯤 됩니다."]
+  - [5.2, 10.4, "올해 클라우드 전망, 그리고 2020년대 끝까지 이어지는 성장 경로도 나왔죠."]
   narration:
   - 앞으로 받기로 한 계약이 4,550억 달러. 1년 만에 4.6배로 불었다는 발표였어요.
 # ── 04 겹쳐 보기 · 70% 넘게 빠진 적 2번 (인풋 편향: 40년 전부) ──
@@ -340,12 +342,14 @@ scenes:
   chapter: 지금
   file: assets/foreign_raw/or_raw_stargate.mp4
   start: 0.0
-  end: 13.5
-  source: "백악관 스타게이트 발표 · 2025.1.21"
+  end: 12.5
+  source: "Forbes Breaking News · 백악관 2025.1.21"
   who: "래리 엘리슨 · 오라클 회장"
+  # 12/14 원본(Forbes 'President Trump Announces Project Stargate') 4:54.4~5:06.95 · "We've actually been working with OpenAI for a while and with Masa for a while. The data centers are actually under construction. The first of them are under construction in Texas. Each building's a half a million square feet."
   subs:
-  - [0.3, 6.5, "(자리표시) 데이터센터는 이미 짓고 있습니다. 첫 건물들이 텍사스에서 올라가고 있죠."]
-  - [6.5, 13.0, "(자리표시) 건물 하나가 50만 제곱피트… 받으면 원문 STT 그대로"]
+  - [0.0, 5.0, "오픈AI와는 한동안 함께 일해 왔고, 마사(손정의)와도 그렇습니다."]
+  - [5.4, 9.95, "데이터센터는 실제로 짓고 있어요. 그 첫 번째가 텍사스에서 지어지고 있죠."]
+  - [10.2, 12.5, "건물 하나가 **50만 제곱피트**(약 1만 4천 평)입니다."]
   narration:
   - 이야기는 2025년 1월 백악관에서 시작됐어요. 오픈AI, 소프트뱅크와 함께 최대 5,000억 달러짜리 '스타게이트'를 발표한 날이죠.
 # ── 12 원음 ③ BG2 올트먼 (서브 스토리 · 의심의 시작) ──
@@ -353,12 +357,18 @@ scenes:
   chapter: 지금
   file: assets/foreign_raw/or_raw_bg2.mp4
   start: 0.0
-  end: 15.5
+  end: 24.65
   source: "BG2 · 2025.10.31"
-  who: "샘 올트먼 · 오픈AI CEO / 브래드 거스너 · 알티미터"
+  who: "브래드 거스너 · 알티미터 / 샘 올트먼 · 오픈AI CEO"
+  # 12/14 원본 12:17.95~12:42.65 · Gerstner: "So I think the single biggest question I've heard all week and hanging over the market is, how can the company with $13 billion in revenues make $1.4 trillion of spend commitments? And you've heard the criticism, Sam."
+  #   Altman: "First of all, we're doing well more revenue than that. Second of all, Brad, if you want to sell your shares, I'll find you a buyer. I just— enough."
   subs:
-  - [0.3, 6.0, "(자리표시) 거스너: 매출 130억 달러 회사가 어떻게 1조 4천억 달러를 약속하죠?"]
-  - [6.0, 15.0, "(자리표시) 올트먼: 주식 팔고 싶으시면 살 사람 찾아 드릴게요… **그만하죠.**"]
+  - [0.0, 5.5, "거스너: 이번 주 내내 들은, 시장을 짓누르는 가장 큰 질문은"]
+  - [5.6, 13.3, "매출 **130억 달러** 회사가 어떻게 **1조 4,000억 달러**를 쓰겠다고 약속하느냐는 거예요."]
+  - [14.3, 16.4, "비판 들으셨죠, 샘."]
+  - [16.5, 18.35, "올트먼: 우선, 매출은 그보다 훨씬 많아요."]
+  - [18.45, 21.7, "둘째로, 브래드, 주식 팔고 싶으시면 살 사람 찾아 드릴게요."]
+  - [22.4, 24.6, "그냥… **그만하죠.**"]
   narration:
   - 그런데 2025년 가을, 오라클의 가장 큰 고객 오픈AI의 사장이 이런 질문을 받았어요.
 # ── 13 지금 · 2025~2026 선 + 사건 핀 ──
@@ -387,19 +397,23 @@ scenes:
   - 작년 7월, 신용평가사 S&P는 오라클 등급을 BBB-로 내렸어요. 남은 계약 6,380억 달러 중 절반쯤이 오픈AI 한 곳이라는 이유였죠.
   - 그리고 지난달 4일, 오픈AI 매출이 목표보다 20%쯤 낮다는 보도가 나오자 하루 9.4% 급락. 그날 −70% 선을 넘었어요.
   - 1990년처럼 회사 안의 문제이긴 한데, 그 열쇠를 다른 회사가 쥐고 있는 거예요.
-# ── 14 원음 ④ CNBC 2026.12 (AI주 급락 보도) ──
+# ── 14 원음 ④ CNBC 2026.10.9 (AI주 급락 다음 날 보도) ──
 - type: quote
   chapter: 지금
   file: assets/foreign_raw/or_raw_cnbc.mp4
   start: 0.0
-  end: 11.5
-  source: "AI주 급락 보도 · 2026.12"
-  who: "오픈AI 매출 보도 뒤 오라클 · 엔비디아 · 코어위브"
+  end: 12.6
+  source: "CNBC Squawk on the Street · 2026.10.9"
+  who: "CNBC · 오픈AI 매출 보도 다음 날"
+  # 12/14 원본(세로 쇼츠 1080x1920 · 영어 자막 박힘 → 가운데 방송 화면만 잘라 씀 crop 1080x608+0+752) 1:16.83~1:29.50
+  #   "The knee-jerk reaction from the market yesterday was a reminder, guys, of how dependent this entire AI trade is right now on the growth of private AI companies. So any breadcrumb that revenue isn't keeping up tends to add to the bear case."
+  #   날짜: 화면 속 오라클 $141.88(+4.95%) · 2일 차트 'THU' · 'Stocks bounce back after sell-off' · FT '9월 말 연 환산 매출 약 500억 달러(알려진 700억 달러 대비)' 보도 → 2026.10.9(금) 방송 · 전날 10/8 오라클 −5.5%(ORCL.csv)
   subs:
-  - [0.3, 6.0, "(자리표시) 오픈AI 매출 보도에 AI 관련주가 일제히 떨어지고 있습니다"]
-  - [6.0, 11.0, "(자리표시) 받으면 원문 STT 그대로 번역"]
+  - [0.0, 3.45, "어제 시장의 반사적인 반응이 다시 일깨워 줬죠."]
+  - [3.5, 8.6, "지금 AI 투자 전체가 비상장 AI 회사들의 성장에 얼마나 기대고 있는지를요."]
+  - [8.8, 12.6, "매출이 못 따라간다는 작은 낌새만 보여도 비관론에 힘이 실려요."]
   narration:
-  - 그날 미국 방송은 이렇게 전했어요.
+  - 작년 10월에도 오픈AI 매출 보도 하나에 AI 주식이 줄줄이 빠졌는데, 다음 날 미국 방송은 이렇게 짚었어요.
 # ── 15 희망 · 끝까지 버틴 사람 (마지막 20% · 느리게) ──
 - type: hf
   template: orline
