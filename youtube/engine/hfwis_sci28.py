@@ -43,7 +43,7 @@ def _pack(v, dur, body, css, js):
     if v.get("src"):   # 오른쪽 위 출처 (밝은 바탕이라 진한 회색 · 아래 자막 자리와 안 겹치게)
         over += (f'<div class="abs" style="right:40px;top:44px;max-width:1150px;{B};font-weight:600;font-size:19px;color:rgba(60,50,40,.66);text-align:right">'
                  f'{_esc(v["src"])}</div>')
-    if not v.get("still0"):   # 뜯어서 여는 전환: 점선이 위→아래로 지나가며 화면이 드러남
+    if False and not v.get("still0"):   # 12/14 사용자: 빨간 점선 전환 거슬림 → 끔 · 뜯어서 여는 전환: 점선이 위→아래로 지나가며 화면이 드러남
         over += (f'<div id="tear" class="abs" style="left:0;right:0;top:0;height:0;border-bottom:5px dashed {CHILI};z-index:40"></div>'
                  f'<div id="tearc" class="abs" style="left:0;right:0;top:0;height:1080px;background:{KRAFT2};z-index:39"></div>')
         js = (f'tl.fromTo("#tear",{{top:0}},{{top:1080,duration:.42,ease:"power2.in"}},0);'
