@@ -3137,6 +3137,13 @@
  },
  {
   "channel": "stock",
+  "id": "1tx8NFB5wz8",
+  "at": "2027-01-07T17:50",
+  "note": "ep050_oracle_minus70 long",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "s-NEIUO1lac",
   "at": "2027-01-07T18:20",
   "note": "ep050_oracle_minus70 전용쇼츠1",
