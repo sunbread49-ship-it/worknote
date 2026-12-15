@@ -438,3 +438,4 @@ TEMPLATES.update({"nfhero": t_nfhero, "nfrow": t_nfrow, "nfcard": t_nfcard, "nfs
                   "nfep": t_nfep, "nfcount": t_nfcount, "nfpivot": t_nfpivot, "nfend": t_nfend, "nfnext": t_nfnext})
 SFX.update({"nfhero": [], "nfrow": [], "nfcard": [("b", "pop", 0.4)], "nfscrub": [("b", "whoosh", 0.35)],
             "nfep": [], "nfcount": [], "nfpivot": [], "nfend": [("n", "pop", 0.4)], "nfnext": []})
+from . import hfwis_ep052  # noqa: E402,F401  ep052 나이키 -81% 편 (12/16 새 도안 9종 · 육상 트랙 · 경기 기록판)
