@@ -113,7 +113,8 @@ def main():
                    ROOT / f"out/{ep}/clips/c{key[4:]}.mp4" if key.startswith("clip") else None)
             mp4 = None
             _pub = s.get("at") and str(s["at"])[:16].replace(" ", "T") < __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M")
-            if src and src.exists() and src.stat().st_size < 15e6 and not _pub and "재도전" not in memo:   # 12/13: 재도전 편 새 쇼츠는 morning_1206/쇼츠 에 따로 · 자료실엔 링크만   # 12/11: 공개된 쇼츠는 mp4 빼고 YouTube 링크만(자료실 256MB 한도)
+            if src and src.exists() and src.stat().st_size < 15e6 and not _pub and not long.get("id") and "재도전" not in memo:   # 12/16: 롱폼까지 업로드된 편 쇼츠도 mp4 빼고 링크만(256MB)
+                  # 12/13: 재도전 편 새 쇼츠는 morning_1206/쇼츠 에 따로 · 자료실엔 링크만   # 12/11: 공개된 쇼츠는 mp4 빼고 YouTube 링크만(자료실 256MB 한도)
                 shutil.copy(src, F / f"{short}_short{i}.mp4")
                 mp4 = f"files/{short}_short{i}.mp4"
             d["shorts"].append({"id": s["id"], "at": s["at"], "mp4": mp4})
