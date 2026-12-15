@@ -400,3 +400,5 @@ if not getattr(_HF, "_sci29", False):
 
     _HF._vars = _vars_r29
     _HF._sci29 = True
+
+from . import hfwis_sci30  # noqa: E402,F401  12/16 sci30 서빙고 · 한강 얼음(얼음 창고 장부 · 강 단면 콘셉트 i30*)
