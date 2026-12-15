@@ -470,7 +470,8 @@ class Outro(Scene):
         y = 220 + h.height + 50
         if sp.get("sub"):
             s = G.text_img(sp["sub"], "SemiBold", 42, S.MUTED, max_w=1500, align="center")
-            G.blit(f, s, (S.W / 2, y), G.appear(t, 0.6), "mt")
+            so_ = sp.get("sub_on")   # 12/14: [문장, 초] 주면 그 시각에 등장(엔딩 멈춘 화면 방지) · 없으면 예전대로 0.6초
+            G.blit(f, s, (S.W / 2, y), G.appear(t, self.line_start(so_[0]) + so_[1] if so_ else 0.6), "mt")
             y += s.height + 40
         o = G.appear(t, 0.6)  # 12/3 사용자: 구독 버튼은 엔딩 시작부터 바로 보이게 (subscribe_on 무시)
         p = G.pill("구독  ·  좋아요  ·  알림 설정", "ExtraBold", 40, S.ON_ACCENT, S.GOLD, pad=(44, 18))
@@ -481,7 +482,7 @@ class Outro(Scene):
                    (S.W / 2, y + 120 + (1 - so) * 20), so, "mt")
         if sp.get("disclaimer"):
             G.blit(f, G.text_img(sp["disclaimer"], "Medium", 22, S.MUTED, max_w=1500, align="center"),
-                   (S.W / 2, 900), G.appear(t, 0.8), "mb")  # 자막 영역(≈925~) 위로
+                   (S.W / 2, 900), G.appear(t, self.line_start(sp["disclaimer_on"][0]) + sp["disclaimer_on"][1] if sp.get("disclaimer_on") else 0.8), "mb")  # 자막 영역(≈925~) 위로 · 12/14 disclaimer_on: [문장, 초]
         self.draw_common(f, t)
 
 

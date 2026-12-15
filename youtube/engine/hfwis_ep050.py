@@ -77,7 +77,66 @@ def _base(v):
         body += (f'<div id="oC" class="abs" style="left:0;right:0;top:{v.get("concl_top", 840)}px;text-align:center;opacity:0">'
                  f'<span class="otl" style="font-size:{v.get("concl_fs", 52)}px;background:rgba(14,15,17,.72);padding:6px 26px;border-radius:10px">{_mark(v["concl"], v.get("concl_key"), "ok")}</span></div>')
         js += _fade("#oC", v["n"], 0.45)
-    return body, css, js
+    ab, aj = _adds(v)
+    return body + ab, css, js + aj
+
+
+def _adds(v):
+    """12/14 사용자(멈춘 화면 11곳): 내레이션이 말하는 대상을 그 문장 시각에 하나씩 더 띄움 — 이 편에 이미 있는 등장 방식만
+    (위에서 펼침 _drop · 페이드 _fade · 사라짐 _out). 새 효과 없음 · 화면 전체 움직임 없음.
+    adds: [{kind: card|tag|photo|spark, at: '<at_ 이름>', out?: '<at_ 이름>', x, y, w?, h?, ...}]
+      card  = 상자 + 작은 머리말(kick) + 큰 숫자/글(num) + 아랫줄(sub)  · _drop
+      tag   = 테두리 꼬리표 한 줄(text · col · fs)                      · _fade
+      photo = 실제 사진 액자(img · pos) + 아래 설명(cap)                · _drop
+      spark = 작은 주가 선(file · start · end) + 머리말 — 선은 orline처럼 그려짐 · _drop"""
+    body, js = "", ""
+    for i, a in enumerate(v.get("adds") or []):
+        T = v[a["at"]] if isinstance(a.get("at"), str) else float(a.get("at", 0.5))
+        eid = f"oA{i}"
+        k = a.get("kind", "card")
+        col = _c(a.get("col", "amb"))
+        x, y = a.get("x", 1300), a.get("y", 300)
+        if k == "tag":
+            body += (f'<div id="{eid}" class="abs otag" style="z-index:5;left:{x}px;top:{y}px;font-size:{a.get("fs", 36)}px;color:{col};border-color:{col};opacity:0">'
+                     f'{_mark(a["text"], a.get("key"), "ok")}</div>')
+            js += _fade(f"#{eid}", T, 0.35)
+        elif k == "photo":
+            w, h = a.get("w", 420), a.get("h", 300)
+            body += (f'<div id="{eid}" class="abs" style="z-index:5;left:{x}px;top:{y}px;width:{w}px;opacity:0">'
+                     f'<div class="obox" style="position:relative;width:{w}px;height:{h}px;overflow:hidden">'
+                     f'<img src="assets/{a["img"]}" style="width:100%;height:{100 * a.get("zoom", 1):.0f}%;object-fit:cover;object-position:{a.get("pos", "50% 30%")};filter:saturate(.9)"></div>'
+                     + (f'<div class="osb" style="font-size:{a.get("cfs", 22)}px;margin-top:10px;white-space:normal">{_esc(a["cap"])}</div>' if a.get("cap") else "")
+                     + '</div>')
+            js += _drop(f"#{eid}", T, 0.45)
+        elif k == "spark":
+            s = _series(a["file"], a["start"], a["end"])
+            w, h = a.get("w", 520), a.get("h", 150)
+            hi, lo = s.max(), s.min()
+            t0, t1 = s.index[0], s.index[-1]
+            X = lambda t: 10 + (w - 20) * (t - t0).days / max(1, (t1 - t0).days)
+            Y = lambda q: 8 + (h - 16) * (hi - q) / (hi - lo)
+            it = list(s.items())
+            pts = " ".join(f"{X(t):.1f},{Y(q):.1f}" for t, q in it)
+            L = sum(((X(t2) - X(t_)) ** 2 + (Y(q2) - Y(q_)) ** 2) ** .5 for (t_, q_), (t2, q2) in zip(it[:-1], it[1:]))
+            body += (f'<div id="{eid}" class="abs obox" style="z-index:5;left:{x}px;top:{y}px;width:{w + 40}px;padding:14px 20px;opacity:0">'
+                     f'<div class="osb" style="font-size:22px">{_esc(a.get("kick", ""))}</div>'
+                     f'<svg width="{w}" height="{h}" style="display:block;margin-top:8px">'
+                     f'<line x1="0" x2="{w}" y1="{Y(hi):.0f}" y2="{Y(hi):.0f}" stroke="{AMB}" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>'
+                     f'<polyline id="{eid}p" points="{pts}" fill="none" stroke="{WHT}" stroke-width="4" stroke-linejoin="round" stroke-dasharray="{L:.0f}" stroke-dashoffset="{L:.0f}"/>'
+                     f'<circle id="{eid}d" cx="{X(t1):.1f}" cy="{Y(s.iloc[-1]):.1f}" r="8" fill="{RED}" opacity="0"/></svg>'
+                     f'<div class="osb" style="font-size:20px;display:flex;justify-content:space-between"><span>{_esc(a.get("d0", ""))}</span><span>{_esc(a.get("d1", ""))}</span></div></div>')
+            D = a.get("draw", 1.6)
+            js += _drop(f"#{eid}", T, 0.45) + f'tl.to("#{eid}p",{{strokeDashoffset:0,duration:{D:.2f},ease:"power1.inOut"}},{T + 0.3:.3f});\n' + _fade(f"#{eid}d", T + 0.3 + D, 0.25)
+        else:
+            body += (f'<div id="{eid}" class="abs obox" style="z-index:5;left:{x}px;top:{y}px;{"width:%dpx;" % a["w"] if a.get("w") else ""}padding:14px 24px;opacity:0;border-color:{_c(a.get("bcol", col)) if a.get("bcol") else LINE}">'
+                     + (f'<div class="osb" style="font-size:{a.get("kfs", 24)}px">{_esc(a["kick"])}</div>' if a.get("kick") else "")
+                     + f'<div class="onum" style="font-size:{a.get("fs", 64)}px;color:{col}">{_mark(a["num"], a.get("key"), "ok")}</div>'
+                     + (f'<div class="osb" style="font-size:{a.get("sfs", 22)}px;margin-top:4px">{_esc(a["sub"])}</div>' if a.get("sub") else "")
+                     + '</div>')
+            js += _drop(f"#{eid}", T, 0.45)
+        if a.get("out"):
+            js += _out(f"#{eid}", v[a["out"]] if isinstance(a["out"], str) else float(a["out"]), 0.3)
+    return body, js
 
 
 def _ruler(x, top, h, lo=-100, step=10, lab_every=20, tid="rl"):

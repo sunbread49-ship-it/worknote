@@ -119,10 +119,19 @@ scenes:
   src_tr: '주가: ORCL 일간 종가(Yahoo) · 우리 계산 · 배당 제외 / 사진: The White House(Public domain) · Oracle PR(CC BY 2.0) · Wikimedia Commons'
   peak_label: '꼭대기 = 0%'
   shots:
-  - {img: or_ellison_wh.png, pos: '50% 0%', zoom: 1.22, kick: '오라클 · 지금', label: '2025.9.10 꼭대기 → 2026.12.11', pct: -70.4, tag: '꼭대기 5천만 원 → 1,480만', tag_col: red, cap: '래리 엘리슨 · 2025.1.21 백악관', 'on': 1, offset: 0.0, drop: 1.6}
+  - {img: or_ellison_wh.png, pos: '50% 0%', zoom: 1.22, kick: '오라클 · 지금', label: '2025.9.10 꼭대기 → 2026.12.11', pct: -70.4, cap: '래리 엘리슨 · 2025.1.21 백악관', 'on': 1, offset: 0.0, drop: 1.6}
   - {img: or_hq.jpg, pos: '50% 50%', kick: '1990년', label: '첫 적자 · 꼭대기 대비 가장 깊이', pct: -80.9, tag: '그날 5천만 원 → ?', cap: '오라클 본사 · 레드우드 쇼어스', 'on': 3, offset: 2.6, drop: 0.9, tag_at: 1.0}
   - {img: server_rack.jpg, pos: '50% 50%', kick: '2001년', label: '닷컴 거품 · 꼭대기 대비 가장 깊이', pct: -84.2, tag: '그날 5천만 원 → ?', cap: '서버실', 'on': 3, offset: 4.3, drop: 0.9, tag_at: 1.0}
   assets: [or_ellison_wh.png, or_hq.jpg, server_rack.jpg]
+  # 12/14 사용자(멈춘 화면 0:02~0:20 17.5초): 문장 시각에 맞춰 날짜 태그 → 주가 선 → 금액 카드를 차례로 (기존 꼬리표 '5천만 → 1,480만'은 금액 카드로 옮김)
+  at_i1: [2, 1.4]
+  at_i2: [2, 5.8]
+  at_i3: [2, 8.5]
+  at_i9: [3, 2.55]
+  adds:
+  - {kind: tag, at: i1, out: i9, text: '2025.9.10 · 하루 만에 세계 1위 부자', key: '세계 1위 부자', col: amb, fs: 30, x: 168, 'y': 228}
+  - {kind: spark, at: i2, out: i9, file: episodes/ep050_oracle_minus70/data/ORCL.csv, start: '2025-09-10', end: '2026-12-11', kick: '1년 3개월 · ORCL 주가', d0: '2025.9.10', d1: '2026.12.11', x: 168, 'y': 600, w: 484, h: 110, draw: 1.6}
+  - {kind: card, at: i3, out: i9, kick: '꼭대기에서 넣은 5천만 원', num: '→ 지금 1,480만', col: red, fs: 60, x: 1180, 'y': 735}
   narration:
   - 오라클 -70%, 지금 사면 어떻게 될까요?
   - 2025년 9월, 래리 엘리슨을 하루 만에 세계 1위 부자로 만든 이 주식이, 1년 3개월 만에 70.4% 빠졌어요. 꼭대기에서 넣은 5천만 원은 지금 1,480만 원이죠.
@@ -139,10 +148,15 @@ scenes:
     src: '블룸버그 억만장자 지수 · 장중'
     a: {name: '일론 머스크', img: musk.jpg, val: 385, txt: '3,850억 달러'}
     b: {name: '래리 엘리슨', img: or_ellison_face.png, val: 393, txt: '3,930억 달러'}
-    swap_at: 3.4
+    swap_at: 11.2   # 12/14: 자리 바뀜을 '머스크를 넘어' 말할 때로(전 3.4초 → 0:33~0:45 멈춘 화면)
     'on': 1
     offset: 0.1
   assets: [musk.jpg, or_ellison_face.png]
+  at_k1: [1, 5.6]
+  at_k2: [2, 5.8]
+  adds:
+  - {kind: card, at: k1, kick: '2025.9.10 오라클 하루', num: '+35.9%', col: grn, fs: 80, x: 1250, 'y': 170}
+  - {kind: tag, at: k2, text: '그럼 대체 뭘 발표했길래?', key: '뭘 발표', col: amb, fs: 40, x: 170, 'y': 790}
   narration:
   - 그날 하루에 얼마나 올랐길래요? 2025년 9월 10일, 오라클은 하루 만에 35.9% 뛰었어요.
   - 엘리슨의 재산은 3,930억 달러. 장중 한때 머스크를 넘어 세계 1위 부자가 됐죠. 그럼 대체 뭘 발표했길래요?
@@ -196,9 +210,15 @@ scenes:
   d1: '1991.3'
   marks:
   - {date: '1990-03-19', d: '1990.3.19', text: '꼭대기', col: amb, dy: 30, dx: 16, 'on': 1, offset: 0.2}
-  - {date: '1990-09-07', d: '1990.9', text: '첫 분기 적자 · 400명 해고', key: '400명 해고', col: red, dy: -130, dx: -200, 'on': 2, offset: 0.4}
+  - {date: '1990-09-07', d: '1990.9', text: '실적 정정 · 첫 분기 적자', key: '첫 분기 적자', col: red, dy: -130, dx: -200, 'on': 2, offset: 1.0}
   - {date: '1990-10-29', d: '1990.10.29', text: '바닥 −80.9%', key: '−80.9%', col: red, dy: 40, dx: -60, 'on': 3, offset: 0.4}
   at_a: [1, 0.4]
+  # 12/14 사용자(멈춘 화면 1:27 10초): '직원 400명' · '70% 넘게 빠졌어요' 문장 시각에 카드 · 꼬리표
+  at_u1: [2, 5.2]
+  at_u2: [2, 7.3]
+  adds:
+  - {kind: card, at: u1, kick: '1990.9 · UPI 보도', num: '직원 400명 해고', col: red, fs: 56, x: 1250, 'y': 290}
+  - {kind: tag, at: u2, text: '꼭대기 대비 −70% 넘게', key: '−70%', col: red, fs: 36, x: 1250, 'y': 450}
   draw: 4.5
   narration:
   - 1990년 봄, 오라클은 한 해 매출이 66%씩 크던 잘나가는 회사였어요.
@@ -228,6 +248,9 @@ scenes:
   at_b2: [3, 0.2]
   at_b3: [3, 2.4]
   at_b4: [4, 0.6]
+  at_b5: [2, 3.8]   # 12/14 사용자(멈춘 화면 1:46 8.5초): '33.8% 더 빠졌어요' 꼬리표
+  adds:
+  - {kind: tag, at: b5, text: '−70% 날보다 33.8% 더 하락', key: '33.8%', col: red, fs: 30, x: 660, 'y': 392}
   narration:
   - 그 1990년, 꼭대기 대비 −70%가 된 날 5천만 원을 넣었다면요?
   - 한 달 반 뒤 바닥에선 3,308만 원. 33.8% 더 빠졌어요. −70%도 바닥이 아니었던 거죠.
@@ -292,7 +315,18 @@ scenes:
     swap_at: 3.0
     'on': 1
     offset: 0.1
-  assets: [or_gates.jpg, or_ellison_face.png]
+  - year: '2025.9.10'   # 12/14 사용자(멈춘 화면 2:45 12.5초): '2025년 9월에도 그랬어요' → 2장면의 그날 판을 다시(콜백)
+    label: '또 한 번 · 세계 1위 부자'
+    src: '블룸버그 억만장자 지수 · 장중'
+    a: {name: '일론 머스크', img: musk.jpg, val: 385, txt: '3,850억 달러'}
+    b: {name: '래리 엘리슨', img: or_ellison_face.png, val: 393, txt: '3,930억 달러'}
+    swap_at: 2.0
+    'on': 2
+    offset: 1.0
+  assets: [or_gates.jpg, or_ellison_face.png, musk.jpg]
+  at_w1: [2, 5.3]
+  adds:
+  - {kind: tag, at: w1, text: '두 번 다, 그 직후 70% 넘게 하락', key: '70% 넘게 하락', col: red, fs: 40, x: 170, 'y': 790}
   narration:
   - 힌트는 2000년에 있어요. 그해 4월, 엘리슨은 빌 게이츠를 넘어 처음으로 세계 1위 부자가 됐거든요.
   - 기억나시죠? 2025년 9월에도 그랬어요. 세계 1위 부자가 된 직후, 두 번 다 오라클은 70% 넘게 빠졌어요.
@@ -345,6 +379,7 @@ scenes:
   end: 12.5
   source: "Forbes Breaking News · 백악관 2025.1.21"
   who: "래리 엘리슨 · 오라클 회장"
+  who_early: 4.6   # 12/14 사용자(멈춘 화면 3:42 10초): 도입 내레이션 도중 이름표를 미리(기존 기능)
   # 12/14 원본(Forbes 'President Trump Announces Project Stargate') 4:54.4~5:06.95 · "We've actually been working with OpenAI for a while and with Masa for a while. The data centers are actually under construction. The first of them are under construction in Texas. Each building's a half a million square feet."
   subs:
   - [0.0, 5.0, "오픈AI와는 한동안 함께 일해 왔고, 마사(손정의)와도 그렇습니다."]
@@ -380,6 +415,7 @@ scenes:
   start: '2025-01-02'
   end: '2026-12-11'
   lo: 80
+  tts_take: 1   # 12/14 사용자: '지난달 4일 …9.4% 급락' 줄이 느려서 이 묶음(13+14)만 다시 녹음(이전 take는 tts_cache/bak_slow_*)
   yt: [100, 200, 300]
   d0: '2025.1'
   d1: '2026.12.11'
@@ -387,8 +423,17 @@ scenes:
   - {date: '2025-01-21', d: '2025.1.21', text: '스타게이트 발표', col: amb, dy: -110, dx: -40, 'on': 1, offset: 0.3}
   - {date: '2025-09-10', d: '2025.9.10', text: '하루 +35.9% · 꼭대기', key: '+35.9%', col: amb, dy: -10, dx: 24, 'on': 1, offset: 2.6}
   - {date: '2026-07-09', d: '2026.7.9', text: '신용등급 BBB− · 투자 등급 맨 아래', key: 'BBB−', col: red, dy: -150, dx: -260, 'on': 2, offset: 0.4}
-  - {date: '2026-12-04', d: '2026.12.4', text: '하루 −9.4% · −70% 선 넘음', key: '−9.4%', col: red, dy: -70, dx: -600, 'on': 3, offset: 0.4}
+  - {date: '2026-12-04', d: '2026.12.4', text: '하루 −9.4% · −70% 선 넘음', key: '−9.4%', col: red, dy: -70, dx: -600, 'on': 3, offset: 5.3}
   end_text: '−70.4%'
+  # 12/14 사용자(멈춘 화면 4:42 9초 · 4:52 11초): 6,380억 중 절반 = 오픈AI 카드 · 올트먼 사진 · 매출 보도 카드 (−9.4% 핀은 '9.4% 급락' 말할 때로)
+  at_n1: [2, 4.6]
+  at_n2: [2, 6.7]
+  at_n3: [3, 1.9]
+  adds:
+  - {kind: card, at: n1, kick: '남은 계약 6,380억 달러 중', num: '절반쯤 = 오픈AI', key: '오픈AI', col: wht, fs: 54, x: 980, 'y': 110}
+  - {kind: photo, at: n2, img: or_altman.jpg, pos: '50% 25%', w: 190, h: 150, cap: '샘 올트먼 · 오픈AI', cfs: 20, x: 1600, 'y': 175}
+  - {kind: card, at: n3, kick: '보도 · 2026.12.3', num: '오픈AI 매출, 목표보다 20%쯤 낮다', key: '20%쯤', col: wht, fs: 40, x: 200, 'y': 120}
+  assets: [or_altman.jpg]
   at_e: [4, 0.4]
   at_a: [1, 0.2]
   draw: 4.0
@@ -426,6 +471,8 @@ scenes:
   end: '2025-09-10'
   yt: [50, 100, 200, 300]
   title: '2002년 바닥에서 5천만 원을 넣었다면'
+  tts_speed: '낮고 차분한 톤은 유지하되, 말 속도는 앞부분과 같은 빠르기로 또박또박 이어서. 느리게 끌거나 길게 쉬지 말고.'   # 12/14 사용자: 5:28~ 너무 느림(초당 4~5음절) → 다시 녹음
+  tts_atempo: 1.22   # 12/14: 다시 녹음해도 초당 5.1음절(평소 6.25의 82%) → atempo로만 맞춤(음높이 가공 없음)
   d0: '2002.6.3 바닥'
   d1: '2025.9.10 꼭대기'
   marks:
@@ -434,6 +481,14 @@ scenes:
   at_e: [2, 0.4]
   at_a: [1, 0.2]
   draw: 4.2
+  # 12/14 사용자(멈춘 화면 5:38 13초): '2002년 바닥 · 5천만 원' → '44.9배' → '지금도 6억 6,380만' 카드를 문장 시각에
+  at_h1: [1, 3.4]
+  at_h2: [2, 4.2]
+  at_h3: [2, 6.5]
+  adds:
+  - {kind: card, at: h1, kick: '2002.6.3 바닥에서', num: '5,000만', col: wht, fs: 60, x: 230, 'y': 320}
+  - {kind: card, at: h2, kick: '2025.9.10 꼭대기', num: '44.9배', col: amb, fs: 72, x: 230, 'y': 500}
+  - {kind: card, at: h3, kick: '70% 빠진 지금도', num: '6억 6,380만', col: wht, fs: 60, x: 620, 'y': 320}
   narration:
   - '[낮게] 그런데 2000년의 사람들에게도 끝은 있었어요. 2002년 바닥에서 버틴 사람, 그때 5천만 원을 넣은 사람은요,'
   - '[낮게] 2025년 9월 꼭대기에서 22억 4,269만 원. 44.9배였어요. 70% 빠진 지금도 6억 6,380만 원이죠.'
@@ -445,13 +500,22 @@ scenes:
   top: 300
   h: 300
   cols:
-  - {year: '1990', sub: '회사만 아팠다', pct: -80.9, col: red, res: '8억 1,000만', res_col: grn, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 0.2}
-  - {year: '2001', sub: '시장 전체가 아팠다', pct: -84.2, col: red, res: '5,239만', res_col: red, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 1.4}
+  - {year: '1990', sub: '회사만 아팠다', pct: -80.9, col: red, res: '8억 1,000만', res_col: grn, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 2.4, res_at: r1}
+  - {year: '2001', sub: '시장 전체가 아팠다', pct: -84.2, col: red, res: '5,239만', res_col: red, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 3.2, res_at: r2}
   - {year: '지금', sub: '고객 한 곳 · 빚', pct: -70.4, col: red, res: '?', res_col: amb, res_label: '−70% 날 5천만 원 → 5년 뒤(2031)', 'on': 2, offset: 0.4}
   concl: '결말을 정한 건 −70%가 아니라, 왜 빠졌는가'
   concl_key: '왜 빠졌는가'
   concl_top: 860
-  at_n: [3, 0.2]
+  # 12/14 사용자(멈춘 화면 5:55 10초): '처음에 본 엘리슨' 사진 → 1990 · 2001 깊이 → '8억과 5,239만' 결과를 문장 시각에 · 결론 줄은 '결말을 정한 건' 말할 때
+  at_r1: [1, 7.4]
+  at_r2: [1, 8.4]
+  at_p0: [1, 0.2]
+  at_p9: [2, 0.05]
+  adds:
+  - {kind: photo, at: p0, out: p9, img: or_ellison_wh.png, pos: '50% 0%', zoom: 1.25, w: 440, h: 330, cap: '처음에 본 래리 엘리슨 · 2025.1.21 백악관', x: 1280, 'y': 150}
+  assets: [or_ellison_wh.png]
+  tts_speed: '낮고 차분한 톤은 유지하되, 말 속도는 앞부분과 같은 빠르기로 또박또박 이어서. 느리게 끌거나 길게 쉬지 말고.'   # 12/14 사용자: 엔딩 너무 느림 → 다시 녹음
+  at_n: [3, 2.6]
   narration:
   - '[낮게] 처음에 본 엘리슨, 기억나시죠? 세계 1위 부자가 된 직후, 오라클은 두 번 70% 넘게 빠졌고, 결말은 5년 뒤 8억과 5,239만으로 갈렸어요.'
   - '[낮게] 이번 −70%는 아직 빈칸이에요.'
@@ -463,6 +527,8 @@ scenes:
   sub: '그때 판 이유, 버틴 이유와 결말을 댓글로 들려주세요'
   signature: 오늘도 감 말고, 숫자로 투자하세요.
   signature_on: 3
+  sub_on: [1, 3.6]   # 12/14 사용자(멈춘 화면 6:19 10초): 아랫줄 · 면책 문구를 문장 시각에 맞춰 차례로
+  disclaimer_on: [2, 0.0]
   disclaimer: '본 영상은 과거 주가로 계산한 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 인물 발언은 원문 출처를 화면에 표기했고, 영상에 나온 인물 · 회사는 이 채널과 관계가 없습니다.
 
     주가 = ORCL 일간 종가(Yahoo · 분할 반영 · 배당 제외) · 나스닥 종합(FRED NASDAQCOM) · 세금 · 수수료 제외 · 2026년 12월 11일 기준.'

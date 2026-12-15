@@ -394,7 +394,8 @@ def plan(scenes, cfg, work_dir: Path, log=print):
                     groups.append(cur)
             for g in groups:
                 lines = [l for sc in g for l in sc.narration]
-                p_, spans = gemini_scene(lines, {**cfg, "_take0": max(int(sc.spec.get("tts_take", 0)) for sc in g)}, cache, log=log)
+                p_, spans = gemini_scene(lines, {**cfg, "_take0": max(int(sc.spec.get("tts_take", 0)) for sc in g),
+                                                 "_speed": next((sc.spec["tts_speed"] for sc in g if sc.spec.get("tts_speed")), None)}, cache, log=log)   # 12/14: 장면별 말 빠르기 지시(tts_speed) — [낮게] 장면이 너무 느릴 때
                 if len(g) == 1:
                     made[id(g[0])] = (p_, spans); continue
                 pcm_ = _pcm(p_)
@@ -510,6 +511,14 @@ def plan(scenes, cfg, work_dir: Path, log=print):
             if p_ in fix:   # 장면 음성 통일(음높이 · 크기 · 속도)
                 p_, tq = fix[p_]
                 spans = [(a / tq, b / tq) for a, b in spans]
+            at_ = float(sc.spec.get("tts_atempo", 1.0))   # 12/14 사용자: 다시 녹음해도 느린 장면만 atempo(최대 1.3배 · 음높이 가공 없음)
+            if abs(at_ - 1.0) > 1e-3:
+                at_ = min(1.3, at_)
+                tp = Path(str(p_) + f".at{at_:.3f}.wav")
+                if not tp.exists():
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(p_), "-af", f"atempo={at_:.4f}", str(tp)], check=True)
+                p_, spans = tp, [(a / at_, b / at_) for a, b in spans]
+                log(f"  장면 빠르기 맞춤(atempo ×{at_:.2f}): {sc.narration[0][:24]}")
             tempo = float(cfg.get("tempo", 1.0))   # 2026-11-21: 지식창고 롱폼 = 쇼츠(1.2)의 0.9 → 1.08 (음높이 유지)
             if abs(tempo - 1.0) > 1e-3:
                 tp = Path(str(p_) + f".rb{tempo:.3f}.wav")
@@ -809,7 +818,7 @@ def gemini_scene(lines, cfg, cache, log=print):
     _s.path.insert(0, str(_P(__file__).resolve().parents[1] / "tools"))
     low = any(l.lstrip().startswith("[낮게]") for l in lines) and all(l.lstrip().startswith("[낮게]") for l in lines)
     txt = "\n".join(gemini_text(l, cfg.get("say")) for l in lines)
-    speed = "낮고 차분한 톤으로, 한 박자 천천히." if low else cfg.get("speed", "빠르게")
+    speed = cfg.get("_speed") or ("낮고 차분한 톤으로, 한 박자 천천히." if low else cfg.get("speed", "빠르게"))
     best = None
     t0 = cfg.get("_take0", 0) * 10   # 장면별 다시 녹음: tts_take N → take 10N부터 (기존 0~3과 안 겹치게)
     for take in range(t0, t0 + 3):
