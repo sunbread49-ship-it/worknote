@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
-SLOTS = {1: ("클립 ① 자리", "YTN 사이언스 · 안동 석빙고 장빙제 재현  (oKroiq9Y2Js 0:12~0:30)"),
+SLOTS = {1: ("클립 ① 자리", "YTN 사이언스 · 안동 석빙고 장빙제 재현  (oKroiq9Y2Js 0:12~0:26)"),
          2: ("클립 ② 자리", "YTN 사이언스 · 공성훈 교수 '6개월 지연'  (oKroiq9Y2Js 1:01~1:19)"),
          3: ("클립 ③ 자리", "2026.1.3 한강 첫 결빙 보도  (IlEkV3ghwAI 0:00~0:14)")}
 LEN = {1: 18, 2: 18, 3: 14}
