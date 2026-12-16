@@ -305,7 +305,7 @@ scenes:
   - {date: '2022-01-26', d: '2022.1.26 · 꼭대기 대비 −48.0%', text: '애크먼 11억 달러어치 매수', key: '매수', col: grn, img: nf_ackman_stage.jpg, ih: 140, pos: '50% 18%', dx: 40, dy: -330, w: 380, 'on': 2, offset: 0.4}
   - {date: '2022-04-20', d: '2022.4.20 · 하루 −35.1%', text: '구독자 20만 명 감소 → 전량 매도', key: '전량 매도', col: red, dx: -440, dy: -40, w: 400, 'on': 3, offset: 1.6}
   results:
-  - {date: '2022-04-20', kick: '산 날 5천만 원이었다면', text: '3,144만', col: red, dx: 40, dy: -170, 'on': 3, offset: 4.4}
+  - {date: '2022-04-20', kick: '산 날 5천만 원이었다면', text: '3,144만', col: red, dx: 40, dy: -170, 'on': 3, offset: 9.4}   # 12/16 static_check(멈춘 화면 2:02~2:13 11초): '5천만 원이었다면' 말할 때로(4.4 → 9.4)
   assets: [nf_ackman_stage.jpg]
   narration:
   - 처음에 본 애크먼으로 돌아가 볼게요. 2021년 11월 꼭대기를 찍은 넷플릭스는 2022년 1월 실적 전망에 하루 21.8% 빠졌어요.
@@ -509,12 +509,12 @@ scenes:
   - {d: '2022', t: '광고 · 공유 유료화', 'on': 1, offset: 1.3}
   - {d: '지금', t: '?', now: true, 'on': 1, offset: 2.0}
   cards:
-  - {img: nf_peters.jpg, pos: '50% 58%', kick: '① 광고 요금제', num: '월 2억 5천만 명', nfs: 54, sub: '광고 요금제 시청자 · 2026.5 발표(집계 기준 바뀜)', yes: '구독료 다음, 두 번째 매출 기둥', no: '2026 광고 목표 30억 → 27억 달러처럼 또 하향', yes_at: y1, no_at: n1, 'on': 1, offset: 3.2}
+  - {img: nf_peters.jpg, pos: '50% 58%', kick: '① 광고 요금제', num: '월 2억 5천만 명', nfs: 54, sub: '광고 요금제 시청자 · 2026.5 발표(집계 기준 바뀜)', yes: '구독료 다음, 두 번째 매출 기둥', no: '2026 광고 목표 30억 → 27억 달러처럼 또 하향', yes_at: y1, no_at: n1, 'on': 2, offset: 0.3}   # 12/16 static_check(4:54~5:05 11초): 카드를 '첫째는 광고'에 · 안 되면 줄은 '27억으로 낮췄어요' 때
   - {img: nf_nfl_xmas.jpg, pos: '50% 35%', kick: '② 생중계 · 스포츠', num: 'NFL · WWE', nfs: 54, sub: "WWE '로' 10년 50억 달러+ · 2026 추수감사절 전야 · 크리스마스 NFL", yes: '해지를 막는 생방송 볼거리', no: '비싼 중계권료만 남음', yes_at: y2, no_at: n2, 'on': 4, offset: 0.3}
   at_y1: [3, 0.3]
-  at_n1: [3, 2.3]
+  at_n1: [2, 5.5]
   at_y2: [5, 0.2]
-  at_n2: [5, 1.8]
+  at_n2: [4, 3.5]   # 12/16 static_check(5:09~5:18 9초): '10년 50억 달러 넘게 주고' 때 비싼 중계권료 줄
   assets: [nf_peters.jpg, nf_nfl_xmas.jpg]
   narration:
   - 그럼 넷플릭스가 두고 있는 다음 한 수는 뭘까요? 회사가 밝힌 것만 볼게요.
@@ -560,16 +560,17 @@ scenes:
   th: 320
   tiles:
   - {ep: '시즌 1', year: '2002', sub: '3년 뒤', num: '3억 2,889만', nfs: 36, col: grn, img: nf_envelope_box.jpg, bar: 1.0, 'on': 1, offset: 0.2}
-  - {ep: '시즌 2', year: '2004', sub: '3년 뒤', num: '4,680만', nfs: 40, col: red, img: nf_blockbuster.jpg, bar: 1.0, 'on': 1, offset: 0.5}
-  - {ep: '시즌 3', year: '2008', sub: '3년 뒤', num: '3억 1,356만', nfs: 36, col: grn, bar: 1.0, 'on': 1, offset: 0.8}
-  - {ep: '시즌 4', year: '2011', sub: '3년 뒤', num: '1억 5,914만', nfs: 36, col: grn, img: nf_hoc.jpg, bar: 1.0, 'on': 1, offset: 1.1}
-  - {ep: '시즌 5', year: '2022', sub: '3년 뒤', num: '1억 2,680만', nfs: 36, col: grn, img: nf_squid2.jpg, bar: 1.0, 'on': 1, offset: 1.4}
-  - {ep: '시즌 6', year: '지금', sub: '다음 한 수는?', num: '?', nfs: 60, col: amb, img: nf_sign.jpg, bar: 0.46, 'on': 1, offset: 1.8}
-  at_h: [2, 0.4]
+  - {ep: '시즌 2', year: '2004', sub: '3년 뒤', num: '4,680만', nfs: 40, col: red, img: nf_blockbuster.jpg, bar: 1.0, 'on': 1, offset: 2.2}
+  - {ep: '시즌 3', year: '2008', sub: '3년 뒤', num: '3억 1,356만', nfs: 36, col: grn, bar: 1.0, 'on': 1, offset: 4.2}
+  - {ep: '시즌 4', year: '2011', sub: '3년 뒤', num: '1억 5,914만', nfs: 36, col: grn, img: nf_hoc.jpg, bar: 1.0, 'on': 1, offset: 6.2}
+  - {ep: '시즌 5', year: '2022', sub: '3년 뒤', num: '1억 2,680만', nfs: 36, col: grn, img: nf_squid2.jpg, bar: 1.0, 'on': 1, offset: 8.2}
+  - {ep: '시즌 6', year: '지금', sub: '다음 한 수는?', num: '?', nfs: 60, col: amb, img: nf_sign.jpg, bar: 0.46, 'on': 2, offset: 7.0}
+  # 12/16 static_check(5:48~5:59 · 6:00~6:12): 시즌 1~5 타일을 첫 문장 동안 차례로 · 결론 줄은 2문장 시작 · 시즌 6 타일 + 흰 테두리는 '시즌 6의 한 수' 때
+  at_h: [2, 8.0]
   concl: '결말을 바꾼 건 −50%가 아니라, 그다음 한 수'
   concl_key: '그다음 한 수'
   concl_top: 730
-  at_n: [2, 1.6]
+  at_n: [2, 0.4]
   assets: [nf_envelope_box.jpg, nf_blockbuster.jpg, nf_hoc.jpg, nf_squid2.jpg, nf_sign.jpg]
   narration:
   - '[낮게] 처음에 본 -53.8%, 기억나시죠? 반토막 난 날 산 사람들은 1년 뒤엔 다섯 번 중 세 번 손해였지만, 3년 뒤엔 네 번 웃었어요.'
@@ -581,6 +582,8 @@ scenes:
   sub: '찬성 · 반대와 이유, 여러분이 보는 다음 한 수도 댓글로'
   signature: 오늘도 감 말고, 숫자로 투자하세요.
   signature_on: 3
+  sub_on: [1, 5.0]   # 12/16 static_check(6:14~6:27 13초): 아랫줄 · 면책 문구를 문장 시각에 맞춰 차례로(ep050과 같은 방식)
+  disclaimer_on: [2, 0.0]
   disclaimer: '본 영상은 과거 주가로 계산한 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 애크먼의 매매가는 지분 공개일 · 매도 보도일 종가로 가정했습니다. 영상에 나온 인물 · 회사는 이 채널과 관계가 없습니다.
 
     주가 = NFLX 일간 종가(Yahoo · 분할 반영 · 배당 없음) · 세금 · 수수료 제외 · 2026년 12월 11일 기준.'
