@@ -490,3 +490,4 @@ if not getattr(_HF, "_sci30", False):
 
     _HF._vars = _vars_r30
     _HF._sci30 = True
+from . import hfwis_sci31  # noqa: E402,F401  12/16 sci31 설 기차표(옛 역 매표소 · 마분지 승차권 · 대합실 안내판 r31*)
