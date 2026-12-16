@@ -314,17 +314,23 @@ scenes:
   - 1984년엔 왜 다시 올라왔을까요? 그때 나이키는 에어로빅 운동화 붐을 놓치고 흔들리고 있었어요.
   - 그해 나이키는 NBA 신인 마이클 조던과 계약했고, 이듬해 4월 '에어 조던 1'을 내놨어요.
   - 몇 년 동안 300만 달러어치 팔면 성공이라던 신발이, 첫해에만 1억 2,600만 달러어치 팔렸어요.
-# ── 11 원음 ③ 1985 에어 조던 'Banned' 광고 (자리표시 · 원본 받아쓰기 후 확정) ──
+# ── 11 원음 ③ 1985 에어 조던 'Banned' 광고 (12/16 실제 컷 · 20초) ──
 #   원본: https://www.c-span.org/program/national-press-club/nike-in-the-global-economy/145697 (사용자 제공 · C-SPAN 내려받기 어려울 수 있음)
 - type: quote
   chapter: '1984'
   file: assets/foreign_raw/nk_raw_banned.mp4
   start: 0.0
-  end: 12.0
+  end: 20.0
   source: "나이키 TV 광고 · 1985"
   who: "에어 조던 1 'Banned' 광고"
+  # 12/16 원본(5ctcvIJWFkc · 320x240 4:3 → 좌우 검은 띠 1280x720) 0:10.6~0:30.6 = 광고 전체(약 31초) 중 내레이션 구간 · 앞 10초(조던 얼굴 → 공 튀기며 발까지 내려감)는 말이 없어 뺌
+  #   화면: 다리 → 신발 → 'threw them out' 뒤 신발에 검은 띠(금지) → 끝 에어 조던 날개 로고
+  #   "On September 15th, Nike created a revolutionary new basketball shoe. On October 18th, the NBA threw them out of the game. Fortunately, the NBA can't stop you from wearing them. Air Jordans. From Nike."
   subs:
-  - [0.3, 11.5, "(자리표시 · 원본 받아쓰기 후 확정)"]
+  - [0.0, 6.0, "9월 15일, 나이키는 혁신적인 새 농구화를 만들었습니다."]
+  - [6.8, 11.0, "10월 18일, NBA는 그 신발을 **경기에서 쫓아냈죠.**"]
+  - [12.7, 16.6, "다행히, NBA도 여러분이 신는 것까진 막지 못합니다."]
+  - [17.5, 19.9, "**에어 조던**, 나이키."]
   narration:
   - 그때 나이키가 내보낸 광고가 바로 이거예요.
 # ── 10 1998 · 착취 논란 (① 여러분이라면?) · 선수 카드 ──
