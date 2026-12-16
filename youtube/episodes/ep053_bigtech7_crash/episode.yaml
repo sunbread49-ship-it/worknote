@@ -1,0 +1,475 @@
+# EP053 · 빅테크 7 — 나스닥 꼭대기 날 5천만 원, 7개 중 하나만 샀다면? (12/17 아침 작업 · 2027-01-18(월) 17:50 공개 후보 · 주식 · 폭락 그 후 + 비교 · 순위)
+# ※ 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 전용 쇼츠 3개는 사전 승인 규칙대로 렌더 · 비공개 업로드
+# 선정 근거: 1/18(월) = 미국 증시 휴장(마틴 루서 킹 데이 · EVENTS.md) → 다음 주 1/26~28 FOMC · 1월 말 빅테크 실적 시즌 직전, 'AI 투자 걱정'으로 2026.10~11 나스닥 조정(Reuters 2026.11.5 · 알자지라 2026.10.23)
+#   + '폭락 그 후' 시리즈 · 5천만 원 시뮬레이션 · 비교 · 순위(OUTLIERS: 라인업 + 라운드 기법) · 미국 대형주 중심(STRATEGY 2-4) · CCN 상/상/중
+#   다른 후보: ② 마이크로소프트 −23%(약세장 한 종목 · 덜 극적) ③ 스트래티지(MSTR) −87.5%(코인 편과 겹침) / 엔비디아 단독 −48%는 엔비디아 편과 겹쳐 뺌
+# 주인공: 2021년 11월 19일(나스닥 2021 꼭대기 16,057.44) 빅테크 7개 중 '딱 한 장'에 5천만 원을 건 투자자 — 7명의 선수가 바닥 · 본전 · 지금 3라운드를 치른다
+# 심리 포인트: 내가 고른 카드의 결말(참여) + 서학개미 1위였던 테슬라(공감) + '가장 많이 빠진 게 꼴찌일까?'라는 직관이 깨지는 순간
+# 반전(05 · 약 30%): 66%나 빠졌던 엔비디아가 본전 회복 2등(18개월) — 바닥 깊이 ≠ 결말 / 인사이트(09): 결말을 가른 건 낙폭이 아니라 그 뒤 이익이 다시 늘었느냐
+# 질문 사슬(도구 · 같은 도구 2연속 금지):
+#   01 썸네일 A 그림(나스닥 전광판) · 상황 → [Q1 저커버그 2021 커넥트 '메타버스 먼저' · 약 6초] → 02 ⑥ 마음속으로 한 장 골라 보세요(서학개미 1위 테슬라)
+#   → 03 ② 맞혀 보세요(라운드 1 바닥 · 꼴찌는? → 메타 1,287만) → 04 질문 없이 이야기(메타 하루 −26.4%)
+#   → 05 ④ 만약에(라운드 2 본전 · 버텼다면 언제?) → 반전 엔비디아 2등 → [Q2 젠슨 황 2023 GTC 'AI의 아이폰 순간']
+#   → 06 ③ 왜였을까요(이익 16.7배 vs −44%) → [Q3 저커버그 2023.2 '효율의 해'] → 07 질문 없이(메타 감원 · 3배)
+#   → 08 ⑤ 기억나시죠(라운드 3 지금 · 처음 고른 카드) → 09 ⑦ 단정(낙폭 ≠ 결말 · 산점도) → 10 질문 없이(2026 다시 흔들림 · 1등이 반토막)
+#   → 11 질문 없이(되면/안 되면 2장면) → 12 ① 여러분이라면(몰빵 vs 7등분) → 13 첫 장면 콜백 + 찬반
+# 이번 편에 쓴 도구: 라인업 + 라운드 3개 · 5천만 원 시뮬레이션 · 되면/안 되면 미래 장면 2개 · 찬반(진짜 쟁점: 집중 vs 분산) / 일부러 뺀 도구: 물타기 비교(직전 나이키 편) · 연도별 역사 장면 · 퀴즈
+# 엔딩: 첫 장면(나스닥 꼭대기 날 7장의 카드) 콜백 → 찬반 '한 종목 몰빵 vs 7개 나눠 담기' (long_pin.OPINION) + 구독 · 좋아요 · 알림 설정 · 면책 문구
+#
+# ── 이번 편 시각 콘셉트(engine/hfwis_ep053.py 새 도안 8종): '트레이딩 카드 · 드래프트 보드'
+#   나이키 편 = 결승선 레이스 · 트랙 / 직전 지식 편 = 대합실 → 이번엔 **남색 #0E1630 + 옅은 60px 격자 + 선수 카드 7장(사진 · 티커 · 이름) + 금 · 은 · 동 메달 순위판 + 본전 달력(개월 축에 떨어지는 공) + 낙폭 · 결말 산점도**
+#   색: 노랑 #FFD23F · 빨강 #FF5A4E · 초록 #3DDC97 · 글꼴: 원티드 산스 Black(제목 · 숫자) · Pretendard
+#   직전 편과 달라진 연출: ① 트랙 레이스 → 카드 라인업 + 라운드 ② 결승선 시계 → 개월 축 달력에 떨어지는 공 ③ 연표 → 산점도(낙폭 vs 지금 금액)
+#   새 효과(승인 요청): 순위판 막대가 아래 등수부터 한 줄씩 올라옴 · 본전 달력 공이 위에서 떨어져 튕김(0.45초) · 카드 노란 테 강조(살짝 뜸) — 화면 전체 밀기 · 확대 없음
+#
+# ── 원음 클립(type: quote) 3개 + 예비 — www.youtube.com 이 이 환경에서 막혀 내려받기 · 구간 확인 못 함 → 드라이브로 받은 뒤 STT로 컷 · 자막 확정
+#   Q1 m7_clip1 Meta Connect 2021(2021.10.28) 저커버그 기조연설 — "From now on, we're going to be metaverse first, not Facebook first."
+#      근거: TechRepublic · Rev 전문 2021.10.28 / 영상 ID Uvufun6xer8(Meta 공식 · 다른 곳 인용으로 확인 · 구간은 받은 뒤 STT) · 약 6초
+#   Q2 m7_clip2 NVIDIA GTC 2023(2023.3.21) 젠슨 황 기조연설 — "We are at the iPhone moment of AI." 근거: NVIDIA 공식 블로그 2023.3.21 · 검색 'GTC 2023 keynote iPhone moment of AI' · 약 4초
+#   Q3 m7_clip3 메타 2022년 4분기 실적 발표 콘퍼런스콜(2023.2.1) 저커버그 — "Our management theme for 2023 is the 'Year of Efficiency'." 근거: Meta IR 전문(q4cdn) · CNBC 2023.2.1 · 약 5초(음성 + 화면 · 뉴스 화면이면 앵커 구간 빼고)
+#   (예비) Tesla 'We, Robot' 2024.10.10 머스크 로보택시 무대 — 근거: Tesla 공식 · 11장면 되면/안 되면 앞 3초 후보
+#
+# ── 사실 근거 · 출처 ──
+#   주가: Yahoo 일간 종가(분할 반영 · 배당 제외 close) · 나스닥 = FRED NASDAQCOM · 2026-12-14(나스닥 12-15) 기준 · 계산: episodes/ep053_bigtech7_crash/calc.py → data/result.json
+#   2021-11-19 나스닥 종가 16,057.44(2021 최고) · 바닥 2022-12-28 −36.4% · 회복 2024-02-29
+#   서학개미 보관 1위 테슬라 약 148억 달러(2021.11.26 · 예탁결제원) — 비즈워치 2021.12.2
+#   메타 2022.2.3 하루 −26.4% · 시가총액 약 2,320억 달러 감소(당시 미국 기업 하루 최대) · 페이스북 하루 사용자 첫 감소 — CNBC · Reuters 2022.2.3
+#   메타 감원 2022.11 약 1만 1천 명 + 2023.3 약 1만 명 — Meta 뉴스룸 2022.11.9 · 2023.3.14 / '효율의 해' — Meta 2022 4분기 실적 발표 2023.2.1
+#   엔비디아 순이익 2023 회계연도 43.7억 달러 → 2025 회계연도 728.8억 달러(16.7배) — NVIDIA 연간 실적 발표 / 테슬라 순이익(GAAP) 2022 126억 → 2024 71억 달러(−44%) — Tesla 10-K
+#   2026: 나스닥 10.6 고점 대비 −16.3%(12.15) · 엔비디아 10.6 고점 대비 −48.3% · AI 투자 걱정 조정(Reuters via gvwire 2026.11.5 · 알자지라 2026.10.23)
+#     젠슨 황 CEO 사임 2026.11.12 · 콜레트 크레스 임시 CEO(아이뉴스24 · 머니투데이방송 · wccftech) — 중립적으로 사실만 / 하이퍼스케일러 4곳 2026 설비투자 약 7,250억 달러(FT 인용 · Tom's Hardware · Yahoo)
+#   로보택시: Tesla 'We, Robot' 2024.10.10 · 오스틴 시범 운행 2025.6 — Tesla · Reuters
+# ── 사진 (assets/photos/bt_*.json · 네이버 이미지 검색 · 원 게시자 저작물 · 로고를 새로 그리지 않음) ──
+#   bt_nasdaq(썸네일 A · 첫 장면) · bt_apple · bt_msft · bt_nvda · bt_meta · bt_amzn · bt_googl · bt_tsla · bt_jensen · bt_musk · bt_musk2 · bt_cook · bt_nadella · bt_trader · bt_floor · bt_phone
+title: "나스닥 꼭대기 날 5천만 원, 빅테크 7개 중 하나만 샀다면?"
+series_tag: 폭락 그 후 · 빅테크 7
+theme: 08
+style: wisdom
+pace: punchy
+clip_theme: stock
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  lock_takes: 1
+  chunk: 2
+  f0_ref: 106
+  say:
+    2021년: 이천이십일 년
+    2022년: 이천이십이 년
+    2023년: 이천이십삼 년
+    2024년: 이천이십사 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    2027년: 이천이십칠 년
+    1,287만: 천이백팔십칠만
+    1,426만: 천사백이십육만
+    1,702만: 천칠백이만
+    3,893만: 삼천팔백구십삼만
+    4,783만: 사천칠백팔십삼만
+    6,240만: 육천이백사십만
+    6,889만: 육천팔백팔십구만
+    8,950만: 팔천구백오십만
+    9,544만: 구천오백사십사만
+    9,358만: 구천삼백오십팔만
+    2,351만: 이천삼백오십일만
+    7,195만: 칠천백구십오만
+    1억 360만: 일억 삼백육십만
+    1억 8,739만: 일억 팔천칠백삼십구만
+    3억 6,265만: 삼억 육천이백육십오만
+    714만: 칠백십사만
+    74.3%: 칠십사 점 삼 퍼센트
+    66%: 육십육 퍼센트
+    26.4%: 이십육 점 사 퍼센트
+    48.3%: 사십팔 점 삼 퍼센트
+    16.3%: 십육 점 삼 퍼센트
+    16.7배: 십육 점 칠 배
+    148억: 백사십팔억
+    2,320억: 이천삼백이십억
+    7,250억: 칠천이백오십억
+    AI: 에이아이
+youtube:
+  title: "나스닥 꼭대기 날 5천만 원, 빅테크 7개 중 하나만 샀다면?"
+  tags: [빅테크, 매그니피센트7, 엔비디아, 테슬라, 애플, 메타, 마이크로소프트, 아마존, 구글, 나스닥, 미국주식, 서학개미, 폭락, 백테스트, 주식악어새]
+  playlist: "🔁 그때 샀다면? 결말 시리즈"
+chapter_titles:
+  인트로: 나스닥 꼭대기 날, 7장의 카드
+  라운드 1 · 바닥: 가장 많이 잃은 카드
+  라운드 2 · 본전: 버텼다면 언제 돌아왔나
+  왜 갈렸나: 이익 16.7배 vs −44%
+  라운드 3 · 지금: 2026년 12월 순위
+  낙폭과 결말: 깊이 빠진 게 꼴찌일까
+  2026 다시 흔들림: 1등이 반토막
+  다음 장면: AI 투자 · 로보택시
+  몰빵 vs 7등분: 나눠 담았다면
+  결론: 한 종목 vs 7개 · 찬반
+scenes:
+# ── 01 인트로 ① (0~약 5초) · 첫 화면 = 기본 썸네일 A(나스닥 전광판 + '나스닥 꼭대기 날 5천만 원 / 7개 중 하나만 샀다면?') ──
+- type: hf
+  template: m7hero
+  credit: ' '
+  chapter: 인트로
+  still0: true
+  img_x: 760
+  shots:
+  - {img: bt_nasdaq.jpg, pos: '50% 88%', cap: '나스닥 마켓사이트 · 뉴욕 타임스스퀘어', T: 0}
+  assets: [bt_nasdaq.jpg]
+  src: '나스닥 종합지수 2021.11.19 종가 16,057.44(2021 최고): FRED NASDAQCOM / 사진: 네이버 이미지 검색'
+  items_x: 120
+  items_top: 260
+  items:
+  - {kick: '2021.11.19 · 나스닥 꼭대기 날', text: '5천만 원,', size: 96, T: 0.0}
+  - {text: '7개 중 하나만 샀다면?', size: 84, key: '하나만', T: 0.0}
+  narration:
+  - 나스닥이 꼭대기를 찍은 2021년 11월 19일, 빅테크 7개 중 딱 하나에 5천만 원을 넣었다면 지금 1등은 누굴까요? 그 3주 전 무대부터 보시죠.
+# ── Q1 원음: Meta Connect 2021 저커버그 ──
+- type: quote
+  chapter: 인트로
+  file: assets/foreign_raw/m7_clip1.mp4
+  start: 0.0
+  end: 6.0
+  source: "Meta Connect 2021 · 2021.10.28"
+  who: "마크 저커버그 · 메타 CEO"
+  subs:
+  - [0.0, 6.0, "이제부터 우리는 페이스북이 아니라 **메타버스가 먼저**입니다."]   # 받은 뒤 STT로 시간 맞춤
+  narration: []
+# ── 02 라인업(⑥ 마음속으로 골라 보세요) · 서학개미 1위 테슬라 ──
+- type: hf
+  template: m7cards
+  credit: ' '
+  chapter: 인트로
+  y0: 360
+  cards:
+  - {img: bt_apple.jpg, pos: '50% 40%', tk: AAPL, name: 애플, 'on': 1, offset: 0.3}
+  - {img: bt_msft.jpg, pos: '50% 50%', tk: MSFT, name: 마이크로소프트, nfs: 22, 'on': 1, offset: 0.6}
+  - {img: bt_nvda.jpg, pos: '35% 60%', tk: NVDA, name: 엔비디아, 'on': 1, offset: 0.9}
+  - {img: bt_meta.jpg, pos: '50% 40%', tk: META, name: 메타, 'on': 1, offset: 1.2}
+  - {img: bt_amzn.jpg, pos: '50% 60%', tk: AMZN, name: 아마존, 'on': 1, offset: 1.5}
+  - {img: bt_googl.jpg, pos: '60% 30%', tk: GOOGL, name: 구글, 'on': 1, offset: 1.8}
+  - {img: bt_tsla.jpg, pos: '50% 30%', tk: TSLA, name: 테슬라, 'on': 1, offset: 2.1, glow_at: [3, 0.3]}
+  chips:
+  - {text: '그때 서학개미 보관 1위', x: 1400, y: 790, color: red, size: 34, 'on': 3, offset: 0.6}
+  assets: [bt_apple.jpg, bt_msft.jpg, bt_nvda.jpg, bt_meta.jpg, bt_amzn.jpg, bt_googl.jpg, bt_tsla.jpg]
+  src: '서학개미 보관 1위 테슬라 약 148억 달러(2021.11.26 · 예탁결제원): 비즈워치 2021.12.2 / 사진: 각 회사 본사 · 매장(네이버 이미지 검색)'
+  items_x: 140
+  items_top: 175
+  items:
+  - {kick: '선수는 7명', text: '마음속으로 한 장 골라 보세요', size: 64, key: '한 장', 'on': 2, offset: 0.2}
+  narration:
+  - 선수는 7명. 애플, 마이크로소프트, 엔비디아, 메타, 아마존, 구글, 테슬라.
+  - 마음속으로 한 장만 골라 보세요.
+  - 참고로 그때 우리나라 투자자들이 가장 많이 들고 있던 건 테슬라, 약 148억 달러어치였어요.
+# ── 03 라운드 1 · 바닥(② 맞혀 보세요) · 꼴찌 메타 1,287만 ──
+- type: hf
+  template: m7rank
+  credit: ' '
+  chapter: 라운드 1 · 바닥
+  top: 300
+  lh: 80
+  base: 5000
+  rows:
+  - {name: 애플, img: bt_apple.jpg, val: 3893, sub: '−22.1% · 2023.1.5', col: yel, 'on': 2, offset: 0.4}
+  - {name: 마이크로소프트, img: bt_msft.jpg, val: 3122, sub: '−37.6%', col: yel, 'on': 2, offset: 0.3}
+  - {name: 구글, img: bt_googl.jpg, val: 2801, sub: '−44.0%', col: yel, 'on': 2, offset: 0.2}
+  - {name: 아마존, img: bt_amzn.jpg, val: 2225, sub: '−55.5%', col: yel, 'on': 2, offset: 0.1}
+  - {name: 엔비디아, img: bt_nvda.jpg, val: 1702, sub: '−66.0%', col: yel, 'on': 2, offset: 2.6}
+  - {name: 테슬라, img: bt_tsla.jpg, val: 1426, sub: '−71.5%', col: yel, 'on': 2, offset: 3.6}
+  - {name: 메타, img: bt_meta.jpg, val: 1287, sub: '−74.3% · 2022.11.3', col: red, 'on': 3, offset: 0.3}
+  assets: [bt_apple.jpg, bt_msft.jpg, bt_googl.jpg, bt_amzn.jpg, bt_nvda.jpg, bt_tsla.jpg, bt_meta.jpg]
+  src: '각 종목 2021.11.19 종가에 5천만 원 → 2021.11~2023.1 사이 가장 낮은 종가 때 금액 · Yahoo 일간 종가(분할 반영 · 배당 · 세금 · 수수료 제외) · 계산: calc.py'
+  items_x: 150
+  items_top: 165
+  items:
+  - {kick: '라운드 1 · 바닥', text: '가장 많이 잃은 카드는?', size: 60, 'on': 1, offset: 0.2}
+  narration:
+  - 라운드 1, 바닥. 2022년 하락장에서 5천만 원이 가장 쪼그라든 카드는 누구였을까요?
+  - 애플은 3,893만 원으로 가장 잘 버텼고, 엔비디아는 1,702만, 테슬라는 1,426만 원.
+  - 꼴찌는 메타. 5천만 원이 1,287만 원, 74.3%가 사라졌어요.
+# ── 04 메타 하루 −26.4%(질문 없이 이야기) ──
+- type: hf
+  template: m7photo
+  credit: ' '
+  chapter: 라운드 1 · 바닥
+  img: bt_meta.jpg
+  box: [110, 190, 960, 640]
+  pos: '50% 40%'
+  img2: bt_trader.jpg
+  box2: [860, 520, 380, 340]
+  pos2: '50% 30%'
+  at_img2_T: [1, 3.0]
+  assets: [bt_meta.jpg, bt_trader.jpg]
+  src: '2022.2.3 메타 −26.4% · 시가총액 약 2,320억 달러 감소(당시 미국 기업 하루 최대) · 하루 사용자 첫 감소: CNBC · Reuters 2022.2.3 / 사진: 네이버 이미지 검색'
+  items_x: 1320
+  items_top: 220
+  items:
+  - {kick: '2022.2.3 · 하루', text: '−26.4%', size: 110, color: red, 'on': 1, offset: 0.5}
+  - {kick: '시가총액', text: '약 2,320억 달러 증발', size: 52, 'on': 1, offset: 3.2}
+  - {kick: '전날 발표', text: '사용자 첫 감소', size: 52, 'on': 2, offset: 0.4}
+  narration:
+  - 메타는 2022년 2월 3일 하루에만 26.4% 떨어졌어요. 시가총액 약 2,320억 달러, 그때까지 미국 회사가 하루에 잃은 돈으로는 가장 컸죠.
+  - 전날 페이스북 하루 사용자가 처음으로 줄었다는 발표가 나왔거든요. 메타버스에 큰돈을 쓰는 동안이었어요.
+# ── 05 라운드 2 · 본전(④ 만약에) · 반전 엔비디아 2등(약 30%) ──
+- type: hf
+  template: m7cal
+  credit: ' '
+  chapter: 라운드 2 · 본전
+  x0: 200
+  x1: 1740
+  ay: 780
+  mmax: 40
+  dots:
+  - {img: bt_apple.jpg, m: 16, lab: '애플 16개월', col: yel, lvl: 0, 'on': 2, offset: 0.4}
+  - {img: bt_nvda.jpg, m: 18, lab: '엔비디아 18개월', col: grn, lvl: 1, 'on': 3, offset: 0.6}
+  - {img: bt_msft.jpg, m: 19, lab: '마이크로소프트 19개월', col: yel, lvl: 2, 'on': 4, offset: 0.2}
+  - {img: bt_meta.jpg, m: 25, lab: '메타 25', col: yel, lvl: 0, 'on': 4, offset: 1.4}
+  - {img: bt_googl.jpg, m: 26, lab: '구글 26', col: yel, lvl: 1, 'on': 4, offset: 2.2}
+  - {img: bt_amzn.jpg, m: 29, lab: '아마존 29', col: yel, lvl: 2, 'on': 4, offset: 3.0}
+  - {img: bt_tsla.jpg, m: 37, lab: '테슬라 37', col: red, lvl: 0, left: true, 'on': 4, offset: 4.4}
+  refs:
+  - {m: 27, lab: '나스닥 지수 27개월', 'on': 4, offset: 0.2}
+  assets: [bt_apple.jpg, bt_nvda.jpg, bt_msft.jpg, bt_meta.jpg, bt_googl.jpg, bt_amzn.jpg, bt_tsla.jpg]
+  src: '본전 = 종가가 2021.11.19 종가를 처음 다시 넘은 날(애플 2023.3.29 · 엔비디아 2023.5.25 · MS 2023.6.15 · 메타 2023.12.19 · 구글 2024.1.25 · 아마존 2024.4.5 · 테슬라 2024.12.6 · 나스닥 2024.2.29) · 계산: calc.py'
+  items_x: 150
+  items_top: 165
+  items:
+  - {kick: '라운드 2 · 본전', text: '버텼다면, 언제 돌아왔을까?', size: 60, 'on': 1, offset: 0.2}
+  narration:
+  - 라운드 2, 본전. 만약 바닥에서 팔지 않고 버텼다면, 5천만 원은 언제 돌아왔을까요?
+  - 1등은 역시 애플, 16개월.
+  - 그런데 2등이 의외예요. 66%나 빠졌던 엔비디아가 18개월 만에 돌아왔어요.
+  - 마이크로소프트 19개월, 메타 25개월, 구글 26개월, 아마존 29개월. 테슬라는 37개월, 3년이 넘게 걸렸죠.
+# ── Q2 원음: NVIDIA GTC 2023 젠슨 황 ──
+- type: quote
+  chapter: 라운드 2 · 본전
+  file: assets/foreign_raw/m7_clip2.mp4
+  start: 0.0
+  end: 4.0
+  source: "NVIDIA GTC 2023 기조연설 · 2023.3.21"
+  who: "젠슨 황 · 엔비디아 CEO(당시)"
+  subs:
+  - [0.0, 4.0, "우리는 지금 **AI의 아이폰 순간**에 와 있습니다."]   # 받은 뒤 STT로 시간 맞춤
+  narration: []
+# ── 06 왜 갈렸나(③ 왜였을까요) · 이익 16.7배 vs −44% ──
+- type: hf
+  template: m7photo
+  credit: ' '
+  chapter: 왜 갈렸나
+  img: bt_jensen.jpg
+  box: [110, 280, 820, 380]
+  pos: '60% 40%'
+  img2: bt_musk2.jpg
+  box2: [990, 280, 820, 380]
+  pos2: '50% 35%'
+  at_img2_T: [3, 0.2]
+  assets: [bt_jensen.jpg, bt_musk2.jpg]
+  src: '엔비디아 순이익 2023 회계연도 43.7억 → 2025 회계연도 728.8억 달러: NVIDIA 실적 발표 / 테슬라 순이익(GAAP) 2022 126억 → 2024 71억 달러: Tesla 10-K / 사진: 네이버 이미지 검색'
+  items_x: 130
+  items_top: 690
+  items:
+  - {kick: '엔비디아 순이익 · 2년 사이', text: '16.7배', size: 92, color: grn, x: 130, y: 700, 'on': 2, offset: 0.4}
+  - {kick: '테슬라 순이익 · 2022 → 2024', text: '−44%', size: 92, color: red, x: 1010, y: 700, 'on': 3, offset: 0.8}
+  - {kick: '2022.11 챗GPT 이후', text: '왜 이렇게 갈렸을까?', size: 56, x: 130, y: 160, 'on': 1, offset: 0.2}
+  narration:
+  - 왜 이렇게 갈렸을까요? 2022년 11월 챗GPT가 나오고, AI 칩 주문이 엔비디아로 몰렸어요.
+  - 엔비디아 순이익은 43억 7천만 달러에서 2년 뒤 728억 8천만 달러, 16.7배가 됐어요.
+  - 같은 기간 테슬라 순이익은 126억 달러에서 71억 달러로, 오히려 44% 줄었죠.
+# ── Q3 원음: 메타 2022 4분기 실적 발표 · '효율의 해' ──
+- type: quote
+  chapter: 왜 갈렸나
+  file: assets/foreign_raw/m7_clip3.mp4
+  start: 0.0
+  end: 5.0
+  source: "메타 2022년 4분기 실적 발표 콘퍼런스콜 · 2023.2.1"
+  who: "마크 저커버그 · 메타 CEO"
+  subs:
+  - [0.0, 5.0, "2023년 우리 경영 주제는 **'효율의 해'**입니다."]   # 받은 뒤 STT로 시간 맞춤
+  narration: []
+# ── 07 메타 반격(질문 없이) · 감원 · 바닥에서 1년 3배 ──
+- type: hf
+  template: m7photo
+  credit: ' '
+  chapter: 왜 갈렸나
+  img: bt_floor.jpg
+  box: [110, 190, 1000, 640]
+  pos: '50% 50%'
+  chips:
+  - {text: '2022.11 약 1만 1천 명', x: 160, y: 760, color: red, size: 36, 'on': 1, offset: 1.0}
+  - {text: '2023.3 약 1만 명', x: 560, y: 760, color: red, size: 36, 'on': 1, offset: 2.2}
+  assets: [bt_floor.jpg]
+  src: '메타 감원 2022.11.9 약 1만 1천 명 · 2023.3.14 약 1만 명: Meta 뉴스룸 / 메타 종가 2022.11.3 88.91달러 → 2023.11 300달러대(3배 넘게) · Yahoo / 사진: 뉴욕증권거래소 객장(네이버 이미지 검색)'
+  items_x: 1200
+  items_top: 220
+  items:
+  - {kick: '꼴찌의 선택', text: '2만 명 넘게 감원', size: 62, 'on': 1, offset: 0.4}
+  - {kick: '바닥에서 1년', text: '주가 3배 넘게', size: 72, color: grn, 'on': 2, offset: 0.4}
+  narration:
+  - 꼴찌 메타는 반년 사이 2만 명 넘게 줄이고, 메타버스 대신 돈 버는 광고와 AI에 힘을 모았어요.
+  - 이익이 다시 늘자, 주가는 바닥에서 1년 만에 3배 넘게 올랐죠.
+# ── 08 라운드 3 · 지금(⑤ 기억나시죠) ──
+- type: hf
+  template: m7rank
+  credit: ' '
+  chapter: 라운드 3 · 지금
+  top: 300
+  lh: 80
+  base: 5000
+  rows:
+  - {name: 엔비디아, img: bt_nvda.jpg, val: 18739, sub: '+274.8%', col: grn, 'on': 5, offset: 2.2}
+  - {name: 애플, img: bt_apple.jpg, val: 10360, sub: '+107.2%', col: yel, 'on': 5, offset: 0.3}
+  - {name: 메타, img: bt_meta.jpg, val: 9544, col: yel, sub: '바닥 때 꼴찌', 'on': 4, offset: 0.3}
+  - {name: 구글, img: bt_googl.jpg, val: 8950, col: yel, 'on': 3, offset: 3.4}
+  - {name: 아마존, img: bt_amzn.jpg, val: 6889, col: yel, 'on': 3, offset: 2.0}
+  - {name: 마이크로소프트, img: bt_msft.jpg, val: 6240, col: yel, 'on': 3, offset: 0.4}
+  - {name: 테슬라, img: bt_tsla.jpg, val: 4783, sub: '7개 중 유일하게 원금 아래', col: red, 'on': 2, offset: 0.5}
+  assets: [bt_nvda.jpg, bt_apple.jpg, bt_meta.jpg, bt_googl.jpg, bt_amzn.jpg, bt_msft.jpg, bt_tsla.jpg]
+  src: '2026.12.14 종가 기준 · 2021.11.19에 5천만 원 · Yahoo 일간 종가(분할 반영 · 배당 · 세금 · 수수료 제외) · 계산: calc.py'
+  items_x: 150
+  items_top: 165
+  items:
+  - {kick: '라운드 3 · 지금(2026.12.14)', text: '처음 고른 카드, 기억나시죠?', size: 60, 'on': 1, offset: 0.2}
+  narration:
+  - 라운드 3, 지금. 처음에 마음속으로 고른 카드, 기억나시죠? 2026년 12월 14일 기준이에요.
+  - 7등 테슬라, 4,783만 원. 일곱 중 유일하게 아직 원금 아래예요.
+  - 6등 마이크로소프트 6,240만, 5등 아마존 6,889만, 4등 구글 8,950만 원.
+  - 3등은 메타, 9,544만 원. 바닥 땐 꼴찌였는데 3등까지 올라왔죠.
+  - 2등 애플 1억 360만 원. 그리고 1등은 엔비디아, 1억 8,739만 원이에요.
+# ── 09 낙폭 vs 결말(⑦ 단정) · 산점도 ──
+- type: hf
+  template: m7scatter
+  credit: ' '
+  chapter: 낙폭과 결말
+  y0: 270
+  y1: 840
+  xr: [-80, -15]
+  yr: [0, 22000]
+  xt: [-75, -50, -25]
+  yt: [5000, 10000, 15000, 20000]
+  base: 5000
+  pts:
+  - {img: bt_apple.jpg, x: -22.1, y: 10360, lab: '애플 1억 360만', lx: -120, ly: -96, 'on': 1, offset: 1.0}
+  - {img: bt_msft.jpg, x: -37.6, y: 6240, lab: 'MS 6,240만', lx: 50, ly: -10, 'on': 1, offset: 1.4}
+  - {img: bt_googl.jpg, x: -44.0, y: 8950, lab: '구글 8,950만', lx: 50, ly: -40, 'on': 1, offset: 1.8}
+  - {img: bt_amzn.jpg, x: -55.5, y: 6889, lab: '아마존 6,889만', lx: 50, ly: -20, 'on': 1, offset: 2.2}
+  - {img: bt_nvda.jpg, x: -66.0, y: 18739, lab: '엔비디아 1억 8,739만', lx: 50, ly: -20, 'on': 2, offset: 1.6}
+  - {img: bt_tsla.jpg, x: -71.5, y: 4783, lab: '테슬라 4,783만', lx: 50, ly: 10, 'on': 3, offset: 0.4}
+  - {img: bt_meta.jpg, x: -74.3, y: 9544, lab: '메타 9,544만', lx: 50, ly: -50, 'on': 3, offset: 0.2}
+  assets: [bt_apple.jpg, bt_msft.jpg, bt_googl.jpg, bt_amzn.jpg, bt_nvda.jpg, bt_tsla.jpg, bt_meta.jpg]
+  src: '가로 = 바닥 때 낙폭(2021.11.19 대비) · 세로 = 2026.12.14 금액(5천만 원 시작) · 계산: calc.py'
+  items_x: 1180
+  items_top: 165
+  items:
+  - {kick: '깊이 빠진 게 꼴찌일까?', text: '낙폭 ≠ 결말', size: 64, color: yel, 'on': 3, offset: 2.6}
+  narration:
+  - 바닥 때 얼마나 빠졌는지와, 지금 금액을 한 판에 놓아 볼게요.
+  - 가장 덜 빠진 애플은 2등, 66% 빠진 엔비디아는 1등.
+  - 똑같이 70% 넘게 빠진 메타와 테슬라는 정반대 결말이었어요. 얼마나 깊이 빠졌느냐가 아니라, 그 뒤에 이익이 다시 늘었느냐가 결말을 갈랐죠.
+# ── 10 2026 다시 흔들림(질문 없이) · 1등이 반토막 ──
+- type: hf
+  template: m7photo
+  credit: ' '
+  chapter: 2026 다시 흔들림
+  img: bt_nasdaq.jpg
+  box: [110, 190, 560, 680]
+  pos: '50% 40%'
+  img2: bt_jensen.jpg
+  box2: [720, 190, 560, 330]
+  pos2: '60% 40%'
+  at_img2_T: [2, 0.2]
+  chips:
+  - {text: '두 달 전 3억 6,265만 원', x: 720, y: 560, color: gray, size: 36, 'on': 2, offset: 3.4}
+  - {text: '빅테크 4곳 AI 투자 약 7,250억 달러', x: 720, y: 660, color: red, size: 36, 'on': 3, offset: 0.4}
+  assets: [bt_nasdaq.jpg, bt_jensen.jpg]
+  src: '나스닥 2026.10.6 고점 대비 −16.3%(12.15): FRED / 엔비디아 2026.10.6 고점 대비 −48.3%(12.14): Yahoo / 젠슨 황 사임 2026.11.12: 아이뉴스24 · 머니투데이방송 / 2026 설비투자 약 7,250억 달러: FT 인용 Tom''s Hardware'
+  items_x: 1380
+  items_top: 220
+  items:
+  - {kick: '나스닥 · 10월 고점 대비', text: '−16.3%', size: 84, color: red, 'on': 1, offset: 0.4}
+  - {kick: '1등 엔비디아 · 같은 날 고점 대비', text: '−48.3%', size: 84, color: red, 'on': 2, offset: 0.4}
+  narration:
+  - 그런데 이 순위, 지금 또 흔들리고 있어요. 나스닥은 올해 10월 고점에서 16.3% 내려왔고요.
+  - 1등 엔비디아는 같은 날 고점에서 48.3%, 거의 반토막이에요. 11월엔 젠슨 황이 최고경영자 자리에서 물러났죠. 두 달 전엔 3억 6,265만 원이던 계좌예요.
+  - 빅테크 네 곳이 올해 AI에 쏟는 돈이 약 7,250억 달러. 이 돈이 언제 이익으로 돌아오느냐가, 지금 시장의 걱정이에요.
+# ── 11 다음 장면 · 되면 / 안 되면(질문 없이) ──
+- type: hf
+  template: m7fork
+  credit: ' '
+  chapter: 다음 장면
+  top: 290
+  ih: 230
+  cards:
+  - {img: bt_floor.jpg, pos: '50% 50%', kick: '장면 1 · AI 투자', num: '약 7,250억 달러', sub: '빅테크 4곳의 2026년 설비투자', yes: 'AI 매출이 늘면 칩 · 클라우드 이익 다시 성장', no: '투자를 줄이면 칩 주문부터 줄어듦', 'on': 1, offset: 0.3, yes_at: [1, 3.4], no_at: [2, 0.2]}
+  - {img: bt_musk2.jpg, pos: '50% 35%', kick: '장면 2 · 로보택시', num: '자율주행 택시', sub: '테슬라 2024.10 공개 · 2025.6 오스틴 시범 운행', yes: '차 회사 → 자율주행 플랫폼', no: '차 판매 이익에 다시 기대야', ncol: red, 'on': 3, offset: 0.3, yes_at: [3, 3.0], no_at: [4, 0.2]}
+  assets: [bt_floor.jpg, bt_musk2.jpg]
+  src: '하이퍼스케일러 2026 설비투자 약 7,250억 달러: FT 인용 Tom''s Hardware · Yahoo / 테슬라 We, Robot 2024.10.10 · 오스틴 로보택시 2025.6: Tesla · Reuters / 사진: 네이버 이미지 검색'
+  items_x: 160
+  items_top: 165
+  items:
+  - {kick: '순위를 바꿀 다음 장면', text: '되면 · 안 되면', size: 58, 'on': 4, offset: 0.1}
+  narration:
+  - 앞으로 순위를 바꿀 장면 두 개만 볼게요. 첫째, AI 투자. AI 매출이 따라 늘면 칩과 클라우드 이익이 다시 자라고,
+  - 회사들이 투자를 줄이면, 칩 주문부터 줄어들겠죠.
+  - 둘째, 테슬라의 로보택시. 되면 테슬라는 차 회사가 아니라 자율주행 플랫폼이 되고,
+  - 안 되면 다시 차 판매 이익에 기대야 해요. 어느 쪽인지는 아직 아무도 몰라요.
+# ── 12 몰빵 vs 7등분(① 여러분이라면) ──
+- type: hf
+  template: m7rank
+  credit: ' '
+  chapter: 몰빵 vs 7등분
+  top: 360
+  lh: 110
+  base: 5000
+  medals: false
+  rows:
+  - {name: '1등만', img: bt_nvda.jpg, val: 18739, sub: '엔비디아에 몰빵', col: grn, 'on': 3, offset: 0.4}
+  - {name: '7개 나눠', val: 9358, sub: '714만 원씩 · 바닥 땐 2,351만', col: yel, 'on': 2, offset: 0.4}
+  - {name: '나스닥 지수', val: 7195, sub: '지수 그대로', col: yel, 'on': 2, offset: 3.4}
+  - {name: '7등만', img: bt_tsla.jpg, val: 4783, sub: '테슬라에 몰빵', col: red, 'on': 3, offset: 2.0}
+  assets: [bt_nvda.jpg, bt_tsla.jpg]
+  src: '7등분 = 2021.11.19 각 종목에 714만 원씩(약 5천만 원) · 바닥 금액 = 7종목 합이 가장 낮던 날 · 나스닥 = FRED NASDAQCOM 지수 그대로(2026.12.15) · 계산: calc.py'
+  items_x: 150
+  items_top: 165
+  items:
+  - {kick: '여러분이라면?', text: '한 장에 다 걸까, 7장에 나눌까', size: 58, key: '나눌까', 'on': 1, offset: 0.2}
+  narration:
+  - 여러분이라면 그날 어떻게 했을까요? 한 장에 다 걸었을까요, 7장에 나눴을까요?
+  - 7개에 714만 원씩 나눴다면 바닥 땐 2,351만 원까지 줄었다가, 지금은 9,358만 원. 나스닥 지수 그대로 샀다면 7,195만 원이에요.
+  - 1등만 골랐다면 1억 8,739만, 7등을 골랐다면 4,783만 원. 나눠 담으면 1등은 못 되지만, 꼴찌도 피했죠.
+# ── 13 엔딩 · 첫 장면 콜백 + 찬반(느리게) ──
+- type: hf
+  template: m7end
+  credit: ' '
+  chapter: 결론
+  y0: 400
+  cards:
+  - {img: bt_apple.jpg, pos: '50% 40%', tk: AAPL, name: 애플, rank: 2, val: '1억 360만', 'on': 1, offset: 0.2, rank_at: [1, 2.0]}
+  - {img: bt_msft.jpg, pos: '50% 50%', tk: MSFT, name: 마이크로소프트, nfs: 22, rank: 6, val: '6,240만', 'on': 1, offset: 0.3, rank_at: [1, 2.4]}
+  - {img: bt_nvda.jpg, pos: '35% 60%', tk: NVDA, name: 엔비디아, rank: 1, val: '1억 8,739만', vcol: grn, 'on': 1, offset: 0.4, rank_at: [1, 3.6]}
+  - {img: bt_meta.jpg, pos: '50% 40%', tk: META, name: 메타, rank: 3, val: '9,544만', 'on': 1, offset: 0.5, rank_at: [1, 2.6]}
+  - {img: bt_amzn.jpg, pos: '50% 60%', tk: AMZN, name: 아마존, rank: 5, val: '6,889만', 'on': 1, offset: 0.6, rank_at: [1, 2.2]}
+  - {img: bt_googl.jpg, pos: '60% 30%', tk: GOOGL, name: 구글, rank: 4, val: '8,950만', 'on': 1, offset: 0.7, rank_at: [1, 2.8]}
+  - {img: bt_tsla.jpg, pos: '50% 30%', tk: TSLA, name: 테슬라, rank: 7, val: '4,783만', vcol: red, 'on': 1, offset: 0.8, rank_at: [1, 3.2]}
+  assets: [bt_apple.jpg, bt_msft.jpg, bt_nvda.jpg, bt_meta.jpg, bt_amzn.jpg, bt_googl.jpg, bt_tsla.jpg]
+  src: '2021.11.19 5천만 원 → 2026.12.14 · Yahoo 일간 종가(분할 반영 · 배당 · 세금 · 수수료 제외) · 계산: calc.py'
+  items_x: 160
+  items_top: 165
+  items:
+  - {kick: '찬반 댓글로', text: '한 종목 몰빵 vs 7개 나눠 담기?', size: 58, color: yel, 'on': 2, offset: 0.3}
+  narration:
+  - 처음 본 나스닥 꼭대기 날, 같은 5천만 원이 카드 한 장 차이로 4,783만 원에서 1억 8,739만 원까지 갈렸어요.
+  - 여러분이라면 다음 하락장 앞에서 한 종목에 몰빵하시겠어요, 7개에 나눠 담으시겠어요?
+  - 찬반과 이유를 댓글로 남겨 주세요.
+- type: outro
+  chapter: 결론
+  heading: '한 종목 몰빵 vs 7개 나눠 담기?'
+  highlight: 몰빵 vs 7개
+  sub: '찬성 · 반대와 이유를 댓글로'
+  signature: 오늘도 감 말고, 숫자로 투자하세요.
+  signature_on: 2
+  disclaimer: '본 영상은 과거 주가로 계산한 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 영상에 나온 인물 · 회사는 이 채널과 관계가 없습니다.
+
+    주가 = 각 종목 일간 종가(Yahoo · 분할 반영 · 배당 제외) · 나스닥 = FRED · 세금 · 수수료 제외 · 2026년 12월 14일 기준.'
+  narration:
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정 부탁드려요.
+  - 오늘도 감 말고, 숫자로 투자하세요.

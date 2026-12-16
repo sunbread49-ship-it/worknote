@@ -3270,6 +3270,48 @@
  },
  {
   "channel": "stock",
+  "id": "ddMJFBpGNTY",
+  "at": "2027-01-18T18:20",
+  "note": "ep053_bigtech7_crash 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "Kh8i6ez3btA",
+  "at": "2027-01-18T18:20",
+  "note": "sci32_padding_air 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "v9nhGQO28oc",
+  "at": "2027-01-18T21:20",
+  "note": "ep053_bigtech7_crash 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "FrP19I-bJ_k",
+  "at": "2027-01-18T21:20",
+  "note": "sci32_padding_air 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "Lr7wdpvQeKE",
+  "at": "2027-01-19T12:20",
+  "note": "ep053_bigtech7_crash 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "V3KSxKzwTAM",
+  "at": "2027-01-19T12:20",
+  "note": "sci32_padding_air 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",
   "note": "ep041_tesla_spacex long · 12/8 보류(합병 결렬 12/7 · 원래 2026-12-09T17:50)",

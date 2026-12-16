@@ -362,3 +362,6 @@ if not getattr(_HF, "_sci31", False):
 
     _HF._vars = _vars_r31
     _HF._sci31 = True
+
+from . import hfwis_ep053  # noqa: E402,F401  12/17 ep053 빅테크 7(트레이딩 카드 · 드래프트 보드 m7*)
+from . import hfwis_sci32  # noqa: E402,F401  12/17 sci32 패딩(퀼팅 · 필파워 통 pd*)
