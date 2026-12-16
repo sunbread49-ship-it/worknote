@@ -18,9 +18,11 @@
 #   새 전환 · 효과(승인 필요): 요소가 왼쪽에서 30px 미끄러져 들어옴(0.4초) · 레인의 주자 점이 결승까지 달림 · 아직 달리는 레인의 점은 3번 깜빡 — 화면 전체 밀기 · 확대 없음
 #   일부러 뺀 도구: 퀴즈(02는 보기 · 카운트다운 없이 바로 답) · 번호 라운드 · 가상 인물 · 예고 멘트 · 엔딩 '[낮게]' 태그(오라클 편 25% 느려짐 → 이번엔 안 씀)
 #   쓴 도구: 질문 사슬 · 원음 3곳 · 반전 1회 · 레이스 콜백 엔딩 · 찬반(진짜 쟁점) · 미래 방향 1장면(되면/안 되면)
-# ※ 12/16 수정(사용자: '영상 클립은 가능하면 초반부터 · 초반 이탈 방지'): 01 썸네일 A 그림 · 질문(0~3초) → 힐 사진 + 한 줄 → 02 힐 CNBC 원음(약 7초부터 12초)
+# ※ 12/16 수정(사용자: '영상 클립은 가능하면 초반부터 · 초반 이탈 방지'): 01 썸네일 A 그림 · 질문(0~3초) → 힐 사진 + 한 줄 → 02 힐 원음(약 7초부터 · 12/16 Bloomberg 컷 14.4초)
 #   → 03 판돈(972만) · 네 번째 반토막 · 이후 장면 번호 +2 · 옛 11 힐 자리 → 13 '12/17 2분기 실적 반응' 자리(예비 · 발표 뒤 확정 · 없으면 삭제)
-#   원음 4곳: ① 힐 CNBC(인트로) ② 1985 'Banned'(09) ③ 필 나이트 1998(11) ④ 12/17 2분기(13 · 예비) · 아래 질문 사슬 장면 번호는 12/15 기준(+2 하면 새 번호)
+#   원음 4곳: ① 힐 Bloomberg(인트로) ② 1985 'Banned'(09) ③ 필 나이트 1997 다큐(11) ④ 12/17 2분기(13 · 예비) · 아래 질문 사슬 장면 번호는 12/15 기준(+2 하면 새 번호)
+#   12/16 실제 컷(드라이브 원본 · STT 확인): ① 힐 = Bloomberg 2026.2 밀라노 인터뷰(CNBC 대신 · 14.4초) ③ 필 나이트 = 1997 다큐 'The Big One'(1998 연설 대신 · 12.1초) ⑤ 예비 '최악의 하루' = CBS News 9.2초
+#   ※ 아직 초안(미승인) · 12/17 실적 뒤 숫자 바뀜 → 음성 · 렌더 안 함
 # ── 데이터 (calc.py → data/result.json · 숫자는 전부 여기서) ──
 # 나이키(NKE) 일봉: github.com/alm0421/alm0421 data/prices/NKE.csv (Yahoo 일봉 · 1980-12-02 ~ 2026-12-14 · close = 분할 반영(1990~2015 2:1 6번) · 배당 제외) · 나스닥 = FRED NASDAQCOM(~12/11)
 # 지금: 꼭대기 2021-11-05 $177.51 → 2026-12-14 $34.52 = −80.6% · 최저 11/20 $32.92(−81.5%) · 꼭대기 5천만 원 → 972만(배당 재투자 1,078만) · 2026년 −45.8% · 이 가격은 2013년 9월 이후 처음
@@ -51,7 +53,7 @@
 #   nk_mj85(조던 1985 · 네이버 블로그) · nk_aj1(1985 오리지널 에어 조던 1) · nk_mj93(조던 불스 시절) · nk_knight80 · nk_knight98(필 나이트) · nk_storeinside(매장 내부)
 #   nk_vomero(보메로 러닝화) · nk_boxes(신발 상자 진열) · nk_hq(본사 항공 사진)
 # ── 원음 클립 (자리표시 · assets/foreign_raw/nk_raw_*.mp4 · clip_slots.py · 대사는 원본 받아쓰기 후 확정) ──
-#   ① 1985 에어 조던 'Banned' TV 광고 ② C-SPAN 1998.5.12 필 나이트 연설 ③ 2026.10.1 엘리엇 힐 실적 발표 · CNBC 인터뷰 ④ (예비) 2026.12.17 2분기 실적 보도 ⑤ (예비) 2024.6.28 역대 최악의 하루 보도
+#   ① 1985 에어 조던 'Banned' TV 광고 ② 필 나이트 · 1997 마이클 무어 다큐 'The Big One' 장면(28B_sZZ6km4 · 1998.5.12 C-SPAN 연설은 영상 못 구함 → 내레이션 사실로만) ③ 엘리엇 힐 Bloomberg 인터뷰(2026.2 밀라노 · Md6QctIVbA4) ④ (예비) 2026.12.17 2분기 실적 보도 ⑤ (예비) 2024.6.28 역대 최악의 하루 보도(CBS News · B9fv_szgLNk · nk_raw_worst.mp4 컷 있음)
 # 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 인물 발언은 확인된 원문만 · 나이키 로고는 사진 속에만(그래픽은 채널 디자인)
 title: "나이키 -81%, 지금 사면? 반토막 3번의 결말"
 series_tag: 폭락 그 후 · 나이키
@@ -125,17 +127,25 @@ scenes:
   narration:
   - 나이키 -80.6%, 지금 사면 어떻게 될까요?
   - 인턴 출신으로 돌아온 CEO 엘리엇 힐은, 이렇게 말해요.
-# ── 02 원음 ① 엘리엇 힐 CNBC 'Turnaround will take time' (약 7초부터 · 자리표시 · 날짜 확인 전 · 원본 받아쓰기 후 자막 확정)
-#   원본: https://www.youtube.com/watch?v=3l1voWpMF3A (사용자 제공 · 날짜 미확인 · 2025년일 수 있음 → 날짜는 화면 · 대본 어디에도 쓰지 않음, 확인 뒤 source 에만 넣기)
+# ── 02 원음 ① 엘리엇 힐 Bloomberg 인터뷰 2026.2 밀라노 (약 7초부터 · 12/16 실제 컷 14.4초)
+#   원본: https://www.youtube.com/watch?v=Md6QctIVbA4 (Bloomberg · 밀라노 코르티나 동계올림픽 ACG 행사장 · '이 자리 16개월째' → 2026년 2월) 11:01.55~11:16.0
+#   진행자 질문(월가는 매출 성장 · 수익성 걱정 · 언제 되나?) 바로 뒤 힐 대답. 0~4.3초 와이드 → 힐 클로즈업
+#   "One of the things that we've talked a lot about is what is the top line growth rate with our investors and the bottom line expectations.
+#    We're confident that we'll be able to get there. We're confident that the sport offense is the path forward."
+#   비교한 예비: Fox Business(0ecPv9rHi18 · 2026.6 JDI 데이 · 월드컵 1주 전) 6:47~6:57 "Lead with sport… We had become more lifestyle-oriented, more fashion-oriented. And when we lead with sport, we win."
+#   (옛 자리표시 원본 3l1voWpMF3A CNBC 'Turnaround will take time'은 받지 못함 → 안 씀)
 - type: quote
   chapter: 인트로
   file: assets/foreign_raw/nk_raw_hill.mp4
   start: 0.0
-  end: 12.0
-  source: "CNBC 인터뷰 · 날짜 확인 전"
+  end: 14.4
+  source: "Bloomberg 인터뷰 · 2026.2 밀라노"
   who: "엘리엇 힐 · 나이키 CEO"
   subs:
-  - [0.3, 11.5, "(자리표시 · 원본 받아쓰기 후 확정)"]
+  - [0.0, 6.1, "투자자들과 많이 얘기해 온 게, 매출 성장률이 얼마냐"]
+  - [6.7, 8.5, "그리고 이익 기대치예요."]
+  - [8.6, 10.5, "우린 거기에 도달할 수 있다고 **확신**합니다."]
+  - [10.9, 14.3, "'스포츠 공격'이 나아갈 길이라고 **확신**합니다."]
   narration: []
 # ── 03 인트로 ② (20초 안: 판돈 · 공백) ──
 - type: hf
@@ -315,7 +325,7 @@ scenes:
   - 그해 나이키는 NBA 신인 마이클 조던과 계약했고, 이듬해 4월 '에어 조던 1'을 내놨어요.
   - 몇 년 동안 300만 달러어치 팔면 성공이라던 신발이, 첫해에만 1억 2,600만 달러어치 팔렸어요.
 # ── 11 원음 ③ 1985 에어 조던 'Banned' 광고 (12/16 실제 컷 · 20초) ──
-#   원본: https://www.c-span.org/program/national-press-club/nike-in-the-global-economy/145697 (사용자 제공 · C-SPAN 내려받기 어려울 수 있음)
+#   원본: https://www.youtube.com/watch?v=5ctcvIJWFkc (사용자 제공 · 1985 'Banned' 광고)
 - type: quote
   chapter: '1984'
   file: assets/foreign_raw/nk_raw_banned.mp4
@@ -358,19 +368,26 @@ scenes:
   - 1998년은 달랐어요. 아시아 외환위기에, 해외 공장 노동 착취 비판으로 대학가 불매 운동까지 번졌죠.
   - 창업자 필 나이트는 직접 기자회견장에 나와, 나이키 제품이 저임금과 강제 야근의 대명사가 됐다고 인정했어요.
   - 여러분이라면 그때 이 회사 주식을 샀을까요? 꼭대기를 되찾기까지 5.5년이 걸렸어요.
-# ── 09 원음 ② C-SPAN 1998.5.12 필 나이트 연설 (자리표시) ──
-#   원본: https://www.youtube.com/watch?v=5ctcvIJWFkc (사용자 제공)
+# ── 09 원음 ② 필 나이트 · 1997 다큐 'The Big One' (12/16 실제 컷 12.1초) ──
+#   원본: https://www.youtube.com/watch?v=28B_sZZ6km4 (Movieclips · 마이클 무어 다큐 'The Big One'(1997) 중 나이트 인터뷰 장면) 1:58.2~2:10.3
+#   1998.5.12 내셔널 프레스 클럽 연설(C-SPAN https://www.c-span.org/program/national-press-club/nike-in-the-global-economy/145697)은 영상을 못 구함 → 그 사실은 10번 장면 내레이션 · 카드에만
+#   무어 질문 → 나이트 대답. 영상 끝 2:09.7부터 Movieclips 끝 화면이 겹쳐 들어와 영상은 2:09.6에서 멈춘 채 0.7초 유지(말 'not money'까지 · 소리 그대로)
+#   무어 "Wouldn't it be okay for your company to make a little less money if it meant providing some jobs here in this country?"
+#   나이트 "No, but I mean, it's…" / 무어 "No, just think about this." / 나이트 "No, I've thought about it a lot, and I give you the answer that basically what drives me is not money."
 - type: quote
   chapter: '1998'
   file: assets/foreign_raw/nk_raw_knight98.mp4
   start: 0.0
-  end: 12.0
-  source: "C-SPAN · 1998.5.12 내셔널 프레스 클럽"
+  end: 12.1
+  source: "다큐멘터리 'The Big One' (마이클 무어 · 1997)"
   who: "필 나이트 · 나이키 회장(당시)"
   subs:
-  - [0.3, 11.5, "(자리표시 · 원본 받아쓰기 후 확정)"]
+  - [0.0, 5.7, "(무어) 이 나라에 일자리를 만들 수 있다면, 회사가 돈을 조금 덜 벌어도 괜찮지 않을까요?"]
+  - [6.1, 6.9, "아뇨, 그러니까…"]
+  - [7.0, 8.2, "(무어) 생각해 보세요."]
+  - [8.3, 12.0, "많이 생각해 봤어요. 제 대답은, 저를 움직이는 건 **돈이 아니라는** 거예요."]
   narration:
-  - 1998년 5월, 워싱턴 내셔널 프레스 클럽에서 그가 한 말이에요.
+  - 그보다 한 해 앞서, 마이클 무어 감독의 다큐멘터리 카메라 앞에서 나이트는 이렇게 답했어요.
 # ── 12 지금 · 네 번째 레이스 (③ 왜?) · 허들 차트 ──
 - type: hf
   template: nkchart

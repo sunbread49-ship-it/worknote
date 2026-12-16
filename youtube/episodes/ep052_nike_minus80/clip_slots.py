@@ -16,7 +16,7 @@ RAW = {"banned": ("원음 ② 자리 · 에어 조던 1985 'Banned' 광고", "19
 for k, (a, b, sec) in RAW.items():
     out = ROOT / "assets/foreign_raw" / f"nk_raw_{k}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    if out.exists() and out.stat().st_size > 2_000_000:   # 진짜 영상이면 건드리지 않음
+    if out.exists() and out.stat().st_size > 300_000:   # 진짜 영상이면 건드리지 않음(자리표시는 약 70KB · 12/16 최악의 하루 실제 컷 1.2MB라 2MB 기준 → 300KB)
         continue
     im = Image.new("RGB", (1280, 720), (20, 22, 24))
     d = ImageDraw.Draw(im)
