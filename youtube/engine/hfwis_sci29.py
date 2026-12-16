@@ -378,6 +378,9 @@ if not getattr(_HF, "_sci29", False):
         def ts(d):   # {on, offset} → T
             return ls(d.get("on", 1)) + d.get("offset", .1)
         if isinstance(v.get("items"), list):
+            # 12/16: 항목에 T를 직접 적으면(예: T: 0.0 = 첫 프레임부터 · 썸네일과 같은 그림) 공통 on→T 계산이 덮어쓰지 않게
+            raw = self.spec.get("items") or []
+            v["items"] = [dict(d, T=r["T"]) if isinstance(r, dict) and "T" in r and "on" not in r else d for d, r in zip(v["items"], raw)] + v["items"][len(raw):]
             v["items"] = [dict(d, X=ls(d["hide"][0]) + d["hide"][1]) if d.get("hide") else d for d in v["items"]]
         for key in ("marks", "steps", "bars", "nums", "cards", "rows"):
             if isinstance(self.spec.get(key), list):
