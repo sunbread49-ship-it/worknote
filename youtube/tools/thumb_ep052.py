@@ -1,7 +1,7 @@
 """나이키 -81% 편 썸네일 6안 (12/16 · 답이 아니라 '질문' · 6안 모두 다른 구도/장치 · 실제 사진 주인공 6안 · 굵은 고딕 · 어두운 사진 + 흰/노랑/빨강 띠)
   A 첫 화면과 같은 그림(밤 매장 간판 + LED 기록판 -81% + 지금 사면?) · B 조던 1985 흑백 + '나이키를 살린 건 이 신발?'
   C 한 줄 박스(엘리엇 힐 + 뒤 스우시 보도 사진 한 장) · D DOAC 변주(필 나이트 · 엘리엇 힐 마주 보기 + 가운데 차트 + 두 줄 띠)
-  E 주황 나이키 상자 벽 + '본전까지 5배'(단정) · F 건물 대형 스우시 간판 + '1천만 원씩 4번 물탔다면 / 아직 -37%'(단정)
+  12/16 v3(사용자: 답을 썸네일에 다 보여 주지 말 것) E '본전까지 몇 년?' · F '물탔다면 / 통했을까?' · D '앞선 반토막 3번의 결말은'
   12/16 v2(사용자: 'C·E·F 나이키인지 모르겠다') · C·E·F = 배경 사진 1장(스우시가 사진에 찍힌 실사) + 문구만 · 덕지덕지 장치 뺌
   python3 tools/thumb_ep052.py → out/ep052_nike_minus80/thumbs/A..F.png + 비교표.jpg
 숫자는 '조건'으로만(-81% · 5천만 원 · 반토막 4번째) · 결과(지금 금액 · 회복 연수)는 물음표로 숨김
@@ -126,7 +126,7 @@ def D():
         by = y - 66 if y < 300 else y - 80
         d.rounded_rectangle((bx - 10, by, bx + tw + 10, by + 48), 8, fill=YEL)
         d.text((bx, by + 24), t, font=f, fill=(14, 14, 16), anchor="lm")
-    T._band(im, 506, "반토막 3번은 되찾았다", 74, (8, 8, 10))
+    T._band(im, 506, "앞선 반토막 3번의 결말은", 74, (8, 8, 10))
     T._band(im, 604, "나이키 -81%, 4번째는?", 88, (226, 30, 30))
     T._credit_tr(im, "사진: 필 나이트(1980년대) · 엘리엇 힐(나이키 제공)")
     T.logo(im, "stock")
@@ -143,7 +143,7 @@ def E():
         gd.line([(0, y), (W, y)], fill=int(255 * min(t, 0.88)))
     im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
     T.text(im, (W / 2 + 40, 78), "나이키 꼭대기에 샀다면", 72, WHT, fnt=T.FH, stroke=12, anchor="mm")
-    T.text(im, (W / 2, 590), "본전까지 5배", 190, YEL, fnt=T.FH, stroke=16, anchor="mm")
+    T.text(im, (W / 2, 590), "본전까지 몇 년?", 170, YEL, fnt=T.FH, stroke=16, anchor="mm")
     T._credit_tr(im, "사진: 나이키 매장 신발 상자 · 네이버 블로그 경유")
     T.logo(im, "stock")
     return im
@@ -158,14 +158,14 @@ def F():
         gd.line([(0, y), (W, y)], fill=int(255 * min(0.8, max(0.0, (y - 380) / 300) * 0.8)))
     im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
     T.text(im, (W / 2, 470), "나이키 1천만 원씩 4번 물탔다면", 66, WHT, fnt=T.FH, stroke=12, anchor="mm")
-    T.text(im, (W / 2, 610), "아직 -37%", 170, RED, fnt=T.FH, stroke=16, anchor="mm")
+    T.text(im, (W / 2, 610), "통했을까?", 170, RED, fnt=T.FH, stroke=16, anchor="mm")
     T._credit_tr(im, "사진: 나이키 매장 건물 간판 · 네이버 블로그 경유")
     T.logo(im, "stock")
     return im
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F)
-LAB = dict(A="첫 화면 · 간판 기록판", B="조던 1985 · 이 신발?", C="한 줄 박스 · 힐 + 스우시", D="DOAC 변주", E="상자 벽 · 본전까지 5배", F="스우시 간판 · 물타기")
+LAB = dict(A="첫 화면 · 간판 기록판", B="조던 1985 · 이 신발?", C="한 줄 박스 · 힐 + 스우시", D="DOAC 변주", E="상자 벽 · 본전까지 몇 년?", F="스우시 간판 · 물타기")
 
 
 def build():
