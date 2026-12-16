@@ -1,7 +1,8 @@
 """나이키 -81% 편 썸네일 6안 (12/16 · 답이 아니라 '질문' · 6안 모두 다른 구도/장치 · 실제 사진 주인공 6안 · 굵은 고딕 · 어두운 사진 + 흰/노랑/빨강 띠)
   A 첫 화면과 같은 그림(밤 매장 간판 + LED 기록판 -81% + 지금 사면?) · B 조던 1985 흑백 + '나이키를 살린 건 이 신발?'
-  C 한 줄 박스(thumb_onebox · 엘리엇 힐) · D DOAC 변주(필 나이트 · 엘리엇 힐 마주 보기 + 가운데 차트 + 두 줄 띠)
-  E 신발 상자 벽 + 빨간 띠 '꼭대기 5천만 원 → ?' · F 매장 사진 + 물타기 동전 4개 계단 '-50%부터 물탔다면?'
+  C 한 줄 박스(엘리엇 힐 + 뒤 스우시 보도 사진 한 장) · D DOAC 변주(필 나이트 · 엘리엇 힐 마주 보기 + 가운데 차트 + 두 줄 띠)
+  E 주황 나이키 상자 벽 + '본전까지 5배'(단정) · F 건물 대형 스우시 간판 + '1천만 원씩 4번 물탔다면 / 아직 -37%'(단정)
+  12/16 v2(사용자: 'C·E·F 나이키인지 모르겠다') · C·E·F = 배경 사진 1장(스우시가 사진에 찍힌 실사) + 문구만 · 덕지덕지 장치 뺌
   python3 tools/thumb_ep052.py → out/ep052_nike_minus80/thumbs/A..F.png + 비교표.jpg
 숫자는 '조건'으로만(-81% · 5천만 원 · 반토막 4번째) · 결과(지금 금액 · 회복 연수)는 물음표로 숨김
 """
@@ -73,17 +74,32 @@ def B():
     return im
 
 
-OB.SPEC[EP] = dict(
-    key="C",
-    bg="nk_storefront.jpg", bg_focus=(0.5, 0.4),
-    hero="nk_hill.jpg", hero_box=(720, 40, 1250, 680), hero_crop=(0.1, 0.0, 0.9, 1.0),
-    line="인턴 출신 CEO도 못 막은 이유",
-    comment=("2022년 반토막 때 샀는데 또 반토막…\n이번에도 돌아올까요?", "좋아요 1.9천", "답글 128"),
-    card_xy=(60, 70))
+def onebox(im, line, y_bot=58, size=92):
+    """thumb_onebox 와 같은 한 줄 박스(흰 박스 · 빨간 테두리 · 가운데) — 사진 한 장 위에 얹기만"""
+    from PIL import ImageFont
+    while True:
+        f = ImageFont.truetype(OB.FH, size)
+        tw = f.getlength(line)
+        if tw + 80 <= W - 80 or size <= 50:
+            break
+        size -= 2
+    bw, bh = int(tw + 80), int(size * 1.45)
+    box = Image.new("RGB", (bw, bh), OB.RED)
+    bd = ImageDraw.Draw(box)
+    bd.rectangle((9, 9, bw - 10, bh - 10), fill=(255, 255, 255))
+    bd.text((bw // 2, bh // 2 + 2), line, font=f, fill=(12, 12, 14), anchor="mm")
+    im = im.convert("RGBA")
+    OB.shadow_paste(im, box, ((W - bw) // 2, H - bh - y_bot), radius=0, alpha=210, r=16)
+    return im.convert("RGB")
 
 
 def C():
-    im = OB.render(EP)
+    """12/16 v2(사용자: 나이키인지 모르겠다) · 배경 1장 = 엘리엇 힐 + 뒤 흰 스우시(나이키 제공 보도 사진 그대로) + 한 줄 박스"""
+    im = T.photo("nk_hill.jpg", focus=(0.5, 0.3))
+    im = T.grad(im, "left", 0.35, 0.3)
+    T.text(im, (125, 38), "나이키 CEO", 58, YEL, fnt=T.FH, stroke=11)
+    im = onebox(im, "인턴 출신 CEO도 못 막은 이유", y_bot=50, size=96)
+    T._credit_tr(im, "사진: 엘리엇 힐 · 나이키 제공(보도)")
     T.logo(im, "stock")
     return im
 
@@ -118,37 +134,38 @@ def D():
 
 
 def E():
-    """신발 상자 벽(주황) + 빨간 띠 '꼭대기 5천만 원 → ?만 원'"""
-    im = T.photo("nk_boxes.jpg", focus=(0.5, 0.3), dark=0.45)
-    T.text(im, (150, 60), "나이키 꼭대기에 5천만 원", 70, WHT, fnt=T.FH, stroke=12)
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 250, W, 520), fill=(214, 30, 30))
-    d.text((W / 2, 385), "지금 얼마?", font=T.font(T.FH, 200), fill=WHT, anchor="mm")
-    T.text(im, (60, 560), "5년째 못 찾은 꼭대기", 70, YEL, fnt=T.FH, stroke=11)
-    T._credit_tr(im, "사진: 나이키 신발 상자 진열 · 네이버 블로그 경유")
+    """12/16 v2 · 배경 1장 = 주황 나이키 신발 상자 벽 + 스우시 신발(실사) · F3 단정 '나이키 꼭대기에 샀다면 / 본전까지 5배'(177.51 → 34.52 = 5.14배)"""
+    im = T.photo("nk_boxwall.jpg", focus=(0.5, 0.25), sat=1.05)
+    g = Image.new("L", (W, H))
+    gd = ImageDraw.Draw(g)
+    for y in range(H):   # 위 · 아래만 어둡게(가운데 신발 줄은 살림)
+        t = max(0.0, (200 - y) / 200) * 0.75 + max(0.0, (y - 400) / 320) * 0.85
+        gd.line([(0, y), (W, y)], fill=int(255 * min(t, 0.88)))
+    im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
+    T.text(im, (W / 2 + 40, 78), "나이키 꼭대기에 샀다면", 72, WHT, fnt=T.FH, stroke=12, anchor="mm")
+    T.text(im, (W / 2, 590), "본전까지 5배", 190, YEL, fnt=T.FH, stroke=16, anchor="mm")
+    T._credit_tr(im, "사진: 나이키 매장 신발 상자 · 네이버 블로그 경유")
     T.logo(im, "stock")
     return im
 
 
 def F():
-    """매장 사진(흐리게) + 물타기 동전 4개 계단(-50 · -60 · -70 · -80%) + '1천만 원씩 물탔다면?'"""
-    im = T.photo("nk_storeinside.jpg", dark=0.62, blur=4, sat=0.6)
-    d = ImageDraw.Draw(im)
-    for k, p in enumerate(["-50%", "-60%", "-70%", "-80%"]):
-        x, y = 120 + k * 290, 230 + k * 70
-        d.ellipse((x, y, x + 170, y + 170), fill=YEL, outline=(40, 30, 0), width=6)
-        d.text((x + 85, y + 85), p, font=T.font(FN, 50), fill=(20, 16, 0), anchor="mm")
-        if k < 3:
-            T.arrow(d, (x + 180, y + 95), (x + 280, y + 150), WHT, w=10, head=30)
-    T.text(im, (150, 60), "나이키 1천만 원씩 물탔다면?", 74, WHT, fnt=T.FH, stroke=12)
-    T.text(im, (60, 560), "본전까지 남은 거리", 84, YEL, fnt=T.FH, stroke=12)
-    T._credit_tr(im, "사진: 나이키 매장 · 네이버 블로그 경유")
+    """12/16 v2 · 배경 1장 = 건물 벽 대형 스우시 간판(실사 · 파란 하늘) · F1 조건 + 단정 '1천만 원씩 4번 물탔다면 / 아직 -37%'(4천만 → 2,537만 = -36.6%)"""
+    im = T.photo("nk_swooshbldg.jpg", focus=(0.5, 0.52))
+    g = Image.new("L", (W, H))
+    gd = ImageDraw.Draw(g)
+    for y in range(H):
+        gd.line([(0, y), (W, y)], fill=int(255 * min(0.8, max(0.0, (y - 380) / 300) * 0.8)))
+    im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, g)
+    T.text(im, (W / 2, 470), "나이키 1천만 원씩 4번 물탔다면", 66, WHT, fnt=T.FH, stroke=12, anchor="mm")
+    T.text(im, (W / 2, 610), "아직 -37%", 170, RED, fnt=T.FH, stroke=16, anchor="mm")
+    T._credit_tr(im, "사진: 나이키 매장 건물 간판 · 네이버 블로그 경유")
     T.logo(im, "stock")
     return im
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F)
-LAB = dict(A="첫 화면 · 간판 기록판", B="조던 1985 · 이 신발?", C="한 줄 박스 · 엘리엇 힐", D="DOAC 변주", E="상자 벽 · 지금 얼마?", F="물타기 동전 계단")
+LAB = dict(A="첫 화면 · 간판 기록판", B="조던 1985 · 이 신발?", C="한 줄 박스 · 힐 + 스우시", D="DOAC 변주", E="상자 벽 · 본전까지 5배", F="스우시 간판 · 물타기")
 
 
 def build():
