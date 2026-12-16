@@ -96,7 +96,7 @@ def t_nfhero(v, th, dur):
         T = s["T"]
         col = _c(s.get("col", "red"))
         big = (f'<div id="hb{i}" class="nnum" style="font-size:{s.get("bfs", 190)}px;color:{col};line-height:1">{"0.0%" if s.get("big") is not None else _esc(s.get("big_txt", ""))}</div>')
-        body += (f'<div id="hr{i}" class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:0">'
+        body += (f'<div id="hr{i}" class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:{1 if s.get("instant") else 0}">'
                  f'<div class="abs" style="left:{v.get("img_x", 760)}px;top:0;width:{1920 - v.get("img_x", 760)}px;height:1080px;overflow:hidden">'
                  f'<img src="assets/{s["img"]}" style="width:100%;height:100%;object-fit:cover;object-position:{s.get("pos", "50% 30%")}"></div>'
                  f'<div class="abs" style="left:{v.get("img_x", 760) - 2}px;top:0;width:700px;height:1080px;background:linear-gradient(90deg,{BG} 0%,rgba(11,11,13,0) 100%)"></div>'
@@ -105,12 +105,18 @@ def t_nfhero(v, th, dur):
                  f'<div class="nkick">{_esc(s.get("kick", ""))}</div>'
                  f'<div class="ntl" style="font-size:{s.get("tfs", 64)}px;margin-top:8px">{_esc(s.get("head", ""))}</div>'
                  f'<div style="margin-top:18px">{big}</div>'
-                 f'<div class="nsb" style="font-size:30px;margin-top:16px;white-space:normal">{_esc(s.get("sub", ""))}</div></div>')
+                 f'<div class="{s.get("sub_cls", "nsb")}" style="font-size:{s.get("sub_fs", 30)}px;margin-top:16px;white-space:normal;color:{_c(s.get("sub_col", "dim"))}">{_esc(s.get("sub", ""))}</div></div>')
         if s.get("tag"):
             body += f'<div id="hg{i}" class="abs ntag" style="left:150px;top:{v.get("top", 210) + s.get("tag_dy", 480)}px;font-size:36px;color:{_c(s.get("tag_col", "amb"))};border-color:{_c(s.get("tag_col", "amb"))};opacity:0">{_esc(s["tag"])}</div>'
         if s.get("cap"):
             body += f'<div class="abs nsb" style="right:60px;top:{v.get("cap_top", 820)}px;font-size:22px">{_esc(s["cap"])}</div>'
         body += "</div>"
+        if s.get("instant"):   # 12/16: 첫 프레임 = 썸네일 A 그림 · 숫자 그대로(페이드 · 숫자 세기 없음)
+            if s.get("tag"):
+                js += _rise(f"#hg{i}", T + s.get("tag_at", 1.6), 0.4)
+            if i + 1 < len(shots):
+                js += _out(f"#hr{i}", shots[i + 1]["T"] - 0.05, 0.3)
+            continue
         js += _fade(f"#hr{i}", T, 0.4) + _rise(f"#hb{i}", T + 0.15, 0.45)
         if s.get("big") is not None:
             js += _count(f"hb{i}", 0, s["big"], T + 0.2, s.get("cnt", 1.2), "pct")
