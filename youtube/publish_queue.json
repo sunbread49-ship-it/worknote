@@ -3234,6 +3234,13 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "2_Q5yDecOVQ",
+  "at": "2027-01-14T18:20",
+  "note": "sci31_seol_train 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "CLe00A-crkI",
   "at": "2027-01-14T21:20",
@@ -3241,10 +3248,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "2XxNhuDqVQo",
+  "at": "2027-01-14T21:20",
+  "note": "sci31_seol_train 전용쇼츠2",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "N3SrjEBXuaI",
   "at": "2027-01-15T12:20",
   "note": "ep052_nike_minus80 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "4t6G7WU-t-M",
+  "at": "2027-01-15T12:20",
+  "note": "sci31_seol_train 전용쇼츠3",
   "done": null
  },
  {

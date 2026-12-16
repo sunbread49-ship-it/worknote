@@ -566,7 +566,7 @@ def v_clip(f, lt, d, v):
     from PIL import ImageEnhance
     bk = ImageEnhance.Brightness(bk).enhance(0.45)
     f.alpha_composite(bk.convert("RGBA"), (int((W - bw_) / 2), TOP - 100))
-    sc = v.get("scale", 1.16) + 0.04 * k
+    sc = v.get("scale", 1.16) + (0.04 * k if v.get("zoom", True) else 0)   # 12/16 sci31: zoom False = 클립 확대 없음
     fg = im.resize((int(W * sc), int(im.height * sc)), Image.BILINEAR).convert("RGBA")
     cy = v.get("cy", (TOP + BOT) / 2 - 20)
     f.alpha_composite(fg, (int((W - fg.width) / 2), int(cy - fg.height / 2)))
@@ -730,6 +730,8 @@ def run(beats, banner_lines, out, theme="stock", hl=(), sfx=(), mood=("tense", "
     subs = []
     for b in beats:
         cs = b.get("subs") or chunks_of(b["say"])   # 12/11: 자막 조각 직접 지정(숫자 · 단위가 혼자 떨어질 때)
+        if not cs:   # 12/16 sci31: 원본에 자막이 박힌 원음 장면 = 우리 자막 없음
+            continue
         bw = [w for w in words if b["start"] - 0.05 <= w[1] < b["start"] + b["dur"]] if words and not b.get("orig") else []
         bb = K._bounds(cs, b["start"], b["start"] + b["dur"], bw) if bw else [b["start"] + b["dur"] * k / len(cs) for k in range(len(cs) + 1)]
         subs += [(bb[k], bb[k + 1], c) for k, c in enumerate(cs)]
