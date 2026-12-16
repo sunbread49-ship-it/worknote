@@ -1,4 +1,4 @@
-"""원음 클립 자리표시 (12/16 초안 · 3자리 + 예비 2) → assets/foreign_raw/nk_raw_<이름>.mp4 (1280x720 · 무음 오디오 트랙)
+"""원음 클립 자리표시 (12/16 수정 · 4자리 + 예비 1 · ① 힐은 인트로 7초부터) → assets/foreign_raw/nk_raw_<이름>.mp4 (1280x720 · 무음 오디오 트랙)
 사용자가 드라이브로 진짜 영상을 주면 같은 이름으로 잘라 덮어쓰고 episode.yaml 의 start/end · subs 시각을 실제 발언(STT)에 맞춘다."""
 import subprocess
 import tempfile
@@ -8,10 +8,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
-RAW = {"banned": ("원음 ① 자리 · 에어 조던 1985 'Banned' 광고", "1985 나이키 TV 광고 원본 (약 12초)", 12),
-       "knight98": ("원음 ② 자리 · 필 나이트 1998 기자회견", "C-SPAN 1998.5.12 내셔널 프레스 클럽 연설 (약 12초)", 12),
-       "hill": ("원음 ③ 자리 · 엘리엇 힐 2026", "2026.10.1 1분기 실적 발표 · CNBC 인터뷰 (약 12초)", 12),
-       "q2": ("원음 ④ 자리 (예비) · 2026.12.17 2분기 실적", "CNBC 등 실적 보도 · 본 렌더 전 결과 반영 (약 10초)", 10),
+RAW = {"banned": ("원음 ② 자리 · 에어 조던 1985 'Banned' 광고", "1985 나이키 TV 광고 원본 (약 12초)", 12),
+       "knight98": ("원음 ③ 자리 · 필 나이트 1998 기자회견", "C-SPAN 1998.5.12 내셔널 프레스 클럽 연설 (약 12초)", 12),
+       "hill": ("원음 ① 자리 · 엘리엇 힐 CNBC", "'Turnaround will take time' 인터뷰 · 날짜 확인 전 (약 12초)", 12),
+       "q2": ("원음 ④ 자리 · 2026.12.17 2분기 실적", "실적 콜 · CNBC 등 보도 · 12/17 발표 뒤 확정 (약 10초)", 10),
        "worst": ("원음 ⑤ 자리 (예비) · 2024.6.28 역대 최악의 하루", "CNBC · 블룸버그 보도 (약 10초)", 10)}
 for k, (a, b, sec) in RAW.items():
     out = ROOT / "assets/foreign_raw" / f"nk_raw_{k}.mp4"
