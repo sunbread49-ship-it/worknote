@@ -1,7 +1,7 @@
 """나이키 -81% 편 (12/16 초안 · 2027-01-14(목) 17:50 공개 예정) — 숫자는 전부 여기서 → data/result.json
 NKE = data/NKE.csv (github alm0421/alm0421 data/prices/NKE.csv · Yahoo 일봉 · close = 분할 반영(1990~2015 2:1 6번) · 배당 제외 / adj_close = 배당 재투자)
 나스닥 종합 = data/NASDAQCOM.csv (FRED NASDAQCOM)
-※ 1/14 공개라 '지금' 숫자(12/14 종가)는 본 렌더 직전 종가로 다시 계산해 바꿀 것(나이키 2분기 실적 12/18 예정 → 숫자 바뀜)
+※ 12/17 본 렌더 전 12/16 종가로 다시 계산함(2분기 실적은 12/17 장 마감 뒤 발표 → 반영 안 함)
 """
 import json
 from pathlib import Path

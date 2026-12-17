@@ -92,7 +92,7 @@ def _base(v):
 # ── nkhero: 인트로 ───────────────────────────────────────────────────
 def t_nkhero(v, th, dur):
     body, css, js = _base(v)
-    shots = v["shots"]   # [{img, pos, kick, head, big(pct) | big_txt, col, sub, tag, tag_col, cap, T, tag_at}]
+    shots = v["shots"]   # [{img, pos, kick, head, big(pct) | big_txt, col, sub, tag, tag_col, cap, T, tag_at, big_at}]
     IX = v.get("img_x", 700)
     for i, s in enumerate(shots):
         T = s["T"]
@@ -114,7 +114,7 @@ def t_nkhero(v, th, dur):
         if s.get("cap"):
             body += f'<div class="abs ksb" style="right:60px;top:{v.get("cap_top", 830)}px;font-size:22px">{_esc(s["cap"])}</div>'
         body += "</div>"
-        js += _fade(f"#hr{i}", T, 0.4) + _slide(f"#hb{i}w", T + 0.15, 0.4)
+        js += _fade(f"#hr{i}", T, 0.4) + _slide(f"#hb{i}w", T + s.get("big_at", 0.15), 0.4)   # 12/17 big_at: 큰 숫자판만 늦게(멈춘 화면 방지 · 등장 시점만)
         if s.get("big") is not None:
             js += _count(f"hb{i}", 0, s["big"], T + 0.2, s.get("cnt", 1.2), "pct")
         if s.get("tag"):
