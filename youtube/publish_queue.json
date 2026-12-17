@@ -3291,6 +3291,20 @@
  },
  {
   "channel": "stock",
+  "id": "rIta2xQBrfg",
+  "at": "2027-01-18T17:50",
+  "note": "ep053_bigtech7_crash long",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "2LHZ5wWBruI",
+  "at": "2027-01-18T17:50",
+  "note": "sci32_padding_air long",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "ddMJFBpGNTY",
   "at": "2027-01-18T18:20",
   "note": "ep053_bigtech7_crash 전용쇼츠1",
