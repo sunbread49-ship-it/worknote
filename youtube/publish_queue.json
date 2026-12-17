@@ -3346,6 +3346,41 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "rl9qKkUEXLM",
+  "at": "2027-01-21T18:20",
+  "note": "sci33_elevator_fall 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "QfvNpw3T9Ng",
+  "at": "2027-01-21T21:20",
+  "note": "ep054_worst_timing 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "SaGzMp_v8CQ",
+  "at": "2027-01-21T21:20",
+  "note": "sci33_elevator_fall 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "RJKIwJuvoC8",
+  "at": "2027-01-22T12:20",
+  "note": "ep054_worst_timing 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "6xCL35SjMdI",
+  "at": "2027-01-22T12:20",
+  "note": "sci33_elevator_fall 전용쇼츠3",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "JsU_JHFPk_8",
   "at": "2099-12-31T00:00",

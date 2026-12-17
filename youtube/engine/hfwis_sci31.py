@@ -365,3 +365,5 @@ if not getattr(_HF, "_sci31", False):
 
 from . import hfwis_ep053  # noqa: E402,F401  12/17 ep053 빅테크 7(트레이딩 카드 · 드래프트 보드 m7*)
 from . import hfwis_sci32  # noqa: E402,F401  12/17 sci32 패딩(퀼팅 · 필파워 통 pd*)
+from . import hfwis_ep054  # noqa: E402,F401  12/18 ep054 세계 최악의 타이밍(등고선 지도 · 정상 깃발 wt*)
+from . import hfwis_sci33  # noqa: E402,F401  12/18 sci33 엘리베이터(승강로 청사진 ev*)
