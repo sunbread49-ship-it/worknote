@@ -17,12 +17,19 @@
 #     ④ 새 도안: 본전 막대 쌓기(nkgap) · 물타기 계단(nkdca) · 레이스(nklanes)
 #   새 전환 · 효과(승인 필요): 요소가 왼쪽에서 30px 미끄러져 들어옴(0.4초) · 레인의 주자 점이 결승까지 달림 · 아직 달리는 레인의 점은 3번 깜빡 — 화면 전체 밀기 · 확대 없음
 #   일부러 뺀 도구: 퀴즈(02는 보기 · 카운트다운 없이 바로 답) · 번호 라운드 · 가상 인물 · 예고 멘트 · 엔딩 '[낮게]' 태그(오라클 편 25% 느려짐 → 이번엔 안 씀)
-#   쓴 도구: 질문 사슬 · 원음 3곳 · 반전 1회 · 레이스 콜백 엔딩 · 찬반(진짜 쟁점) · 미래 방향 1장면(되면/안 되면)
+#   쓴 도구: 질문 사슬 · 원음 3곳(12/17 → 진짜 3 + 자리표시 3) · 반전 1회 · 레이스 콜백 엔딩 · 찬반(진짜 쟁점) · 미래 방향 1장면(되면/안 되면)
 # ※ 12/16 수정(사용자: '영상 클립은 가능하면 초반부터 · 초반 이탈 방지'): 01 썸네일 A 그림 · 질문(0~3초) → 힐 사진 + 한 줄 → 02 힐 원음(약 7초부터 · 12/16 Bloomberg 컷 14.4초)
 #   → 03 판돈(972만) · 네 번째 반토막 · 이후 장면 번호 +2 · 옛 11 힐 자리 → 13 '12/17 2분기 실적 반응' 자리(예비 · 발표 뒤 확정 · 없으면 삭제)
 #   원음 4곳: ① 힐 Bloomberg(인트로) ② 1985 'Banned'(09) ③ 필 나이트 1997 다큐(11) ④ 12/17 2분기(13 · 예비) · 아래 질문 사슬 장면 번호는 12/15 기준(+2 하면 새 번호)
 #   12/16 실제 컷(드라이브 원본 · STT 확인): ① 힐 = Bloomberg 2026.2 밀라노 인터뷰(CNBC 대신 · 14.4초) ③ 필 나이트 = 1997 다큐 'The Big One'(1998 연설 대신 · 12.1초) ⑤ 예비 '최악의 하루' = CBS News 9.2초
 #   ※ 아직 초안(미승인) · 12/17 실적 뒤 숫자 바뀜 → 음성 · 렌더 안 함
+# ※ 12/17 수정(사용자: ① 원음 클립 더 길고 많이(클립당 10~25초 · 편당 1~1.5분) ② '저녁 8시 KBS2 3대 가족 다큐' 테스트 → 나이키 편 핵심 = 마이클 조던):
+#   이야기 축 = 조던(1984 반토막 → 조던 계약 · 'Banned' 광고 → 에어 조던 대성공 / 1993 조던 은퇴 → 1995 복귀 · 꼭대기 회복) · 숫자(반토막 · 백테스트)는 그 위 양념
+#   원음(진짜 컷 · 드라이브 원본 · faster-whisper small STT + 프레임 확인): ① 'Banned' 광고 19.7초(인트로 0~15초 사이 · 11장면 → 02로 이동) ② 힐 Fox Business 2026.6.4 '주가는 따라온다' 15.2초('지금' 끝)
+#     ③ 힐 같은 인터뷰 '스포츠로 앞장서면 이긴다' 10.2초('다음 카드' 앞) / 자리표시: 'Air'(2023) 예고편 10초(1984 카드 뒤) · 1993 조던 은퇴 기자회견 12초(1993 기록판 뒤) · 12/17 2분기 10초
+#   뺀 것: 힐 Bloomberg 인트로 컷(14.4초 · 인트로는 조던으로) · 필 나이트 1997 'The Big One' 컷(12.1초 · 주가 회복 주제와 거리) + 그 앞 예고 멘트 · 'Banned' · 2분기 앞 예고 멘트('바로 이거예요' · '나온 말이에요')
+#   진짜 원음 합계 46.5초(힐 14.4 + Banned 20.0 + 나이트 12.1) → 45.1초(19.7 + 15.2 + 10.2) · 자리표시 3곳(32초) 채우면 약 77초
+#   06b 조던 은퇴 클립 뒤 06c '조던 복귀 → 넉 달 뒤 꼭대기' 한 장면(nkhero) 새로
 # ── 데이터 (calc.py → data/result.json · 숫자는 전부 여기서) ──
 # 나이키(NKE) 일봉: github.com/alm0421/alm0421 data/prices/NKE.csv (Yahoo 일봉 · 1980-12-02 ~ 2026-12-14 · close = 분할 반영(1990~2015 2:1 6번) · 배당 제외) · 나스닥 = FRED NASDAQCOM(~12/11)
 # 지금: 꼭대기 2021-11-05 $177.51 → 2026-12-14 $34.52 = −80.6% · 최저 11/20 $32.92(−81.5%) · 꼭대기 5천만 원 → 972만(배당 재투자 1,078만) · 2026년 −45.8% · 이 가격은 2013년 9월 이후 처음
@@ -39,6 +46,9 @@
 # 1980년대 초 에어로빅 운동화 붐을 리복이 차지 · 1986년 리복이 미국 운동화 1위(Encyclopedia.com Nike/Reebok 항목 · Wikipedia Reebok · Retail Dive)
 # 1984 조던 계약 · 에어 조던 1 1985.4.1 출시 65달러 · 목표 '3~4년간 300만 달러' → 첫해 1억 2,600만 달러(Boardroom · Sportskeeda · Fox TV 'Air Jordan & Air Max' · Hibbett 블로그)
 # 1993.10.6 마이클 조던 1차 은퇴 · 1995.3 복귀(널리 보도 · NBA.com 연표 · ※ 본 렌더 전 원문 링크 추가)
+# (12/17) 조던은 원래 아디다스를 원했고 나이키는 이름을 단 시그니처 라인을 약속: 'The Last Dance'(ESPN 2020) 조던 본인 · 에이전트 데이비드 포크(CBS Sports · SI 2020.5.4 · Fox Business 보도)
+# (12/17) 영화 'Air'(2023 · 벤 애플렉 감독 · 맷 데이먼 = 소니 바카로 역) 공식 예고편 2023.2.9 공개 · 개봉 2023.4.5(UPI · GamesRadar · JoBlo 2023.2.9)
+# (12/17) 1993 −50% 날 12/21은 조던 은퇴(10/6) 두 달 반 뒤 · 꼭대기 회복 1995/7/27 = 조던 복귀(1995.3) 넉 달 뒤
 # 1998.5.12 필 나이트 내셔널 프레스 클럽 연설 "The Nike product has become synonymous with slave wages, forced overtime, and arbitrary abuse"(CNN Money 1998.5.12 · Stanford 강의 자료 · Wikipedia Nike sweatshops) · 1990년대 대학가 반나이키 운동(Lit Hub)
 # 2022.9.29 FY23 1분기: 재고 44% 증가(97억 달러) · 할인 판매로 마진 하락 → 9/30 −12.8%(CNBC · Reuters 2022.9.29~30)
 # 2024.6.27 FY24 4분기 · FY25 매출 감소(한 자릿수 중반) 전망 → 6/28 −20.0% 상장 뒤 최대 하락(CNBC · Bloomberg 2024.6.28)
@@ -75,6 +85,7 @@ tts:
     1984년: 천구백팔십사 년
     1993년: 천구백구십삼 년
     1998년: 천구백구십팔 년
+    1995년: 천구백구십오 년
     2021년: 이천이십일 년
     2022년: 이천이십이 년
     2024년: 이천이십사 년
@@ -122,44 +133,47 @@ scenes:
   top: 190
   shots:
   - {img: nk_storefront.jpg, pos: '62% 30%', kick: '나이키 · 지금', head: '2021.11.5 꼭대기 → 2026.12.14', tfs: 50, big: -80.6, tag: '지금 사면?', tag_col: red, 'on': 1, offset: 0.0, tag_at: 1.2}
-  - {img: nk_hill.jpg, pos: '50% 30%', kick: '2024.10 · 인턴 출신 CEO 복귀', head: '엘리엇 힐 · 나이키 CEO', big_txt: '−45.8%', col: red, sub: '2026년에만 더 빠진 주가', cap: '엘리엇 힐 · 나이키 CEO', 'on': 2, offset: 0.0}
-  assets: [nk_storefront.jpg, nk_hill.jpg]
+  - {img: nk_mj85.jpg, pos: '50% 22%', kick: '1984 · 그때도 반토막', head: '마이클 조던 · NBA 신인', tfs: 50, big_txt: '−75.2%', col: red, sub: '1984년 나이키 주가 · 꼭대기 대비 최대 하락', cap: '마이클 조던 · 1985', 'on': 2, offset: 0.0}
+  assets: [nk_storefront.jpg, nk_mj85.jpg]
   narration:
   - 나이키 -80.6%, 지금 사면 어떻게 될까요?
-  - 인턴 출신으로 돌아온 CEO 엘리엇 힐은, 이렇게 말해요.
-# ── 02 원음 ① 엘리엇 힐 Bloomberg 인터뷰 2026.2 밀라노 (약 7초부터 · 12/16 실제 컷 14.4초)
-#   원본: https://www.youtube.com/watch?v=Md6QctIVbA4 (Bloomberg · 밀라노 코르티나 동계올림픽 ACG 행사장 · '이 자리 16개월째' → 2026년 2월) 11:01.55~11:16.0
-#   진행자 질문(월가는 매출 성장 · 수익성 걱정 · 언제 되나?) 바로 뒤 힐 대답. 0~4.3초 와이드 → 힐 클로즈업
-#   "One of the things that we've talked a lot about is what is the top line growth rate with our investors and the bottom line expectations.
-#    We're confident that we'll be able to get there. We're confident that the sport offense is the path forward."
-#   비교한 예비: Fox Business(0ecPv9rHi18 · 2026.6 JDI 데이 · 월드컵 1주 전) 6:47~6:57 "Lead with sport… We had become more lifestyle-oriented, more fashion-oriented. And when we lead with sport, we win."
-#   (옛 자리표시 원본 3l1voWpMF3A CNBC 'Turnaround will take time'은 받지 못함 → 안 씀)
+  - 40여 년 전에도 나이키는 반토막이 나 있었어요. 그때 나이키를 살린 건, NBA에 갓 들어온 신인 한 명의 신발이었죠.
+  # 12/17: 2번째 줄 '인턴 출신 CEO 힐은, 이렇게 말해요'(예고 멘트 · 힐 인트로) → 조던 이야기로 교체 · 사진 nk_hill → nk_mj85
+# ── 02 원음 ① 1985 에어 조던 'Banned' TV 광고 (12/17 인트로로 이동 · 영상 약 8초부터 · 실제 컷 19.7초) ──
+#   원본: https://www.youtube.com/watch?v=5ctcvIJWFkc (사용자 제공 · 1985 'Banned' 광고 · 320x240 4:3 → 좌우 검은 띠 1280x720) 0:11.0~0:30.7
+#   광고 전체 32초 중 앞 11초(조던 얼굴 → 공 튀기며 발까지 · 말 없음) 뺌. 문장 사이 −47~−50dB로 떨어짐 = 음악 깔림 없음(효과음 · 내레이션만) → 문장 4개 한 덩어리 그대로(15초 안팎 요청보다 4.7초 김)
+#     더 줄이려면 첫 문장 빼고 0:17.3~0:30.7(13.4초) · 그 경우 01 내레이션에 '9월 나이키가 새 농구화를 내놨다' 넣기
+#   화면: 다리 → 신발 → 'threw them out' 뒤 신발에 검은 띠(금지) → 끝 에어 조던 날개 로고
+#   STT(컷 기준): "On September 15th, Nike created a revolutionary new basketball shoe.(0.0~5.4) On October 18th, the NBA threw them out of the game.(6.5~10.4)
+#     Fortunately, the NBA can't stop you from wearing them.(12.4~16.0) Air Jordans. From Nike.(17.3~19.2)"
 - type: quote
   chapter: 인트로
-  file: assets/foreign_raw/nk_raw_hill.mp4
+  file: assets/foreign_raw/nk_raw_banned.mp4
   start: 0.0
-  end: 14.4
-  source: "Bloomberg 인터뷰 · 2026.2 밀라노"
-  who: "엘리엇 힐 · 나이키 CEO"
+  end: 19.7
+  source: "나이키 TV 광고 · 1985"
+  who: "에어 조던 1 'Banned' 광고"
   subs:
-  - [0.0, 6.1, "투자자들과 많이 얘기해 온 게, 매출 성장률이 얼마냐"]
-  - [6.7, 8.5, "그리고 이익 기대치예요."]
-  - [8.6, 10.5, "우린 거기에 도달할 수 있다고 **확신**합니다."]
-  - [10.9, 14.3, "'스포츠 공격'이 나아갈 길이라고 **확신**합니다."]
+  - [0.0, 5.5, "9월 15일, 나이키는 혁신적인 새 농구화를 만들었습니다."]
+  - [6.4, 10.5, "10월 18일, NBA는 그 신발을 **경기에서 쫓아냈죠.**"]
+  - [12.3, 16.2, "다행히, NBA도 여러분이 신는 것까진 막지 못합니다."]
+  - [17.2, 19.5, "**에어 조던**, 나이키."]
   narration: []
-# ── 03 인트로 ② (20초 안: 판돈 · 공백) ──
+# ── 03 인트로 ② (20초 안: 조던 결과 · 판돈 · 공백) · 12/17 샷 3개(에어 조던 → 972만 → 네 번째) ──
 - type: hf
   template: nkhero
   chapter: 인트로
-  src_tr: '주가: NKE 일간 종가(Yahoo · 분할 반영) · 우리 계산 / 사진: 뉴스핌(네이버 뉴스) · 네이버 블로그'
+  src_tr: '주가: NKE 일간 종가(Yahoo · 분할 반영) · 우리 계산 / 사진: 네이버 블로그 · 뉴스핌(네이버 뉴스) · 나이키 제공 사진(보도)'
   top: 190
   shots:
-  - {img: nk_night.jpg, pos: '50% 40%', kick: '2021.11 꼭대기에 넣은 5천만 원', head: '2026.12.14 지금', tfs: 50, big_txt: '972만', col: red, sub: '힐이 돌아온 뒤에도 2026년에만 −45.8%', 'on': 1, offset: 0.0}
-  - {img: nk_mj85.jpg, pos: '50% 25%', kick: '반토막 · 네 번째', head: '1984 · 1993 · 1998 · 지금', tfs: 50, big_txt: '4번째', col: amb, sub: '앞의 세 번은 꼭대기를 되찾았다 · 걸린 시간은?', cap: '마이클 조던 · 1985', 'on': 2, offset: 0.1}
-  assets: [nk_night.jpg, nk_mj85.jpg]
+  - {img: nk_aj1.jpg, pos: '50% 60%', kick: '1984 반토막 날 5천만 원', head: '10년 뒤', tfs: 50, big_txt: '3억 6,455만', bfs: 130, col: grn, sub: 'NBA가 쫓아낸 신발 · 에어 조던 1(1985)', cap: '1985 오리지널 에어 조던 1', 'on': 1, offset: 0.0}
+  - {img: nk_night.jpg, pos: '50% 40%', kick: '2021.11 꼭대기에 넣은 5천만 원', head: '2026.12.14 지금', tfs: 50, big_txt: '972만', col: red, sub: '힐이 돌아온 뒤에도 2026년에만 −45.8%', 'on': 2, offset: 0.0}
+  - {img: nk_hill.jpg, pos: '50% 30%', kick: '반토막 · 네 번째', head: '1984 · 1993 · 1998 · 지금', tfs: 50, big_txt: '4번째', col: amb, sub: '이번에도 조던 같은 한 방이 나올까?', cap: '엘리엇 힐 · 나이키 CEO(2024.10~)', 'on': 3, offset: 0.0}
+  assets: [nk_aj1.jpg, nk_night.jpg, nk_hill.jpg]
   narration:
-  - 2021년 11월 꼭대기에서 넣은 5천만 원은 지금 972만 원. 힐이 돌아온 뒤에도, 2026년에만 45.8%가 더 빠졌죠.
-  - 그런데 나이키가 반토막 난 건 이번이 네 번째예요. 앞의 세 번은 결국 꼭대기를 되찾았는데, 걸린 시간은 제각각이었어요.
+  - NBA가 경기에서 쫓아낸 신발, 에어 조던. 1984년 반토막 난 그날 나이키에 5천만 원을 넣었다면, 10년 뒤 3억 6,455만 원이 됐어요.
+  - 그런데 2021년 11월 꼭대기에서 넣은 5천만 원은 지금 972만 원. 인턴 출신 CEO 엘리엇 힐이 돌아온 뒤에도, 2026년에만 45.8%가 더 빠졌죠.
+  - 나이키 반토막은 이번이 네 번째예요. 앞의 세 번은 결국 꼭대기를 되찾았는데, 이번에도 조던 같은 한 방이 나올까요?
 # ── 04 본전 계산 (② 맞혀 보세요 · 보기 · 카운트다운 없이 바로 답) ──
 - type: hf
   template: nkgap
@@ -248,7 +262,30 @@ scenes:
   narration:
   - 만약 반토막 난 그날 5천만 원을 넣었다면요? 꼭대기 대비 처음 -50%에 닿은 날 종가로 계산했어요.
   - 1984년엔 3년 뒤에도 4,773만 원으로 손해였지만, 10년 뒤엔 3억 6,455만 원이 됐어요.
-  - 조던이 은퇴한 1993년엔 3년 뒤 2억 8,127만 원. 여기까진 반토막이 기회처럼 보이죠.
+  - 조던이 갑자기 은퇴를 발표한 1993년엔, 3년 뒤 2억 8,127만 원. 여기까진 반토막이 기회처럼 보이죠.
+# ── 06b 원음 (자리표시 · 12/17 새로) 1993.10.6 마이클 조던 1차 은퇴 기자회견 (약 12초 · 원본 받으면 clip_slots 이름 nk_raw_retire93.mp4로 잘라 덮고 STT로 자막 확정) ──
+#   후보: NBA · AP · CBS 등 보도 영상 'Michael Jordan retirement press conference 1993' (일리노이주 디어필드 베르토 센터) · 본인 발언 부분만 · 앵커 멘트 빼기
+- type: quote
+  chapter: 그날 샀다면
+  file: assets/foreign_raw/nk_raw_retire93.mp4
+  start: 0.0
+  end: 12.0
+  source: "은퇴 기자회견 · 1993.10.6(원본 확인 전)"
+  who: "마이클 조던"
+  subs:
+  - [0.3, 11.5, "(자리표시 · 원본 받아쓰기 후 확정)"]
+  narration: []
+# ── 06c 조던 복귀 (12/17 새로 · 은퇴 클립 뒤 한 줄 · 1993 레인 결말) ──
+- type: hf
+  template: nkhero
+  chapter: 그날 샀다면
+  src_tr: '주가: NKE 일간 종가(Yahoo) · 1993 −50% 날 1993.12.21 → 꼭대기 회복 1995.7.27 · 우리 계산 / 사진: 마이클 조던 · 네이버 블로그 경유'
+  top: 190
+  shots:
+  - {img: nk_mj93.jpg, pos: '50% 20%', kick: '1995.3 · 조던 복귀', head: '꼭대기를 되찾기까지', tfs: 50, big_txt: '넉 달', col: grn, sub: '1995.7.27 꼭대기 회복 · 반토막 날부터 1.6년', cap: '마이클 조던 · 시카고 불스', 'on': 1, offset: 0.0}
+  assets: [nk_mj93.jpg]
+  narration:
+  - 1995년 3월 조던이 코트로 돌아왔고, 넉 달 뒤 나이키 주가는 꼭대기를 되찾았어요.
 # ── 07 반전 · 경기 기록판 ② (약 30% 지점 · 질문 없이) ──
 - type: hf
   template: nkboard
@@ -306,7 +343,7 @@ scenes:
   ph: 640
   img2: nk_aj1.jpg
   pos2: '50% 60%'
-  at_q: [2, 3.0]
+  at_q: [3, 0.2]
   cap: '마이클 조던 · 시카고 불스 · 1985'
   kick: '레인 1 · 1984'
   head: '반토막 나이키를 살린 신인 한 명'
@@ -314,35 +351,30 @@ scenes:
   rows_top: 190
   rows:
   - {d: '1980년대 초', text: '에어로빅 운동화 붐 · 나이키는 놓침', key: '놓침', kcol: red, col: red, 'on': 1, offset: 2.6}
-  - {d: '1984', text: 'NBA 신인 마이클 조던과 계약', key: '마이클 조던', 'on': 2, offset: 0.4}
-  - {d: '1985.4', text: "'에어 조던 1' 출시 · 65달러", key: '에어 조던 1', 'on': 2, offset: 3.4}
-  - {d: '첫해', text: '목표 300만 달러(몇 년간) → 1억 2,600만 달러', key: '1억 2,600만 달러', col: grn, 'on': 3, offset: 2.0}
+  - {d: '1984', text: 'NBA 신인 마이클 조던과 계약 · 원래는 아디다스 팬', key: '마이클 조던', 'on': 2, offset: 0.4}
+  - {d: '1985.4', text: "'에어 조던 1' 출시 · 65달러", key: '에어 조던 1', 'on': 3, offset: 0.2}
+  - {d: '첫해', text: '목표 300만 달러(몇 년간) → 1억 2,600만 달러', key: '1억 2,600만 달러', col: grn, 'on': 3, offset: 3.0}
   big: {kick: '반토막 날 5천만 원 → 10년 뒤', num: '3억 6,455만', col: grn, fs: 72, 'y': 790}
-  at_b: [3, 4.4]
+  at_b: [3, 5.6]
   assets: [nk_mj85.jpg, nk_aj1.jpg]
   narration:
   - 1984년엔 왜 다시 올라왔을까요? 그때 나이키는 에어로빅 운동화 붐을 놓치고 흔들리고 있었어요.
-  - 그해 나이키는 NBA 신인 마이클 조던과 계약했고, 이듬해 4월 '에어 조던 1'을 내놨어요.
-  - 몇 년 동안 300만 달러어치 팔면 성공이라던 신발이, 첫해에만 1억 2,600만 달러어치 팔렸어요.
-# ── 11 원음 ③ 1985 에어 조던 'Banned' 광고 (12/16 실제 컷 · 20초) ──
-#   원본: https://www.youtube.com/watch?v=5ctcvIJWFkc (사용자 제공 · 1985 'Banned' 광고)
+  - 그해 나이키는 NBA 신인 마이클 조던과 계약했어요. 조던은 원래 아디다스를 더 좋아했지만, 나이키는 그의 이름을 단 신발을 따로 만들어 주겠다고 했죠.
+  - 이듬해 4월 나온 '에어 조던 1'. 몇 년 동안 300만 달러어치 팔면 성공이라던 신발이, 첫해에만 1억 2,600만 달러어치 팔렸어요.
+  # 12/17: 조던 이야기 보강(아디다스 · 이름 단 신발 = The Last Dance(ESPN 2020) 조던 본인 · 에이전트 데이비드 포크(CBS Sports · SI 2020.5.4 보도)) · 3번째 줄로 '에어 조던 1' 이동 → 행 'on' 조정
+# ── 08b 원음 (자리표시 · 12/17 새로) 영화 'Air'(2023 · 벤 애플렉 감독 · 맷 데이먼) 공식 예고편 (약 10초 · 영화라 짧게 · nk_raw_air.mp4) ──
+#   예고편 2023.2.9 공개(Amazon Studios · MGM) · 나이키가 조던과 계약하려는 이야기 · 대사 한 덩어리만(받아쓰기 후 자막 · 배우 이름 태그: 맷 데이먼 = 소니 바카로 역)
 - type: quote
   chapter: '1984'
-  file: assets/foreign_raw/nk_raw_banned.mp4
+  file: assets/foreign_raw/nk_raw_air.mp4
   start: 0.0
-  end: 20.0
-  source: "나이키 TV 광고 · 1985"
-  who: "에어 조던 1 'Banned' 광고"
-  # 12/16 원본(5ctcvIJWFkc · 320x240 4:3 → 좌우 검은 띠 1280x720) 0:10.6~0:30.6 = 광고 전체(약 31초) 중 내레이션 구간 · 앞 10초(조던 얼굴 → 공 튀기며 발까지 내려감)는 말이 없어 뺌
-  #   화면: 다리 → 신발 → 'threw them out' 뒤 신발에 검은 띠(금지) → 끝 에어 조던 날개 로고
-  #   "On September 15th, Nike created a revolutionary new basketball shoe. On October 18th, the NBA threw them out of the game. Fortunately, the NBA can't stop you from wearing them. Air Jordans. From Nike."
+  end: 10.0
+  source: "영화 'Air' 예고편 · 2023(원본 확인 전)"
+  who: "영화 'Air'(2023) · 조던 계약 실화"
   subs:
-  - [0.0, 6.0, "9월 15일, 나이키는 혁신적인 새 농구화를 만들었습니다."]
-  - [6.8, 11.0, "10월 18일, NBA는 그 신발을 **경기에서 쫓아냈죠.**"]
-  - [12.7, 16.6, "다행히, NBA도 여러분이 신는 것까진 막지 못합니다."]
-  - [17.5, 19.9, "**에어 조던**, 나이키."]
-  narration:
-  - 그때 나이키가 내보낸 광고가 바로 이거예요.
+  - [0.3, 9.5, "(자리표시 · 원본 받아쓰기 후 확정)"]
+  narration: []
+# (12/17: 옛 11 'Banned' 광고 장면 → 02 인트로로 이동 · 예고 멘트 '그때 나이키가 내보낸 광고가 바로 이거예요' 삭제)
 # ── 10 1998 · 착취 논란 (① 여러분이라면?) · 선수 카드 ──
 - type: hf
   template: nkcard
@@ -368,26 +400,8 @@ scenes:
   - 1998년은 달랐어요. 아시아 외환위기에, 해외 공장 노동 착취 비판으로 대학가 불매 운동까지 번졌죠.
   - 창업자 필 나이트는 직접 기자회견장에 나와, 나이키 제품이 저임금과 강제 야근의 대명사가 됐다고 인정했어요.
   - 여러분이라면 그때 이 회사 주식을 샀을까요? 꼭대기를 되찾기까지 5.5년이 걸렸어요.
-# ── 09 원음 ② 필 나이트 · 1997 다큐 'The Big One' (12/16 실제 컷 12.1초) ──
-#   원본: https://www.youtube.com/watch?v=28B_sZZ6km4 (Movieclips · 마이클 무어 다큐 'The Big One'(1997) 중 나이트 인터뷰 장면) 1:58.2~2:10.3
-#   1998.5.12 내셔널 프레스 클럽 연설(C-SPAN https://www.c-span.org/program/national-press-club/nike-in-the-global-economy/145697)은 영상을 못 구함 → 그 사실은 10번 장면 내레이션 · 카드에만
-#   무어 질문 → 나이트 대답. 영상 끝 2:09.7부터 Movieclips 끝 화면이 겹쳐 들어와 영상은 2:09.6에서 멈춘 채 0.7초 유지(말 'not money'까지 · 소리 그대로)
-#   무어 "Wouldn't it be okay for your company to make a little less money if it meant providing some jobs here in this country?"
-#   나이트 "No, but I mean, it's…" / 무어 "No, just think about this." / 나이트 "No, I've thought about it a lot, and I give you the answer that basically what drives me is not money."
-- type: quote
-  chapter: '1998'
-  file: assets/foreign_raw/nk_raw_knight98.mp4
-  start: 0.0
-  end: 12.1
-  source: "다큐멘터리 'The Big One' (마이클 무어 · 1997)"
-  who: "필 나이트 · 나이키 회장(당시)"
-  subs:
-  - [0.0, 5.7, "(무어) 이 나라에 일자리를 만들 수 있다면, 회사가 돈을 조금 덜 벌어도 괜찮지 않을까요?"]
-  - [6.1, 6.9, "아뇨, 그러니까…"]
-  - [7.0, 8.2, "(무어) 생각해 보세요."]
-  - [8.3, 12.0, "많이 생각해 봤어요. 제 대답은, 저를 움직이는 건 **돈이 아니라는** 거예요."]
-  narration:
-  - 그보다 한 해 앞서, 마이클 무어 감독의 다큐멘터리 카메라 앞에서 나이트는 이렇게 답했어요.
+# (12/17: 옛 09 필 나이트 1997 'The Big One' 컷(28B_sZZ6km4 1:58.2~2:10.3 · 12.1초) 뺌 — 주제(주가 회복)와 거리 · 영화 본편 · 예고 멘트 '…나이트는 이렇게 답했어요'도 삭제
+#   1998.5.12 연설 사실은 10번 카드 · 내레이션에 그대로 / 파일 nk_raw_knight98.mp4는 남겨 둠(안 씀))
 # ── 12 지금 · 네 번째 레이스 (③ 왜?) · 허들 차트 ──
 - type: hf
   template: nkchart
@@ -425,6 +439,25 @@ scenes:
   - 2024년 6월엔 매출이 줄어든다는 전망에 하루 20% 폭락. 상장 뒤 가장 크게 빠진 날이었어요.
   - 그해 10월, 인턴으로 입사해 32년을 일했던 엘리엇 힐이 CEO로 돌아왔어요.
   - 하지만 2026년 4월, 생각보다 오래 걸린다는 말과 함께 하루 15.5%. 지금은 꼭대기 대비 -80.6%예요.
+# ── 12b 원음 ② 엘리엇 힐 Fox Business 인터뷰 · 2026.6.4 나이키 본사(비버턴) (12/17 새로 · 실제 컷 15.2초 · 예고 멘트 없이 차트 끝에 바로) ──
+#   원본: https://www.youtube.com/watch?v=0ecPv9rHi18 (Fox Business 'Nike CEO addresses TURNAROUND STRATEGY') 6:21.8~6:37.0
+#   날짜: 화면 시세 NKE 43.42(−0.39 · −0.89%) = 6/3 종가 43.81 기준 → 2026.6.4 장중(12:47 PT · LIVE) · 자막 'ELLIOTT HILL | NIKE PRESIDENT & CEO' · 화면 = 주가 차트 + 힐(진행자 질문 '투자자들이 턴어라운드에 조급해한다 · 지금 어디쯤?' 뒤 대답)
+#   STT(컷 기준): "And I feel really good about the work the team has done,(0.0~2.6) but like everything, what happens next is revenue, market share, and share price follows.(3.5~9.7)
+#     So it's just a sequential improvement, and I feel much better about the foundation of our business.(9.9~15.1)"
+#   (옛 인트로 Bloomberg 2026.2 밀라노 컷 Md6QctIVbA4 11:01.55~11:16.0 '확신합니다'는 뺌 — 같은 힐 · 주가 질문에 더 직접 답하는 이 컷으로)
+- type: quote
+  chapter: 지금
+  file: assets/foreign_raw/nk_raw_hill.mp4
+  start: 0.0
+  end: 15.2
+  crop_bottom: 0.28   # Fox 자막 띠(이름표 · 헤드라인 · 시세) 잘라냄 → 우리 한국어 자막과 안 겹침
+  source: "Fox Business 인터뷰 · 2026.6.4"
+  who: "엘리엇 힐 · 나이키 CEO"
+  subs:
+  - [0.0, 3.3, "팀이 해 온 일엔 정말 만족합니다."]
+  - [3.4, 9.8, "하지만 늘 그렇듯, 다음은 매출과 시장 점유율이고 **주가는 따라옵니다.**"]
+  - [9.9, 15.1, "한 단계씩 나아지는 거고, 사업의 **기초**는 훨씬 좋아졌다고 느낍니다."]
+  narration: []
 # ── 13 원음 ④ 2026.12.17 2분기(FY27 Q2) 실적 발표 반응 (자리표시 · 12/17 발표 뒤 클립 · 대본 확정 · 내용이 없으면 이 장면 삭제) ──
 - type: quote
   chapter: 지금
@@ -435,8 +468,8 @@ scenes:
   who: "엘리엇 힐 · 나이키 CEO (확인 전)"
   subs:
   - [0.3, 9.5, "(자리표시 · 12/17 발표 뒤 원본 받아쓰기 후 확정)"]
-  narration:
-  - 그리고 12월 17일, 2분기 실적 발표에서 나온 말이에요.
+  narration: []
+  # 12/17: 예고 멘트 '그리고 12월 17일, 2분기 실적 발표에서 나온 말이에요' 삭제 → 클립 확정 때 source 배지(2026.12.17)로 맥락
 # ── 14 물타기 계단 (⑥ 마음속으로 골라 보세요) ──
 - type: hf
   template: nkdca
@@ -475,6 +508,24 @@ scenes:
   - 마음속으로 골라 보세요. 꼭대기에서 한 번에 5천만 원 넣은 사람, 아니면 -50%, -60%, -70%, -80%에서 1천만 원씩 나눠 산 사람.
   - 한 번에 산 5천만 원은 972만 원. 네 번 나눠 산 4천만 원은 2,537만 원이에요.
   - 평균 단가는 54.4달러. 나눠 산 사람도 본전까지는 아직 57.7%가 남았어요.
+# ── 14b 원음 ③ 엘리엇 힐 Fox Business 2026.6.4 (같은 인터뷰 · 12/17 새로 · 실제 컷 10.2초 · '다음 카드' 첫째 카드 앞) ──
+#   원본 0ecPv9rHi18 6:46.6~6:56.8 · 진행자 질문 '중국 매출 · 어떻게 되돌리나?' 뒤 대답(화면 = 힐 · 진행자 투샷 · 'NIKE CEO ELLIOTT HILL ON EARNINGS')
+#   STT(컷 기준): "Right. Lead with sport.(0.0~1.6) And I know it seems so simplistic.(1.9~3.9) We had become more lifestyle-oriented, more fashion-oriented,(4.4~8.0) and when we lead with sport, we win.(8.6~10.0)"
+#   (STT는 'Lead was sport'로 받음 · 원본 6:56 앞뒤 문맥 'when we lead with sport we win'과 같은 말 → 'Lead with sport')
+- type: quote
+  chapter: 다음 카드
+  file: assets/foreign_raw/nk_raw_hill_sport.mp4
+  start: 0.0
+  end: 10.2
+  crop_bottom: 0.28
+  source: "Fox Business 인터뷰 · 2026.6.4"
+  who: "엘리엇 힐 · 나이키 CEO"
+  subs:
+  - [0.0, 1.8, "맞아요, **스포츠가 먼저**예요."]
+  - [1.9, 4.0, "너무 단순하게 들린다는 거 압니다."]
+  - [4.3, 8.2, "우린 점점 라이프스타일, 패션 쪽으로 가 있었어요."]
+  - [8.4, 10.1, "스포츠를 앞세우면, **우린 이깁니다.**"]
+  narration: []
 # ── 15 다음 카드 · 미래 방향 (질문 없이 · 회사 공식 발표만 · 되면/안 되면 균형 · 12/15 사용자 피드백 반영) ──
 - type: hf
   template: nknext
@@ -496,7 +547,7 @@ scenes:
   assets: [nk_vomero.jpg, nk_hq.jpg]
   narration:
   - 나이키가 지금 꺼낸 카드는 두 장이에요. 회사가 2026년 10월에 밝힌 것만 볼게요.
-  - 첫째는 스포츠로 돌아가기. 러닝, 축구, 농구 같은 퍼포먼스 매출은 한 자릿수 후반으로 늘었어요.
+  - 첫째는 힐이 말한 스포츠로 돌아가기. 러닝, 축구, 농구 같은 퍼포먼스 매출은 한 자릿수 후반으로 늘었어요.
   - 되면 나이키를 키운 본업이 다시 서는 거고, 안 되면 아직 두 자릿수로 빠지는 스포츠웨어와 조던이 발목을 잡아요.
   - 둘째는 회사 구조를 바꿔 2031년까지 25억 달러를 아끼겠다는 계획이에요.
   - 되면 덜 팔아도 남는 돈이 커지지만, 분석가들은 세 번째 구조조정이라고 보고, 중국 매출은 26% 줄었어요.
@@ -522,8 +573,9 @@ scenes:
   at_n: [2, 1.4]
   assets: [nk_mj85.jpg, nk_mj93.jpg, nk_knight98.jpg, nk_storefront.jpg]
   narration:
-  - 처음에 본 -80.6%, 기억나시죠? 앞의 세 번은 결국 결승선을 밟았지만, 1.6년이 걸린 때도, 5.5년이 걸린 때도 있었어요.
-  - 네 번째 레이스는 벌써 4.2년째예요. 결승선이 어디일지는, 새 신발과 구조 개편이 언제 숫자로 찍히느냐에 달렸어요.
+  - 처음에 본 -80.6%, 기억나시죠? 앞의 세 번 중 두 번은 조던과 함께 결승선을 밟았고, 1998년엔 5.5년이 걸렸어요.
+  - 네 번째 레이스는 벌써 4.2년째예요. 이번엔 무엇이 나이키의 조던이 될까요? 결승선은 새 신발과 구조 개편이 숫자로 찍히는 날이에요.
+  # 12/17: 조던 콜백으로 교체(옛: '1.6년이 걸린 때도, 5.5년이 걸린 때도' · '언제 숫자로 찍히느냐에 달렸어요')
 - type: outro
   chapter: 결론
   heading: '나이키, 네 번째 반토막도 꼭대기를 되찾을까요?'
