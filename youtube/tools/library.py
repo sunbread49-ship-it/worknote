@@ -71,6 +71,26 @@ EPS = [
      {"A": "out/ep035_santa_rally/thumbs/pick.png", "B": "out/ep035_santa_rally/thumbs/2.png", "C": "out/ep035_santa_rally/thumbs/5.png"},
      "공개됨 · A/B/C 테스트용"),
 ]
+
+# 12/17 사용자: 공개 대기 · 비공개 전 편 썸네일 6안 재작업(최신 규칙) → 사용자가 고른 3개(첫째 = 기본, 나머지 = 스튜디오 테스트 · 사용자가 PC에서 직접 교체)
+RW = M / "썸네일_재작업"
+V2 = {  # ep: (파일 접두어, 고른 안)
+    "ep043_zeberg_sequence": ("1217_주식_제베르그", "ABD"),
+    "ep044_bounce_day": ("1221_주식_반등일", "BCE"),
+    "ep045_dividend_exday": ("1224_주식_배당락", "BCD"),
+    "ep046_sector_first_last": ("1228_주식_1등꼴찌업종", "ADE"),
+    "ep048_wallst_forecast_nasdaq": ("1231_주식_월가전망", "ABF"),
+    "ep049_newyear_first_week": ("0104_주식_새해첫주", "ABC"),
+    "ep050_oracle_minus70": ("0107_주식_오라클", "ABC"),
+    "ep051_netflix_minus50": ("0111_주식_넷플릭스", "ABE"),
+    "ep052_nike_minus80": ("0114_주식_나이키", "ABC"),
+    "ep053_bigtech7_crash": ("0118_주식_빅테크7", "ABC"),
+}
+def _v2(pre, keys):
+    return {(k + " · 기본(새 6안)" if i == 0 else k + " · 테스트(새 6안)"): str(RW / f"{pre}_{k}.jpg") for i, k in enumerate(keys)}
+EPS = [(e, c, t, _v2(*V2[e]) if e in V2 else th,
+        (f"12/17 썸네일 6안 재작업 → 사용자 선택 {'·'.join(V2[e][1])}(비교표 썸네일_재작업/{V2[e][0]}_비교표.jpg) · " if e in V2 else "") + m)
+       for (e, c, t, th, m) in EPS]
 EXTRA = [  # (표시 이름, 경로)
     ("업로드 일정표 12/12~12/31", f"{M}/업로드일정_1212_1231.png"),
     ("업로드 일정표 12/9~12/21 (지난 판)", f"{M}/업로드일정_1209_1221.png"),
