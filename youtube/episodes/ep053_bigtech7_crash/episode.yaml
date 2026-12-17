@@ -1,5 +1,5 @@
 # EP053 · 빅테크 7 — 나스닥 꼭대기 날 5천만 원, 7개 중 하나만 샀다면? (12/17 아침 작업 · 2027-01-18(월) 17:50 공개 후보 · 주식 · 폭락 그 후 + 비교 · 순위)
-# ※ 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 전용 쇼츠 3개는 사전 승인 규칙대로 렌더 · 비공개 업로드
+# ※ 12/17 사용자 승인(초안 + 새 효과) → 롱폼 음성(Gemini) 녹음 완료 · 원음 실제 컷 4개 · 렌더 대기 / (이전 메모) 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 전용 쇼츠 3개는 사전 승인 규칙대로 렌더 · 비공개 업로드
 # 선정 근거: 1/18(월) = 미국 증시 휴장(마틴 루서 킹 데이 · EVENTS.md) → 다음 주 1/26~28 FOMC · 1월 말 빅테크 실적 시즌 직전, 'AI 투자 걱정'으로 2026.10~11 나스닥 조정(Reuters 2026.11.5 · 알자지라 2026.10.23)
 #   + '폭락 그 후' 시리즈 · 5천만 원 시뮬레이션 · 비교 · 순위(OUTLIERS: 라인업 + 라운드 기법) · 미국 대형주 중심(STRATEGY 2-4) · CCN 상/상/중
 #   다른 후보: ② 마이크로소프트 −23%(약세장 한 종목 · 덜 극적) ③ 스트래티지(MSTR) −87.5%(코인 편과 겹침) / 엔비디아 단독 −48%는 엔비디아 편과 겹쳐 뺌
@@ -22,7 +22,8 @@
 #   직전 편과 달라진 연출: ① 트랙 레이스 → 카드 라인업 + 라운드 ② 결승선 시계 → 개월 축 달력에 떨어지는 공 ③ 연표 → 산점도(낙폭 vs 지금 금액)
 #   새 효과(승인 요청): 순위판 막대가 아래 등수부터 한 줄씩 올라옴 · 본전 달력 공이 위에서 떨어져 튕김(0.45초) · 카드 노란 테 강조(살짝 뜸) — 화면 전체 밀기 · 확대 없음
 #
-# ── 원음 클립(type: quote) 3개 + 예비 — www.youtube.com 이 이 환경에서 막혀 내려받기 · 구간 확인 못 함 → 드라이브로 받은 뒤 STT로 컷 · 자막 확정
+# ── 12/17 사용자: 원음 더 길게 · 많이(STRATEGY 5414e4e) → 실제 컷 4개 · 19.6 + 18.5 + 9.45 + 14.2 = 약 62초(Q4 크레이머는 드라이브에서 지워져 뺌) · 클립마다 앞 장면 내레이션 + 출처 배지 + 이름표로 맥락 · 연속 30초 넘는 곳 없음 · 클립 앞 예고 멘트 없음
+# ── 원음 클립(type: quote) 3개 + 예비(→ Q4 크레이머 · Q5 We, Robot 추가) — www.youtube.com 이 이 환경에서 막혀 내려받기 · 구간 확인 못 함 → 드라이브로 받은 뒤 STT로 컷 · 자막 확정
 #   Q1 m7_clip1 Meta Connect 2021(2021.10.28) 저커버그 기조연설 — "From now on, we're going to be metaverse first, not Facebook first."
 #      근거: TechRepublic · Rev 전문 2021.10.28 / 영상 ID Uvufun6xer8(Meta 공식 · 다른 곳 인용으로 확인 · 구간은 받은 뒤 STT) · 약 6초
 #   Q2 m7_clip2 NVIDIA GTC 2023(2023.3.21) 젠슨 황 기조연설 — "We are at the iPhone moment of AI." 근거: NVIDIA 공식 블로그 2023.3.21 · 검색 'GTC 2023 keynote iPhone moment of AI' · 약 4초
@@ -127,13 +128,17 @@ scenes:
 # ── Q1 원음: Meta Connect 2021 저커버그 ──
 - type: quote
   chapter: 인트로
-  file: assets/foreign_raw/m7_clip1.mp4
+  file: assets/foreign_raw/m7_clip1.mp4   # 12/17 실제 컷: Meta 공식 'The Metaverse and How We'll Build It Together — Connect 2021'(Uvufun6xer8) 1:15:03.0~1:15:13.0 + 1:15:39.25~1:15:49.4 이어 붙임(점프 컷 1곳)
   start: 0.0
-  end: 6.0
-  source: "Meta Connect 2021 · 2021.10.28"
+  end: 19.6
+  source: "Meta Connect 2021 기조연설 · 2021.10.28"
   who: "마크 저커버그 · 메타 CEO"
-  subs:
-  - [0.0, 6.0, "이제부터 우리는 페이스북이 아니라 **메타버스가 먼저**입니다."]   # 받은 뒤 STT로 시간 맞춤
+  subs:   # STT(faster-whisper small) 원문: "To reflect who we are and what we hope to build, I am proud to announce that starting today, our company is now Meta. / From now on, we're going to be metaverse first, not Facebook first. That means that over time, you won't need to use Facebook to use our other services."
+  - [0.0, 3.6, "우리가 누구인지, 무엇을 만들고 싶은지 담기 위해"]
+  - [4.0, 6.7, "자랑스럽게 발표합니다. 오늘부터"]
+  - [6.9, 9.7, "우리 회사 이름은 **메타**입니다."]
+  - [10.1, 14.3, "이제부터 우리는 페이스북이 아니라 **메타버스가 먼저**입니다."]
+  - [14.7, 19.4, "앞으로는 페이스북을 쓰지 않아도 우리 다른 서비스를 쓸 수 있게 됩니다."]
   narration: []
 # ── 02 라인업(⑥ 마음속으로 골라 보세요) · 서학개미 1위 테슬라 ──
 - type: hf
@@ -157,6 +162,7 @@ scenes:
   items_top: 175
   items:
   - {kick: '선수는 7명', text: '마음속으로 한 장 골라 보세요', size: 64, key: '한 장', 'on': 2, offset: 0.2}
+  tts_atempo: 1.2   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 선수는 7명. 애플, 마이크로소프트, 엔비디아, 메타, 아마존, 구글, 테슬라.
   - 마음속으로 한 장만 골라 보세요.
@@ -183,6 +189,7 @@ scenes:
   items_top: 165
   items:
   - {kick: '라운드 1 · 바닥', text: '가장 많이 잃은 카드는?', size: 60, 'on': 1, offset: 0.2}
+  tts_atempo: 1.05   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 라운드 1, 바닥. 2022년 하락장에서 5천만 원이 가장 쪼그라든 카드는 누구였을까요?
   - 애플은 3,893만 원으로 가장 잘 버텼고, 엔비디아는 1,702만, 테슬라는 1,426만 원.
@@ -210,6 +217,7 @@ scenes:
   narration:
   - 메타는 2022년 2월 3일 하루에만 26.4% 떨어졌어요. 시가총액 약 2,320억 달러, 그때까지 미국 회사가 하루에 잃은 돈으로는 가장 컸죠.
   - 전날 페이스북 하루 사용자가 처음으로 줄었다는 발표가 나왔거든요. 메타버스에 큰돈을 쓰는 동안이었어요.
+# (Q4 CNBC 짐 크레이머 메타 사과 2022.10.27 · 5N1hTOWQ8lQ — 드라이브에서 지워져 이번엔 뺌 · 다시 올라오면 05 장면 뒤에 15초 · m7_clip4)
 # ── 05 라운드 2 · 본전(④ 만약에) · 반전 엔비디아 2등(약 30%) ──
 - type: hf
   template: m7cal
@@ -235,6 +243,7 @@ scenes:
   items_top: 165
   items:
   - {kick: '라운드 2 · 본전', text: '버텼다면, 언제 돌아왔을까?', size: 60, 'on': 1, offset: 0.2}
+  tts_atempo: 1.1   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 라운드 2, 본전. 만약 바닥에서 팔지 않고 버텼다면, 5천만 원은 언제 돌아왔을까요?
   - 1등은 역시 애플, 16개월.
@@ -243,13 +252,17 @@ scenes:
 # ── Q2 원음: NVIDIA GTC 2023 젠슨 황 ──
 - type: quote
   chapter: 라운드 2 · 본전
-  file: assets/foreign_raw/m7_clip2.mp4
+  file: assets/foreign_raw/m7_clip2.mp4   # 12/17 실제 컷: NVIDIA 공식 'GTC 2023 Keynote with NVIDIA CEO Jensen Huang'(DiGB5uAYKAg) 9:49.6~10:10.0
   start: 0.0
-  end: 4.0
+  end: 18.5
   source: "NVIDIA GTC 2023 기조연설 · 2023.3.21"
   who: "젠슨 황 · 엔비디아 CEO(당시)"
-  subs:
-  - [0.0, 4.0, "우리는 지금 **AI의 아이폰 순간**에 와 있습니다."]   # 받은 뒤 STT로 시간 맞춤
+  subs:   # STT 원문: "The result this time, ChatGPT, the AI heard around the world. A new computing platform has been invented. The iPhone moment of AI has started. Accelerated computing and AI have arrived."
+  - [0.0, 3.4, "그 결과물이 바로 챗GPT."]
+  - [3.8, 6.8, "전 세계를 뒤흔든 AI죠."]
+  - [7.6, 11.2, "새로운 컴퓨팅 플랫폼이 탄생했습니다."]
+  - [11.9, 15.2, "**AI의 아이폰 순간**이 시작됐습니다."]
+  - [15.7, 18.5, "가속 컴퓨팅과 AI의 시대가 왔습니다."]
   narration: []
 # ── 06 왜 갈렸나(③ 왜였을까요) · 이익 16.7배 vs −44% ──
 - type: hf
@@ -278,13 +291,15 @@ scenes:
 # ── Q3 원음: 메타 2022 4분기 실적 발표 · '효율의 해' ──
 - type: quote
   chapter: 왜 갈렸나
-  file: assets/foreign_raw/m7_clip3.mp4
-  start: 0.0
-  end: 5.0
+  file: assets/foreign_raw/m7_clip3.mp4   # 12/17 실제 컷: Shacknews 'Facebook (META) Q4 2022 Earnings Call + Q&A'(w8I3RuPQVi0 · 소리만 + 발표 표지 화면) 0:58.0~1:11.0
+  start: 0.15
+  end: 9.6
   source: "메타 2022년 4분기 실적 발표 콘퍼런스콜 · 2023.2.1"
-  who: "마크 저커버그 · 메타 CEO"
-  subs:
-  - [0.0, 5.0, "2023년 우리 경영 주제는 **'효율의 해'**입니다."]   # 받은 뒤 STT로 시간 맞춤
+  who: "마크 저커버그 · 메타 CEO (음성)"
+  who_dur: 5.0   # 화면이 발표 표지로 고정 → 이름표를 길게 둬 멈춘 화면 8초 미만 유지
+  subs:   # STT 원문: "(I want to disc)uss my management theme for 2023, which is the year of efficiency. We closed last year with some difficult layoffs and restructuring some teams,"
+  - [0.0, 4.4, "2023년 제 경영 주제는 **'효율의 해'**입니다."]
+  - [4.8, 9.4, "작년 말 어려운 감원을 했고, 몇몇 팀을 구조조정했습니다."]
   narration: []
 # ── 07 메타 반격(질문 없이) · 감원 · 바닥에서 1년 3배 ──
 - type: hf
@@ -304,6 +319,7 @@ scenes:
   items:
   - {kick: '꼴찌의 선택', text: '2만 명 넘게 감원', size: 62, 'on': 1, offset: 0.4}
   - {kick: '바닥에서 1년', text: '주가 3배 넘게', size: 72, color: grn, 'on': 2, offset: 0.4}
+  tts_atempo: 1.07   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 꼴찌 메타는 반년 사이 2만 명 넘게 줄이고, 메타버스 대신 돈 버는 광고와 AI에 힘을 모았어요.
   - 이익이 다시 늘자, 주가는 바닥에서 1년 만에 3배 넘게 올랐죠.
@@ -329,6 +345,7 @@ scenes:
   items_top: 165
   items:
   - {kick: '라운드 3 · 지금(2026.12.14)', text: '처음 고른 카드, 기억나시죠?', size: 60, 'on': 1, offset: 0.2}
+  tts_atempo: 1.05   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 라운드 3, 지금. 처음에 마음속으로 고른 카드, 기억나시죠? 2026년 12월 14일 기준이에요.
   - 7등 테슬라, 4,783만 원. 일곱 중 유일하게 아직 원금 아래예요.
@@ -361,6 +378,7 @@ scenes:
   items_top: 165
   items:
   - {kick: '깊이 빠진 게 꼴찌일까?', text: '낙폭 ≠ 결말', size: 64, color: yel, 'on': 3, offset: 2.6}
+  tts_atempo: 1.14   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 바닥 때 얼마나 빠졌는지와, 지금 금액을 한 판에 놓아 볼게요.
   - 가장 덜 빠진 애플은 2등, 66% 빠진 엔비디아는 1등.
@@ -412,6 +430,20 @@ scenes:
   - 회사들이 투자를 줄이면, 칩 주문부터 줄어들겠죠.
   - 둘째, 테슬라의 로보택시. 되면 테슬라는 차 회사가 아니라 자율주행 플랫폼이 되고,
   - 안 되면 다시 차 판매 이익에 기대야 해요. 어느 쪽인지는 아직 아무도 몰라요.
+# ── Q5 원음(12/17 추가): 테슬라 'We, Robot' 2024.10.10 머스크 · 로보택시 무대 (11 '되면 / 안 되면' 뒤) ──
+- type: quote
+  chapter: 다음 장면
+  file: assets/foreign_raw/m7_clip5.mp4   # 12/17 실제 컷: Tesla 공식 'We, Robot Recap'(ZTrebszENNw · 2024.10.30 게시) 0:17.0~0:32.0
+  start: 0.0
+  end: 14.2
+  source: "Tesla 'We, Robot' 행사 · 2024.10.10"
+  who: "일론 머스크 · 테슬라 CEO"
+  volume: 0.9
+  subs:   # STT 원문: "The cost of autonomous transport will be so low you can think of it like individualized mass transit. We'll move from supervised full self-driving to unsupervised full self-driving where you could fall asleep and wake up at your destination."
+  - [0.0, 6.8, "자율주행 이동 비용은 아주 싸져서, 개인 맞춤 대중교통처럼 생각하면 됩니다."]
+  - [7.0, 11.7, "사람이 지켜보는 자율주행에서, 지켜볼 필요 없는 자율주행으로 넘어갑니다."]
+  - [11.7, 14.2, "**잠들었다가 목적지에서 깨어나는** 거죠."]
+  narration: []
 # ── 12 몰빵 vs 7등분(① 여러분이라면) ──
 - type: hf
   template: m7rank
@@ -432,6 +464,7 @@ scenes:
   items_top: 165
   items:
   - {kick: '여러분이라면?', text: '한 장에 다 걸까, 7장에 나눌까', size: 58, key: '나눌까', 'on': 1, offset: 0.2}
+  tts_atempo: 1.07   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 여러분이라면 그날 어떻게 했을까요? 한 장에 다 걸었을까요, 7장에 나눴을까요?
   - 7개에 714만 원씩 나눴다면 바닥 땐 2,351만 원까지 줄었다가, 지금은 9,358만 원. 나스닥 지수 그대로 샀다면 7,195만 원이에요.
