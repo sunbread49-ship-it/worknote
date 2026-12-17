@@ -143,15 +143,15 @@ scenes:
   pos: '50% 50%'
   img2: pd_jackets.jpg
   box2: [860, 560, 440, 330]
-  at_img2_T: [2, 0.3]
+  at_img2_T: [1, 6.5]   # 12/17 static_check 0:32.5~40.5 멈춤 → 사진 · 숫자를 말할 때로 늦춤
   assets: [pd_soldout.jpg, pd_jackets.jpg]
   src: '2017.11.22 잠실점 1천여 명 · 조기 마감: 서울신문 · 경향신문 2017.11.22 / 14만 9천 원 · 솜털:깃털 8:2 · 필파워 650: 보그 코리아 2017.11.22 / 사진: 네이버 이미지 검색'
   items_x: 1360
   items_top: 200
   items:
   - {kick: '2017.11.22 · 새벽', text: '1천 명 넘게 대기', size: 64, 'on': 1, offset: 0.4}
-  - {kick: '한 벌', text: '14만 9천 원', size: 72, color: org, 'on': 1, offset: 3.0}
-  - {kick: '라벨에 적힌 두 숫자', text: '8:2 · 650', size: 80, color: navy, 'on': 2, offset: 0.8}
+  - {kick: '한 벌', text: '14만 9천 원', size: 72, color: org, 'on': 1, offset: 6.6}
+  - {kick: '라벨에 적힌 두 숫자', text: '8:2 · 650', size: 80, color: navy, 'on': 2, offset: 3.4}
   tts_atempo: 1.07   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 평창 롱패딩을 사려고 백화점 지하에 전날 밤부터 사람들이 모였고, 새벽엔 천 명을 넘었어요. 한 벌에 14만 9천 원이었죠.
@@ -319,7 +319,7 @@ scenes:
   items:
   - {kick: '만약에', text: '그 공기가 물로 바뀌면?', size: 62, 'on': 1, offset: 0.3}
   - {kick: '1935년 1월 · 미국 워싱턴주', text: '낚시꾼 에디 바우어', size: 62, 'on': 2, offset: 0.3}
-  - {text: '얼어 죽을 뻔', size: 84, color: red, 'on': 2, offset: 2.8}
+  - {text: '얼어 죽을 뻔', size: 84, color: red, 'on': 2, offset: 6.3}   # 12/17 static_check 2:44.5~2:55 멈춤 → '죽을 뻔' 말할 때로(칩은 아래 자막 영역이라 점검에 안 잡힘)
   tts_atempo: 1.13   # 12/17 말 빠르기 점검(문장 5.5자/초 미만) → 원본 재녹음 없이 atempo
   narration:
   - 만약 옷 속 공기가 물로 바뀌면 어떻게 될까요? 그걸 몸으로 겪은 사람이 있어요.
@@ -417,12 +417,12 @@ scenes:
   xstep: 940
   y0: 380
   cards:
-  - {img: pd_1922team.jpg, year: '1922 · 비웃음', cap: '풍선 천 + 오리털 한 벌', w: 700, h: 430, pos: '50% 40%', 'on': 1, offset: 0.3}
-  - {img: pd_line3.jpg, year: '2017 · 밤샘 줄', cap: '속의 99.8%는 공기', w: 700, h: 430, pos: '50% 45%', col: org, 'on': 1, offset: 1.6}
+  - {img: pd_1922team.jpg, year: '1922 · 비웃음', cap: '풍선 천 + 오리털 한 벌', w: 700, h: 430, pos: '50% 40%', 'on': 1, offset: 2.4}
+  - {img: pd_line3.jpg, year: '2017 · 밤샘 줄', cap: '속의 99.8%는 공기', w: 700, h: 430, pos: '50% 45%', col: org, 'on': 1, offset: 5.3}
   mid: '100년'
   mid_x: 860
   mid_y: 510
-  at_mid_T: [1, 2.4]
+  at_mid_T: [2, 0.3]   # 12/17 static_check 4:08~4:23.5 멈춤 → 카드 · 화살표를 나눠 늦춤
   assets: [pd_1922team.jpg, pd_line3.jpg]
   src: '사진: 1922 에베레스트 원정대 · 2017.11 평창 롱패딩 대기(네이버 이미지 검색)'
   items_x: 380
