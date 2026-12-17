@@ -418,14 +418,14 @@ scenes:
 - type: hf
   template: nkhero
   chapter: 위기
-  src_tr: '자료: 데커스 실적(2025 회계연도 · 호카) · Fortune 2025.5.17(온) · 디지털타임스 · 한국경제 2026.6.30(네이버 러닝화 검색 · 검색량 기준) · Reuters · CNBC 2024(아디다스 삼바) · Modern Retail 2021.10.1 · Bloomberg 2021.7.7 · 나이키 FY27 1분기 보도자료(2026.10.1) · CFO Dive · Digiday 2025(관세) / 사진: 네이버 블로그 · 뉴스핌(네이버 뉴스)'
+  src_tr: '자료: 데커스 실적(2025 회계연도 · 호카) · Fortune 2025.5.17(온) · 디지털타임스 · 한국경제 2026.6.30(네이버 러닝화 검색 · 검색량 기준) · Reuters · CNBC 2024(아디다스 삼바) · Modern Retail 2021.10.1 · Bloomberg 2021.7.7 · 나이키 FY27 1분기 보도자료(2026.10.1) · CFO Dive · Digiday 2025(관세) / 사진: 네이버 블로그 · 네이버 쇼핑(호카 · 삼바 · 리닝 매장) · 나이키 본사'
   top: 190
   shots:
-  - {img: nk_boxes.jpg, pos: '50% 50%', kick: '밖 ① 러닝화', head: '두툼한 밑창 호카 · 페더러가 투자한 온', tfs: 44, big_txt: '+23.6%', col: red, sub: '호카 한 해 매출 증가(2025 회계연도) · 한국 러닝화 검색 1위 호카 · 나이키 3위', cap: '나이키 신발 상자 진열', 'on': 1, offset: 0.0, big_at: 3.0}
-  - {img: nk_storeinside.jpg, pos: '50% 50%', kick: '밖 ② 유행이 바뀌었다', head: '아디다스 삼바 · 가젤 · 납작한 테라스 스니커', tfs: 44, big_txt: '삼바', bfs: 150, col: amb, sub: '2023~2024 유행 · 아디다스 실적 반등', cap: '나이키 매장', 'on': 2, offset: 0.0, big_at: 2.4}
-  - {img: nk_night.jpg, pos: '50% 40%', kick: '밖 ③ 중국 · 애국 소비', head: '2021 신장 면화 불매 → 안타 · 리닝', tfs: 44, big_txt: '−26%', col: red, sub: '올해 6~8월 나이키 중화권 매출(1년 전 대비)', 'on': 3, offset: 0.0, big_at: 3.4}
+  - {img: nk_hoka.jpg, pos: '40% 50%', kick: '밖 ① 러닝화', head: '두툼한 밑창 호카 · 페더러가 투자한 온', tfs: 44, big_txt: '+23.6%', col: red, sub: '호카 한 해 매출 증가(2025 회계연도) · 한국 러닝화 검색 1위 호카 · 나이키 3위', cap: '호카 본다이 러닝화 · 매장 진열', 'on': 1, offset: 0.0, big_at: 3.0}
+  - {img: nk_samba.jpg, pos: '50% 55%', kick: '밖 ② 유행이 바뀌었다', head: '아디다스 삼바 · 가젤 · 납작한 테라스 스니커', tfs: 44, big_txt: '삼바', bfs: 150, col: amb, sub: '2023~2024 유행 · 아디다스 실적 반등', cap: '아디다스 삼바', 'on': 2, offset: 0.0, big_at: 2.4}
+  - {img: nk_lining.jpg, pos: '50% 45%', kick: '밖 ③ 중국 · 애국 소비', head: '2021 신장 면화 불매 → 안타 · 리닝', tfs: 44, big_txt: '−26%', col: red, sub: '올해 6~8월 나이키 중화권 매출(1년 전 대비)', cap: '중국 리닝 매장', 'on': 3, offset: 0.0, big_at: 3.4}
   - {img: nk_hq.jpg, pos: '50% 50%', kick: '밖 ④ 미국 관세', head: '베트남 · 중국 공장에서 들여오는 신발', tfs: 44, big_txt: '15억 달러', bfs: 120, col: red, sub: '나이키 추산 · 관세로 늘어나는 한 해 비용(2025.9)', cap: '나이키 본사', 'on': 4, offset: 0.0, big_at: 2.4}
-  assets: [nk_boxes.jpg, nk_storeinside.jpg, nk_night.jpg, nk_hq.jpg]   # TODO 본 렌더 전: 호카 · 온 · 아디다스 삼바 실사 사진(tools/imgsearch.py --naver)으로 바꿀 것 — 지금은 나이키 사진
+  assets: [nk_hoka.jpg, nk_samba.jpg, nk_lining.jpg, nk_hq.jpg]   # 12/17 실사로 교체(네이버 이미지): 호카 매장 진열 · 아디다스 삼바 · 중국 리닝 매장 · 관세 컷은 나이키 본사 그대로
   narration:
   - 밖에선 네 군데서 맞았어요. 먼저 러닝화. 달리기 붐은 호카와, 페더러가 투자한 온이 가져갔어요. 호카 매출은 한 해 23.6% 늘었죠.
   - 둘째, 유행. 길거리에선 아디다스 삼바 같은 납작한 운동화가 대세가 됐어요.
