@@ -85,12 +85,29 @@ V2 = {  # ep: (파일 접두어, 고른 안)
     "ep051_netflix_minus50": ("0111_주식_넷플릭스", "ABE"),
     "ep052_nike_minus80": ("0114_주식_나이키", "ABC"),
     "ep053_bigtech7_crash": ("0118_주식_빅테크7", "ABC"),
+    "sci22_solstice_cold": ("1217_지식_동지", "BAF"),
+    "sci26_bell33": ("1221_지식_제야의종", "BAE"),
+    "sci24_santa_physics": ("1224_지식_산타", "BAF"),
+    "sci25_static_spark": ("1228_지식_정전기", "BAC"),
+    "sci23_lego": ("1231_지식_레고", "BAF"),
+    "sci27_lost_newyear": ("0104_지식_신정", "ACD"),
+    "sci28_buldak": ("0107_지식_불닭", "AFB"),
+    "sci29_travel_ban": ("0111_지식_해외여행", "ADC"),
+    "sci31_seol_train": ("0114_지식_설기차표", "ABC"),
+    "sci32_padding_air": ("0118_지식_패딩", "AFB"),
 }
-def _v2(pre, keys):
-    return {(k + " · 기본(새 6안)" if i == 0 else k + " · 테스트(새 6안)"): str(RW / f"{pre}_{k}.jpg") for i, k in enumerate(keys)}
-EPS = [(e, c, t, _v2(*V2[e]) if e in V2 else th,
-        (f"12/17 썸네일 6안 재작업 → 사용자 선택 {'·'.join(V2[e][1])}(비교표 썸네일_재작업/{V2[e][0]}_비교표.jpg) · " if e in V2 else "") + m)
-       for (e, c, t, th, m) in EPS]
+# 스튜디오 '테스트 및 비교'가 이미 걸려 있어 API 교체가 막힌 편(12/17 403) → 사용자가 PC에서 직접 교체
+MANUAL = {"ep043_zeberg_sequence", "ep044_bounce_day", "ep045_dividend_exday", "ep046_sector_first_last", "ep048_wallst_forecast_nasdaq",
+          "sci22_solstice_cold", "sci26_bell33", "sci24_santa_physics", "sci25_static_spark", "sci23_lego"}
+def _v2(e):
+    pre, keys = V2[e]
+    tag = " ★테스트 대상 · 직접 교체" if e in MANUAL else ""
+    return {(k + " · 기본(새 6안)" + tag if i == 0 else k + " · 테스트(새 6안)" + tag): str(RW / f"{pre}_{k}.jpg") for i, k in enumerate(keys)}
+def _memo(e):
+    pre, keys = V2[e]
+    head = "★ 테스트 대상 — 스튜디오 '테스트 및 비교' 진행 중이라 API 교체 막힘 → 이 3개로 직접 교체 · " if e in MANUAL else ("기본 썸네일 " + keys[0] + " 적용됨(나머지 2개는 테스트용) · " if e not in ("ep052_nike_minus80", "ep053_bigtech7_crash", "sci32_padding_air") else "업로드 때 " + keys[0] + " 기본 적용 예정 · ")
+    return head + f"12/17 썸네일 6안 재작업 → 선택 {'·'.join(keys)}(비교표 썸네일_재작업/{pre}_비교표.jpg) · "
+EPS = [(e, c, t, _v2(e) if e in V2 else th, (_memo(e) if e in V2 else "") + m) for (e, c, t, th, m) in EPS]
 EXTRA = [  # (표시 이름, 경로)
     ("업로드 일정표 12/12~12/31", f"{M}/업로드일정_1212_1231.png"),
     ("업로드 일정표 12/9~12/21 (지난 판)", f"{M}/업로드일정_1209_1221.png"),
