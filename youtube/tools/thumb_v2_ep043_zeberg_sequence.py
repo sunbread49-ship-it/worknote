@@ -33,8 +33,18 @@ def zb_crop(name, box=(150, 40, 1050, 600)):
     return load(name).crop(box)
 
 
-def seg_line(im, x, y, segs, anchor_base=True):
-    """segs = [(글자, 크기, 색, 상자색|None)] 한 줄 이어 쓰기(아랫선 맞춤) · 반환 오른쪽 끝 x"""
+def seg_width(segs):
+    w = 0
+    for t, s, _, _ in segs:
+        w += (int(s * 0.8) + int(s * 0.3)) if t == "→" else T.font(FH, s).getlength(t) + int(s * 0.24)
+    return w
+
+
+def seg_line(im, x, y, segs, maxw=None):
+    """segs = [(글자, 크기, 색, 상자색|None)] 한 줄 이어 쓰기(아랫선 맞춤) · maxw 넘으면 전체 축소 · 반환 오른쪽 끝 x"""
+    if maxw and seg_width(segs) > maxw:
+        k = maxw / seg_width(segs)
+        segs = [(t, int(s * k), c, b) for t, s, c, b in segs]
     d = ImageDraw.Draw(im)
     fts = [T.font(FH, s) for _, s, _, _ in segs]
     asc = max(f.getmetrics()[0] for f in fts)
@@ -135,13 +145,15 @@ def A():
 
 # ── B: 의외의 주인공(F5) · 질문형 ──
 def B():
-    ph = cover(zb_crop("zb_frame1318.jpg", (120, 30, 1080, 640)), (760, H), (0.55, 0.3))
+    """제베르그 화면 꽉(얼굴 오른쪽 위) + 아래 두 줄(얼굴과 안 겹치게)"""
+    src = zb_crop("zb_frame1318.jpg", (0, 20, 1000, 582))
+    ph = cover(src, (1510, 850), (0.5, 0.0))
     im = Image.new("RGB", (W, H), BLK)
-    im.paste(sharpen(ph, 1.2), (W - 760, 0))
-    im = T.grad(im, "left", 1.0, 0.72)
-    tag(im, (60, 220), "'역사상 최대 버블'이라던 그가", 50, BLK, YEL)
-    big(im, (48, 310), "나스닥", 150, WHT, stroke=12)
-    big(im, (48, 460), "37,000?", 170, YEL, stroke=14, maxw=760)
+    im.paste(sharpen(ph, 1.2), (0, -20))
+    im = T.grad(im, "left", 1.0, 0.45)
+    im = bottom_dark(im, 0.5, 235, 1.0)
+    tag(im, (64, 430), "'역사상 최대 버블'이라던 그가", 50, BLK, YEL)
+    seg_line(im, 48, 515, [("나스닥", 130, WHT, None), ("37,000?", 150, YEL, None)], maxw=1180)
     credit(im, "화면: WTFinance · Henrik Zeberg (2026.12)")
     T.logo(im, "stock")
     return im
@@ -181,8 +193,7 @@ def E():
     im = T.grad(im, "left", 0.95, 0.8)
     im = vign(im, 0.35)
     tag(im, (64, 210), "미국 10년물 금리 5.31% 찍고 꺾였다", 48, BLK, YEL)
-    big(im, (52, 310), "주식 꼭대기는", 140, WHT, stroke=12, maxw=900)
-    big(im, (52, 465), "언제?", 170, YEL, stroke=14)
+    seg_line(im, 52, 320, [("주식 꼭대기는", 124, WHT, None), ("언제?", 150, YEL, None)])
     credit(im, "사진: 미국 연준 본부(에클스 빌딩) · Federalreserve, Public domain")
     T.logo(im, "stock")
     return im
