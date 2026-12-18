@@ -32,6 +32,7 @@
 #   Q1 wt_clip1 (01 뒤 · 약 5초에 시작) 2008.9.15 리먼 브러더스 직원들 상자 들고 퇴사 · 인터뷰 — AP 원본 'Interviews with staff who have been let go, boxes being moved' https://www.youtube.com/watch?v=AVIrUDEw5Gs (약 15초 · 상자 · 직원 한마디)
 #   Q2 wt_clip2 (04 뒤) 1987.10.19 블랙 먼데이 거래소 현장 — '1987 Stock Market Crash (stock footage / archival footage)' https://www.youtube.com/watch?v=jlGVHOd2hdo (약 12초 · 현장음 · 출처 표기 확인)
 #   Q3 wt_clip3 (05 뒤) 2020.3 서킷브레이커 — CNBC 'Circuit breakers are working as designed: NYSE president'(스테이시 커닝햄) https://www.youtube.com/watch?v=3u3HNxccxEg (약 14초)
+#   ※ 12/18 저녁: Q4 = 사용자가 올린 Charlie Rose 2008.10.1 원본(HAwptsxebgI · 버핏 육성) 2:25.0~2:40.4 15.4초로 다시 넣음 → 클립 4개 74.7초 · 08 · 09 내레이션 그대로(녹음 없음)
 #   ※ 12/18 클립 확정: Q1 · Q2 · Q3 실제 컷(합계 59.3초) · Q4 · Q5 장면 뺌 — Q4 원본(Tgo4lJkqQaU)은 ChewDog Charts 2019.4.29 자사주 매입 해설(내레이터 + 정지 사진 · 버핏 육성 없음) → 쓸 구간 없음 / Q5 링크 없음
 #   Q4 wt_clip4 (08 뒤 · 뺌) 버핏 '남들이 욕심낼 때 두려워하고, 두려워할 때 욕심내라' — https://www.youtube.com/watch?v=Tgo4lJkqQaU (원 출처 불분명 · 2008.10.1 찰리 로즈 인터뷰 원본이 있으면 그쪽 · CNBC 전문 cnbc.com/2008/10/01) 약 12초
 #   Q5 wt_clip5 (12 뒤 · 예비) 2026.11 AI 조정 · 나스닥 −10% 뉴스(CNBC · 블룸버그) — YouTube 링크 못 찾음(youtube.com이 이 환경에서 막힘 · 웹 검색에 안 나옴) → 사용자가 찾으면 넣고, 없으면 이 자리 빼고 12 → 13
@@ -350,6 +351,21 @@ scenes:
   - 왜였을까요? 꼭대기에서 샀어도, 시장은 결국 그 꼭대기를 다시 넘었거든요.
   - 걸린 시간은 1973년 꼭대기가 7년 반, 2000년이 7.2년으로 가장 길었고, 2020년 코로나 때는 반년 만이었어요.
   - 길든 짧든, 일곱 번 모두 끝은 있었죠. 그동안 밥은 매달 묵묵히 돈을 모았고요.
+# ── Q4 버핏 육성(12/18 저녁 · Charlie Rose 원본) ──
+- type: quote
+  chapter: 왜?
+  file: assets/foreign_raw/wt_clip4.mp4   # 12/18 실제 컷: Charlie Rose HAwptsxebgI 2:25.0~2:40.4(15.4초) · episodes/ep054_worst_timing/clip_slots.py CUTS 4 · 버핏 본인 육성 · 박힌 자막 없음
+  start: 0.0
+  end: 15.4
+  source: "Charlie Rose · 2008.10.1"
+  who: "워런 버핏 · 버크셔 해서웨이 회장"
+  subs:   # faster-whisper small + medium 일치(원본 · 컷 두 번 확인) · 4.7~5.7초 질문은 찰리 로즈
+  - [0.2, 2.1, "남들이 두려워할 때 **욕심을 내고**,"]   # You want to be greedy when others are fearful,
+  - [2.2, 4.4, "남들이 욕심낼 때 두려워해야 해요. 그렇게 간단해요."]   # and you want to be fearful when others are greedy. It's that simple.
+  - [4.6, 5.7, "지금 사람들은 어떤가요?"]   # And where are they now?
+  - [5.9, 9.7, "**꽤 겁먹었죠.** 사실 어른이 된 뒤 평생,"]   # They're pretty fearful. In fact, in my adult lifetime,
+  - [9.7, 15.2, "사람들이 경제적으로 **지금처럼 겁먹은 건** 본 적이 없는 것 같아요."]   # I don't think I've ever seen people as fearful economically as they are right now.
+  narration: []
 # ── 09 ⑥ 마음속으로 골라 보세요 · 다섯 명 라인업 ──
 - type: hf
   template: wtcards
