@@ -3350,13 +3350,20 @@
   "id": "rl9qKkUEXLM",
   "at": "2027-01-21T18:20",
   "note": "sci33_elevator_fall 전용쇼츠1",
-  "done": null
+  "done": "replaced 12/18 미스버스터즈 실측 85→82km(고작 3km)로 재녹음 · 삭제"
  },
  {
   "channel": "stock",
   "id": "HHZR9P-_1ik",
   "at": "2027-01-21T18:20",
   "note": "ep054_worst_timing 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "0qd2JUu1VLU",
+  "at": "2027-01-21T18:20",
+  "note": "sci33_elevator_fall 전용쇼츠1",
   "done": null
  },
  {

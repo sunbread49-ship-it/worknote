@@ -70,7 +70,7 @@ def main():
         pages.append(im)
     th = OUT / "thumbs/비교표.jpg"
     if th.exists():
-        im, d = page('썸네일 6안 · pick3 = A 기본(LED 82km/h · 점프하면 살까?) · B 단정(안에 사람이 있었다) · C 말풍선(점프하면 산다던데?)')
+        im, d = page('썸네일 6안 · pick3 = A 기본(LED 85km/h · 점프하면 살까?) · B 단정(안에 사람이 있었다) · C 말풍선(점프하면 산다던데?)')
         s = Image.open(th).convert("RGB")
         s.thumbnail((1380, 940))
         im.paste(s, (30, 110))

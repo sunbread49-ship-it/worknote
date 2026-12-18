@@ -1359,7 +1359,7 @@
    "publish_at": "2027-01-19T12:20"
   },
   "sci33_elevator_fall_s30_1": {
-   "id": "rl9qKkUEXLM",
+   "id": "0qd2JUu1VLU",
    "title": "떨어지는 엘리베이터, 점프하면 살까? #엘리베이터 #승강기 #상상실험 #생활과학 #shorts",
    "publish_at": "2027-01-21T18:20"
   },
@@ -1372,6 +1372,13 @@
    "id": "6xCL35SjMdI",
    "title": "1854년, 그는 일부러 엘리베이터 줄을 끊었다 #엘리베이터 #승강기 #상상실험 #생활과학 #shorts",
    "publish_at": "2027-01-22T12:20"
+  },
+  "sci33_elevator_fall_s30_1_v1": {
+   "id": "rl9qKkUEXLM",
+   "title": "떨어지는 엘리베이터, 점프하면 살까? #엘리베이터 #승강기 #상상실험 #생활과학 #shorts",
+   "publish_at": "2027-01-21T18:20",
+   "deleted": true,
+   "note": "12/18 미스버스터즈 실측 85→82km(고작 3km)로 재녹음 · 교체 삭제"
   }
  },
  "ep010_korea_us": {
