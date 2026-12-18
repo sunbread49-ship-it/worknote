@@ -17,7 +17,7 @@ def abc(ep):
 
 
 def pick3(ep, keys):
-    """12/9 사용자: 매 편 A~F 6개 중 콘셉트가 다른 3개를 골라 자료실에 (첫 번째 = 업로드 기본 · 나머지 2개 = 스튜디오 Test & Compare)"""
+    """12/9 사용자(12/18 변경: A~H 8개): 매 편 A~F 6개 중 콘셉트가 다른 3개를 골라 자료실에 (첫 번째 = 업로드 기본 · 나머지 2개 = 스튜디오 Test & Compare)"""
     return {(k + " · 기본" if i == 0 else k + " · 테스트"): f"out/{ep}/thumbs_{'abc' if k in 'ABC' else 'def'}/{k}.png" for i, k in enumerate(keys)}
 
 EPS = [
