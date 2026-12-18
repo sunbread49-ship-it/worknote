@@ -62,7 +62,8 @@ def _sups(v, x0, top, gap):
     for i, it in enumerate(v.get("items", [])):
         yy, xx = it.get("y", y), it.get("x", x0)
         size = it.get("size", 64)
-        kick = f'<div class="k">{_esc(it["kick"])}</div><br>' if it.get("kick") else ""
+        kst = f' style="background:{YEL};color:{INK};border-color:{YEL};font-size:{it.get("kick_fs", 46)}px;border-radius:2px"' if it.get("kick_fill") else ""   # 12/18: 썸네일 A 노란 띠와 같은 모양(첫 장면)
+        kick = f'<div class="k"{kst}>{_esc(it["kick"])}</div><br>' if it.get("kick") else ""
         sub = f'<div class="s">{_esc(it["sub"])}</div>' if it.get("sub") else ""
         body += (f'<div id="q{i}" class="s54" style="left:{xx}px;top:{yy}px;opacity:0;z-index:5">{kick}'
                  f'<div class="m" style="font-size:{size}px;color:{_c(it.get("color"), SNOW)}">{_esc(it["text"])}</div>{sub}</div>')
@@ -122,6 +123,10 @@ def _won(m):
 # ── wtphoto ─────────────────────────────────────────────
 def t_wtphoto(v, th, dur):
     body, js = "", ""
+    if v.get("full"):   # 12/18 사용자: 기본 썸네일 A와 같은 첫 화면 — 사진 꽉 채움(틀 없음) + 왼쪽 어둡게(썸네일 grad left 0.92→0.64)
+        body += (f'<div class="abs" style="inset:0;overflow:hidden"><div class="abs" id="phfi" style="inset:0;background:url(assets/{v["full"]}) {v.get("pos", "center")}/cover;filter:contrast(1.1)"></div>'
+                 f'<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.64) 45%,rgba(0,0,0,0) 72%)"></div></div>')
+        js += f'tl.fromTo("#phfi",{{scale:1.0}},{{scale:1.03,duration:{max(dur, .5):.2f},ease:"none"}},0);\n'
     if v.get("img"):
         x, y, w, h = v.get("box", [110, 170, 1000, 700])
         body += _img(v["img"], x, y, w, h, "ph", v.get("pos", "center"), cap=v.get("cap"), gray=v.get("gray", False))

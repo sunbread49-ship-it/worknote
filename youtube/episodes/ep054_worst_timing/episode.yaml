@@ -32,7 +32,8 @@
 #   Q1 wt_clip1 (01 뒤 · 약 5초에 시작) 2008.9.15 리먼 브러더스 직원들 상자 들고 퇴사 · 인터뷰 — AP 원본 'Interviews with staff who have been let go, boxes being moved' https://www.youtube.com/watch?v=AVIrUDEw5Gs (약 15초 · 상자 · 직원 한마디)
 #   Q2 wt_clip2 (04 뒤) 1987.10.19 블랙 먼데이 거래소 현장 — '1987 Stock Market Crash (stock footage / archival footage)' https://www.youtube.com/watch?v=jlGVHOd2hdo (약 12초 · 현장음 · 출처 표기 확인)
 #   Q3 wt_clip3 (05 뒤) 2020.3 서킷브레이커 — CNBC 'Circuit breakers are working as designed: NYSE president'(스테이시 커닝햄) https://www.youtube.com/watch?v=3u3HNxccxEg (약 14초)
-#   Q4 wt_clip4 (08 뒤) 버핏 '남들이 욕심낼 때 두려워하고, 두려워할 때 욕심내라' — https://www.youtube.com/watch?v=Tgo4lJkqQaU (원 출처 불분명 · 2008.10.1 찰리 로즈 인터뷰 원본이 있으면 그쪽 · CNBC 전문 cnbc.com/2008/10/01) 약 12초
+#   ※ 12/18 클립 확정: Q1 · Q2 · Q3 실제 컷(합계 59.3초) · Q4 · Q5 장면 뺌 — Q4 원본(Tgo4lJkqQaU)은 ChewDog Charts 2019.4.29 자사주 매입 해설(내레이터 + 정지 사진 · 버핏 육성 없음) → 쓸 구간 없음 / Q5 링크 없음
+#   Q4 wt_clip4 (08 뒤 · 뺌) 버핏 '남들이 욕심낼 때 두려워하고, 두려워할 때 욕심내라' — https://www.youtube.com/watch?v=Tgo4lJkqQaU (원 출처 불분명 · 2008.10.1 찰리 로즈 인터뷰 원본이 있으면 그쪽 · CNBC 전문 cnbc.com/2008/10/01) 약 12초
 #   Q5 wt_clip5 (12 뒤 · 예비) 2026.11 AI 조정 · 나스닥 −10% 뉴스(CNBC · 블룸버그) — YouTube 링크 못 찾음(youtube.com이 이 환경에서 막힘 · 웹 검색에 안 나옴) → 사용자가 찾으면 넣고, 없으면 이 자리 빼고 12 → 13
 #
 # ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
@@ -118,33 +119,34 @@ chapter_titles:
   지금: 마지막 깃발 2026.10.6
   결론: 버틴다 vs 판다 · 찬반
 scenes:
-# ── 01 인트로 (0~약 5초) · 첫 화면 = 기본 썸네일 A(NYSE 시세판 + '56년 동안 꼭대기에서만 / 8번 산 남자') ──
+# ── 01 인트로 (0~약 5초) · 첫 화면 = 기본 썸네일 A 그대로(12/18 사용자: 기본 B → A) — 시세판 사진 꽉 + 왼쪽 노란 띠 '56년 동안 폭락 직전 꼭대기에서만' / '8번 샀다' / '5천만 원의 결말'(tools/thumb_ep054.py A()와 같은 배치 · 1.5배) ──
 - type: hf
   template: wtphoto
   credit: ' '
   chapter: 인트로
-  still0: true
-  img: wt_peak.jpg
-  box: [100, 170, 1060, 700]
-  pos: '50% 50%'
+  full: wt_peak.jpg
+  pos: '55% 45%'
   src: '사진: 뉴욕증권거래소 시세판(네이버 이미지 검색)'
-  items_x: 1230
-  items_top: 250
+  items_x: 84
   items:
-  - {kick: '56년 동안, 폭락 직전 꼭대기에서만', text: '8번 산 남자', size: 104, T: 0.0}
-  - {text: '결말은?', size: 120, color: yel, T: 0.0}
+  - {kick: '56년 동안 폭락 직전 꼭대기에서만', kick_fill: true, kick_fs: 62, text: '8번 샀다', size: 250, y: 250, T: 0.0}
+  - {text: '5천만 원의 결말', size: 124, color: yel, x: 90, y: 690, T: 0.0}
   narration:
   - 56년 동안 주식을 딱 꼭대기에서만 산 남자가 있어요. 폭락 바로 직전만 골라서, 여덟 번이나요.
 # ── Q1 원음(약 5초~): 2008.9.15 리먼 직원 상자 (AP 원본 AVIrUDEw5Gs · 구간은 받은 뒤 STT) ──
 - type: quote
   chapter: 인트로
-  file: assets/foreign_raw/wt_clip1.mp4   # 자리표시 · 실제 컷 받으면 덮어쓰기(episodes/ep054_worst_timing/clip_slots.py)
+  file: assets/foreign_raw/wt_clip1.mp4   # 12/18 실제 컷: AP AVIrUDEw5Gs 0:53.0~1:14.4(21.4초) · episodes/ep054_worst_timing/clip_slots.py CUTS 1
   start: 0.0
-  end: 15.0
-  source: "AP · 2008.9.15 리먼 브러더스 파산 신청 날"
-  who: "리먼 브러더스 직원들"
-  subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정)"]
+  end: 21.4
+  source: "AP · 2008.9.15 런던 리먼 브러더스 유럽 본사"
+  who: "리먼 브러더스 직원들 · 파산 신청 날"
+  subs:   # faster-whisper small + medium 대조 · 둘이 다른 'graduate scheme/skiing' · 'more than you'는 뺌
+  - [0.9, 3.0, "지금 기분이 어떠세요?"]
+  - [3.4, 4.4, "어떨 것 같아요?"]
+  - [11.6, 13.9, "저도 아는 게 없어요."]
+  - [14.2, 16.7, "여기 온 지 **일주일밖에** 안 됐어요."]
+  - [17.4, 21.2, "제 커리어는 **첫 관문에서 멈췄어요.** 그걸로 끝이에요."]
   narration: []
 # ── 02 판돈 · 규칙(⑦ 단정) · 산맥 + 깃발 8개 ──
 - type: hf
@@ -223,12 +225,17 @@ scenes:
 # ── Q2 원음: 1987.10.19 블랙 먼데이 현장 (jlGVHOd2hdo) ──
 - type: quote
   chapter: 1973 · 1987
-  file: assets/foreign_raw/wt_clip2.mp4
+  file: assets/foreign_raw/wt_clip2.mp4   # 12/18 실제 컷: jlGVHOd2hdo 0:56.0~1:13.4(17.4초) · 1987 당시 뉴스 보도(화면에 F.I.L.M. 타임코드 · 워터마크 박힘)
   start: 0.0
-  end: 12.0
-  source: "1987.10.19 블랙 먼데이 · 뉴욕 증권가 기록 영상"
-  subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · 현장음만이면 자막 없음)"]
+  end: 17.4
+  source: "1987.10.19 블랙 먼데이 당일 뉴스 · Film Archives 기록 영상"
+  who: "블랙 먼데이 · 뉴욕 증권가"
+  subs:   # faster-whisper small + medium 일치
+  - [0.7, 3.9, "그리고 10월 19일, **거품이 터집니다.**"]
+  - [5.3, 8.8, "계속 떨어지고, 떨어지고, 또 떨어졌어요. **멈추질 않았죠.**"]
+  - [10.4, 12.0, "강세장은 끝난 것 같네요, 그렇죠?"]
+  - [12.9, 14.4, "저 위는 금융 재앙이고,"]
+  - [15.8, 17.1, "저 아래는 **피바다**예요."]
   narration: []
 # ── 05 여덟 번의 꼭대기(질문 없이 · 정상 카드) ──
 - type: hf
@@ -261,13 +268,19 @@ scenes:
 # ── Q3 원음: 2020.3 서킷브레이커 · NYSE 사장 CNBC (3u3HNxccxEg) ──
 - type: quote
   chapter: 여덟 번의 꼭대기
-  file: assets/foreign_raw/wt_clip3.mp4
+  file: assets/foreign_raw/wt_clip3.mp4   # 12/18 실제 컷: CNBC 3u3HNxccxEg 0:07.4~0:27.9(20.5초) · 2020.3.12 두 번째 서킷브레이커(9:35 정지 · 9:50 재개)
   start: 0.0
-  end: 14.0
-  source: "CNBC · 2020.3 서킷브레이커"
+  end: 20.5
+  crop_bottom: 0.28   # CNBC 영어 자막 띠('STOCKS HALTED FOR 15 MIN AFTER S&P 500 FALLS 7%') · 이름표 가림 → 우리 자막 · 이름표
+  source: "CNBC 생방송 · 2020.3.12 서킷브레이커 발동"
   who: "스테이시 커닝햄 · 당시 뉴욕증권거래소 사장"
-  subs:
-  - [0.0, 14.0, "(받은 뒤 STT로 자막 확정)"]
+  subs:   # faster-whisper small + medium 일치(인터뷰어 = CNBC 밥 피사니)
+  - [0.0, 3.6, "뉴욕증권거래소를 이끄는 스테이시 커닝햄과 함께합니다."]
+  - [4.1, 6.2, "스테이시, 우리 이렇게 그만 만나야겠어요."]
+  - [6.3, 10.0, "월요일에도 이랬죠. **오랜만의 첫 거래 정지**였는데요."]
+  - [10.3, 12.6, "지금 상황은요? 다시 열면 어떻게 되나요?"]
+  - [12.7, 17.9, "월요일처럼, 시장에 **15분**을 줘서 이 하락을 소화하게 하는 겁니다."]
+  - [18.4, 20.4, "15분 멈췄다가 다시 엽니다."]
   narration: []
 # ── 06 ④ 만약에 · 2009.3.9 가장 무서운 날 ──
 - type: hf
@@ -303,6 +316,7 @@ scenes:
   items_top: 150
   items:
   - {kick: '그런데 여기서 반전', text: '그날 밥의 계좌를 열어 보면', size: 60, 'on': 1, offset: 0.1}
+  tts_atempo: 1.14   # 12/18 녹음 후 초당 5.1자(읽는 음절 기준) → 약 5.8자
   narration:
   - 그런데 그날 밥의 계좌를 열어 보면, 그때까지 넣은 돈은 3,326만 원.
   - 계좌에 찍힌 돈은 6,785만 원.
@@ -336,17 +350,6 @@ scenes:
   - 왜였을까요? 꼭대기에서 샀어도, 시장은 결국 그 꼭대기를 다시 넘었거든요.
   - 걸린 시간은 1973년 꼭대기가 7년 반, 2000년이 7.2년으로 가장 길었고, 2020년 코로나 때는 반년 만이었어요.
   - 길든 짧든, 일곱 번 모두 끝은 있었죠. 그동안 밥은 매달 묵묵히 돈을 모았고요.
-# ── Q4 원음: 버핏 '남들이 두려워할 때' (Tgo4lJkqQaU · 원 출처 확인 필요) ──
-- type: quote
-  chapter: 왜?
-  file: assets/foreign_raw/wt_clip4.mp4
-  start: 0.0
-  end: 12.0
-  source: "워런 버핏 인터뷰 · 2008"
-  who: "워런 버핏 · 버크셔 해서웨이 회장"
-  subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정)"]
-  narration: []
 # ── 09 ⑥ 마음속으로 골라 보세요 · 다섯 명 라인업 ──
 - type: hf
   template: wtcards
@@ -394,6 +397,7 @@ scenes:
   items_top: 150
   items:
   - {kick: '2026년 12월', text: '결승 순위', size: 56, 'on': 1, offset: 0.1}
+  tts_atempo: 1.12   # 12/18 녹음 후 초당 5.2자(읽는 음절 기준) → 약 5.8자
   narration:
   - 최악의 타이밍, 밥의 5천만 원은 7억 2,796만 원이 됐어요. 14.6배.
   - 바닥만 골라 산 신은 12억 9,877만 원으로 1등. 매달 그냥 산 성실이가 12억 609만 원으로 바짝 붙었죠.
@@ -419,6 +423,7 @@ scenes:
   - {kick: '최악의 타이밍은', text: '사는 날이 아니라', size: 70, 'on': 1, offset: 0.2}
   - {text: '파는 날', size: 120, color: red, 'on': 1, offset: 1.6}
   - {kick: '바닥을 다 맞힌 신 vs 매달 산 성실이', text: '차이 7.7%', size: 66, color: teal, 'on': 2, offset: 0.4}
+  tts_atempo: 1.12   # 12/18 녹음 후 초당 5.2자(읽는 음절 기준) → 약 5.8자
   narration:
   - 최악의 타이밍은 사는 날이 아니라, 파는 날이었어요. 밥과 겁쟁이 밥은 똑같은 날 샀고, 딱 하나, 바닥에서 팔았느냐만 달랐거든요.
   - 그리고 56년 동안 바닥을 전부 맞힌 신과, 그냥 매달 산 성실이의 차이는 7.7%뿐이었어요.
@@ -451,16 +456,6 @@ scenes:
   narration:
   - 처음에 본 여덟 개의 깃발, 기억나시죠? 마지막 깃발이 바로 2026년 10월 6일이에요.
   - 밥이 그날 넣은 418만 원은 지금 373만 원, 10.8% 손해예요. 지난 가을에 사서 요즘 마음 졸이는 분들과 똑같은 자리죠.
-# ── Q5 원음(예비): 2026.11 AI 조정 · 나스닥 뉴스 (링크 미확인 · 없으면 이 장면 빼기) ──
-- type: quote
-  chapter: 지금
-  file: assets/foreign_raw/wt_clip5.mp4
-  start: 0.0
-  end: 12.0
-  source: "2026.11 AI 투자 걱정 조정 뉴스(예비)"
-  subs:
-  - [0.0, 12.0, "(예비 · 링크 받으면 STT로 자막)"]
-  narration: []
 # ── 13 되면 / 안 되면(질문 없이) ──
 - type: hf
   template: wtnum
@@ -476,6 +471,8 @@ scenes:
   items_top: 150
   items:
   - {kick: '이번 깃발은 어떻게 될까', text: '되면 · 안 되면', size: 60, 'on': 2, offset: 0.1}
+  tts_take: 1   # 12/18 녹음: 묶음(되면/안 되면 · 콜백 · 엔딩) 초당 4.5~5.0자로 느림 → 다시 녹음
+  tts_atempo: 1.18   # 12/18 녹음 후 초당 4.9자(읽는 음절 기준) → 약 5.8자
   narration:
   - 되면, 지난 일곱 번처럼 주가가 다시 꼭대기를 넘겠죠. 본전까지 평균 3.8년이었어요.
   - 안 되면, 1973년이나 2000년처럼 7년 넘게 걸릴 수도 있어요.
@@ -494,6 +491,7 @@ scenes:
   items:
   - {kick: '꼭대기에서만 8번 산 밥', text: '14.6배', size: 110, color: teal, 'on': 1, offset: 0.3}
   - {kick: '찬반 댓글로', text: '하락장, 버틴다 vs 판다', size: 58, color: yel, 'on': 2, offset: 0.3}
+  tts_atempo: 1.08   # 12/18 녹음 후 초당 5.4자(읽는 음절 기준) → 약 5.8자
   narration:
   - 처음에 본 남자, 꼭대기에서만 여덟 번 산 밥. 그가 14.6배를 만든 이유는 딱 하나, 한 번도 팔지 않았기 때문이에요.
   - 여러분은 어떠세요? 지금 같은 하락장, 그래도 버티시겠어요, 일단 파시겠어요? 이유와 함께 댓글로 남겨 주세요.

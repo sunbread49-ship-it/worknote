@@ -31,7 +31,8 @@
 #       대안: https://www.youtube.com/watch?v=PmBian58P9w · https://www.youtube.com/watch?v=oS3x28Olzsc · https://www.youtube.com/watch?v=ZD69sP51u-s
 #   Q3 ev_clip3 (07 뒤) 미스버스터즈 점프 판정(시속 51마일 · 'Busted') — Q1과 같은 영상 다른 구간 https://www.youtube.com/watch?v=pZ2A-bPRBGM (약 15초 · 두 컷 합 27초 · 연속 30초 안 넘음)
 #   Q4 ev_clip4 (09 뒤) 1854 오티스 '줄을 끊어라' 재연 · 설명 영상 https://www.youtube.com/watch?v=OsgFoPn4wC8 (원본 아님 · 재연 구간만 약 10초) · 대안 https://www.youtube.com/watch?v=9Ku3txWjPX8
-#   Q5 ev_clip5 (예비 · 11 뒤) 국내 엘리베이터 갇힘 · 추락 CCTV 뉴스(SBS '공중으로 솟구치더니' 2023 등) — YouTube 링크 못 찾음 → 찾으면 넣고, 없으면 이 자리 빼고 11 → 12
+#   ※ 12/18 클립 확정: Q1 18.0 + Q2 13.0 + Q3 21.0 + Q4 23.5 = 75.5초 · Q5는 링크 없어 자리 없음(장면도 원래 없음)
+#   Q5 ev_clip5 (예비 · 11 뒤 · 안 씀) 국내 엘리베이터 갇힘 · 추락 CCTV 뉴스(SBS '공중으로 솟구치더니' 2023 등) — YouTube 링크 못 찾음 → 찾으면 넣고, 없으면 이 자리 빼고 11 → 12
 #
 # ── 사실 근거 · 출처 (2곳 이상 대조 · 본 렌더 전 원문 한 번 더) ──
 #   1945.7.28 토요일 아침 · 짙은 안개 · 미 육군 B-25 폭격기가 엠파이어스테이트 빌딩 79층 쪽에 충돌 · 14명 사망(승무원 3 + 건물 안 11) — Wikipedia '1945 Empire State Building B-25 crash' · History.com · NPR 2020
@@ -122,12 +123,14 @@ scenes:
 # ── Q1 원음(약 5~17초): 미스버스터즈 낙하 실험 — 칸이 승강로로 떨어지는 장면 ──
 - type: quote
   chapter: 인트로
-  file: assets/foreign_raw/ev_clip1.mp4   # 자리표시 · 실제 컷: MythBusters 'Elevator of Death'(pZ2A-bPRBGM) 낙하 장면 약 12초 — 받은 뒤 STT로 구간 확정
+  file: assets/foreign_raw/ev_clip1.mp4   # 12/18 실제 컷: pZ2A-bPRBGM(풀 에피소드) 42:06.0~42:24.0(18초) · episodes/sci33_elevator_fall/clip_slots.py CUTS 1 · 약 11초에 칸 낙하
   start: 0.0
-  end: 12.0
-  source: "Discovery 〈미스버스터즈〉 · 2004"
-  subs:   # 받은 뒤 STT 원문 → 우리말 자막(현재 자리표시)
-  - [0.0, 12.0, "(실험 · 엘리베이터 칸이 승강로 아래로 떨어지는 장면 — STT 뒤 자막 확정)"]
+  end: 18.0
+  source: "Discovery 〈미스버스터즈〉 'Elevator of Death' · 2004"
+  who: "애덤 새비지 · 〈미스버스터즈〉 진행자"
+  subs:   # faster-whisper small + medium 일치
+  - [0.0, 1.9, "좋아요, 갑니다."]
+  - [2.4, 7.6, "떨어뜨립니다. **5, 4, 3, 2**…"]
   narration: []
 # ── 02 판돈 · 궁금증(⑦ 단정) · 86만 대 · 고장 2만 3,315건 ──
 - type: hf
@@ -179,12 +182,15 @@ scenes:
 # ── Q2 원음: 1945 B-25 충돌 뉴스릴 ──
 - type: quote
   chapter: 1945 안개 속 충돌
-  file: assets/foreign_raw/ev_clip2.mp4   # 자리표시 · 실제 컷: Reuters/British Gaumont 뉴스릴(nzKCMMkyLow) 약 15초 — 받은 뒤 STT로 구간 확정
+  file: assets/foreign_raw/ev_clip2.mp4   # 12/18 실제 컷: nzKCMMkyLow 0:16.3~0:29.3(13초) · 무성 아님(영국 영어 내레이션) → 자막 · 뒤 0:43 'A lift crashed down 80 floors, killing the occupants'(당시 오보 · 베티 생존)는 안 씀
   start: 0.0
-  end: 15.0
-  source: "1945 뉴스릴(Reuters · British Gaumont 아카이브)"
-  subs:
-  - [0.0, 15.0, "(1945 뉴스릴 · 불탄 79층 · 구조 현장 — STT 뒤 자막 확정)"]
+  end: 13.0
+  source: "1945.7.28 당시 뉴스릴 · 'B-25 Empire State Building Crash - News Footage'"
+  who: "1945 영국 뉴스릴 내레이션"
+  subs:   # faster-whisper small + medium 일치
+  - [0.0, 4.3, "시야가 거의 0인 채, **시속 200마일**로 날던"]
+  - [4.4, 9.2, "폭격기가 엄청난 충격과 함께 **78층과 79층**에 부딪혀"]
+  - [9.3, 11.0, "벽 일곱 개를 뚫었습니다."]
   narration: []
 # ── 04 베티 루 올리버(질문 없이 이야기) ──
 - type: hf
@@ -275,12 +281,18 @@ scenes:
 # ── Q3 원음: 미스버스터즈 점프 판정 ──
 - type: quote
   chapter: 점프 실험
-  file: assets/foreign_raw/ev_clip3.mp4   # 자리표시 · 실제 컷: MythBusters(pZ2A-bPRBGM) 점프 결과 · 'Busted' 약 15초 — 받은 뒤 STT로 구간 확정
+  file: assets/foreign_raw/ev_clip3.mp4   # 12/18 실제 컷: pZ2A-bPRBGM 44:15.5~44:36.5(21초) · Q1과 2분 넘게 떨어진 다른 구간
   start: 0.0
-  end: 15.0
-  source: "Discovery 〈미스버스터즈〉 · 2004"
-  subs:
-  - [0.0, 15.0, "(실험 결과 · 점프 판정 'Busted' — STT 뒤 자막 확정)"]
+  end: 21.0
+  source: "Discovery 〈미스버스터즈〉 'Elevator of Death' · 2004"
+  who: "제이미 하이네먼 · 애덤 새비지 · 〈미스버스터즈〉"
+  subs:   # faster-whisper small + medium 일치 · 53마일 = 방송 속 낙하 속도(충돌은 51마일 ≈ 82km)
+  - [0.0, 3.1, "엘리베이터 안에서는 무중력 상태일 수 있어요."]
+  - [3.3, 7.8, "하지만 사람도 엘리베이터도 **시속 53마일**로 내려가고 있죠."]
+  - [8.8, 12.7, "시속 53마일로 뛰어오를 수 없다면,"]
+  - [12.9, 14.6, "**그냥 죽는 거예요.**"]
+  - [15.8, 17.7, "여기서 할 수 있는 건 다 했어요."]
+  - [17.8, 20.8, "이 속설은 **완전히, 최종적으로 '거짓'**입니다."]
   narration: []
 # ── 08 왜 점프는 안 될까(③ 왜였을까요) · 정답 = 눕기 ──
 - type: hf
@@ -329,12 +341,16 @@ scenes:
 # ── Q4 원음: 1854 오티스 재연 ──
 - type: quote
   chapter: 1854 줄을 끊어라
-  file: assets/foreign_raw/ev_clip4.mp4   # 자리표시 · 실제 컷: 오티스 재연 · 설명 영상(OsgFoPn4wC8) 재연 구간 약 10초 — 받은 뒤 STT로 구간 확정
+  file: assets/foreign_raw/ev_clip4.mp4   # 12/18 실제 컷: OsgFoPn4wC8 0:56.2~1:19.7(23.5초) · 영어 내레이션 + 재연 그림(영상 스스로 '재연이지 실제 사진 아님')
   start: 0.0
-  end: 10.0
-  source: "1854 오티스 시연 재연"
-  subs:
-  - [0.0, 10.0, "(1854 오티스 줄 끊기 재연 — STT 뒤 자막 확정)"]
+  end: 23.5
+  source: "Before the Switch · 2026 · 재연 그림(실제 사진 아님)"
+  who: "1854 뉴욕 크리스털 팰리스 박람회 · 엘리샤 오티스"
+  subs:   # faster-whisper small + medium 일치
+  - [0.0, 3.4, "그리고 아주 특이한 판매 시연이 열립니다."]
+  - [4.0, 10.9, "회사에 남은 배송 기록을 보면, **1854년** 뉴욕 크리스털 팰리스 박람회에 기계 한 대가 있었죠."]
+  - [11.9, 17.8, "거기서 오티스는 승강대 위에 선 채로, **들어 올리는 줄을 끊게 해** 안전장치를 보여 줬어요."]
+  - [18.3, 23.3, "회사 기록으로는, 승강대가 **겨우 몇 인치** 떨어지고 멈췄다고 합니다."]
   narration: []
 # ── 10 안전장치 4겹(질문 없이 단정 나열) ──
 - type: hf
@@ -374,6 +390,7 @@ scenes:
   items_top: 170
   items:
   - {kick: '기억나시죠?', text: '진짜 흔한 사고는', size: 64, 'on': 1, offset: 0.1}
+  tts_atempo: 1.08   # 12/18 녹음 후 장면 초당 5.5자 · 둘째 줄 5.3자(쉼 뺀 읽는 음절 기준) → 약 5.9자
   narration:
   - 처음 본 고장 2만 3,315건, 기억나시죠? 우리가 실제로 더 자주 겪는 건 떨어지는 게 아니라, 멈춰서 갇히는 일이에요.
   - 그리고 15년 넘은 승강기가 약 25만 대, 전체의 3분의 1 가까이 돼요.
