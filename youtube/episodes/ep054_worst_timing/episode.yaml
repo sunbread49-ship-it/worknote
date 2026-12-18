@@ -157,6 +157,7 @@ scenes:
   y0: 420
   y1: 820
   draw_T: 0.3
+  draw: 5.4   # 12/18 static_check 8초: 산맥 선이 '2026년 12월까지'에 끝까지 그려지게(기본 1.6초 → 5.4초)
   flags:
   - {date: '1973-01-11', val: 120.24, lab: '1973', 'on': 3, offset: 0.2}
   - {date: '1980-11-28', val: 140.52, lab: '1980', 'on': 3, offset: 0.5}
@@ -333,15 +334,15 @@ scenes:
   lh: 74
   max: 8
   bars:
-  - {lab: '1973 꼭대기', val: 7.5, show: '7.5년', col: red, 'on': 1, offset: 2.2}
-  - {lab: '1980', val: 1.9, show: '1.9년', 'on': 1, offset: 2.6}
-  - {lab: '1987', val: 1.9, show: '1.9년', 'on': 1, offset: 2.9}
-  - {lab: '2000', val: 7.2, show: '7.2년', col: red, 'on': 1, offset: 3.2}
-  - {lab: '2007', val: 5.5, show: '5.5년', 'on': 1, offset: 3.6}
-  - {lab: '2020', val: 0.5, show: '0.5년', 'on': 1, offset: 4.0}
-  - {lab: '2022', val: 2.0, show: '2.0년', 'on': 1, offset: 4.3}
+  - {lab: '1973 꼭대기', val: 7.5, show: '7.5년', col: red, 'on': 2, offset: 0.9}   # 12/18 static_check 8초: 막대를 둘째 줄 '1973년 · 2000년 · 2020년'에 맞춰 차례로
+  - {lab: '1980', val: 1.9, show: '1.9년', 'on': 2, offset: 2.0}
+  - {lab: '1987', val: 1.9, show: '1.9년', 'on': 2, offset: 2.4}
+  - {lab: '2000', val: 7.2, show: '7.2년', col: red, 'on': 2, offset: 3.4}
+  - {lab: '2007', val: 5.5, show: '5.5년', 'on': 2, offset: 4.8}
+  - {lab: '2020', val: 0.5, show: '0.5년', 'on': 2, offset: 6.6}
+  - {lab: '2022', val: 2.0, show: '2.0년', 'on': 2, offset: 7.4}
   chips:
-  - {text: '7번 모두 결국 꼭대기를 넘었다', x: 520, y: 880, color: teal, size: 38, 'on': 1, offset: 4.8}
+  - {text: '7번 모두 결국 꼭대기를 넘었다', x: 520, y: 880, color: teal, size: 38, 'on': 1, offset: 15.2}   # 12/18 static_check 8초: 셋째 줄 '일곱 번 모두'(약 3:14)에 맞춤 — on: 3으로 두면 렌더의 싱크 자동 고침이 첫 문장('결국 꼭대기를 다시 넘었거든요')으로 되돌려 첫 문장 기준 초로 잼
   src: 'S&P500 꼭대기 종가를 다시 넘은 첫날까지(가격 지수 · 배당 제외) · 계산: calc.py'
   items_x: 220
   items_top: 150

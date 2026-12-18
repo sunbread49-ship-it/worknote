@@ -366,7 +366,7 @@ scenes:
   gap: 40
   ih: 300
   parts:
-  - {no: 1, img: ev_rope.jpg, title: '줄 여러 가닥', sub: '합치면 칸 무게의 10배 넘게', 'on': 1, offset: 0.6}
+  - {no: 1, img: ev_rope.jpg, title: '줄 여러 가닥', sub: '합치면 칸 무게의 10배 넘게', 'on': 1, offset: 3.6}   # 12/18 static_check 8초(장면 1+3 재녹음 뒤): '먼저 줄은'에 맞춤
   - {no: 2, icon: '⏱', ifs: 120, title: '조속기', sub: '너무 빨라지면 감지', 'on': 2, offset: 0.2}
   - {no: 3, img: ev_machine.jpg, title: '비상 정지 장치', sub: '레일을 꽉 물고 멈춤', 'on': 2, offset: 2.6}
   - {no: 4, img: ev_pit.jpg, title: '바닥 완충기', sub: '마지막 쿠션', 'on': 3, offset: 0.4}
@@ -425,13 +425,13 @@ scenes:
   credit: ' '
   chapter: 엔딩
   cards:
-  - {img: ev_betty.jpg, x: 170, y: 380, w: 700, h: 440, pos: '50% 25%', tag: '1945 · 75층 추락 생존', 'on': 1, offset: 3.1}   # 12/18 static_check 8초 · 빈 화면 줄이기: 세 요소 간격 약 7.9초
-  - {img: ev_inside.jpg, x: 1050, y: 380, w: 700, h: 440, pos: '50% 50%', tag: '오늘 · 내가 타는 칸', 'on': 2, offset: 0.9}   # 12/18 static_check: 둘째 줄 '15년 넘은 승강기'
+  - {img: ev_betty.jpg, x: 170, y: 380, w: 700, h: 440, pos: '50% 25%', tag: '1945 · 75층 추락 생존', 'on': 1, offset: 5.9}   # 12/18 static_check 8초(재녹음 뒤 셋째 줄 8.8초): 네 구간 약 7.3초씩 — '오늘 우리를 지키는 건'
+  - {img: ev_inside.jpg, x: 1050, y: 380, w: 700, h: 440, pos: '50% 50%', tag: '오늘 · 내가 타는 칸', 'on': 2, offset: 3.2}   # 12/18 static_check: 둘째 줄 '새로 바꾸려면'
   src: '15년 넘은 승강기 약 25만 대: 뉴시스 2025.10.17 / 사진: 베티 루 올리버 · 엘리베이터 내부(네이버 이미지 검색)'
   items_x: 380
   items_top: 170
   items:
-  - {kick: '찬반 댓글로', text: '오래된 승강기, 다 바꿔야 vs 고쳐 쓰면?', size: 56, color: amb, 'on': 3, offset: 0.3}
+  - {kick: '찬반 댓글로', text: '오래된 승강기, 다 바꿔야 vs 고쳐 쓰면?', size: 56, color: amb, 'on': 3, offset: 2.0}   # 12/18 static_check: '오래된 승강기, 다 바꿔야 한다'에 맞춤
   narration:
   - 처음 본 그 질문, 기억나시죠? 점프는 답이 아니었어요. 베티를 살린 건 우연이었고, 오늘 우리를 지키는 건 170년 전 오티스가 만든 브레이크예요.
   - 그런데 15년 넘은 승강기가 25만 대. 새로 바꾸려면 아파트 주민들이 큰돈을 내야 하고, 고쳐 쓰면 돈은 아끼지만 고장은 잦아지죠.
