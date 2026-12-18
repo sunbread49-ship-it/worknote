@@ -86,7 +86,7 @@ V2 = {  # ep: (파일 접두어, 고른 안)
     "ep051_netflix_minus50": ("0111_주식_넷플릭스", "ABE"),
     "ep052_nike_minus80": ("0114_주식_나이키", "ABC"),
     "ep053_bigtech7_crash": ("0118_주식_빅테크7", "ABC"),
-    "ep054_worst_timing": ("0121_주식_최악의타이밍", "BCF"),
+    "ep054_worst_timing": ("0121_주식_최악의타이밍", "ADF"),
     "sci22_solstice_cold": ("1217_지식_동지", "BAF"),
     "sci26_bell33": ("1221_지식_제야의종", "BAE"),
     "sci24_santa_physics": ("1224_지식_산타", "BAF"),
@@ -97,7 +97,7 @@ V2 = {  # ep: (파일 접두어, 고른 안)
     "sci29_travel_ban": ("0111_지식_해외여행", "ADC"),
     "sci31_seol_train": ("0114_지식_설기차표", "ABC"),
     "sci32_padding_air": ("0118_지식_패딩", "AFB"),
-    "sci33_elevator_fall": ("0121_지식_엘리베이터", "ABC"),
+    "sci33_elevator_fall": ("0121_지식_엘리베이터", "ACF"),
 }
 # 스튜디오 '테스트 및 비교'가 이미 걸려 있어 API 교체가 막힌 편(12/17 403) → 사용자가 PC에서 직접 교체
 MANUAL = {"ep043_zeberg_sequence", "ep044_bounce_day", "ep045_dividend_exday", "ep046_sector_first_last", "ep048_wallst_forecast_nasdaq",
