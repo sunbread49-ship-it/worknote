@@ -1379,6 +1379,21 @@
    "publish_at": "2027-01-21T18:20",
    "deleted": true,
    "note": "12/18 미스버스터즈 실측 85→82km(고작 3km)로 재녹음 · 교체 삭제"
+  },
+  "sci34_samsung_noodle_s30_1": {
+   "id": "Gy00CTNBiFU",
+   "title": "삼성이 처음 판 물건, 반도체가 아니었다 #삼성 #이병철 #기업이야기 #역사 #shorts",
+   "publish_at": "2027-01-25T18:20"
+  },
+  "sci34_samsung_noodle_s30_2": {
+   "id": "bUHNJGahyqU",
+   "title": "전쟁으로 다 잃은 삼성, 다시 일으킨 돈은? #삼성 #이병철 #기업이야기 #역사 #shorts",
+   "publish_at": "2027-01-25T21:20"
+  },
+  "sci34_samsung_noodle_s30_3": {
+   "id": "rq4tiRQmIIA",
+   "title": "일흔셋에 반도체, 결과는 6개월이었다 #삼성 #이병철 #기업이야기 #역사 #shorts",
+   "publish_at": "2027-01-26T12:20"
   }
  },
  "ep010_korea_us": {
@@ -3419,6 +3434,23 @@
    "id": "HHZR9P-_1ik",
    "title": "폭락 직전 꼭대기에서만 8번 산 남자의 결말 #S&P500 #미국주식 #폭락 #백테스트 #shorts",
    "publish_at": "2027-01-21T18:20"
+  }
+ },
+ "ep055_intel_minus58": {
+  "s30_1": {
+   "id": "ozykvYSgSzw",
+   "title": "2000년 인텔 꼭대기에 산 돈, 26년 만에 본전 그리고? #인텔 #미국주식 #반도체주 #폭락 #shorts",
+   "publish_at": "2027-01-25T18:20"
+  },
+  "s30_2": {
+   "id": "8xLRg0qxMTU",
+   "title": "인텔 -58%에서 산 4번, 1년 뒤 결과는? #인텔 #미국주식 #반도체주 #폭락 #shorts",
+   "publish_at": "2027-01-25T21:20"
+  },
+  "s30_3": {
+   "id": "ZtDZ-1mnw_s",
+   "title": "인텔 역사상 최악의 하루, 정부는 아직 2.9배? #인텔 #미국주식 #반도체주 #폭락 #shorts",
+   "publish_at": "2027-01-26T12:20"
   }
  }
 }
