@@ -208,7 +208,7 @@ scenes:
   items_x: 1220
   items_top: 220
   items:
-  - {kick: '그 건물 안, 20살 안내원', text: '베티 루 올리버', size: 66, 'on': 1, offset: 0.4}
+  - {kick: '그 건물 안, 20살 안내원', text: '베티 루 올리버', size: 66, 'on': 1, offset: 3.0}   # 12/18 static_check 8초: 0.4 → 3.0
   narration:
   - 그날 건물 안엔 20살 엘리베이터 안내원 베티 루 올리버가 있었어요. 충돌 때문에 크게 다친 그녀를, 사람들은 응급처치 후 다른 엘리베이터에 태워 내려보냈죠.
   - 그런데 그 엘리베이터 줄은 충돌로 이미 상해 있었어요. 문이 닫히고, 줄이 끊어졌어요.
@@ -247,9 +247,9 @@ scenes:
   pos: '50% 30%'
   tag: 'DWG-04 · 생존자'
   chips:
-  - {text: '기네스 · 가장 긴 엘리베이터 추락 생존', x: 790, y: 380, color: amb, size: 40, 'on': 1, offset: 2.2}
-  - {text: '① 끊어진 줄이 바닥에 똬리 → 스프링', x: 790, y: 560, color: mint, size: 40, 'on': 2, offset: 0.5}
-  - {text: '② 좁은 승강로 속 공기 → 쿠션', x: 790, y: 660, color: mint, size: 40, 'on': 2, offset: 3.4}
+  - {text: '기네스 · 가장 긴 엘리베이터 추락 생존', x: 790, y: 380, color: amb, size: 40, 'on': 1, offset: 5.8}   # 12/18 static_check: '기네스'에 맞춤
+  - {text: '① 끊어진 줄이 바닥에 똬리 → 스프링', x: 790, y: 560, color: mint, size: 40, 'on': 2, offset: 2.9}
+  - {text: '② 좁은 승강로 속 공기 → 쿠션', x: 790, y: 660, color: mint, size: 40, 'on': 2, offset: 7.0}   # 12/18 static_check: ① '끊어진 줄' · ② '좁은 승강로'에 맞춤
   src: '생존 · 기네스 기록 · 전해지는 생존 이유(줄 똬리 · 공기 쿠션): Wikipedia(Betty Lou Oliver) · Guinness World Records · History.com / 사진: 목발을 짚은 베티 루 올리버(네이버 이미지 검색)'
   items_x: 790
   items_top: 200
@@ -269,9 +269,9 @@ scenes:
   lh: 170
   max: 85
   bars:
-  - {lab: '떨어지는 칸', sub: '미스버스터즈 실측 · 시속 53마일', val: 85, show: '85km/h', col: red, 'on': 1, offset: 3.2}
+  - {lab: '떨어지는 칸', sub: '미스버스터즈 실측 · 시속 53마일', val: 85, show: '85km/h', col: red, 'on': 1, offset: 7.2}   # 12/18 static_check: '떨어지는 칸의'에 맞춤
   - {lab: '점프해도', sub: '바닥 직전 점프 · 시속 51마일', val: 82, show: '82km/h', col: amb, 'on': 2, offset: 1.6}
-  dim: {a: 82, b: 85, y: 390, lab: '−3', 'on': 2, offset: 3.6}
+  dim: {a: 82, b: 85, y: 390, lab: '−3', 'on': 2, offset: 3.9}
   src: '〈미스버스터즈〉 Elevator of Death(2004) 떨어지는 칸 시속 53마일 ≈ 85km · 점프해도 51마일 ≈ 82km: Wikipedia(MythBusters 2004 season) · Discovery 방송'
   items_x: 220
   items_top: 175
@@ -330,7 +330,7 @@ scenes:
   box: [130, 170, 600, 780]
   pos: '50% 30%'
   tag: 'DWG-05 · 옛 승강기 도판'
-  led: {text: '1854', x: 850, y: 560, fs: 170, kick: '뉴욕 크리스털 팰리스 박람회', 'on': 1, offset: 0.4}
+  led: {text: '1854', x: 850, y: 560, fs: 170, kick: '뉴욕 크리스털 팰리스 박람회', 'on': 1, offset: 4.0}   # 12/18 static_check: '1854년'에 맞춤
   chips:
   - {text: '"모두 안전합니다, 여러분!"', x: 850, y: 830, color: mint, size: 44, 'on': 2, offset: 2.6}
   src: '1854 뉴욕 크리스털 팰리스 · 엘리샤 오티스 줄 끊기 시연 · "All safe, gentlemen"(전해지는 말): Otis 공식 역사 · Smithsonian · Wikipedia(Elisha Otis) / 사진: 옛 백과사전 엘리베이터 도판(네이버 이미지 검색)'
@@ -424,8 +424,8 @@ scenes:
   credit: ' '
   chapter: 엔딩
   cards:
-  - {img: ev_betty.jpg, x: 170, y: 380, w: 700, h: 440, pos: '50% 25%', tag: '1945 · 75층 추락 생존', 'on': 1, offset: 1.5}
-  - {img: ev_inside.jpg, x: 1050, y: 380, w: 700, h: 440, pos: '50% 50%', tag: '오늘 · 내가 타는 칸', 'on': 1, offset: 4.2}
+  - {img: ev_betty.jpg, x: 170, y: 380, w: 700, h: 440, pos: '50% 25%', tag: '1945 · 75층 추락 생존', 'on': 1, offset: 3.1}   # 12/18 static_check 8초 · 빈 화면 줄이기: 세 요소 간격 약 7.9초
+  - {img: ev_inside.jpg, x: 1050, y: 380, w: 700, h: 440, pos: '50% 50%', tag: '오늘 · 내가 타는 칸', 'on': 2, offset: 0.9}   # 12/18 static_check: 둘째 줄 '15년 넘은 승강기'
   src: '15년 넘은 승강기 약 25만 대: 뉴시스 2025.10.17 / 사진: 베티 루 올리버 · 엘리베이터 내부(네이버 이미지 검색)'
   items_x: 380
   items_top: 170
