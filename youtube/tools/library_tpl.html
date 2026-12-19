@@ -125,7 +125,7 @@ function draw(){
   const vis=D.eps.filter(e=>F==='전체'||e.ch===F);
   const up=vis.filter(e=>e.at);
   const days=[...new Set(up.map(e=>dayKey(e.at)))].sort();
-  const cell=(e)=>e?`<a class="cell" href="#${esc(e.ep)}"><img src="${esc(e.thumbs.A||'')}" alt=""><div><div class="ct">${esc(e.title)}</div><div class="cm"><span class="tag ${esc(e.ch)}">${esc(e.ch)}</span><span class="num">${esc(e.at.slice(11))} 공개 · ${esc(e.ep.split('_')[0])}</span></div>${e.memo?`<div class="cm warn">${esc(e.memo)}</div>`:''}</div></a>`:'<div class="empty">비어 있음</div>';
+  const cell=(e)=>e?`<a class="cell" href="#${esc(e.ep)}"><img src="${esc(e.thumbs.A||Object.values(e.thumbs||{})[0]||'')}" alt=""><div><div class="ct">${esc(e.title)}</div><div class="cm"><span class="tag ${esc(e.ch)}">${esc(e.ch)}</span><span class="num">${esc(e.at.slice(11))} 공개 · ${esc(e.ep.split('_')[0])}</span></div>${e.memo?`<div class="cm warn">${esc(e.memo)}</div>`:''}</div></a>`:'<div class="empty">비어 있음</div>';
   let g='<div class="row head"><div>공개일</div><div>주식 악어새</div><div>악어새 지식창고</div></div>';
   for(const d of days){
     const [y,m,dd]=d.split('-').map(Number);
