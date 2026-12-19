@@ -130,7 +130,7 @@ def sci():
     im.alpha_composite(glow)
     im = im.convert("RGB")
     T.logo(im, "science")
-    im, sb = sticker(im, (120, 38), [("점프하면 ", WHT), ("살까?", RED)], 104)
+    im, sb = sticker(im, (96, 38), [("엘리베이터, ", YEL), ("점프하면 ", WHT), ("살까?", RED)], 82)   # 12/19 사용자: 주어 '엘리베이터'를 문구로 크게
     curve_arrow(im, (sb[2] + 110, sb[3] + 30), (586, sb[3] - 10), (586, 468 - top - 14), w=18, head=56)   # 아래로 꺾여 칸을 가리킴
     label(im, (690, 560 - top), "85km/h", 64, YEL)
     d = ImageDraw.Draw(im)
