@@ -1,6 +1,6 @@
 """'한 색 강조 + 감정 스티커형' 썸네일 샘플 (12/18 · THUMB_PATTERNS 12/18 참고 채널 원리 응용 · 따라 하지 않음)
   공통 틀: 무채색 바탕 1장 + 주인공 하나만 빨강 + 노랑 곡선 화살표 1개 + 2~4자 스티커 1개(핵심 단어만 빨강) + 작은 증거 숫자 1~2개 · 결말 숨김
-  stock : ep054 S&P500 1970~2026 로그 차트를 회색 지형으로 · 밥의 꼭대기 8번 = 빨강 점 · 2007→2009 구간만 빨강  스티커 「꼭대기만 샀다」
+  stock : ep054 S&P500 1970~2026 로그 차트를 회색 지형으로(바탕 사진 없음 · 12/19) · 밥의 꼭대기 8번 = 빨강 점 · 2007→2009 구간만 빨강  스티커 「꼭대기만 샀다」
           데이터 = episodes/ep054_worst_timing/data/SPX.csv + result.json(buys_bob · 2007-10-09 1565.15 → 2009-03-09 676.53 = −56.8%)
   sci   : sci33 승강로 실사(Wikimedia Commons · CC BY-SA 3.0 · Harrihealey02) 흑백 · 엘리베이터 칸만 빨강  스티커 「점프하면 살까?」 · 85km/h
   python3 tools/thumb_onecolor.py [출력 폴더] → 0121_주식_썸네일샘플_한색강조.jpg · 0121_지식_썸네일샘플_한색강조.jpg · 0121_썸네일샘플_비교.jpg
@@ -77,12 +77,12 @@ def stock():
         return (X0 + (X1 - X0) * (d - t0) / (t1 - t0), Y0 + (Y1 - Y0) * (math.log(v) - lo) / (hi - lo))
 
     pts = [xy(d, v) for d, v in sp.items()]
-    # 바탕: 흑백 거래소 사진을 아주 어둡게 + 회색 지형
-    bg = ImageOps.grayscale(Image.open(ROOT / "assets/photos/wt_nyse.jpg")).convert("RGB")
-    s = max(W / bg.width, H / bg.height)
-    bg = bg.resize((int(bg.width * s) + 1, int(bg.height * s) + 1), Image.LANCZOS)
-    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
-    im = Image.blend(bg.filter(ImageFilter.GaussianBlur(3)), Image.new("RGB", (W, H), (16, 17, 20)), 0.78)
+    # 바탕: 차트만(12/19 · 거래소 사진은 네이버 검색 이미지라 라이선스 미확인 → 뺌) · 위에서 아래로 살짝 밝아지는 무채색
+    im = Image.new("RGB", (W, H), (16, 17, 20))
+    gd = ImageDraw.Draw(im)
+    for yy in range(H):
+        v = int(14 + 14 * yy / H)
+        gd.line([(0, yy), (W, yy)], fill=(v, v + 1, v + 3))
     d = ImageDraw.Draw(im)
     for yr in range(1970, 2030, 10):        # 옅은 연도 눈금
         x = xy(pd.Timestamp(f"{yr}-01-01"), sp.iloc[0])[0]
