@@ -141,6 +141,7 @@ scenes:
   template: icphoto
   credit: ' '
   chapter: 인트로
+  tts_atempo: 1.05   # 12/19 앞부분 시험: 첫 장면 초당 5.1자 → 다시 녹음(take 1)은 4.9자로 더 느려 take 0 + atempo 1.05
   full: it_hq.jpg
   full_dir: right
   pos: '35% 100%'
@@ -169,6 +170,9 @@ scenes:
   template: icphoto
   credit: ' '
   chapter: 반도체의 왕좌
+  bgv:   # 12/19 실사 영상 배경(시험 · 사용자 '적재적소'): 이야기 장면이라 카드 아래에 어둡게 · 1문장 CPU 끼우기 → 2~3문장 CPU 핀 접사(0.64배 슬로)
+  - {file: it_cpu_socket_v, at: 0, until: [2, 0.4], credit: '영상: ronbd, Pixabay'}
+  - {file: it_cpu_pins_v, at: [2, 0.0], rate: 0.64, credit: '영상: Danil_Shostak, Pixabay'}
   img: it_grove.jpg
   box: [130, 210, 820, 520]
   pos: '50% 35%'
@@ -220,6 +224,9 @@ scenes:
   template: icphoto
   credit: ' '
   chapter: 왜 26년이나?
+  bgv:   # 12/19 실사 영상 배경(시험): 과거 이야기(1~2문장)만 영상 → '그래서 지금은?'(3~4문장)부터 기존 바탕으로 돌아와 숫자 · 질문을 읽게
+  - {file: it_phone_tap_v, at: 0, until: [2, 0.4], credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: st_fab_wafer_v, at: [2, 0.0], until: [3, 0.0], rate: 0.5, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}
   img: it_fab.jpg
   box: [130, 220, 820, 520]
   pos: '50% 50%'

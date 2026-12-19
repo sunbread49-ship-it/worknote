@@ -16,7 +16,7 @@
 import csv
 from pathlib import Path
 
-from .hfscene import TEMPLATES, _esc
+from .hfscene import BGV_MARK, TEMPLATES, _esc
 from .hfstock import SFX
 
 SI, DIE, TXT = "#0D1020", "#1A2036", "#EEF1FA"
@@ -50,7 +50,8 @@ _TR = _traces()
 
 def _wrap(v, body, css, js):
     faces = "".join(f'@font-face{{font-family:"{k}";src:url("assets/{f}");}}' for k, f in FONTS55.items())
-    lay = (f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#18203A 0%,{SI} 72%)"></div>' + _TR)
+    lay = (f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#18203A 0%,{SI} 72%)"></div>' + _TR
+           + BGV_MARK)   # 12/19 실사 영상 배경(bgv mode under)은 회로 무늬 위 · 카드 아래
     over = ""
     if v.get("src"):
         over += (f'<div class="abs" style="right:40px;top:36px;max-width:1150px;{B};font-weight:600;font-size:19px;color:rgba(238,241,250,.55);text-align:right">'

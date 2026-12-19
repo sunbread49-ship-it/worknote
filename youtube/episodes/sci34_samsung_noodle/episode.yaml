@@ -130,6 +130,7 @@ scenes:
   template: sgphoto
   credit: ' '
   chapter: 인트로
+  tts_atempo: 1.05   # 12/19 앞부분 시험: 첫 장면 초당 4.8자 → 다시 녹음(take 10)은 4.7자로 더 느려 take 0 + atempo 1.05
   full: sg_shop.jpg
   pos: '60% 50%'
   sepia: true
@@ -140,6 +141,8 @@ scenes:
   - {text: '아니었다', size: 190, color: yel, on_photo: true, x: 90, y: 560, T: 0.0}
   chips:
   - {text: '88년 뒤 · 석 달 영업이익 107조 원', x: 1080, y: 820, color: red, size: 44, 'on': 2, offset: 0.4}
+  bgv:   # 12/19 실사 영상(시험 · 종이 테마라 cover = 그 문장 동안 화면 전체 실사 컷): 1938 흑백 가게 → 88년 뒤 지금의 서울
+  - {file: sg_yeouido_night_v, mode: cover, at: [2, 0.0], head: '88년 뒤 · 석 달에 107조 원', head_hl: '107조 원', head_font: S34D, credit: '영상: YounStudios, Pixabay'}
   narration:
   - 1938년 대구의 작은 가게. 삼성이 처음 판 물건은 반도체도, TV도 아니었어요.
   - 88년 뒤 올가을, 그 가게는 석 달 만에 107조 원을 벌었죠.
@@ -168,6 +171,8 @@ scenes:
   sepia: true
   stamps:
   - {text: '갈아타기', x: 1500, y: 660, size: 230, fs: 54, 'on': 2, offset: 0.8}
+  bgv:   # 12/19 실사 영상(시험): 큰 질문 문장(3)만 실사 컷 · 숫자(1~2문장)는 기존 장부 바탕에서 읽게
+  - {file: sg_lotte_night_v, mode: cover, at: [3, 0.0], head: '다음 갈아타기는?', head_hl: '갈아타기', head_font: S34D, credit: '영상: YounStudios, Pixabay'}
   src: '삼성상회 자본금 3만 원(1938): 삼성 공식 연혁 / 2026 3분기 영업이익 107조 4,405억 원: 삼성전자 공시 2026.10.29 / 사진: 별표국수 상표(네이버 이미지 검색)'
   items_x: 180
   items_top: 180
@@ -212,7 +217,10 @@ scenes:
   box: [1160, 250, 460, 620]
   pos: '50% 25%'
   stamps:
-  - {text: '73세', x: 1560, y: 760, size: 190, fs: 60, 'on': 1, offset: 2.0}
+  - {text: '73세', x: 1560, y: 760, size: 190, fs: 60, 'on': 2, offset: 0.3}   # 12/19: 1문장은 실사 컷이 덮어서 2문장 시작으로
+  bgv:   # 12/19 실사 영상(시험): 이야기 문장 1 · 3만 실사 컷(반도체 공장 · 벼) · 숫자 문장 2 · 4는 기존 카드
+  - {file: st_fab_cleanroom_v, mode: cover, at: 0, until: [2, 0.0], head: '1983 · 일흔셋에 반도체', head_hl: '반도체', head_font: S34D, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}
+  - {file: sg_rice_field_v, mode: cover, at: [3, 0.0], until: [4, 0.0], head: '반도체 = 산업의 쌀', head_hl: '산업의 쌀', head_font: S34D, credit: '영상: loilamtan, Pixabay'}
   src: '1983.2.8 도쿄 선언(73세) · 1983.12 64K D램 약 6개월 · 세계 3번째: 삼성반도체 연혁 · KBS / 2026 3분기 영업이익 107조 4천억 원 중 반도체(DS) 106조 5천억 원 = 약 99%: 삼성전자 공시 / 사진: 이병철(네이버 이미지 검색)'
   items_x: 180
   items_top: 170

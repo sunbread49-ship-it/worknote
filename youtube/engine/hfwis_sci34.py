@@ -14,7 +14,7 @@
 import json
 from pathlib import Path
 
-from .hfscene import TEMPLATES, _esc
+from .hfscene import BGV_MARK, TEMPLATES, _esc
 from .hfstock import SFX
 
 HJ, INK, RED, YEL, BLU, GRAY = "#F3EBDA", "#2B2420", "#C8352B", "#E2A92E", "#1E4BA0", "#7D746A"
@@ -37,7 +37,7 @@ _RULE = ("<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080' sty
 
 def _wrap(v, body, css, js):
     faces = "".join(f'@font-face{{font-family:"{k}";src:url("assets/{f}");}}' for k, f in FONTS34.items())
-    lay = f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#FAF4E6 0%,{HJ} 60%,#E6DAC2 100%)"></div>' + _RULE
+    lay = f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#FAF4E6 0%,{HJ} 60%,#E6DAC2 100%)"></div>' + _RULE + BGV_MARK   # 12/19 bgv under 자리(종이 테마는 cover를 권장)
     over = ""
     if v.get("src"):
         over += (f'<div class="abs" style="right:46px;top:40px;max-width:1150px;{B};font-weight:600;font-size:19px;color:rgba(43,36,32,.55);text-align:right">'

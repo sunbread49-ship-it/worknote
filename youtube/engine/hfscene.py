@@ -400,6 +400,55 @@ def _pops(v):
     return body, css, js
 
 
+BGV_MARK = "<!--BGV-->"   # 장면 도안의 _wrap이 '바탕 바로 위'에 이 표시를 두면 under 영상이 그 자리에 들어감
+
+
+def bgv_html(bgv, dur):
+    """12/19 실사 영상 배경 (사용자: 참고 영상 '뒷배경이 영상이라 다큐 같다' · '100% 아니어도 적재적소에, 합리적으로').
+    bgv: [{file: assets/video/<이름>(.mp4), at: [문장, 초], until: [문장, 초] | 'end', mode: under | cover,
+           dark: 덮개 0~1, sat: 채도, sepia: 0~1, blur: px, rate: 재생 속도(0.5~1 슬로), ss: 원본 시작 초,
+           head: 위쪽 헤드라인(cover), head_hl: 강조어, head_col, head_font, credit}]
+    under = 장면 바탕 위 · 카드 아래에 어둡게 깔림(어두운 테마용) / cover = 그 문장 동안 화면 전체를 실사 컷으로 덮음(밝은 종이 테마도 OK)
+    소리 없음 · 화면 밀기 · 확대 없음(영상 자체 움직임만) · 들어올 때 / 나갈 때 0.35초 페이드만. 반환: (under html, cover html, js)"""
+    under, cover, js = "", "", ""
+    for i, b in enumerate(bgv):
+        T, X = b["T"], min(b["X"], dur)
+        fade = float(b.get("fade", 0.35))
+        flt = (f'blur({b["blur"]}px) ' if b.get("blur") else "") + f'saturate({b.get("sat", .85)})' + (f' sepia({b["sepia"]})' if b.get("sepia") else "")
+        span = max(0.1, min(dur, X + fade) - T)
+        vid = (f'<video id="bv{i}" src="assets/{b["file"]}.mp4" muted playsinline data-start="{T:.3f}" data-duration="{span:.3f}"'
+               + (f' data-media-start="{float(b["ss"]):.3f}"' if b.get("ss") else "")
+               + (f' data-playback-rate="{float(b["rate"]):.3f}"' if b.get("rate") else "")
+               + f' style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;filter:{flt}"></video>')
+        cov = b.get("mode", "under") == "cover"
+        dk = float(b.get("dark", 0.28 if cov else 0.58))
+        shade = (f'<div class="abs" style="inset:0;background:rgba(6,8,14,{dk})"></div>'
+                 '<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5))"></div>')
+        if cov:   # 위·아래만 살짝 더 어둡게(헤드라인 · 자막 자리)
+            shade += '<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 70%,rgba(0,0,0,.5) 100%)"></div>'
+        head = ""
+        if cov and b.get("head"):
+            txt = _esc(b["head"])
+            if b.get("head_hl"):
+                txt = txt.replace(_esc(b["head_hl"]), f'<span style="color:{b.get("head_col", "#F5C542")}">{_esc(b["head_hl"])}</span>')
+            head = (f'<div id="bh{i}" class="abs" style="left:0;right:0;top:{b.get("head_y", 78)}px;text-align:center;opacity:0;'
+                    f'font-family:\'{b.get("head_font", "Pretendard")}\';font-weight:800;font-size:{b.get("head_size", 88)}px;color:#FFFFFF;'
+                    f'letter-spacing:-1px;white-space:nowrap;text-shadow:0 4px 22px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9)">{txt}</div>')
+            js += f'tl.fromTo("#bh{i}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{T + 0.25:.3f});\n'
+        cr = (f'<div class="abs" style="{"right:40px;top:36px" if cov else "left:40px;bottom:34px"};font-family:Pretendard;font-weight:600;font-size:18px;'
+              f'color:rgba(255,255,255,.55)">{_esc(b["credit"])}</div>') if b.get("credit") else ""
+        layer = f'<div id="bw{i}" class="abs" style="inset:0;opacity:0;overflow:hidden;{"z-index:50" if cov else ""}">{vid}{shade}{head}{cr}</div>'
+        js += (f'tl.set("#bw{i}",{{opacity:1}},{T:.3f});\n' if T < 0.05 else
+               f'tl.fromTo("#bw{i}",{{opacity:0}},{{opacity:1,duration:{fade},ease:"none"}},{T:.3f});\n')
+        if X < dur - 0.05:
+            js += f'tl.to("#bw{i}",{{opacity:0,duration:{fade},ease:"none"}},{X:.3f});\n'
+        if cov:
+            cover += layer
+        else:
+            under += layer
+    return under, cover, js
+
+
 def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
     if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
@@ -413,6 +462,11 @@ def build(template, v, theme, dur):
     body, css, js = TEMPLATES[template](v, th, dur)
     pb, pc, pj = _pops(v)   # 12/9 사용자: 위즈덤 장면에 가벼운 팝업 이모지 · 사진 스티커
     body, css, js = body + pb, css + pc, js + pj
+    if v.get("bgv"):   # 12/19 실사 영상 배경 (bgv_html 설명)
+        ub, cb, bj = bgv_html(v["bgv"], dur)
+        body = (body.replace(BGV_MARK, ub, 1) if BGV_MARK in body else ub + body) + cb
+        js += bj
+    body = body.replace(BGV_MARK, "")   # bgv 없는 장면은 예전과 같은 페이지(렌더 캐시 해시 유지)
     if v.get("tone") == "muted":
         css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
     if calm:   # 12/8 2차 사용자: '여백 = 글자 줄이기 아님' → 축소 · 흐리게 없앰. 무채색 바탕 · 빛 번짐/그림자만 걷어냄 (여백은 장면 설계로)
@@ -436,8 +490,9 @@ def build(template, v, theme, dur):
     return _page(th, dur, body, css, js)
 
 
-def render_frames(page, work, dur, files=None):
-    """같은 내용이면 다시 렌더하지 않음(해시). 결과: work/frames/000001.jpg …"""
+def render_frames(page, work, dur, files=None, keep_mp4=False):
+    """같은 내용이면 다시 렌더하지 않음(해시). 결과: work/frames/000001.jpg …
+    keep_mp4(12/19): 프레임 JPG를 풀지 않고 work/hf.mp4만 둠 → HFScene.draw가 mp4에서 차례로 읽음 (실사 영상 배경 장면은 JPG가 프레임당 수백 KB라 디스크 절약)"""
     work.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha1(page.encode()).hexdigest()[:12]
     fps = int(os.environ.get("HF_FPS") or S.FPS)   # 11/30: 초안은 HF_FPS=8 처럼 낮춰 빨리 (프레임은 30fps로 늘려 저장)
@@ -484,6 +539,9 @@ def render_frames(page, work, dur, files=None):
                            cwd=HF, capture_output=True, text=True)
         if r.returncode != 0 or not mp4.exists():
             raise RuntimeError("HyperFrames 렌더 실패: " + (r.stderr or r.stdout)[-800:])
+        if keep_mp4 and fps == S.FPS:
+            done.write_text(str(dur))
+            return work / "frames"
         (work / "frames").mkdir()
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4)] + (["-vf", f"fps={S.FPS}"] if fps != S.FPS else []) +
                        ["-q:v", "2", str(work / "frames/%06d.jpg")], check=True)
@@ -612,15 +670,53 @@ class HFScene(Editorial):
             files = list(self._prep_photos(v) or []) + getattr(self, "_pop_files", [])
             if v.get("pops"):
                 v["pops"] = [dict(q, X=self.line_start(q["hide"][0]) + q["hide"][1]) if q.get("hide") else q for q in v["pops"]]
+            if isinstance(self.spec.get("bgv"), list):   # 12/19 실사 영상 배경: at / until = [문장, 초] · 숫자(장면 기준 초) · 'end' (편별 _vars 덮어쓰기 뒤에 계산)
+                def _tt(x, dflt):
+                    if x is None or x == "end":
+                        return dflt
+                    return float(x) if isinstance(x, (int, float)) else self.line_start(x[0]) + x[1]
+                v["bgv"] = [dict(b, T=_tt(b.get("at"), 0.0), X=_tt(b.get("until"), self.dur)) for b in self.spec["bgv"]]
+                files += [ROOT / "assets/video" / f'{b["file"]}.mp4' for b in v["bgv"]]
             page = build(self.spec["template"], v, self.spec.get("theme", "paper"), self.dur)
-            self._fdir = render_frames(page, work, self.dur, files)
-            self._n = len(list(self._fdir.glob("*.jpg")))
+            self._fdir = render_frames(page, work, self.dur, files, keep_mp4=bool(v.get("bgv")) or os.environ.get("HF_KEEP_MP4") == "1")
+            self._n = len(list(self._fdir.glob("*.jpg"))) if self._fdir.exists() else 0
+            if not self._n:   # mp4 보관 모드: 프레임 수만 셈
+                r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets",
+                                    "-of", "csv=p=0", str(work / "hf.mp4")], capture_output=True, text=True, check=True)
+                self._n = int(r.stdout.strip().split(",")[0])
         return self._fdir
+
+    def _mp4_frame(self, i):
+        """hf.mp4의 i번째(1부터) 프레임 — 작업자 프로세스마다 ffmpeg 파이프 하나로 차례로 읽고, 건너뛰면 그 자리부터 다시 엶"""
+        st = getattr(self, "_mp4r", None)
+        if st is None or st["pid"] != os.getpid():
+            st = self._mp4r = {"pid": os.getpid(), "p": None, "next": None, "last": None, "li": None}
+        if st["li"] == i:
+            return st["last"]
+        n = S.W * S.H * 3
+        if st["p"] is None or st["next"] is None or not (st["next"] <= i < st["next"] + 45):
+            if st["p"] is not None:
+                st["p"].kill()
+                st["p"].wait()
+            st["p"] = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{(i - 1) / S.FPS:.4f}", "-i", str(self._fdir.parent / "hf.mp4"),
+                                        "-vf", f"scale={S.W}:{S.H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            st["next"] = i
+        buf = None
+        while st["next"] <= i:
+            b = st["p"].stdout.read(n)
+            st["next"] += 1
+            if len(b) < n:
+                st["next"] = None   # 끝을 넘음 → 마지막 프레임 유지
+                break
+            buf = b
+        im = Image.frombytes("RGB", (S.W, S.H), buf).convert("RGBA") if buf else (st["last"] or Image.new("RGBA", (S.W, S.H)))
+        st["last"], st["li"] = im, i
+        return im
 
     def draw(self, f, t):
         fd = self._frames()
         i = min(self._n, max(1, int(round(t * S.FPS)) + 1))
-        im = Image.open(fd / f"{i:06d}.jpg").convert("RGBA")
+        im = Image.open(fd / f"{i:06d}.jpg").convert("RGBA") if fd.exists() else self._mp4_frame(i).copy()
         if im.size != f.size:
             im = im.resize(f.size, Image.LANCZOS)
         f.paste(im, (0, 0))
