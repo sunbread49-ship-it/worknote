@@ -27,18 +27,22 @@ from thumb_onecolor import sticker, curve_arrow, label  # noqa: E402
 ROOT, W, H = T.ROOT, T.W, T.H
 EP = "ep055_intel_minus58"
 YEL, WHT, RED, BLK = T.YEL, T.WHT, (226, 38, 40), (10, 10, 12)
+INB = (40, 150, 255)                            # 인텔 파랑(검정 스티커 위에서 보이게 밝힘)
 FH, FB = T.FH, T.FB
 CH = "stock"
 PICK = ("A", "C", "G")
 
 
 def A():
-    im = sharpen(ImageEnhance.Contrast(cover(load("it_hq.jpg"), (W, H), (0.62, 0.5))).enhance(1.08), 1.3)
-    im = T.grad(vign(im, 0.4), "left", 0.94, 0.66)
-    tag(im, (64, 150), "26년 기다려 찾은 본전", 50, BLK, YEL)
-    big(im, (50, 240), "반년 만에", 120, WHT, stroke=12, maxw=760)
-    big(im, (44, 360), "-58%", 220, RED, stroke=14, maxw=760)
-    big(im, (56, 590), "지금 사면?", 96, YEL, stroke=10, maxw=740)
+    # 12/19 피드백 '인텔인지 모르겠다' → 간판 큐브(intel)를 왼쪽에 다 보이게 두고 문구는 오른쪽 · '인텔'만 노랑으로 크게
+    im = sharpen(ImageEnhance.Contrast(cover(load("it_hq.jpg"), (W, H), (0.5, 1.0))).enhance(1.08), 1.3)
+    im = T.grad(vign(im, 0.35), "right", 0.94, 0.58)
+    x0 = 690
+    tag(im, (x0 + 14, 92), "26년 기다려 찾은 본전", 46, BLK, YEL)
+    bb = big(im, (x0, 150), "인텔", 150, YEL, stroke=13)
+    big(im, (bb[2] + 18, 205), "반년 만에", 92, WHT, stroke=10, maxw=W - 40 - bb[2])
+    big(im, (x0 - 6, 330), "-58%", 210, RED, stroke=14, maxw=W - 30 - x0)
+    big(im, (x0 + 4, 570), "지금 사면?", 104, WHT, stroke=11, maxw=W - 40 - x0)
     credit(im, "사진: 인텔 본사(미국 산타클라라) · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
@@ -125,7 +129,7 @@ def F():
     now = seg[-1]
     d.ellipse((now[0] - 13, now[1] - 13, now[0] + 13, now[1] + 13), fill=RED, outline=WHT, width=4)
     T.logo(im, CH)
-    im, sb = sticker(im, (130, 40), [("또 ", WHT), ("물렸다", RED)], 120)
+    im, sb = sticker(im, (130, 40), [("인텔 ", INB), ("또 ", WHT), ("물렸다", RED)], 116)   # 12/19 주어 '인텔' 추가(인텔 파랑)
     label(im, (X0 + 20, by - 56), "26년 만에 본전", 40, WHT)
     label(im, (now[0] - 10, now[1] + 34), "-58%", 70, (255, 70, 70), anchor="ra")
     curve_arrow(im, (sb[2] + 10, sb[1] + 80), (pk[0] - 120, 60), (pk[0] - 14, pk[1] - 22))
@@ -166,8 +170,8 @@ def H_():
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
-NOTE = {"A": "A ★① 단정 · 숫자 변화(첫 장면)", "B": "B · 최악의 하루 -28.6% → ?", "C": "C ★② 시의성 '지금 사면?'",
-        "D": "D · 말풍선 + 답글", "E": "E · 한 줄 박스", "F": "F · 한 색 강조 + 스티커 '또 물렸다'",
+NOTE = {"A": "A ★① 인텔 반년 만에 -58%(간판 큐브)", "B": "B · 최악의 하루 -28.6% → ?", "C": "C ★② 시의성 '지금 사면?'",
+        "D": "D · 말풍선 + 답글", "E": "E · 한 줄 박스", "F": "F · 한 색 강조 + 스티커 '인텔 또 물렸다'",
         "G": "G ★③ 실험 타일 4장", "H": "H · 시절형 흑백 + 빨강 띠"}
 
 

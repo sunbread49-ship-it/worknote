@@ -41,7 +41,9 @@ def sepia(im, k=0.55):
 def A():
     im = sharpen(ImageEnhance.Contrast(sepia(cover(load("sg_shop.jpg"), (W, H), (0.6, 0.5)), 0.85)).enhance(1.1), 1.3)
     im = T.grad(vign(im, 0.4), "left", 0.92, 0.62)
-    tag(im, (64, 190), "1938년 대구 · 삼성 첫 상품", 48, HJ, IRED)
+    tb = tag(im, (64, 190), "1938년 대구 · 삼성 첫 상품", 48, HJ, IRED)
+    f = T.font(FB, 48)                               # 12/19 '삼성' 글자만 노랑(빨강 상자 위에서 파랑보다 잘 보임)
+    ImageDraw.Draw(im).text((64 + f.getlength("1938년 대구 · "), 190), "삼성", font=f, fill=YEL)
     big(im, (50, 280), "반도체가", 170, WHT, stroke=13, maxw=720)
     big(im, (50, 480), "아니었다", 170, YEL, stroke=13, maxw=720)
     credit(im, "사진: 1930년대 대구 삼성상회 · 네이버 이미지 검색")
@@ -119,7 +121,7 @@ def F():
     T.logo(im, CH)
     im, sb = sticker(im, (130, 40), [("이게 ", WHT), ("삼성?", RED)], 110)
     curve_arrow(im, (sb[2] + 10, sb[1] + 70), (1100, 120), (900, box[1] - 18), w=18, head=56)
-    label(im, (box[0], box[3] + 24), "1938 · 밑천 3만 원", 50, YEL)
+    label(im, (box[0], box[3] + 20), "1938 · 밑천 3만 원", 80, YEL)   # 12/19 50→80 키움
     d = ImageDraw.Draw(im)
     d.text((W - 14, H - 10), "사진: 1930년대 대구 삼성상회 · 네이버 이미지 검색", font=T.font(FB, 18),
            fill=(200, 200, 200), anchor="rd", stroke_width=3, stroke_fill=BLK)
@@ -132,9 +134,10 @@ def G():
     for x in range(120, W, 120):
         d.line([(x, 20), (x, H - 20)], fill=(232, 205, 190), width=2)
     d.rectangle((16, 16, W - 16, H - 16), outline=IRED, width=4)
-    d.text((130, 40), "삼성 88년 장부", font=T.font(FS, 62), fill=INK)
+    d.text((130, 34), "삼성", font=T.font(FS, 76), fill=IRED)
+    d.text((130 + T.font(FS, 76).getlength("삼성 "), 34), "88년 장부", font=T.font(FS, 76), fill=INK)
     rows = [("1938", None), ("1953", "설탕"), ("1969", "TV"), ("1983", "반도체"), ("2026", "접는 폰")]
-    y0, lh = 140, 86
+    y0, lh = 146, 86
     for i, (y, w) in enumerate(rows):
         yy = y0 + i * lh
         d.line([(80, yy + lh - 6), (W - 380, yy + lh - 6)], fill=(214, 160, 150), width=2)
@@ -145,12 +148,14 @@ def G():
             d.rectangle((320, yy + 4, W - 400, yy + lh - 14), fill=(226, 169, 46))
             d.text((340, yy + 4), "?", font=T.font(FS, 70), fill=INK)
     # 오른쪽 인주 도장
-    st = Image.new("RGBA", (320, 320), (0, 0, 0, 0))
+    # 12/19 '첫 줄은?' → 주어가 든 훅 '삼성이 처음 판 건?'(후보: '첫 줄, 반도체 아니다' · '3만 원으로 판 것')
+    st = Image.new("RGBA", (350, 350), (0, 0, 0, 0))
     sd = ImageDraw.Draw(st)
-    sd.ellipse((10, 10, 310, 310), outline=IRED + (240,), width=14)
-    sd.text((160, 160), "첫 줄은?", font=T.font(FS, 64), fill=IRED + (240,), anchor="mm")
+    sd.ellipse((10, 10, 340, 340), outline=IRED + (240,), width=14)
+    sd.text((175, 128), "삼성이", font=T.font(FS, 74), fill=IRED + (240,), anchor="mm")
+    sd.text((175, 218), "처음 판 건?", font=T.font(FS, 48), fill=IRED + (240,), anchor="mm")
     st = st.rotate(-12, resample=Image.BICUBIC)
-    im.paste(st, (W - 360, 220), st)
+    im.paste(st, (W - 385, 200), st)
     big(im, (80, 610), "반도체 회사의 시작은 이것", 66, WHT, stroke=8, maxw=W - 160)
     T.logo(im, CH)
     return im
@@ -174,7 +179,7 @@ def H_():
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
 NOTE = {"A": "A ★ 단정 '반도체가 아니었다'(첫 장면)", "B": "B ★ 숫자 '15만 대 · 밑천 3만 원'", "C": "C · 창업주 + 질문",
         "D": "D · 말풍선 + 답글", "E": "E · 한 줄 박스", "F": "F · 한 색 강조 + 스티커 '이게 삼성?'",
-        "G": "G ★ 장부 빈칸 '첫 줄은?'", "H": "H · 시절형 흑백 + 빨강 띠"}
+        "G": "G ★ 장부 빈칸 '삼성이 처음 판 건?'", "H": "H · 시절형 흑백 + 빨강 띠"}
 
 
 def build(sheet_to=None):
