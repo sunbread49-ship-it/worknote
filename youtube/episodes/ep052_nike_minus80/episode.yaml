@@ -242,7 +242,7 @@ scenes:
   src_tr: "자료: Wikipedia 'Just Do It' · Complex · Smart Insights(1988~1998 미국 운동화 점유율) / 사진: 나이키 매장 간판 · 네이버 블로그"
   top: 190
   shots:
-  - {img: nk_swooshbldg.jpg, pos: '50% 40%', kick: "성공 이유 ② 'Just Do It' · 1988", head: '미국 운동화 시장 점유율 1988 → 1998', tfs: 46, big_txt: '18% → 43%', bfs: 120, col: grn, sub: '왜 통했나 · 선수가 아니어도, 운동하는 사람은 누구나 주인공', cap: '나이키 매장 간판', 'on': 1, offset: 0.0, big_at: 5.0}
+  - {img: nk_swooshbldg.jpg, pos: '50% 40%', kick: "성공 이유 ② 'Just Do It' · 1988", head: '미국 운동화 시장 점유율 1988 → 1998', tfs: 46, big_txt: '18% → 43%', bfs: 120, col: grn, sub: '왜 통했나 · 선수가 아니어도, 운동하는 사람은 누구나 주인공', cap: '나이키 매장 간판', 'on': 1, offset: 0.0, big_at: 7.0}   # 12/19 static_check 8.5초 → big_at 5.0 → 7.0
   assets: [nk_swooshbldg.jpg]
   narration:
   - 둘째는 1988년에 나온 세 단어, 저스트 두 잇. 선수가 아니어도, 운동하는 사람은 누구나 주인공이라는 말이었죠. 10년 뒤 미국 운동화 시장 점유율은 18%에서 43%가 됐어요.
@@ -310,7 +310,7 @@ scenes:
   src_tr: '주가: NKE 일간 종가(Yahoo) · 1993 −50% 날 1993.12.21 → 꼭대기 회복 1995.7.27 · 우리 계산 / 자료: NBA.com / 사진: 마이클 조던 · 네이버 블로그 경유'
   top: 190
   shots:
-  - {img: nk_mj93.jpg, pos: '50% 20%', kick: '해법 · 1995.3 조던 복귀', head: '꼭대기를 되찾기까지', tfs: 50, big_txt: '넉 달', col: grn, sub: '1995.7.27 꼭대기 회복 · 그 뒤 우승 3번 더(1996~98)', cap: '마이클 조던 · 시카고 불스', 'on': 1, offset: 0.0}
+  - {img: nk_mj93.jpg, pos: '50% 20%', kick: '해법 · 1995.3 조던 복귀', head: '꼭대기를 되찾기까지', tfs: 50, big_txt: '넉 달', col: grn, sub: '1995.7.27 꼭대기 회복 · 그 뒤 우승 3번 더(1996~98)', cap: '마이클 조던 · 시카고 불스', 'on': 1, offset: 0.0, big_at: 3.6}   # 12/19 static_check 9초 → '넉 달' 말할 때
   assets: [nk_mj93.jpg]
   narration:
   - 그리고 정말로 1995년 3월, 조던이 돌아왔어요. 넉 달 뒤 나이키 주가는 꼭대기를 되찾았고, 조던은 우승 반지를 세 개 더 끼었죠.
@@ -404,7 +404,7 @@ scenes:
   src_tr: '자료: 나이키 FY25 4분기 실적 콜(2025.6.26 · 힐 aggressively rightsize) · Digiday · CNBC 2025.6 / 사진: 나이키 매장 신발 상자 · 네이버 블로그'
   top: 190
   shots:
-  - {img: nk_boxwall.jpg, pos: '50% 50%', kick: '안 ② 같은 신발만 너무 많이', head: '덩크 · 에어포스 1 · 에어 조던 1', tfs: 46, big_txt: '과잉', bfs: 150, col: red, sub: "2025.6 힐 '세 모델을 공격적으로 줄인다'", cap: '나이키 매장 신발 상자', 'on': 1, offset: 0.0, big_at: 3.0}
+  - {img: nk_boxwall.jpg, pos: '50% 50%', kick: '안 ② 같은 신발만 너무 많이', head: '덩크 · 에어포스 1 · 에어 조던 1', tfs: 46, big_txt: '과잉', bfs: 150, col: red, sub: "2025.6 힐 '세 모델을 공격적으로 줄인다'", cap: '나이키 매장 신발 상자', 'on': 1, offset: 0.0, big_at: 5.5, tag: '선수용 새 기술은 뜸했다', tag_col: red, tag_at: 12.0}   # 12/19 static_check 14초(한 장면 18초에 등장 요소 2개뿐) → big_at 3.0 → 5.5 · 2번째 줄에 같은 도안의 tag(01번과 같은 상자) 추가
   assets: [nk_boxwall.jpg]
   narration:
   - 안쪽 둘째, 같은 신발만 너무 많이 찍었어요. 줄 서서 사던 덩크, 에어포스 1, 조던 1이 흔해지자 자랑거리가 아니게 됐죠. 2025년 6월 힐은 이 세 모델을 공격적으로 줄이겠다고 했어요.
@@ -521,7 +521,7 @@ scenes:
   src_tr: '자료: 나이키 FY27 2분기 보도자료(investors.nike.com 2026.12.17) · 주가: NKE 2026.12.18 종가(장 마감) / 사진: 엘리엇 힐 · 보도 사진 · 매장 야간 간판(뉴스핌)'
   top: 190
   shots:
-  - {img: nk_hill_field.jpg, pos: '50% 20%', kick: '2026.12.17 · 2분기 성적표', head: '매출 −11% · 그중 중화권은', tfs: 50, big_txt: '−29%', col: red, sub: '매출 110.2억 달러 · 주당순이익 0.37달러(1년 전 0.53)', cap: '엘리엇 힐 · 나이키 CEO', 'on': 1, offset: 0.0, big_at: 5.0}
+  - {img: nk_hill_field.jpg, pos: '50% 20%', kick: '2026.12.17 · 2분기 성적표', head: '매출 −11% · 그중 중화권은', tfs: 50, big_txt: '−29%', col: red, sub: '매출 110.2억 달러 · 주당순이익 0.37달러(1년 전 0.53)', cap: '엘리엇 힐 · 나이키 CEO', 'on': 1, offset: 0.0, big_at: 7.8}
   - {img: nk_night.jpg, pos: '50% 40%', kick: '2026.12.18 · 다음 날 주가', head: '스포츠는 약 −1%로 버텼지만', tfs: 50, big_txt: '−6.65%', bfs: 150, col: red, sub: '종가 31.75달러 · 52주 최저 · 연간 전망은 유지', 'on': 2, offset: 0.0, big_at: 2.6}
   assets: [nk_hill_field.jpg, nk_night.jpg]
   narration:
@@ -571,7 +571,7 @@ scenes:
   concl: '1985년엔 신발 한 켤레 · 이번엔 무엇일까'
   concl_key: '무엇일까'
   concl_top: 790
-  at_n: [2, 0.4]
+  at_n: [2, 3.5]   # 12/19 static_check 9초 → 결론 줄 0.4 → 3.5
   assets: [nk_mj85.jpg, nk_mj93.jpg, nk_knight98.jpg, nk_storefront.jpg]
   narration:
   - 앞의 세 번은 4.4년, 1.6년, 5.5년 만에 결승선을 밟았어요. 네 번째 레이스는 벌써 4.2년째예요.
