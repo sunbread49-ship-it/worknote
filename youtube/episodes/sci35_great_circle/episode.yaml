@@ -1,0 +1,521 @@
+# SCI35 · 비행기는 왜 휘어 갈까 — 지도 속 직선의 비밀 + 닫혔다 열렸다 하는 하늘 + 초음속의 귀환 (12/20 아침 작업 · 2027-01-28(목) 17:50 공개 후보 · 지식 · 검색형)
+# ※ 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 전용 쇼츠 3개만 비공개 업로드
+# 비중(12/19 규칙 · draft 검수표 문장 시각으로 잼 · 5.3분): 과거 36%(115초) · 현재 28%(89초) · 미래 36%(114초) · 실사 영상 배경 89초 = 클립 뺀 시간의 35%
+#   과거 = [Q1 레이건 1983] · 04 1980년대 앵커리지 경유 · 05 KAL 007 · 06 GPS가 민간에(→ 그래서 지금은? 휴대폰) · 07 1990 하늘이 열리다(출발 안내판) · 10 콩코드 · [Q3 콩코드 마지막 착륙]
+#   현재 = 01 썸네일(인천→뉴욕 직선 vs 실제) · 02 지구본과 실(원리) · 03 북극에서 내려다보면 곧은 길 · 08 반전 2022 다시 닫힌 하늘 · [Q2 KBS 2024] · 09 지금 얼마나 더?
+#   미래 = 11 XB-1 · [Q4 XB-1 음속 돌파] · 11b X-59 · [Q5 X-59 첫 비행] · 12 그때 vs 다음(콩코드 vs 오버추어) · 13 되면 / 안 되면 + 이정표 · 14 엔딩(가 본 가장 먼 곳)
+# 선정 근거: ① EVENTS.md 검색형 후보 #10 '비행기는 왜 휘어 갈까(대권항로)' — 누구나 기내 화면 지도에서 본 장면(KBS 가족 테스트 통과)
+#   ② 설 연휴(2027.2.6~2.9) 해외여행 성수기 2주 전 ③ 그때의 아이콘(콩코드 · 레이건 1983) + 지금의 아이콘(X-59 · Boom XB-1 · 2022 러시아 하늘 우회)
+# 주인공: '1980년대 서울에서 파리로 가던 대한항공 여객기'(실제 운항 · 알래스카 앵커리지 경유 18시간 30분)
+# 반전(08 · 약 35%): 1990년 열린 시베리아 지름길이 32년 만인 2022년 다시 닫힘 → 지금 유럽행은 다시 돌아서 간다
+# 큰 질문(2분 안 · 03 끝): '하늘길을 휘게 만드는 건 세 가지 — 지구 모양, 국경, 그리고 소리' → 03 · 04~08 · 10~13 에서 하나씩 회수 · 구독 요청은 '소리' 직전(10)
+# 질문 사슬(같은 도구 2연속 금지):
+#   01 단정(그림) → [Q1] → 02 ③ 왜일까요 → 03 질문 없이(→ 그래서 지금은?) + 큰 질문 → 04 ④ 만약에 → 05 질문 없이 → 06 ⑦ 단정(→ 그래서 지금은?) → 07 ② 맞혀 보세요(몇 시간 줄었을까)
+#   → 08 반전 단정 → [Q2] → 09 질문 없이 → 10 ③ 희망은? → [Q3] → 11 질문 없이 → [Q4] → 11b ⑥ 마음속으로 → [Q5] → 12 질문 없이 → 13 잘될 것인가 → 14 엔딩 생활 질문
+# 엔딩(바로 답할 수 있는 생활 질문): '여러분이 가 본 가장 먼 곳은? 다음에 비행기 타면 좌석 화면 지도가 어느 쪽으로 휘는지 확인해 보세요' (long_pin.ASK) + 구독 · 좋아요 · 알림 설정
+#
+# ── 시각 콘셉트(engine/hfwis_sci35.py 새 도안 5종): '항공 지도 · 비행기 창문' — 옅은 하늘색 항공도 바탕 · 창문 틀 사진 · 납작한 지도 vs 북극에서 본 지도 · 출발 안내판 연표
+#
+# ── 원음 클립(type: quote · 내레이션 쉼) 5자리 — www.youtube.com 이 이 환경에서 막혀 영상 열어 보기 · 구간 확인 못 함 → 웹 검색(youtube.com 결과)으로 찾은 링크 · 대략 구간(받은 뒤 STT로 컷 확정)
+#   합계 약 65초 · 그때의 아이콘(레이건 1983 · 콩코드 2003) + 지금의 아이콘(KBS 2024 · XB-1 2025 · X-59 2025)
+#   Q1 fl_clip1 (01 뒤 · 약 10초 · 과거) 1983.9.5 레이건 대국민 연설 'Soviet attack on Korean airliner' https://www.youtube.com/watch?v=vLvECO9hEu8 (약 14초 · 대안 LdkgVSOvvX0)
+#   Q2 fl_clip2 (08 뒤 · 현재) KBS 9시 뉴스 2024.11.19 '우크라전쟁 1000일 앞…전쟁이 바꾼 비행 항로' https://www.youtube.com/watch?v=wSRgJz2M8Tk (약 15초 · 대안 연합뉴스 b_toH_0iAyQ · UpKkiVYOLuU)
+#   Q3 fl_clip3 (10 뒤 · 과거) 2003.10.24 콩코드 마지막 착륙(히스로) https://www.youtube.com/watch?v=8tyMkC5AkaI (약 10초 · 음악 없는 현장음 구간 · 대안 TUb_WpWCwUk)
+#   Q4 fl_clip4 (11 뒤 · 미래) 2025.1.28 Boom XB-1 음속 돌파(Boom 공식) https://www.youtube.com/watch?v=927Kotgj0RA (약 12초 · 관제 교신 'Mach 1' 구간)
+#   Q5 fl_clip5 (11b 뒤 · 미래) 2025.10.28 NASA X-59 첫 비행 https://www.youtube.com/watch?v=EdeKVMANcSs (약 12초 · NASA · 퍼블릭 도메인)
+#
+# ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
+#   대권 거리(구면 · 반지름 6,371km · 계산 engine/hfwis_sci35.gc_km): 인천~파리 8,928km · 인천~뉴욕 11,090km(가장 북쪽 북위 77.8도) · 인천~앵커리지 6,099km · 앵커리지~파리 7,521km
+#   메르카토르 지도: 그린란드 약 216만㎢ vs 아프리카 약 3,000만㎢ = 약 14배(브리태니커 · NASA)
+#   1980년대 서울~파리: 앵커리지 경유 14,520km · 18시간 30분 → 1990.3 소련 영공(시베리아) 항로 10,914km · 약 3,600km 짧고 3시간 30분~4시간 30분 빨라짐 · 영공 통과료 편당 약 8,000달러 · 연료 약 2만 달러 절약(서울신문 1990.3.28)
+#     1990.3.28 KE903 첫 모스크바 · 3.31 KE913 첫 여객편(서울신문 · 대한항공 연혁)
+#   KAL 007: 1983.9.1 뉴욕 → 앵커리지 → 김포 · 사할린 근처 소련 전투기 격추 · 269명 사망 / 레이건 대국민 연설 1983.9.5(UCSB American Presidency Project)
+#     1983.9.16 백악관 성명: 개발 중인 GPS를 완성되면 민간 항공기도 쓰게 하겠다(Reagan Library · 촉매였다는 해석은 논쟁 있음 → '그 뒤' 표현) · 2000.5 선택적 이용성(SA) 해제 → 오차 약 100m → 약 20m 수준(미국 정부 GPS.gov)
+#   2022.3 러시아 하늘 우회: 대한항공 인천~런던 · 파리 · 프랑크푸르트 등 중국 · 카자흐스탄 · 튀르키예 쪽으로 우회 · 비행시간 약 1시간 30분~2시간 45분 늘어(2022.3 보도 · 연합뉴스TV · SBS)
+#     Skift 2026.11.2: 일본 · 한국 · 대만 항공사는 안전 때문에 러시아 하늘을 피함 · 연료 약 13.8% 더 · 핀에어: 한국 · 일본 노선 2~4시간 더
+#   콩코드: 1976.1.21 상업 취항 · 마하 2.04 · 약 100석 · 2003.10.24 마지막 비행(British Airways)
+#   Boom XB-1: 2025.1.28 첫 초음속(마하 1.122 · 모하비 · Boom · NPR) · 2025.2.10 마하 1.18 · 오버추어 목표 64~80석 · 마하 1.7(Boom 발표 · 일정은 회사 목표)
+#   NASA X-59: 2025.10.28 첫 비행(팜데일) · 2026.6.5 첫 초음속(마하 1.0 수준 · NASA Quesst 블로그) · 주민 소음 조사 일정 미발표
+#   미국 육지 위 초음속 금지(1973) 해제 추진: 2025.6.6 트럼프 행정명령 'Leading the World in Supersonic Flight'(백악관) → FAA 규정 개정 진행(확정 전 → 화면 '추진')
+# ── 사진 (assets/photos/fl_*.json) ──
+#   fl_kal_old · fl_globe · fl_concorde(CC BY-SA 2.0 · Can Pac Swire · 위키미디어) · fl_xb1(CC BY-SA 4.0 · Schierbecker · 위키미디어) · fl_x59 · fl_x59air · fl_overture · fl_overture_ua(네이버 이미지 검색)
+# ── 실사 영상 배경(assets/video/fl_*_v · plane_*_v · Pixabay 실사 · AI 아님 · 종이 테마 → cover) ──
+#   fl_window_v · fl_globe_v · fl_alaska_v · fl_aurora_v · fl_board_v · fl_terminal_v · fl_radar_v · fl_cockpit_v · fl_cloud_wing_v · plane_takeoff_v · runway_v
+title: "인천→뉴욕 비행기, 왜 북극 쪽으로 휘어 갈까?"
+series_tag: 일상 속 과학
+clip_theme: science
+style: wisdom
+channel:
+  name: 악어새 지식창고
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  tone: ivory
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  say:
+    1983년: 천구백팔십삼 년
+    1990년: 천구백구십 년
+    1976년: 천구백칠십육 년
+    2003년: 이천삼 년
+    2022년: 이천이십이 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    2027년: 이천이십칠 년
+    11,090km: 만 천구십 킬로미터
+    8,928km: 팔천구백이십팔 킬로미터
+    14,520km: 만 사천오백이십 킬로미터
+    3,600km: 삼천육백 킬로미터
+    78도: 칠십팔 도
+    18시간 30분: 열여덟 시간 삼십 분
+    14배: 십사 배
+    269명: 이백육십구 명
+    007편: 공공칠 편
+    KAL: 케이에이엘
+    GPS: 지피에스
+    X-59: 엑스 오십구
+    XB-1: 엑스비 원
+    NASA: 나사
+youtube:
+  title: "인천→뉴욕 비행기, 왜 북극 쪽으로 휘어 갈까?"
+  tags: [대권항로, 비행기항로, 비행기는왜휘어갈까, 메르카토르, 지도의비밀, 시베리아항로, 러시아영공, 대한항공, KAL007, GPS, 초음속여객기, 콩코드, X59, 붐수퍼소닉, 악어새지식창고]
+  playlist: "🔬 일상 속 과학"
+chapter_titles:
+  인트로: 인천→뉴욕, 자로 그은 직선 vs 진짜 길
+  지구본과 실: 가장 짧은 길은 휘어 보인다
+  북극에서 보면: 휘어진 길이 곧은 길
+  돌아가던 하늘: 1980년대 서울→파리 18시간 30분
+  1983년 9월 1일: KAL 007
+  그 뒤: GPS가 내 손 안에
+  하늘이 열리다: 1990 시베리아 지름길
+  반전: 32년 만에 다시 닫힌 하늘
+  지금: 얼마나 더 돌아가나
+  더 빨리: 콩코드의 퇴장
+  초음속의 귀환: XB-1 · X-59
+  그때 vs 다음: 콩코드 vs 오버추어
+  잘될까?: 되면 · 안 되면 · 이정표
+  엔딩: 가 본 가장 먼 곳은?
+scenes:
+# ── 01 [현재] 인트로 (0~약 9초) · 첫 화면 = 썸네일 A(지도 위 직선 vs 휘는 길) ──
+- type: hf
+  template: flmap
+  credit: ' '
+  chapter: 인트로
+  proj: merc
+  lon0: 95
+  lon1: 315
+  latc: 48
+  yc: 640
+  routes:
+  - {via: [[126.45, 37.46], [-73.78, 40.64]], kind: straight, col: gray, w: 6, dash: '14 12', plane: false, lab: '자로 그은 직선', lab_ll: [205, 41], dx: -120, dy: 20, 'on': 1, offset: 0.3, d: 0.8}
+  - {via: [[126.45, 37.46], [-73.78, 40.64]], kind: gc, col: red, w: 9, lab: '실제 가장 짧은 길', lab_ll: [190, 76], dx: -150, dy: 30, 'on': 1, offset: 1.4, d: 1.6}
+  cities:
+  - {name: 인천, ll: [126.45, 37.46], dx: -40, dy: 22, T: 0.1}
+  - {name: 뉴욕, ll: [-73.78, 40.64], dx: -50, dy: 22, T: 0.1}
+  stamps:
+  - {text: 'ICN', sub: '→ JFK', x: 1180, y: 740, 'on': 1, offset: 0.2}
+  src: '대권(구면 위 가장 짧은 길) 계산: 인천~뉴욕 11,090km · 가장 북쪽 북위 77.8도 / 지도: 메르카토르 · Natural Earth'
+  items_x: 60
+  items_top: 190
+  items:
+  - {kick: '왜 북극 쪽으로?', text: '휘어 가는 비행기', size: 64, 'on': 1, offset: 0.1}
+  narration:
+  - 인천에서 뉴욕 가는 비행기, 지도에 자를 대면 이 직선이죠. 그런데 가장 짧은 길은 북극 바로 옆, 북위 78도까지 휘어 올라가요.
+# ── Q1 [과거] 원음(약 9초~): 1983.9.5 레이건 대국민 연설 (vLvECO9hEu8 · 구간은 받은 뒤 STT) ──
+- type: quote
+  chapter: 인트로
+  file: assets/foreign_raw/fl_clip1.mp4
+  start: 0.0
+  end: 14.0
+  source: "1983.9.5 백악관 대국민 연설"
+  who: "로널드 레이건 당시 미국 대통령"
+  subs:
+  - [0.0, 14.0, "(받은 뒤 STT로 자막 확정)"]
+  narration: []
+# ── 02 [현재 · 원리] ③ 왜일까요 · 지구본과 실 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 지구본과 실
+  bgv:
+  - {file: fl_globe_v, mode: cover, at: 0, until: [2, 0.0], head: '지구본 위에 실을 대면?', head_hl: '실', head_font: F35D, credit: '영상: fxeditor, Pixabay'}
+  img: fl_globe.jpg
+  box: [150, 250, 860, 520]
+  pos: '50% 50%'
+  chips:
+  - {text: '지도 = 둥근 지구를 납작하게 편 그림', x: 1100, y: 330, color: blu, size: 38, 'on': 2, offset: 0.3}
+  - {text: '그린란드 ≈ 아프리카? 실제론 14배 차이', x: 1100, y: 440, color: red, size: 38, 'on': 3, offset: 0.4}
+  src: '메르카토르 지도: 1569 · 고위도일수록 크게 늘어남 / 그린란드 약 216만㎢ · 아프리카 약 3,000만㎢(브리태니커) / 사진: 지구본(네이버 이미지 검색)'
+  items_x: 1100
+  items_top: 180
+  items:
+  - {kick: '왜일까요?', text: '지도는 거짓말을 한다', size: 60, 'on': 2, offset: 0.1}
+  narration:
+  - 왜 그럴까요? 지구본 위 두 도시에 실을 팽팽하게 대 보면 답이 나와요.
+  - 우리가 보는 지도는 둥근 지구를 납작하게 펴 놓은 그림이거든요. 위로 갈수록 땅이 옆으로 쭉 늘어나요.
+  - 그래서 지도에선 그린란드가 아프리카만 해 보이지만, 실제론 아프리카가 14배나 커요.
+# ── 03 [현재] 질문 없이 · 북극에서 내려다보면(→ 그래서 지금은?) + 큰 질문 ──
+- type: hf
+  template: flmap
+  credit: ' '
+  chapter: 북극에서 보면
+  proj: polar
+  cx: 1240
+  cy: 560
+  R: 450
+  rot: 206
+  lat_min: 15
+  bgv:
+  - {file: it_phone_tap_v, mode: cover, at: [2, 0.0], until: [3, 0.0], head: '휴대폰 지도 · 기내 화면', head_hl: '기내 화면', head_font: F35D, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  routes:
+  - {via: [[126.45, 37.46], [-73.78, 40.64]], kind: gc, col: red, w: 9, lab: '곧은 길 11,090km', lab_ll: [170, 72], dx: -130, dy: -70, 'on': 1, offset: 0.8, d: 1.4}
+  cities:
+  - {name: 인천, ll: [126.45, 37.46], dx: -90, dy: 14, T: 0.3}
+  - {name: 뉴욕, ll: [-73.78, 40.64], dx: 24, dy: 14, T: 0.3}
+  chips:
+  - {text: '휴대폰 항공편 지도도 납작한 지도', x: 120, y: 520, color: blu, size: 36, 'on': 2, offset: 0.1}
+  - {text: '① 지구 모양  ② 국경  ③ 소리', x: 120, y: 660, color: red, size: 42, 'on': 3, offset: 1.6}
+  src: '극 방위 도법(북극 중심) · 대권 = 구면 위 가장 짧은 길(계산: hfwis_sci35.gc_km) / 지도: Natural Earth'
+  items_x: 120
+  items_top: 200
+  items:
+  - {kick: '북극 위에서 보면', text: '휜 길이 곧은 길', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 이번엔 지구를 북극 위에서 내려다볼게요. 아까 휘어 보이던 길이 이렇게 곧은 길이 돼요.
+  - 그래서 지금도 휴대폰 항공편 지도나 기내 화면에선 비행기가 늘 휘어 가는 것처럼 보이는 거죠.
+  - 그런데 하늘길을 휘게 만드는 건 지구 모양만이 아니에요. 국경, 그리고 소리. 오늘은 이 세 가지를 하나씩 풀어 볼게요.
+# ── 04 [과거] ④ 만약에 · 1980년대 서울→파리, 소련 하늘이 닫혀 앵커리지로 ──
+- type: hf
+  template: flmap
+  credit: ' '
+  chapter: 돌아가던 하늘
+  proj: polar
+  cx: 1240
+  cy: 560
+  R: 450
+  rot: 210
+  lat_min: 15
+  shade:
+  - {name: Russia, col: red, op: 0.35, lab: '닫힌 하늘(소련)', lab_ll: [90, 60], fs: 36, 'on': 1, offset: 4.6}
+  routes:
+  - {via: [[126.45, 37.46], [2.55, 49.0]], kind: gc, col: gray, w: 5, dash: '10 10', plane: false, 'on': 2, offset: 0.2, d: 0.8}
+  - {via: [[126.45, 37.46], [-149.99, 61.17], [2.55, 49.0]], kind: gc, col: red, w: 8, lab: '앵커리지 경유 18시간 30분', lab_ll: [-150, 61], dx: 50, dy: -70, 'on': 2, offset: 1.2, d: 2.2}
+  cities:
+  - {name: 서울, ll: [126.45, 37.46], dx: -20, dy: 22, T: 0.3}
+  - {name: 파리, ll: [2.55, 49.0], dx: -20, dy: 22, T: 0.3}
+  - {name: 앵커리지, ll: [-149.99, 61.17], dx: -70, dy: 24, col: red, 'on': 2, offset: 1.6}
+  src: '1980년대 서울~파리: 알래스카 앵커리지 경유 14,520km · 18시간 30분(서울신문 1990.3.28) / 소련 영공 = 1991년 이전 국경 대신 지금 러시아 지도로 표시 / 지도: Natural Earth'
+  bgv:
+  - {file: fl_cockpit_v, mode: cover, at: 0, until: [1, 4.0], head: '1985년 · 서울에서 파리로', head_hl: '1985년', head_font: F35D, credit: '영상: Josh_Malic, Pixabay'}
+  items_x: 80
+  items_top: 200
+  items:
+  - {kick: '만약 1985년이라면?', text: '서울 → 파리', size: 64, 'on': 1, offset: 4.2}
+  narration:
+  - 만약 1985년에 서울에서 파리로 간다면 어땠을까요? 가장 짧은 길은 소련 하늘을 지나는데, 그 하늘은 닫혀 있었어요.
+  - 그래서 비행기는 태평양을 건너 알래스카 앵커리지에 내려 기름을 넣고, 북극을 넘어 파리로 갔죠. 18시간 30분이 걸렸어요.
+# ── 05 [과거] 질문 없이 · 1983.9.1 KAL 007 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 1983년 9월 1일
+  bgv:
+  - {file: fl_alaska_v, mode: cover, at: 0, until: [2, 0.0], head: '1983 · 앵커리지', head_hl: '앵커리지', head_font: F35D, credit: '영상: YuriiKarpenko, Pixabay'}
+  img: fl_kal_old.jpg
+  box: [150, 250, 860, 520]
+  pos: '50% 50%'
+  sepia: true
+  stamps:
+  - {text: '269명', sub: '1983.9.1', col: red, x: 1500, y: 640, 'on': 2, offset: 1.8}
+  chips:
+  - {text: '항로를 벗어나 사할린 근처 소련 하늘로', x: 1100, y: 360, color: red, size: 38, 'on': 2, offset: 0.5}
+  src: 'KAL 007: 1983.9.1 뉴욕 → 앵커리지 → 김포 · 사할린 근처 소련 전투기 격추 · 269명 사망(ICAO 1993 보고서 · 위키백과) / 사진: 1980년대 대한항공 747(네이버 이미지 검색)'
+  items_x: 1100
+  items_top: 200
+  items:
+  - {kick: '1983년 9월 1일', text: 'KAL 007', size: 72, color: red, 'on': 2, offset: 0.1}
+  narration:
+  - 1983년 9월 1일, 뉴욕을 떠나 앵커리지에서 기름을 넣은 대한항공 007편이 서울로 향했어요.
+  - 그런데 비행기는 조금씩 길을 벗어나 소련 하늘로 들어갔고, 사할린 근처에서 소련 전투기에 격추됐어요. 269명이 숨졌죠.
+# ── 06 [과거 → 그래서 지금은?] ⑦ 단정 · GPS가 민간으로 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 그 뒤
+  bgv:
+  - {file: fl_radar_v, mode: cover, at: 0, until: [2, 0.0], head: '1983.9.16 · 백악관', head_hl: 'GPS', head_font: F35D, credit: '영상: Matthias_Groeneveld, Pixabay'}
+  - {file: fl_terminal_v, mode: cover, at: [3, 0.0], head: '그래서 지금은?', head_hl: '지금', head_font: F35D, credit: '영상: Life-Of-Vids, Pixabay'}
+  chips:
+  - {text: '군사용 GPS → 민간 비행기도 쓰게', x: 160, y: 420, color: blu, size: 48, 'on': 1, offset: 0.4}
+  - {text: '2000년 · 오차 수백 m → 수십 m', x: 160, y: 540, color: grn, size: 48, 'on': 2, offset: 2.4}
+  src: '1983.9.16 백악관 성명(Reagan Library): 개발 중인 GPS를 완성되면 민간 항공기에도 개방 · KAL 007이 계기였다는 해석은 논쟁 있음 / 2000.5.1 선택적 이용성(SA) 해제(GPS.gov)'
+  items_x: 160
+  items_top: 220
+  items:
+  - {kick: '그 뒤', text: '길을 잃지 않게', size: 64, 'on': 2, offset: 0.1}
+  narration:
+  - 이 일이 있고 2주 뒤, 미국 정부는 군사용으로 만들던 GPS를 민간 비행기도 쓰게 하겠다고 발표했어요.
+  - 그리고 2000년, 민간 GPS의 오차가 수백 미터에서 수십 미터로 확 줄었죠.
+  - 그래서 지금은요? 여러분 휴대폰 지도의 파란 점, 택시 앱의 도착 시간이 모두 그 GPS 위에서 돌아가요.
+# ── 07 [과거] ② 맞혀 보세요 · 1990 하늘이 열리다(출발 안내판) ──
+- type: hf
+  template: flboard
+  credit: ' '
+  chapter: 하늘이 열리다
+  bgv:
+  - {file: fl_ice_v, mode: cover, at: [2, 0.0], until: [3, 0.0], head: '1990년 3월 · 시베리아 위로', head_hl: '시베리아', head_font: F35D, credit: '영상: TungArt7, Pixabay'}
+  top: 360
+  lh: 120
+  rows:
+  - {cells: ['1985', '서울 → 앵커리지 → 파리', '18:30', '돌아서'], 'on': 1, offset: 0.8}
+  - {cells: ['1990', '서울 → 시베리아 → 파리', '약 14:30', '지름길'], col: '#7CE0A6', 'on': 3, offset: 0.2, hi_at: [3, 1.2]}
+  chips:
+  - {text: '3,600km 짧게 · 4시간 가까이 빨리', x: 160, y: 720, color: grn, size: 44, 'on': 3, offset: 0.4}
+  src: '1990.3 대한항공 소련 영공 통과 서울~파리: 10,914km(앵커리지 경유 14,520km보다 약 3,600km 짧음) · 3시간 30분~4시간 30분 단축 · 3.28 KE903 첫 모스크바(서울신문 1990.3.28)'
+  items_x: 160
+  items_top: 200
+  items:
+  - {kick: '맞혀 보세요', text: '하늘이 열리면 몇 시간 줄까?', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 맞혀 보세요. 그 닫힌 하늘이 열리면, 파리까지 몇 시간이 줄어들까요?
+  - 냉전이 끝나 가던 1990년 3월, 대한항공 여객기가 처음으로 소련 하늘, 시베리아를 지나 유럽으로 날았어요.
+  - 정답은 4시간 가까이. 길은 3,600km 짧아졌고, 앵커리지는 더 이상 들를 필요가 없었죠.
+# ── 08 [현재 · 반전 약 35%] 단정 · 32년 만에 다시 닫힌 하늘 ──
+- type: hf
+  template: flmap
+  credit: ' '
+  chapter: 반전
+  proj: merc
+  lon0: -20
+  lon1: 220
+  latc: 45
+  yc: 600
+  shade:
+  - {name: Russia, col: red, op: 0.35, lab: '2022.3 · 다시 닫힘', lab_ll: [95, 62], fs: 38, 'on': 1, offset: 1.4}
+  routes:
+  - {via: [[126.45, 37.46], [-0.45, 51.47]], kind: gc, col: gray, w: 5, dash: '10 10', plane: false, 'on': 1, offset: 0.3, d: 0.8}
+  - {via: [[126.45, 37.46], [87.6, 43.8], [51.4, 41.0], [28.8, 41.0], [-0.45, 51.47]], kind: gc, col: blu, w: 8, lab: '중국 · 중앙아시아 · 튀르키예로 우회', lab_ll: [60, 33], dx: -200, dy: 10, 'on': 2, offset: 0.3, d: 2.0}
+  cities:
+  - {name: 인천, ll: [126.45, 37.46], dx: -20, dy: 22, T: 0.3}
+  - {name: 런던, ll: [-0.45, 51.47], dx: -40, dy: -60, T: 0.3}
+  src: '2022.3 러시아 영공 우회: 대한항공 유럽 노선 중국 · 카자흐스탄 · 튀르키예 쪽 우회(연합뉴스TV · SBS 2022.3) · 우회 경로는 대략 그림 / 지도: Natural Earth'
+  items_x: 1220
+  items_top: 720
+  items:
+  - {kick: '그런데 반전', text: '32년 만에 다시 닫힌 하늘', size: 50, color: red, 'on': 1, offset: 0.1}
+  narration:
+  - 그런데 2022년 3월, 그 지름길이 32년 만에 다시 닫혀요. 러시아가 우크라이나를 침공했거든요.
+  - 지금 유럽행 비행기는 중국과 중앙아시아, 튀르키예 쪽으로 크게 돌아서 가요.
+# ── Q2 [현재] 원음: KBS 9시 뉴스 2024.11.19 '전쟁이 바꾼 비행 항로' (wSRgJz2M8Tk · 약 15초) ──
+- type: quote
+  chapter: 반전
+  file: assets/foreign_raw/fl_clip2.mp4
+  start: 0.0
+  end: 15.0
+  source: "KBS 9시 뉴스 · 2024.11.19"
+  who: "KBS 뉴스"
+  subs:
+  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정)"]
+  narration: []
+# ── 09 [현재] 질문 없이 · 지금 얼마나 더? ──
+- type: hf
+  template: flnum
+  credit: ' '
+  chapter: 지금
+  bgv:
+  - {file: fl_board_v, mode: cover, at: [3, 0.0], head: '돌아가는 만큼 · 비싸진다', head_hl: '비싸진다', head_font: F35D, credit: '영상: ucuzucuyorum, Pixabay'}
+  nums:
+  - {kick: '유럽행 비행시간', show: '+2~4시간', x: 170, y: 380, col: red, fs: 120, 'on': 1, offset: 1.0}
+  - {kick: '기름', show: '약 14% 더', x: 1010, y: 380, col: red, fs: 120, 'on': 2, offset: 0.6}
+  src: '우회 비행시간: 대한항공 1시간 30분~2시간 45분(2022.3 보도) · 핀에어 한국 · 일본 노선 2~4시간(Skift 2026.11.2) / 연료 약 13.8% 더(Skift 2026.11.2)'
+  items_x: 170
+  items_top: 200
+  items:
+  - {kick: '지금 · 2026년', text: '얼마나 더 돌아갈까', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 그렇게 돌아가면 유럽까지 길게는 2시간에서 4시간이 더 걸려요.
+  - 기름도 14% 가까이 더 들죠.
+  - 그 비용은 결국 우리 비행기표값에 얹혀요. 지금 하늘길을 휘게 만드는 건 지구 모양보다 국경인 셈이에요.
+# ── 10 [과거 → 미래] ③ 희망은? · 더 빨리 — 콩코드 · 구독 요청은 '소리' 직전 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 더 빨리
+  bgv:
+  - {file: fl_cloud_wing_v, mode: cover, at: 0, until: [3, 0.0], head: '돌아가도 빨리 가면?', head_hl: '빨리', head_font: F35D, credit: '영상: wserrano, Pixabay'}
+  img: fl_concorde2.jpg
+  box: [150, 250, 860, 520]
+  pos: '50% 50%'
+  chips:
+  - {text: '1976~2003 · 음속의 2배 · 약 100석', x: 1100, y: 330, color: blu, size: 38, 'on': 3, offset: 0.4}
+  - {text: '③ 소리 — 육지 위 초음속 금지', x: 1100, y: 440, color: red, size: 40, 'on': 4, offset: 0.4}
+  src: '콩코드: 1976.1.21 상업 취항 · 마하 2.04 · 약 100석 · 2003.10.24 마지막 비행(British Airways) / 미국 육지 위 민간 초음속 금지 1973(FAA) / 사진: 콩코드(네이버 이미지 검색)'
+  items_x: 1100
+  items_top: 180
+  items:
+  - {kick: '그럼 희망은?', text: '돌아가도, 빨리', size: 60, 'on': 3, offset: 0.1}
+  narration:
+  - 그럼 희망은 없을까요? 길을 못 줄이면, 더 빨리 날면 되죠.
+  - 그 이야기로 가기 전에, 영상이 재밌다면 구독 한 번 눌러 주세요.
+  - 사실 50년 전에 이미 있었어요. 소리보다 두 배 빨랐던 여객기, 콩코드예요.
+  - 하지만 쾅 하는 소닉붐 때문에 육지 위로는 초음속으로 날 수 없었고, 2003년 마지막 비행을 했죠.
+# ── Q3 [과거] 원음: 2003.10.24 콩코드 마지막 착륙 (8tyMkC5AkaI · 약 10초 · 현장음) ──
+- type: quote
+  chapter: 더 빨리
+  file: assets/foreign_raw/fl_clip3.mp4
+  start: 0.0
+  end: 10.0
+  source: "2003.10.24 런던 히스로 · 콩코드 마지막 착륙"
+  who: "BBC 중계"
+  subs:
+  - [0.0, 10.0, "(받은 뒤 STT로 자막 확정)"]
+  narration: []
+# ── 11 [미래] 질문 없이 · 초음속의 귀환 ① Boom XB-1 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 초음속의 귀환
+  bgv:
+  - {file: runway_v, mode: cover, at: 0, until: [2, 4.0], head: '22년 뒤 · 다시 음속', head_hl: '음속', head_font: F35D, credit: '영상: Life-Of-Vids, Pixabay'}
+  img: fl_xb1.jpg
+  box: [150, 250, 860, 520]
+  pos: '50% 50%'
+  chips:
+  - {text: '2025.1.28 · 마하 1.12', x: 1100, y: 330, color: blu, size: 42, 'on': 2, offset: 4.4}
+  - {text: '목표 여객기 오버추어 · 64~80석', x: 1100, y: 440, color: grn, size: 40, 'on': 2, offset: 6.0}
+  src: 'Boom XB-1: 2025.1.28 첫 초음속 마하 1.122(모하비 · Boom · NPR) / 오버추어 64~80석 · 마하 1.7(Boom 발표 · 일정은 회사 목표) / 사진: XB-1(Schierbecker · CC BY-SA 4.0 · 위키미디어 공용)'
+  items_x: 1100
+  items_top: 180
+  items:
+  - {kick: '2025년 1월', text: '작은 초음속기', size: 64, 'on': 2, offset: 4.1}
+  narration:
+  - 그런데 22년 만에, 다시 음속을 넘는 민간 비행기가 나타났어요.
+  - 2025년 1월, 미국 스타트업 붐의 작은 시험기 XB-1이 소리보다 빠르게 날았죠. 이 회사는 다음엔 승객 80명을 태울 여객기를 만들겠다고 해요.
+# ── Q4 [미래] 원음: 2025.1.28 Boom XB-1 음속 돌파 (927Kotgj0RA · 약 12초) ──
+- type: quote
+  chapter: 초음속의 귀환
+  file: assets/foreign_raw/fl_clip4.mp4
+  start: 0.0
+  end: 12.0
+  source: "Boom Supersonic · 2025.1.28 모하비"
+  who: "XB-1 시험 비행 관제 교신"
+  subs:
+  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정)"]
+  narration: []
+# ── 11b [미래] ⑥ 마음속으로 · NASA X-59 '쾅' 대신 '쿵' ──
+- type: hf
+  template: flvs
+  credit: ' '
+  chapter: 초음속의 귀환
+  vy: 300
+  vh: 380
+  sides:
+  - {img: fl_concorde2.jpg, kick: '콩코드 · 1976', text: '쾅!', sub: '소닉붐 · 육지 위 금지', col: red, 'on': 1, offset: 1.0}
+  - {img: fl_x59air.jpg, kick: 'NASA X-59 · 2025', text: '쿵…', sub: '자동차 문 닫는 소리 목표', col: grn, 'on': 2, offset: 0.4}
+  vs_at: [2, 0.2]
+  src: 'NASA X-59: 2025.10.28 첫 비행 · 2026.6.5 첫 초음속 · 목표 소음 약 75 PLdB(자동차 문 닫는 소리 수준 · NASA Quesst) / 2025.6.6 행정명령으로 육지 위 초음속 금지 해제 추진(백악관) / 사진: 콩코드 · X-59(네이버 이미지 검색)'
+  items_x: 170
+  items_top: 200
+  items:
+  - {kick: '마음속으로 골라 보세요', text: '어느 소리가 더 시끄러울까', size: 56, 'on': 1, offset: 0.1}
+  narration:
+  - 마음속으로 골라 보세요. 콩코드의 쾅과, 이 비행기의 소리 중 어느 쪽이 클까요?
+  - NASA의 X-59는 소닉붐을 자동차 문 닫는 쿵 소리 정도로 줄이는 게 목표예요. 그래야 육지 위로도 날 수 있으니까요.
+# ── Q5 [미래] 원음: 2025.10.28 NASA X-59 첫 비행 (EdeKVMANcSs · 약 12초) ──
+- type: quote
+  chapter: 초음속의 귀환
+  file: assets/foreign_raw/fl_clip5.mp4
+  start: 0.0
+  end: 12.0
+  source: "NASA · 2025.10.28 팜데일"
+  who: "NASA X-59 첫 비행"
+  subs:
+  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정)"]
+  narration: []
+# ── 12 [미래] 그때 vs 다음 · 질문 없이 (숫자 1~2개) ──
+- type: hf
+  template: flnum
+  credit: ' '
+  chapter: 그때 vs 다음
+  bgv:
+  - {file: plane_takeoff_v, mode: cover, at: [3, 0.0], head: '하늘길을 휘게 한 세 가지', head_hl: '세 가지', head_font: F35D, credit: '영상: Vimeo-Free-Videos, Pixabay'}
+  nums:
+  - {kick: '콩코드(1976)', show: '마하 2.0', sub: '약 100석 · 표값 아주 비쌈', x: 170, y: 380, col: blu, fs: 110, 'on': 1, offset: 0.8}
+  - {kick: '오버추어(목표)', show: '마하 1.7', sub: '64~80석 · 바다 위 위주', x: 1010, y: 380, col: grn, fs: 110, 'on': 2, offset: 0.4}
+  src: '콩코드 마하 2.04 · 약 100석 / 오버추어 마하 1.7 · 64~80석(Boom 발표 · 일정 · 사양은 회사 목표)'
+  items_x: 170
+  items_top: 200
+  items:
+  - {kick: '그때 vs 다음', text: '조금 느려도, 더 많이', size: 58, 'on': 2, offset: 0.1}
+  narration:
+  - 콩코드는 음속의 2배로 날았지만, 100석 남짓에 표값이 너무 비쌌어요.
+  - 새 여객기는 조금 느린 대신 연료를 덜 쓰고, 더 많은 사람을 싸게 태우는 게 목표예요.
+  - 지구 모양, 국경, 소리. 하늘길을 휘게 하던 세 가지 중 소리가 먼저 풀릴지도 몰라요.
+# ── 13 [미래] 잘될 것인가 · 되면 / 안 되면 + 이정표 ──
+- type: hf
+  template: flphoto
+  credit: ' '
+  chapter: 잘될까?
+  bgv:
+  - {file: fl_aurora_v, mode: cover, at: 0, until: [2, 0.0], head: '그래서 잘될까?', head_hl: '잘될까', head_font: F35D, credit: '영상: 6696758, Pixabay'}
+  img: fl_overture.jpg
+  box: [150, 250, 860, 480]
+  pos: '50% 50%'
+  chips:
+  - {text: '되면 · 바다 건너는 길이 훨씬 짧아짐', x: 1100, y: 300, color: grn, size: 38, 'on': 2, offset: 0.2}
+  - {text: '안 되면 · 또 비싼 표 · 소음 반대', x: 1100, y: 400, color: red, size: 38, 'on': 2, offset: 2.2}
+  - {text: '① X-59 주민 소음 조사 결과', x: 1100, y: 530, color: blu, size: 36, 'on': 3, offset: 0.8}
+  - {text: '② 육지 위 초음속 규정 확정', x: 1100, y: 620, color: blu, size: 36, 'on': 3, offset: 1.8}
+  - {text: '③ 러시아 하늘이 다시 열릴까', x: 1100, y: 710, color: blu, size: 36, 'on': 3, offset: 2.8}
+  src: 'X-59 주민 소음 조사: NASA 계획(일정 미발표) / 육지 위 초음속: 2025.6.6 행정명령 → FAA 규정 개정 진행 / 사진: 오버추어 그림(Boom · 네이버 이미지 검색 · 실물 아님)'
+  items_x: 1100
+  items_top: 170
+  items:
+  - {kick: '그래서 잘될까?', text: '되면 · 안 되면', size: 56, 'on': 2, offset: 0.1}
+  narration:
+  - 그래서 잘될까요? 하늘 위의 소리를 정말 줄일 수 있을까요?
+  - 되면 태평양 같은 바다를 건너는 시간이 확 줄어요. 안 되면 콩코드처럼 비싼 표와 소음 반대에 다시 막히겠죠.
+  - 앞으로 확인할 건 세 가지예요. X-59가 동네 위를 날며 받는 주민 소음 평가, 육지 위 초음속 규정이 바뀌는지, 그리고 러시아 하늘이 다시 열리는지.
+# ── 14 [미래] 엔딩 · 첫 장면 콜백 + 생활 질문 ──
+- type: hf
+  template: flmap
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: fl_window_v, mode: cover, at: [1, 5.0], head: '가 본 가장 먼 곳은?', head_hl: '가장 먼 곳', head_font: F35D, credit: '영상: JoshuaWoroniecki, Pixabay'}
+  proj: merc
+  lon0: 95
+  lon1: 315
+  latc: 48
+  yc: 640
+  routes:
+  - {via: [[126.45, 37.46], [-73.78, 40.64]], kind: straight, col: gray, w: 6, dash: '14 12', plane: false, 'on': 1, offset: 0.2, d: 0.6}
+  - {via: [[126.45, 37.46], [-73.78, 40.64]], kind: gc, col: red, w: 9, 'on': 1, offset: 0.6, d: 1.4}
+  cities:
+  - {name: 인천, ll: [126.45, 37.46], dx: -40, dy: 22, T: 0.1}
+  - {name: 뉴욕, ll: [-73.78, 40.64], dx: -50, dy: 22, T: 0.1}
+  src: '대권 계산 · 지도: Natural Earth'
+  items_x: 60
+  items_top: 190
+  items:
+  - {kick: '다음 비행 때 확인!', text: '좌석 화면 지도', size: 60, 'on': 1, offset: 0.1}
+  narration:
+  - 처음 본 인천에서 뉴욕 가는 길. 휘어 보였던 그 길이 사실 가장 곧은 길이었어요. 다음에 비행기를 타면 좌석 화면 지도가 어느 쪽으로 휘는지 한번 확인해 보세요.
+  - 여러분이 비행기로 가 본 가장 먼 곳은 어디인가요? 댓글로 알려 주세요.
+- type: outro
+  chapter: 엔딩
+  heading: '가 본 가장 먼 곳은?'
+  highlight: 가장 먼 곳
+  sub: '다음 비행 땐 좌석 화면 지도 확인!'
+  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  signature_on: 2
+  narration:
+  - 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 이야기도 놓치지 않아요.
+  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.

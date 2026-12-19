@@ -369,3 +369,5 @@ from . import hfwis_ep054  # noqa: E402,F401  12/18 ep054 세계 최악의 타�
 from . import hfwis_sci33  # noqa: E402,F401  12/18 sci33 엘리베이터(승강로 청사진 ev*)
 from . import hfwis_ep055  # noqa: E402,F401  12/19 ep055 인텔 -58%(실리콘 칩 다이 · 회로 기판 ic*)
 from . import hfwis_sci34  # noqa: E402,F401  12/19 sci34 삼성 국수 가게(쌀가게 장부 · 국수 상표 · 공장 굴뚝 sg*)
+from . import hfwis_ep056  # noqa: E402,F401  12/20 ep056 노보 -74%(약국 처방전 · 알약 블리스터 nv*)
+from . import hfwis_sci35  # noqa: E402,F401  12/20 sci35 비행기 대권항로(항공 지도 · 비행기 창문 fl*)
