@@ -11,7 +11,7 @@ OUT = ROOT / "out/sci34_samsung_noodle"
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 FR = str(ROOT / "assets/fonts/Pretendard-Medium.otf")
 
-CLIPS = [('Q1 · 약 5초 자리', 'https://www.youtube.com/watch?v=5neHs3Xpx44', '약 14초', '1995.3.9 구미 애니콜 화형식 뉴스 · 대안 FyWZd6HZSP0'), ('Q2', 'https://www.youtube.com/watch?v=8Tngem2twtA', '약 12초', '이병철 창업 · 정미소 이야기 · 대안 MBC 소비더머니 vNQ4KOEdAQY'), ('Q3', 'https://www.youtube.com/watch?v=mS38kF6hTB8', '약 15초', 'KBS 역사저널 그날 · 1983 도쿄 선언 · 대안 8NvGYWNhSU4(64K 6개월)'), ('Q4', 'https://www.youtube.com/watch?v=Eyt_qTQT8HY', '약 15초', '1993 이건희 프랑크푸르트 육성 · 대안 PvfGK2ONpDs'), ('Q5', 'https://www.youtube.com/watch?v=bYYWwcyRsG8', '약 10초', '2026.7 갤럭시 언팩(런던) 폴드8 · 대안 dI51g-Psyn0')]
+CLIPS = [('Q1 · 약 7초 자리 · 현재(새로)', 'https://www.youtube.com/watch?v=HbO3BnCX10Y', '약 14초', 'KBS 2026.10.8 삼성전자 3분기 영업이익 107조 · 국내 첫 분기 100조 · 대안 MBC UhAqdvKPFcg · JTBC iOkSRM-4BIg'), ('Q2 · 과거(유지)', 'https://www.youtube.com/watch?v=Eyt_qTQT8HY', '약 15초', '1993.6.7 이건희 프랑크푸르트 육성 · 대안 PvfGK2ONpDs'), ('Q3 · 현재(새로)', 'https://www.youtube.com/watch?v=Rzy8av2dP4c', '약 14초', '삼성전자 107조 실적에도 빠진 주가 · 대안 메모리 고점론 hVPA2gTTr34'), ('Q5 · 미래(새로 · CES 뒤 교체)', 'https://www.youtube.com/watch?v=lwW4ACTg0js', '약 12초', '삼성 첫 휴머노이드 CES 2027 공개 예고 · 대안 rilfPpmlnrk · CES(1/6~9) 실제 공개 영상 나오면 교체')]
 
 
 def shorts():

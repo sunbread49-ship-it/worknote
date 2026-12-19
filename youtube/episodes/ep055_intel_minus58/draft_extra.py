@@ -11,7 +11,7 @@ OUT = ROOT / "out/ep055_intel_minus58"
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 FR = str(ROOT / "assets/fonts/Pretendard-Medium.otf")
 
-CLIPS = [('Q1 · 약 5초 자리', 'https://www.youtube.com/watch?v=dQKOCxlB0cU', '약 14초', '2026.10.30 인텔 실적 발표 다음 날 폭락 뉴스 · 대안 6qyaj3IJXoI'), ('Q2', 'https://www.youtube.com/watch?v=o0bMN9xh9hM', '약 10초', '1997 인텔 버니 피플 광고(펜티엄 MMX) · 광고 음악 10초 이내'), ('Q3', 'https://www.youtube.com/watch?v=DAniWPTYZUM', '약 15초', '2025.8.22 트럼프 정부 지분 10% 발표 · 대안 klpTdFd-8Cc'), ('Q4', 'https://www.youtube.com/watch?v=DKkNUW9GAdE', '약 14초', '2025.9.18 젠슨 황 · 립부 탄 공동 발표(엔비디아 50억 달러)'), ('Q5', 'https://www.youtube.com/watch?v=Q_jRGB-sWE0', '약 14초', '2026.10.29 인텔 3분기 실적 발표 · 립부 탄 CEO')]
+CLIPS = [('Q1 · 약 5초 자리 · 현재', 'https://www.youtube.com/watch?v=dQKOCxlB0cU', '약 14초', '2026.10.30 인텔 실적 발표 다음 날 폭락 뉴스 · 대안 6qyaj3IJXoI'), ('Q2 · 과거', 'https://www.youtube.com/watch?v=DAniWPTYZUM', '약 12초', '2025.8.22 트럼프 정부 지분 10% 발표 · 대안 klpTdFd-8Cc'), ('Q3 · 현재', 'https://www.youtube.com/watch?v=Q_jRGB-sWE0', '약 14초', '2026.10.29 인텔 3분기 실적 발표 · 립부 탄 CEO'), ('Q4 · 미래(새로)', 'https://www.youtube.com/watch?v=LvNlwDAfTBA', '약 15초', '2026.4.22 테슬라 1분기 실적 발표 · 머스크 \'Intel 14A\' 언급 구간(긴 원본 → STT로 14A 검색) · 짧은 대안 youtube.com/shorts/uUa5f5f97SQ'), ('Q5 · 미래(새로)', 'https://www.youtube.com/watch?v=TMGyj5BFHv0', '약 15초', '2026.11.18 TomorrowX Summit 립부 탄 × 개빈 베이커 · TSMC 따라잡기 · 18A 첫 외부 고객 구간')]
 
 
 def shorts():

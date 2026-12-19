@@ -143,7 +143,8 @@ def t_icphoto(v, th, dur):
     body, js = "", ""
     if v.get("full"):   # 첫 장면 = 기본 썸네일 A 그대로(사진 꽉 + 왼쪽 어둡게)
         body += (f'<div class="abs" style="inset:0;overflow:hidden"><div class="abs" id="phfi" style="inset:0;background:url(assets/{v["full"]}) {v.get("pos", "center")}/cover;filter:contrast(1.08)"></div>'
-                 f'<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(6,8,18,.93) 0%,rgba(6,8,18,.66) 46%,rgba(6,8,18,0) 74%)"></div></div>')
+                 f'<div class="abs" style="inset:0;background:linear-gradient({"270deg" if v.get("full_dir") == "right" else "90deg"},rgba(6,8,18,.93) 0%,rgba(6,8,18,.66) 46%,rgba(6,8,18,0) 74%)"></div></div>')
+        # 12/19 v2: full_dir right = 썸네일 A처럼 간판 왼쪽 · 글자 오른쪽(그라데이션 방향만 반대)
         js += f'tl.fromTo("#phfi",{{scale:1.0}},{{scale:1.03,duration:{max(dur, .5):.2f},ease:"none"}},0);\n'
     if v.get("img"):
         x, y, w, h = v.get("box", [110, 190, 1000, 640])
