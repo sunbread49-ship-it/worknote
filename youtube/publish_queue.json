@@ -3252,7 +3252,7 @@
   "id": "USlJAIp19F8",
   "at": "2027-01-14T18:20",
   "note": "ep052_nike_minus80 전용쇼츠1",
-  "done": null
+  "done": "replaced 12/19 12/19 v4 새 대본(실적 반영 · -82.1%) · 삭제"
  },
  {
   "channel": "science",
@@ -3263,10 +3263,17 @@
  },
  {
   "channel": "stock",
+  "id": "8x4xrvGj0vk",
+  "at": "2027-01-14T18:20",
+  "note": "ep052_nike_minus80 전용쇼츠1",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "CLe00A-crkI",
   "at": "2027-01-14T21:20",
   "note": "ep052_nike_minus80 전용쇼츠2",
-  "done": null
+  "done": "replaced 12/19 12/19 v4 새 대본(실적 반영 · -82.1%) · 삭제"
  },
  {
   "channel": "science",
@@ -3277,16 +3284,30 @@
  },
  {
   "channel": "stock",
+  "id": "LYQqpN7Z-i4",
+  "at": "2027-01-14T21:20",
+  "note": "ep052_nike_minus80 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
   "id": "N3SrjEBXuaI",
   "at": "2027-01-15T12:20",
   "note": "ep052_nike_minus80 전용쇼츠3",
-  "done": null
+  "done": "replaced 12/19 12/19 v4 새 대본(실적 반영 · -82.1%) · 삭제"
  },
  {
   "channel": "science",
   "id": "4t6G7WU-t-M",
   "at": "2027-01-15T12:20",
   "note": "sci31_seol_train 전용쇼츠3",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "PPJLpC4fArM",
+  "at": "2027-01-15T12:20",
+  "note": "ep052_nike_minus80 전용쇼츠3",
   "done": null
  },
  {
