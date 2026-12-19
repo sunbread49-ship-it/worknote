@@ -10,6 +10,8 @@
     subs:                 # 한국어 자막 [시작, 끝, 글] — 클립 시작 기준 초 · **노랑** !!빨강!! 강조 그대로 됨
     - [0.0, 3.2, "바닥은 이미 봤어요."]
     narration: []         # 있으면 내레이션(도입 한마디)이 먼저 → 그동안 첫 화면 정지 · 어둡게 → 그다음 클립
+  선택(12/19 정적인 어닝콜 · 인터뷰): bgv: {file: <assets/video 이름>, rate: 0.6, ss: 0} → 원음은 그대로, 화면은 실사 영상 배경(어둡게)
+       + 원본 화면은 처음 orig_secs(기본 1.5초)만 크게 → 오른쪽 위 작은 창(pip)으로(pip: false 면 작은 창 없이 출처 배지만) · 이름표는 클립 내내(who_dur)
   선택: crop_bottom: 0.16 (원본 아래 이름표 가리기 · 비율 유지 확대) · badge_pos: tr|tl · width: 0.88 (화면 폭 대비) · volume: 1.0 (원본 소리 배율) · bgm_duck: 0.06 (클립 동안 BGM 배율) · who_dur: 3.5
 
 장면 길이 = (내레이션 길이) + (end - start) + 약 0.4초. 자막은 채널 내레이션 자막과 같은 함수(scenes._sub_img)로 그려지고
@@ -65,6 +67,26 @@ class QuoteClip(Scene):
             raise SystemExit(f"[quote] 장면 {self.idx}: 프레임을 못 뽑았습니다 ({self.src.name} {self.a}~{self.b})")
         self._cur = (None, None)
         self._mask = _round_mask(self.vw, self.vh, 22)
+        self.bgdir = None
+        if sp.get("bgv"):   # 12/19 정적인 클립: 실사 영상 배경 프레임(어둡게 · 슬로) 캐시
+            b = sp["bgv"]
+            bsrc = ROOT / "assets/video" / f'{b["file"]}.mp4'
+            rate, ss = float(b.get("rate", 1.0)), float(b.get("ss", 0))
+            L = self.clip_len + 4.0
+            self.bgdir = cache / f'bgv_{b["file"]}_{rate:.2f}_{ss:.1f}_{L:.1f}_{float(b.get("dark", 0.42)):.2f}'
+            if not self.bgdir.exists():
+                tmp = self.bgdir.with_name(self.bgdir.name + ".tmp")
+                shutil.rmtree(tmp, ignore_errors=True)
+                tmp.mkdir(parents=True)
+                k = 1 - float(b.get("dark", 0.42))
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", f"{ss:.2f}", "-i", str(bsrc), "-t", f"{L / rate:.2f}", "-an",
+                                "-vf", f"setpts=PTS/{rate:.3f},fps={S.FPS},scale={S.W}:{S.H}:force_original_aspect_ratio=increase,crop={S.W}:{S.H},"
+                                       f"eq=saturation=0.85,colorchannelmixer=rr={k:.3f}:gg={k:.3f}:bb={k:.3f},format=yuvj420p",
+                                "-t", f"{L:.2f}", "-q:v", "3", str(tmp / "%05d.jpg")], check=True)
+                tmp.rename(self.bgdir)
+            self.bgn = len(list(self.bgdir.glob("*.jpg")))
+            self.pw, self.ph_ = 512, 288
+            self.pmask = _round_mask(self.pw, self.ph_, 14)
 
     def _crop(self):
         """crop_bottom: 0~0.3 · 원본 화면 아래쪽(원본 채널 이름표 등)을 잘라냄 · 비율 유지(가운데 위쪽 기준 확대)"""
@@ -145,7 +167,45 @@ class QuoteClip(Scene):
             self._bgim = im
         return self._bgim
 
+    def _draw_bgv(self, f, t):
+        """정적인 클립: 실사 배경 + 처음 orig_secs 원본 크게 → 오른쪽 위 작은 창"""
+        sp = self.spec
+        bi = max(1, min(self.bgn, int(t * S.FPS) + 1))
+        f.paste(Image.open(self.bgdir / f"{bi:05d}.jpg").convert("RGB"), (0, 0))
+        tau = t - self.clip_t0
+        idx = int(tau * S.FPS + 1e-6) + 1 if tau > 0 else 1
+        fr = self._frame(idx)
+        o0 = float(sp.get("orig_secs", 1.5))
+        big = 1 - G.clamp((tau - o0) / 0.35)            # 큰 창 사라짐
+        small = G.clamp((tau - o0 - 0.15) / 0.35)       # 작은 창 나타남
+        if sp.get("pip", True) is False:   # 원본 화면을 처음 orig_secs 뒤엔 아예 안 보임(예: 원본 그림이 AI 생성) → 출처 배지만 오른쪽 위
+            if sp.get("source") and small > 0:
+                G.blit(f, _badge("출처 · " + str(sp["source"])), (S.W - 56, 118), small, "rt")
+            small = 0
+        if big > 0:
+            tile = fr.convert("RGBA")
+            tile.putalpha(self._mask.point(lambda v: int(v * big)))
+            f.alpha_composite(tile, (self.vx, self.vy))
+        if small > 0:
+            px, py = S.W - self.pw - 56, 118
+            tile = fr.resize((self.pw, self.ph_), Image.BILINEAR).convert("RGBA")
+            tile.putalpha(self.pmask.point(lambda v: int(v * small)))
+            f.alpha_composite(tile, (px, py))
+            G.blit(f, _frame_line(self.pw, self.ph_), (px, py), small, "lt")
+            if sp.get("source"):
+                G.blit(f, _badge("출처 · " + str(sp["source"])), (px + self.pw, py + self.ph_ + 14), small, "rt")
+        if sp.get("source") and big > 0:
+            G.blit(f, _badge("출처 · " + str(sp["source"])), (self.vx + self.vw - 22, self.vy + 22), 0.95 * big, "rt")
+        if sp.get("who"):
+            o = G.appear(tau, 0.25, 0.35)
+            if o > 0:
+                G.blit(f, _who(str(sp["who"])), (100 - (1 - o) * 30, S.H - 330), o, "lb")
+        if sp.get("bgv", {}).get("credit"):
+            G.blit(f, _credit(sp["bgv"]["credit"]), (40, S.H - 30), 0.9, "lb")
+
     def draw(self, f, t):
+        if self.bgdir is not None:
+            return self._draw_bgv(f, t)
         f.paste(self._bg(), (0, 0))
         tau = t - self.clip_t0
         idx = int(tau * S.FPS + 1e-6) + 1 if tau > 0 else 1
@@ -194,6 +254,11 @@ def _frame_line(w, h):
 @lru_cache(maxsize=16)
 def _badge(text):
     return G.pill(text, "SemiBold", 24, (232, 234, 240), (10, 12, 18, 200), pad=(18, 8))
+
+
+@lru_cache(maxsize=8)
+def _credit(text):
+    return G.text_img(text, "SemiBold", 18, (255, 255, 255, 140))
 
 
 @lru_cache(maxsize=1)

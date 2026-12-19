@@ -141,7 +141,8 @@ scenes:
   template: icphoto
   credit: ' '
   chapter: 인트로
-  tts_atempo: 1.05   # 12/19 앞부분 시험: 첫 장면 초당 5.1자 → 다시 녹음(take 1)은 4.9자로 더 느려 take 0 + atempo 1.05
+  tts_speed: '템포 아주 빠르고 경쾌하게, 쇼츠처럼 쉼 없이 몰아치듯. 문장 사이 쉼은 아주 짧게.'   # 12/19 본 녹음: 앞부분 시험 첫 장면 초당 5.1자(take 0 + atempo 1.05) → 말 빠르기 지시로 다시 녹음(묶음 01 · 01b)
+  tts_atempo: 1.05   # 12/19 빠르기 지시 take도 초당 5.37자 → atempo 1.05(사용자 상한)로 5.6자
   full: it_hq.jpg
   full_dir: right
   pos: '35% 100%'
@@ -157,13 +158,14 @@ scenes:
 # ── Q1 [현재] 원음(약 5초~): 2026.10.30 인텔 폭락 뉴스 (dQKOCxlB0cU · 구간은 받은 뒤 STT) ──
 - type: quote
   chapter: 인트로
-  file: assets/foreign_raw/it_clip1.mp4   # 자리표시 · 실제 컷 받으면 덮어쓰기(episodes/ep055_intel_minus58/clip_slots.py)
+  file: assets/foreign_raw/it_clip1.mp4   # 12/19 실제 컷(clip_slots.py CUTS 1) · dQKO는 받아 보니 10/30 폭락 뉴스가 아니라 2026.1 뉴스 → 09 뒤로 옮김 · 인트로는 트럼프 회견 '인텔은 세계 최대 칩 회사였다'
   start: 0.0
-  end: 14.0
-  source: "2026.10.30 인텔 실적 발표 다음 날 뉴스"
-  who: "인텔 주가 −28.6% · 역사상 최악의 하루"
-  subs:
-  - [0.0, 14.0, "(받은 뒤 STT로 자막 확정)"]
+  end: 12.9
+  source: "CNBC-TV18 · 2025.8.22 백악관"
+  who: "도널드 트럼프 미국 대통령"
+  subs:   # faster-whisper small + medium 일치 · Intel was the biggest, most powerful chip company in the world. And then they started leaving… foreign countries, in particular, Taiwan.
+  - [0.1, 5.2, "인텔은 세계에서 **가장 크고 강한** 칩 회사였어요."]
+  - [5.3, 12.9, "그런데 떠나기 시작했죠. 외국으로, **특히 대만으로요.**"]
   narration: []
 # ── 01b [과거 → 지금으로 치면] 질문 없이 · 반도체의 왕좌(핵심어 '왕좌' 처음) · 인텔 인사이드 스티커(엔딩 노트북 스티커 질문의 복선) ──
 - type: hf
@@ -275,19 +277,26 @@ scenes:
 # ── Q2 [과거] 원음: 2025.8.22 트럼프 '정부 지분 10%' (DAniWPTYZUM · 약 12초) ──
 - type: quote
   chapter: 반전
-  file: assets/foreign_raw/it_clip2.mp4
+  file: assets/foreign_raw/it_clip2.mp4   # clip_slots.py CUTS 2 · 같은 회견 1:42.7~1:59.9(클립 1과 40초 떨어진 구간)
   start: 0.0
-  end: 12.0
-  source: "2025.8.22 백악관"
+  end: 17.2
+  source: "CNBC-TV18 · 2025.8.22 백악관"
   who: "도널드 트럼프 미국 대통령"
-  subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정)"]
+  subs:   # small 'pay us' · medium 'pass'(뜻 안 통함) → 'pay us' · 6.5~11.4초(small · medium 다름 'for the kid I don't get it…')는 자막 뺌
+  - [0.3, 3.0, "회사 지분 **10%**를 우리에게 내라고 했죠."]   # I think you should pay us 10% of your company,
+  - [3.7, 6.5, "그랬더니 좋다더군요. **100억 달러**쯤 되죠."]   # and they said yes. That's about $10 billion
+  - [11.4, 14.3, "미국을 파트너로 두면 좋을 거라고 했죠."]   # I think it would be good having the United States as your partner.
+  - [14.3, 17.2, "그는 동의했어요. 그쪽에도 **아주 좋은 거래**예요."]   # He agreed… I think it's a great deal for them.
   narration: []
 # ── 05 [과거 → 지금] 질문 없이 · 정부 · 엔비디아 → 지금도 2.5~2.9배 이익 ──
 - type: hf
   template: icphoto
   credit: ' '
   chapter: 반전
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 이야기 문장 1~2 사람들(정부 · 투자자) · 3 회로 기판(지금 이익) — 국회의사당 · 케이블 컷은 움직임이 작아 static_check에 걸려 바꿈
+  - {file: it_crowd_v, at: 0, until: [3, 0.0], rate: 0.9, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: it_pcb_v, at: [3, 0.0], credit: '영상: nanoslavic, Pixabay'}
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
   img: it_lutnick.jpg
   box: [130, 210, 820, 570]
   pos: '50% 40%'
@@ -312,6 +321,8 @@ scenes:
   template: icdays
   credit: ' '
   chapter: 최악의 하루
+  bgv:   # 12/19 차트 장면이지만 설명 3문장(4분기 전망 · PC)에서 화면이 8초 넘게 멈춰 static_check에 걸림 → 그 문장만 노트북 키보드 실사(어둡게)
+  - {file: it_keyboard_v, at: [3, 0.0], credit: '영상: PhotoDhaba, Pixabay'}
   bw: 230
   gap: 80
   base: 420
@@ -335,19 +346,24 @@ scenes:
 # ── Q3 [현재] 원음: 2026.10.29 인텔 3분기 실적 발표 · 립부 탄 (Q_jRGB-sWE0) ──
 - type: quote
   chapter: 최악의 하루
-  file: assets/foreign_raw/it_clip3.mp4
+  file: assets/foreign_raw/it_clip3.mp4   # clip_slots.py CUTS 3 · 실적 발표 콜 17:13.4~17:23.8(10.4초 · 핵심 한 문장) · 전화 음성 + 정지 화면(정적) → 원음 + 실사 배경(서버실) + 이름표 · 원본 화면은 처음 1.5초 → 작은 창
   start: 0.0
-  end: 14.0
-  source: "인텔 2026년 3분기 실적 발표 · 2026.10.29"
+  end: 10.4
+  source: "인텔 3분기 실적 발표 콜 · 2026.10.29"
   who: "립부 탄 인텔 CEO"
-  subs:
-  - [0.0, 14.0, "(받은 뒤 STT로 자막 확정)"]
+  who_dur: 10.0
+  bgv: {file: st_fab_cleanroom_v, rate: 0.6, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}   # 서버실 컷은 움직임이 작아 static_check에 걸림 → 클린룸
+  subs:   # small + medium 일치 · In recent weeks, our customers began signaling a PC slowdown based on the memory prices and availability.
+  - [0.3, 6.6, "최근 몇 주 새 고객사들이 **PC 둔화** 신호를 보내기 시작했어요."]
+  - [6.6, 10.3, "메모리 값과 물량 때문이죠."]
   narration: []
 # ── 07 [현재] ② 맞혀 보세요 · 지금 인텔 성적표 — 파운드리 적자 · 55년 만의 증자 ──
 - type: hf
   template: icnum
   credit: ' '
   chapter: 지금 성적표
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 숫자 문장 1~2는 기존 바탕 · 3문장(증자 · 공장 지을 돈)만 공사 현장
+  - {file: it_build_v, at: [3, 0.0], credit: '영상: bellergy, Pixabay'}
   nums:
   - {kick: '3분기 매출 · 1년 새 +21%', show: '165억 달러', x: 170, y: 400, col: grn, fs: 96, 'on': 1, offset: 2.2}
   - {kick: '파운드리 한 분기 적자', show: '−18.5억 달러', x: 1010, y: 400, col: red, fs: 96, 'on': 2, offset: 1.6}
@@ -389,42 +405,68 @@ scenes:
   - 경쟁자는 어디까지 와 있을까요? 남의 칩을 만들어 주는 시장은 대만 TSMC가 74%를 쥐고 있어요.
   - 서버 칩에선 AMD가 35.5%까지 따라왔고, AI 칩의 왕 엔비디아도 AI 거품 걱정에 40% 넘게 빠졌죠.
   - 대신 인텔은 데스크톱 PC 칩에서 70%를 되찾았어요. 지킬 땅은 아직 남아 있는 거예요.
-# ── 09 [미래] ③ 희망은 있나 · 길 ① 남의 칩 만들어 주기 — 테슬라 14A · 18A 첫 외부 고객 ──
+# ── 09 [미래] ③ 희망은 있나 · 길 ① 남의 칩 만들어 주기 — 큰 고객(12/19 본 렌더: 머스크 원음 클립을 못 받아(영상 볼 수 없음) 장면을 둘로 나눔 → 사이에 Yahoo Finance '투자자는 고객 이름을 기다린다' 원음) ──
 - type: hf
   template: icphoto
   credit: ' '
   chapter: 길 ① 큰 고객
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): '희망은 있을까요?' 한 문장 장면 → 해돋이
+  - {file: it_sunrise_v, at: 0, credit: '영상: Life-Of-Vids, Pixabay'}
   img: it_tanmusk.jpg
   box: [130, 210, 820, 560]
   pos: '50% 35%'
-  chips:
-  - {text: '2026.4 테슬라 · 14A 고객', x: 1050, y: 330, color: grn, size: 42, 'on': 2, offset: 0.4}
-  - {text: '2026.11 18A 첫 외부 고객(이름 비공개)', x: 1050, y: 440, color: grn, size: 42, 'on': 3, offset: 0.4}
-  src: '테슬라 14A: 머스크 2026.4.22 테슬라 1분기 실적 발표 · 인텔 확인(TrendForce · The Register 2026.4.23 · 금액 · 일정 비공개) / 18A 첫 외부 고객(이름 비공개 · 18A-P): 립부 탄 2026.11.18 TomorrowX Summit(TechPowerUp · DCD) / 사진: 립부 탄 · 일론 머스크(네이버 이미지 검색)'
+  src: '사진: 립부 탄 · 일론 머스크(네이버 이미지 검색)'
   items_x: 1050
   items_top: 140
   items:
   - {kick: '그럼 희망은? · 길 ①', text: '큰 고객이 왔다', size: 64, color: grn, 'on': 1, offset: 0.1}
   narration:
   - 그럼 희망은 있을까요? 첫 번째 길은 남의 칩을 만들어 주는 파운드리, 큰 고객이에요.
-  - 지난 4월, 일론 머스크가 테슬라의 칩을 인텔의 다음 공정, 14A로 만들겠다고 했죠.
-  - 11월엔 18A 공정에 처음으로 바깥 고객이 생겼다고 발표했어요. 아직 이름은 비밀이에요.
-# ── Q4 [미래] 원음: 2026.4.22 테슬라 1분기 실적 발표 · 머스크 'Intel 14A' (LvNlwDAfTBA · 약 15초) ──
+# ── Q4 [현재 → 미래] 원음: Yahoo Finance 2026.1 '파운드리 · 투자자는 고객을 기다린다' (dQKOCxlB0cU · 원래 Q1 자리 '10/30 폭락 뉴스'였으나 실제 내용은 2026.1 '1분기 전망 실망' 뉴스 → 날짜가 맞는 이 자리로) ──
 - type: quote
   chapter: 길 ① 큰 고객
-  file: assets/foreign_raw/it_clip4.mp4
+  file: assets/foreign_raw/it_clip4.mp4   # clip_slots.py CUTS 4 · 1:08.2~1:19.1 · 스튜디오 대담(정적) → 원음 + 실사 배경 + 이름표(원본 화면은 처음 1.5초 → 작은 창)
   start: 0.0
-  end: 15.0
-  source: "2026.4.22 테슬라 1분기 실적 발표"
-  who: "일론 머스크 테슬라 CEO"
-  subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정)"]
+  end: 10.9
+  source: "Yahoo Finance · 2026.1"
+  who: "Yahoo Finance 진행자 · 인텔 4분기 실적 발표 다음 날"
+  who_dur: 10.0
+  bgv: {file: it_build_v, rate: 0.8, ss: 2, credit: '영상: bellergy, Pixabay'}
+  subs:   # small + medium 일치 · That's the thing the prior CEO bet on. That's the thing Lip-Bu is now trying to build out. And investors are waiting for more information on customers and who those customers are going to be.
+  - [0.2, 2.2, "전임 CEO가 승부를 건 게 이 파운드리고,"]
+  - [2.3, 4.9, "지금 립부 탄이 키우려는 것도 이거예요."]
+  - [5.1, 10.8, "투자자들은 **고객이 누가 될지** 더 많은 정보를 기다리고 있어요."]
   narration: []
+# ── 09m [미래] 길 ① 이어서 — 테슬라 14A(머스크 원음 대신 실사 배경 + 기사 인용 카드) · 18A 첫 외부 고객 ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 길 ① 큰 고객
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 머스크 원음 대신 기사 인용 카드 뒤 고속도로(테슬라 · 차) 실사
+  - {file: it_highway_v, at: 0, credit: '영상: VariousPhotography, Pixabay'}
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
+  chips:
+  - {text: '“We plan to use Intel’s 14A process, which is state-of-the-art', x: 150, y: 330, color: txt, size: 38, 'on': 1, offset: 0.8, hide_at: [2, 0.0]}
+  - {text: 'and in fact not yet totally complete.”', x: 150, y: 400, color: txt, size: 38, 'on': 1, offset: 0.8, hide_at: [2, 0.0]}
+  - {text: '“인텔 14A 공정을 쓸 계획입니다. 최첨단이고, 사실 아직 다 완성되지도 않았죠.”', x: 150, y: 500, color: gold, size: 44, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {text: '일론 머스크 · 테슬라 1분기 실적 발표 2026.4.22 — 보도: Tom’s Hardware · PC Gamer · Wccftech 2026.4.23', x: 150, y: 600, color: blu, size: 26, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {text: '2026.11 18A 첫 외부 고객(이름 비공개)', x: 150, y: 420, color: grn, size: 46, 'on': 2, offset: 0.4}
+  src: '테슬라 14A: 머스크 2026.4.22 테슬라 1분기 실적 발표 · 인텔 확인(TrendForce · Tom''s Hardware · PC Gamer · Wccftech 2026.4.23 · 금액 · 일정 비공개) / 18A 첫 외부 고객(이름 비공개 · 18A-P): 립부 탄 2026.11.18 TomorrowX Summit(TechPowerUp · DCD)'
+  items_x: 150
+  items_top: 150
+  items:
+  - {kick: '보도 · 2026.4', text: '머스크 “인텔 14A로”', size: 60, color: grn, 'on': 1, offset: 0.1, hide_at: [2, 0.0]}
+  narration:
+  - 그리고 지난 4월, 일론 머스크가 테슬라의 칩을 인텔의 다음 공정, 14A로 만들겠다고 했죠.
+  - 11월엔 18A 공정에 처음으로 바깥 고객이 생겼다고 발표했어요. 아직 이름은 비밀이에요.
 # ── 09b [미래] 질문 없이 · 길 ② 기술로 TSMC 따라잡기 — 수율 70% · 14A 2027/2028 ──
 - type: hf
   template: icphoto
   credit: ' '
   chapter: 길 ② TSMC 따라잡기
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 기술 이야기 1문장 클린룸 · 2문장 회로 기판
+  - {file: st_fab_cleanroom_v, at: 0, until: [2, 0.0], rate: 0.9, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}
+  - {file: it_pcb_v, at: [2, 0.0], credit: '영상: nanoslavic, Pixabay'}
   img: it_wafer2.jpg
   box: [130, 210, 820, 560]
   pos: '50% 40%'
@@ -446,19 +488,25 @@ scenes:
 # ── Q5 [미래] 원음: 2026.11.18 TomorrowX Summit · 립부 탄 (TMGyj5BFHv0 · 약 15초) ──
 - type: quote
   chapter: 길 ② TSMC 따라잡기
-  file: assets/foreign_raw/it_clip5.mp4
+  file: assets/foreign_raw/it_clip5.mp4   # clip_slots.py CUTS 5 · 4:47.6~4:59.4 · 앉은 대담(정적 · 원본에 영어 자막 박힘) → 원음 + 실사 배경 + 이름표 + 우리 한국어 자막
   start: 0.0
-  end: 15.0
-  source: "2026.11.18 TomorrowX Summit(미국 오스틴)"
+  end: 11.8
+  source: "TomorrowX Summit · 2026.11.18"
   who: "립부 탄 인텔 CEO"
-  subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정)"]
+  who_dur: 11.0
+  bgv: {file: it_server_v, rate: 0.6, ss: 4, credit: '영상: mignic, Pixabay'}
+  subs:   # small + medium 일치(‘volume production’ · ‘first … outside customer beside our internal customer’) · 앞 ‘I mean/I'm in’은 자막에 안 넣음
+  - [0.1, 2.4, "그리고 18A는 **양산**에 들어갔고,"]
+  - [3.2, 11.7, "내부 고객 말고 18A의 **첫 외부 고객**과 막 계약했어요."]
   narration: []
 # ── 09c [현재 → 미래] 길 ③(가장 현실적) 지킨 땅으로 버티기 · 구독 요청은 마지막 갈래 직전(참고 영상 원리) ──
 - type: hf
   template: icnum
   credit: ' '
   chapter: 길 ③ 버티기
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 구독 요청 문장 공사 현장 · 숫자 2문장은 기존 바탕 · 3문장(버틸 돈) 국회의사당
+  - {file: it_build_v, at: 0, until: [2, 0.3], ss: 7, credit: '영상: bellergy, Pixabay'}
+  - {file: it_highway_v, at: [3, 0.0], credit: '영상: VariousPhotography, Pixabay'}
   nums:
   - {kick: 'AI 서버 칩 매출 · 1년 새', show: '+78%', x: 170, y: 400, col: grn, fs: 120, 'on': 2, offset: 2.6}
   - {kick: '데스크톱 PC 칩 점유율', show: '70.1%', x: 1010, y: 400, col: grn, fs: 120, 'on': 2, offset: 5.0}
@@ -478,6 +526,7 @@ scenes:
   template: icfork
   credit: ' '
   chapter: 잘될 것인가
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
   now: '지금 $58.80'
   up: {kick: '되면 · 파운드리 흑자 · 큰 고객 확정', text: '6월 꼭대기까지 2.4배', subs: ['$140.94까지'], x: 1250, y: 330, 'on': 1, offset: 1.6}
   down: {kick: '안 되면 · 적자 계속 · 또 증자', text: '25달러 근처', subs: ['2000년처럼 57% 더 빠지면'], x: 1250, y: 830, 'on': 2, offset: 0.4}
@@ -494,6 +543,8 @@ scenes:
   template: icgrid
   credit: ' '
   chapter: 이정표
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 질문 문장(제목만 뜰 때)만 휴대폰으로 뉴스 보는 손 · 이정표 타일부터 기존 바탕
+  - {file: it_phone_tap_v, at: 0, until: [2, 0.3], credit: '영상: Coverr-Free-Footage, Pixabay'}
   tw: 360
   gap: 34
   th: 400
@@ -517,6 +568,8 @@ scenes:
   template: icgrid
   credit: ' '
   chapter: 우리가 얻을 것
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 타일 · 숫자 문장 1~3은 기존 바탕 · 교훈 4문장만 사람들
+  - {file: it_crowd_v, at: [4, 0.0], ss: 8, credit: '영상: Coverr-Free-Footage, Pixabay'}
   tw: 360
   gap: 34
   th: 470
@@ -544,6 +597,9 @@ scenes:
   template: icphoto
   credit: ' '
   chapter: 결론
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 엔딩 1문장 CPU 끼우기(첫 장면 되부르기) · 2문장 노트북 키보드(스티커 질문) — 해돋이는 움직임이 작아 static_check에 걸려 바꿈
+  - {file: it_cpu_socket_v, at: 0, until: [2, 0.0], credit: '영상: ronbd, Pixabay'}
+  - {file: it_keyboard_v, at: [2, 0.0], credit: '영상: PhotoDhaba, Pixabay'}
   img: it_hq.jpg
   box: [110, 190, 800, 520]
   pos: '35% 60%'

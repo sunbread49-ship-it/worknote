@@ -621,7 +621,7 @@ class HFScene(Editorial):
         return v
 
     def _prep_photos(self, v):
-        if self.spec.get("bg") and self.spec["bg"] not in self.spec.get("assets", []):   # 12/8 wisdom 배경 사진도 복사 · 출처 표기
+        if isinstance(self.spec.get("bg"), str) and self.spec["bg"] not in self.spec.get("assets", []):   # 12/8 wisdom 배경 사진도 복사 · 출처 표기 (12/19: 움직이는 바탕 dict는 제외)
             self.spec["assets"] = list(self.spec.get("assets", [])) + [self.spec["bg"]]
         if self.spec.get("assets"):   # 오려낸 실물 재료(assets/photos/<파일>) 그대로 복사
             root = ROOT / "assets/photos"
