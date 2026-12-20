@@ -11,7 +11,7 @@ OUT = ROOT / "out/sci35_great_circle"
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 FR = str(ROOT / "assets/fonts/Pretendard-Medium.otf")
 
-CLIPS = [('Q1 · 0:13 · 과거 · 유지', 'https://www.youtube.com/watch?v=vLvECO9hEu8', '약 12초', '1983.9.5 레이건 대국민 연설(KAL 007) · 첫 15초 안 현장 목소리 · 대안 LdkgVSOvvX0 · 확인 필요'), ('Q2 · 3:05 · 현재 · 유지', 'https://www.youtube.com/watch?v=wSRgJz2M8Tk', '약 15초', 'KBS 9시 뉴스 2024.11.19 전쟁이 바꾼 비행 항로 · 역전(장면14) 직후 증언 · 대안 b_toH_0iAyQ · UpKkiVYOLuU · 확인 필요'), ('Q3 · 4:07 · 과거 · 유지', 'https://www.youtube.com/watch?v=8tyMkC5AkaI', '약 10초', '2003.10.24 콩코드 마지막 착륙(히스로) · 음악 없는 현장음 · 대안 TUb_WpWCwUk · 확인 필요'), ('Q4 · 4:29 · 미래 · 유지', 'https://www.youtube.com/watch?v=927Kotgj0RA', '약 12초', '2025.1.28 Boom XB-1 음속 돌파(공식) · 관제 교신 Mach 1 · 확인 필요'), ('Q5 · 4:55 · 미래 · 유지', 'https://www.youtube.com/watch?v=EdeKVMANcSs', '약 12초', '2025.10.28 NASA X-59 첫 비행 이륙 · 확인 필요')]
+CLIPS = [('Q1 · 0:13 · 과거', 'https://www.youtube.com/watch?v=vLvECO9hEu8', '0:10.3~0:30.0 (19.7초)', '1983.9.5 레이건 대국민 연설 · Korean Airline Massacre · 269명 · crime against humanity · 음악 없음'), ('Q2 · 3:07 · 현재', 'https://www.youtube.com/watch?v=wSRgJz2M8Tk', '0:23.75~0:37.72 (14초)', 'KBS 9시 뉴스 2024.11.19 · 승객 인터뷰만(원본 자막 그대로 · 우리 자막 없음) · 음악 없음'), ('Q3 · 4:09 · 과거', 'https://www.youtube.com/watch?v=8tyMkC5AkaI', '36:11.9~36:25.7 (13.8초)', '2003.10.24 마지막 콩코드 착륙 · 생중계 해설 · 음악 없음'), ('Q4 · 4:36 · 현재', 'https://www.youtube.com/watch?v=927Kotgj0RA', '0:34.8~0:56.6 (21.8초)', 'Boom XB-1 2025.1.28 · 마하 1.1 가속 교신 → XB-1 is supersonic · 원본 배경음악'), ('Q5 · 5:10 · 미래', 'https://www.youtube.com/watch?v=EdeKVMANcSs', '0:19.5~0:32.5 (13초)', 'NASA X-59 2025.10.28 첫 비행 · 관제실 이륙 승인 → 이륙 · 음악 여부 귀 확인')]
 
 
 def shorts():
@@ -58,7 +58,7 @@ def main():
             d.text((60, y), ln, font=f(FR, 27), fill=(26, 29, 36))
             y += 36
         y += 18
-    d.text((40, y + 10), "※ www.youtube.com 이 작업 환경에서 막혀 영상을 열어 보지 못함(링크는 웹 검색 결과) → 원본 받아 STT로 컷 · 자막 확정 · 앵커가 읽는 구간은 뺌", font=f(FR, 24), fill=(95, 101, 112))
+    d.text((40, y + 10), "※ 원본은 사용자가 드라이브에 올린 파일 · faster-whisper 받아쓰기 단어 시각으로 컷 확정 · 자막은 실제 대사 번역", font=f(FR, 24), fill=(95, 101, 112))
     pages.append(im)
     tt = OUT / "titles.txt"
     if tt.exists():

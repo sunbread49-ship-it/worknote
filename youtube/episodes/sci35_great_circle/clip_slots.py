@@ -1,5 +1,5 @@
 """원음 클립 자리표시 (비행기 대권항로 편 · PD수첩형 재구성 초안) → assets/foreign_raw/fl_clip1~5.mp4 (1280x720 · 30fps · AAC 48k 스테레오)
-www.youtube.com 이 이 환경에서 막혀 원본을 받거나 열어 보지 못함 → 링크는 웹 검색(youtube.com 결과)으로 찾은 것 · 시작 초는 0(받은 뒤 STT로 구간 확정).
+원본 5개는 사용자가 드라이브(폴더 1GxOIW9l9mNO5HW66w19jzTBytVd4D8W5)에 올린 .webm → faster-whisper(tools/transcribe.py)로 받아쓰기 · 단어 시각으로 구간 확정.
 드라이브에 원본을 올려 주면 `python3 clip_slots.py <원본 폴더>`로 CUTS 를 고쳐 다시 자른다.
 """
 import subprocess
@@ -14,11 +14,11 @@ FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 PORTRAIT = ("split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=24:2,eq=brightness=-0.18[bg];"
             "[b]scale=-2:720:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0")   # 세로 원본(쇼츠형 1080x1920) → 가운데 세로 화면 + 양옆 흐린 같은 화면
 # 번호: (원본 YouTube ID, 시작 초, 길이 초, 화면 처리)
-CUTS = {1: ("vLvECO9hEu8", 0.0, 14.0, "scale=1280:720:flags=lanczos"),   # 유지 · 장면01 뒤(0:13) · 1983.9.5 레이건 대국민 연설 "massacre" 구간 · 대안 LdkgVSOvvX0 · ID 확인 필요
-        2: ("wSRgJz2M8Tk", 0.0, 15.0, "scale=1280:720:flags=lanczos"),   # 유지 · 장면14(역전) 뒤(3:05) · KBS 9시 뉴스 2024.11.19 전쟁이 바꾼 비행 항로 · 조종석/승객 인터뷰 구간(앵커 낭독 제외) · 대안 b_toH_0iAyQ · UpKkiVYOLuU · 확인 필요
-        3: ("8tyMkC5AkaI", 0.0, 10.0, "scale=1280:720:flags=lanczos"),   # 유지 · 장면19 뒤(4:07) · 2003.10.24 콩코드 마지막 착륙(히스로) 현장음 · 대안 TUb_WpWCwUk · 확인 필요
-        4: ("927Kotgj0RA", 0.0, 12.0, "scale=1280:720:flags=lanczos"),   # 유지 · 장면21 뒤(4:29) · 2025.1.28 Boom XB-1 음속 돌파(공식) · 관제 교신 Mach 1 구간 · 확인 필요
-        5: ("EdeKVMANcSs", 0.0, 12.0, "scale=1280:720:flags=lanczos")}   # 유지 · 장면23 뒤(4:55) · 2025.10.28 NASA X-59 첫 비행 이륙 현장음 · 확인 필요
+CUTS = {1: ("vLvECO9hEu8", 10.3, 19.7, "scale=1280:720:flags=lanczos"),       # 0:10.3~0:30.0 레이건 첫머리 'Korean Airline Massacre … 269 … crime against humanity' · 음악 없음
+        2: ("wSRgJz2M8Tk", 23.75, 13.97, "scale=1280:720:flags=lanczos"),     # 0:23.75~0:37.72 승객 이영석 씨 인터뷰만(장면 전환 기준 · 앵커 · 기자 멘트 없음) · 원본에 한국어 자막 박힘 · 음악 없음
+        3: ("8tyMkC5AkaI", 2171.9, 13.8, "scale=1280:720:flags=lanczos"),     # 36:11.9~36:25.7 마지막 콩코드(BA002) 착륙 순간 + 중계 해설 · 음악 없음
+        4: ("927Kotgj0RA", 34.8, 21.8, "crop=2922:1644:459:260,scale=1280:720:flags=lanczos"),  # 원본 2.34:1 화면(위아래 검은 띠) → 가운데 16:9 · 0:34.8~0:56.6 'go for accel to Mach 1.1' 교신 → M1.09 계기 → 'XB-1 is supersonic' · 원본에 배경음악 깔림
+        5: ("EdeKVMANcSs", 19.5, 13.0, "crop=2844:1600:498:0,scale=1280:720:flags=lanczos")}  # 0:19.5~0:32.5 관제실 'go for takeoff' → 이륙 · 원본 2.4:1 → 가운데 16:9 · 음악 여부 귀로 확인 필요
 LEN = {k: v[2] for k, v in CUTS.items()}
 
 

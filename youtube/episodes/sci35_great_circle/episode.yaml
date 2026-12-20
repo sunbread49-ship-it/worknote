@@ -20,12 +20,12 @@
 #   → 26 '정말 짧아질까요?'(잘될까) → 27 되면 → 28 안 되면 → 29 확인할 것 3가지 → 30 엔딩 생활 질문
 # 엔딩: 첫 장면(인천→뉴욕 휜 길) 콜백 + 좌석 화면 지도 확인 + '여러분이 비행기로 가 본 가장 먼 곳은?'(long_pin.ASK 그대로) + 구독, 좋아요, 그리고 알림 설정
 #
-# ── 원음 클립 5개(type: quote · 합계 약 61초 · 첫 클립 약 13초 지점) — www.youtube.com 이 이 환경에서 막혀 영상 열어 보기 · 구간 확인 못 함 → 받은 뒤 STT로 컷 확정 ──
-#   Q1 fl_clip1 (02 · 과거 · 12초) 1983.9.5 레이건 대국민 연설(오벌 오피스) https://www.youtube.com/watch?v=vLvECO9hEu8 (유지 · 'massacre' 'crime against humanity' 한 덩어리 · 정적 → 실사 배경 + 작은 창)
-#   Q2 fl_clip2 (15 · 현재 · 15초) KBS 9시 뉴스 2024.11.19 '우크라전쟁 1000일 앞…전쟁이 바꾼 비행 항로' https://www.youtube.com/watch?v=wSRgJz2M8Tk (유지 · 앵커 멘트 말고 기자 현장 · 승객 · 조종사 인터뷰 구간)
-#   Q3 fl_clip3 (20 · 과거 · 10초) 2003.10.24 콩코드 마지막 착륙(히스로) https://www.youtube.com/watch?v=8tyMkC5AkaI (유지 · 착륙 순간 + 환호 현장음 · 음악 없는 구간)
-#   Q4 fl_clip4 (22 · 현재 · 12초) 2025.1.28 Boom XB-1 음속 돌파(Boom 공식 생중계) https://www.youtube.com/watch?v=927Kotgj0RA (유지 · 관제 교신 'Mach 1' + 환호)
-#   Q5 fl_clip5 (24 · 미래 · 12초) 2025.10.28 NASA X-59 첫 비행 https://www.youtube.com/watch?v=EdeKVMANcSs (유지 · 이륙 + 착륙 뒤 조종사 닐스 라슨 한마디 · NASA 퍼블릭 도메인)
+# ── 원음 클립 5개(type: quote · 합계 약 82초 · 첫 클립 약 13초 지점) — 사용자가 드라이브에 올린 원본(.webm) → faster-whisper 받아쓰기로 구간 확정(clip_slots.py CUTS) ──
+#   Q1 fl_clip1 (02 · 과거 · 19.7초) 1983.9.5 레이건 대국민 연설 https://www.youtube.com/watch?v=vLvECO9hEu8 · 원본 0:10.3~0:30.0 'Korean Airline Massacre … 269 … crime against humanity' · 음악 없음
+#   Q2 fl_clip2 (15 · 현재 · 14초) KBS 9시 뉴스 2024.11.19 '전쟁이 바꾼 비행 항로' https://www.youtube.com/watch?v=wSRgJz2M8Tk · 원본 0:23.75~0:37.72 승객 이영석 씨 인터뷰만(원본 한국어 자막 → 우리 자막 없음) · 음악 없음
+#   Q3 fl_clip3 (20 · 과거 · 13.8초) 2003.10.24 콩코드 마지막 착륙(히스로 생중계) https://www.youtube.com/watch?v=8tyMkC5AkaI · 원본 36:11.9~36:25.7 착륙 순간 + 해설 · 음악 없음
+#   Q4 fl_clip4 (22 · 현재 · 21.8초) 2025.1.28 Boom XB-1 음속 돌파(공식) https://www.youtube.com/watch?v=927Kotgj0RA · 원본 0:34.8~0:56.6 'go for accel to Mach 1.1' → M1.09 계기 → 'XB-1 is supersonic' · 원본에 배경음악
+#   Q5 fl_clip5 (24 · 미래 · 13초) 2025.10.28 NASA X-59 첫 비행 https://www.youtube.com/watch?v=EdeKVMANcSs · 원본 0:19.5~0:32.5 관제실 'go for takeoff' → 이륙 · 음악 여부 귀로 확인 필요
 #   배경 실사는 NASA 공식 B-roll(images.nasa.gov · 퍼블릭 도메인)로 따로 받음(fl_x59_*_v) → 클립은 '소리 · 사람' 구간 위주로 겹치지 않게
 #
 # ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
@@ -140,13 +140,15 @@ scenes:
   chapter: 인트로
   file: assets/foreign_raw/fl_clip1.mp4
   start: 0.0
-  end: 12.0
+  end: 19.7   # clip_slots.py CUTS 1 · 원본 0:10.3~0:30.0 · 음악 없음
   source: "1983.9.5 백악관 대국민 연설"
   who: "로널드 레이건 · 당시 미국 대통령"
   bgv: {file: fl_citylights_v, rate: 0.7, dark: 0.45, credit: '영상: luongleddata, Pixabay'}
-  orig_secs: 2.0
+  orig_secs: 4.0
   subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · 핵심 한 덩어리: 민간 여객기를 향한 학살 · 인류에 대한 범죄)"]
+  - [0.2, 5.9, "국민 여러분, 오늘 밤 **대한항공 학살** 사건에 대해 말씀드립니다"]
+  - [6.5, 14.4, "소련이 비무장 한국 여객기에 탄 무고한 남녀와 아이들 **269명**을 공격한 사건입니다"]
+  - [15.2, 19.6, "이 **인류에 대한 범죄**는 결코 잊혀선 안 됩니다"]
   narration: []
 # ── 03 취재 질문 + 큰 질문(세 가지) ──
 - type: hf
@@ -358,12 +360,10 @@ scenes:
   chapter: 2부 닫힌 하늘
   file: assets/foreign_raw/fl_clip2.mp4
   start: 0.0
-  end: 15.0
+  end: 14.0   # clip_slots.py CUTS 2 · 원본 0:23.75~0:37.72 승객 인터뷰만 · 원본에 한국어 자막 박힘 → 우리 자막 없음 · 음악 없음
   source: "KBS 9시 뉴스 · 2024.11.19"
-  who: "KBS 뉴스"
+  who: "인천공항 도착 승객 인터뷰"
   width: 0.94
-  subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 원본 한국어 자막 있으면 우리 자막 빼기)"]
   narration: []
 # ── 16 [숫자 ④] 지금 — 우회 큰 숫자 하나 ──
 - type: hf
@@ -424,12 +424,15 @@ scenes:
   chapter: 3부 소리의 벽
   file: assets/foreign_raw/fl_clip3.mp4
   start: 0.0
-  end: 10.0
+  end: 13.8   # clip_slots.py CUTS 3 · 원본 36:11.9~36:25.7 마지막 콩코드(BA002) 착륙 · 음악 없음
   source: "2003.10.24 런던 히스로 · 콩코드 마지막 착륙"
-  who: "현장 중계"
+  who: "영국 TV 생중계 해설"
   width: 0.94
   subs:
-  - [0.0, 10.0, "(받은 뒤 STT로 자막 확정 · 착륙 순간 · 환호)"]
+  - [0.5, 4.3, "내려옵니다. 사뿐히 내려앉네요. 아, 아름답습니다"]
+  - [4.5, 7.1, "바퀴에서 연기가 피어오르네요. 완벽합니다"]
+  - [7.2, 11.2, "앞바퀴까지 닿으면 역추진이 시작되고"]
+  - [11.2, 13.6, "탄소섬유 브레이크가 작동합니다"]
   narration: []
 # ── 21 22년 뒤 모하비 — 사막 실사 + 실제 보도 제목 ──
 - type: hf
@@ -450,12 +453,13 @@ scenes:
   chapter: 3부 소리의 벽
   file: assets/foreign_raw/fl_clip4.mp4
   start: 0.0
-  end: 12.0
+  end: 21.8   # clip_slots.py CUTS 4 · 원본 0:34.8~0:56.6 · 원본에 배경음악 깔림
   source: "Boom Supersonic · 2025.1.28 모하비"
-  who: "XB-1 시험 비행 관제 교신"
+  who: "XB-1 시험 비행 교신"
   width: 0.94
   subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · '마하 1' 교신 · 환호)"]
+  - [0.4, 3.7, "(교신) **마하 1.1**까지 가속해도 좋습니다"]
+  - [16.9, 21.5, "됐습니다. XB-1, **초음속**입니다. 소리보다 빠릅니다"]
   narration: []
 # ── 23 NASA X-59 — NASA 공식 실사(이륙 → 공중) + 이름표 ──
 - type: hf
@@ -478,12 +482,13 @@ scenes:
   chapter: 3부 소리의 벽
   file: assets/foreign_raw/fl_clip5.mp4
   start: 0.0
-  end: 12.0
+  end: 13.0   # clip_slots.py CUTS 5 · 원본 0:19.5~0:32.5 관제실 이륙 승인 → 이륙 · 음악 여부 귀로 확인 필요
   source: "NASA · 2025.10.28 팜데일"
-  who: "NASA X-59 첫 비행"
+  who: "NASA X-59 첫 비행 관제실"
   width: 0.94
   subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · 이륙 + 조종사 닐스 라슨 소감)"]
+  - [0.2, 3.6, "(담당별 점검) 유압 이상 없음 · 하중 이상 없음 · 이상 없음…"]
+  - [3.8, 7.2, "관제실 전원 확인. **X-59, 이륙 승인**합니다"]
   narration: []
 # ── 25 첫 초음속 + 다음 단계(주민의 귀) — NASA 실사 ──
 - type: hf
