@@ -372,3 +372,4 @@ from . import hfwis_sci34  # noqa: E402,F401  12/19 sci34 삼성 국수 가게(�
 from . import hfwis_ep056  # noqa: E402,F401  12/20 ep056 노보 -74%(약국 처방전 · 알약 블리스터 nv*)
 from . import hfwis_sci35  # noqa: E402,F401  12/20 sci35 비행기 대권항로(항공 지도 · 비행기 창문 fl*)
 from . import hfwis_ep057  # noqa: E402,F401  12/20 ep057 애플 아이폰 다음은?(키노트 무대 · 유리 매장 ap*)
+from . import hfwis_ep058  # noqa: E402,F401  12/21 ep058 외국인 순매도 특별편(체결창 · 썰물 fx*)
