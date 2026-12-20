@@ -1,5 +1,5 @@
 """원음 클립 자리표시 (12/20 애플 — 아이폰 다음은? 편 · PD수첩형 초안) → assets/foreign_raw/ap_clip1~4.mp4 (1280x720 · 30fps · AAC 48k 스테레오)
-www.youtube.com 이 이 환경에서 막혀 원본을 받거나 열어 보지 못함 → 링크는 12/21 youtube.com 한정 웹 검색 결과(제목 · 채널 일치 확인 · 재생은 못 함) · 시작 초는 0(받은 뒤 STT로 구간 확정).
+12/21 사용자가 드라이브에 올린 원본 4개(.webm)로 실제 컷 · 시리 · 듀오는 긴 키노트 대신 짧은 공식 영상으로 교체 · 원본 .webm은 자른 뒤 지움.
 드라이브에 원본을 올려 주면 `python3 clip_slots.py <원본 폴더>`로 CUTS 를 고쳐 다시 자른다(파일 이름에 아래 표식이 들어가게).
 """
 import subprocess
@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[2]
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 PORTRAIT = ("split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=24:2,eq=brightness=-0.18[bg];"
             "[b]scale=-2:720:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0")   # 세로 원본(쇼츠형 1080x1920) → 가운데 세로 화면 + 양옆 흐린 같은 화면
-# 번호: (원본 ID · 파일 이름에 들어갈 표식, 시작 초, 길이 초, 화면 처리)  — 12/21 수정 초안 4개 · 합계 55초 · 모두 YouTube URL 확보(웹 검색 · 이 환경에서 youtube.com 열기 막힘 → 구간은 받은 뒤 STT로 확정)
-CUTS = {1: ("MnrJzXM7a6o", 0.0, 15.0, "scale=1280:720:flags=lanczos"),   # 인트로 0:09 · 2007.1.9 맥월드 잡스 'an iPod, a phone, and an internet communicator' · 대안 vN4U5FqrOdQ(전체 키노트) · zqwZWgiE698
-        2: ("UpGIJG02-Mw", 0.0, 15.0, "scale=1280:720:flags=lanczos"),   # 1부 반전 · CNBC 'Warren Buffett on Apple stake: Apple is a better business than any other we own'(2023.5.6 주총) · 대안 kfzp_IgA6YQ(CNBC 2023 주총 오전 전체)
-        3: ("hF8swzNR1-o", 0.0, 12.0, "scale=1280:720:flags=lanczos"),   # 3부 · Apple 공식 'Apple WWDC 2026 June 8: Introducing Siri AI and more' · 시리 AI 시연 구간
-        4: ("39BalPDuTo0", 0.0, 13.0, "scale=1280:720:flags=lanczos")}   # 3부 · Apple 공식 'Apple Event September 9 2026: Introducing iPhone Duo and more' · 듀오를 처음 펼치는 장면
+# 번호: (원본 ID · 파일 이름에 들어갈 표식, 시작 초, 길이 초, 화면 처리)  — 12/21 사용자 드라이브 원본(1GxOIW9l9mNO5HW66w19jzTBytVd4D8W5) 4개 → faster-whisper medium 단어 타임코드로 구간 확정 · 합계 71.8초
+CUTS = {1: ("MnrJzXM7a6o", 153.3, 24.9, "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2"),   # 'Steve Jobs introduces iPhone in 2007' 2:33.3~2:58.2 · "An iPod, a phone. Are you getting it? … we are calling it iPhone." · 원본 640x352(저화질) · 박수 · BGM 없음
+        2: ("UpGIJG02-Mw", 131.4, 17.6, "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2"),   # CNBC 'Warren Buffett on Apple stake: Apple is a better business than any other we own'(2023.5.6 주총) 2:11.4~2:29.0 · '두 번째 차' · BGM 없음
+        3: ("2PW5y3zAvPE", 4.6, 14.3, "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2"),   # Apple 'Apple's next big step for Siri and iPhone'(약 96초 공식 영상 · 4K) 0:04.6~0:18.9 · 내레이션 + 배경 음악
+        4: ("6DPaNzHxq-w", 0.0, 15.0, "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2")}   # 'The new iPhone Duo: A foldable iPhone with the largest iPhone display ever' 0:00~0:15 · 펼치는 장면 · 대사 없음 · 노래(가사) 배경 음악 · 0:28 뒤 T-Mobile 로고 구간은 쓰지 않음
 LEN = {k: v[2] for k, v in CUTS.items()}
 
 

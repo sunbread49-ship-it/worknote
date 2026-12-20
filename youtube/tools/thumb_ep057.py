@@ -131,14 +131,14 @@ def E():
 
 
 def F():
-    """12/21: 한 색 강조 — 올해(2026) 주가 막대 회색 · 애플만 호박색 · 오른쪽 밤 매장 빛나는 로고(어둡게 하지 않음)"""
+    """12/21: 한 색 강조 — 올해(2026) 주가 막대 회색 · 애플만 호박색 · 오른쪽 뉴욕 5번가 빛나는 로고 한 개(어둡게 하지 않음 · 잘림 없음)"""
     im = Image.new("RGB", (W, H), (12, 12, 14))
-    src = load("ap_store_night.jpg")
+    src = load("ap_store_5th.jpg")   # 12/21 교체: 뉴욕 5번가 · 로고 한 개(반사 없음) · 패널 안에 전부 들어옴
     sw, sh_ = src.size
-    cw = int(sw / 1.35); ch = int(cw * H / 560)
-    cx, cy = int(0.50 * sw), int(0.47 * sh_)
-    src = src.crop((max(0, cx - cw // 2), max(0, min(sh_ - ch, cy - ch // 2)), max(0, cx - cw // 2) + cw, max(0, min(sh_ - ch, cy - ch // 2)) + ch))
-    ph = sharpen(ImageEnhance.Contrast(cover(src, (560, H), (0.5, 0.5))).enhance(1.12), 1.2)
+    cw = int(sw * 0.80); ch = int(cw * H / 560)
+    x1, y1 = int(sw * 0.13), max(0, min(sh_ - ch, int(sh_ * 0.06)))
+    src = src.crop((x1, y1, x1 + cw, y1 + ch))
+    ph = sharpen(ImageEnhance.Brightness(ImageEnhance.Contrast(cover(src, (560, H), (0.5, 0.5))).enhance(1.10)).enhance(1.05), 1.2)
     im.paste(ph, (W - 560, 0))
     g = Image.new("L", (W, H))
     d0 = ImageDraw.Draw(g)
@@ -160,6 +160,7 @@ def F():
         y += 108
     d.line((x0, 230, x0, y), fill=WHT, width=4)
     big(im, (40, 690), "올해 주가 · 2026.12.18", 34, (200, 200, 205), fnt=FB, stroke=5, anchor="ls")
+    credit(im, "사진: 애플 뉴욕 5번가 매장 · 네이버 이미지 검색")
     T.logo(im, CH)
     im, sb = sticker(im, (150, 36), [("AI 꼴찌 ", WHT), ("애플", AMB), ("이 1위?", WHT)], 76)
     return im

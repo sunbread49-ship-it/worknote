@@ -16,13 +16,13 @@
 # 반전: 21 (2026.7.17 AI 꼴찌 애플이 엔비디아를 제치고 시총 1위) · 1부 안의 작은 반전 = 10 버핏(2016 덜 팔릴 때 처음 샀다)
 # 엔딩: 첫 장면 매장 콜백 + '1월 실적 날 가장 먼저 볼 숫자는? 지금 쓰는 폰, 다음에도 아이폰?'(주주 · 생활 질문)
 #
-# ── 원음 클립 4개(type: quote · 합계 62초) — 링크 = 12/21 youtube.com 한정 웹 검색(제목 · 채널 일치) · 이 환경에서 재생 불가 → 받은 뒤 STT로 구간 확정 · clip_slots.py ──
-#   Q1 ap_clip1 (01 뒤 · 약 0:09 · 15초) 2007.1.9 맥월드 잡스 'An iPod, a phone, and an internet communicator… are you getting it?'
+# ── 원음 클립 4개(type: quote · 합계 71.8초) — 원본 = 사용자 드라이브 업로드(12/21) · STT(faster-whisper)로 구간 · 자막 확정 · clip_slots.py ──
+#   Q1 ap_clip1 (01 뒤 · 24.9초 · 원본 2:33.3~2:58.2) 2007.1.9 맥월드 잡스 'An iPod. A phone. Are you getting it? … This is one device. And we are calling it iPhone.' · BGM 없음(박수)
 #        https://www.youtube.com/watch?v=MnrJzXM7a6o ('Steve Jobs introduces iPhone in 2007') · 대안 https://www.youtube.com/watch?v=vN4U5FqrOdQ (Steve Jobs iPhone 2007 Presentation (HD)) · zqwZWgiE698
-#   Q2 ap_clip2 (10 뒤 · 15초) 2023.5.6 버크셔 주주총회 버핏 애플 발언 — https://www.youtube.com/watch?v=UpGIJG02-Mw (CNBC 'Warren Buffett on Apple stake: Apple is a better business than any other we own')
+#   Q2 ap_clip2 (10 뒤 · 17.6초 · 원본 2:11.4~2:29.0 · '두 번째 차' · BGM 없음) 2023.5.6 버크셔 주주총회 버핏 애플 발언 — https://www.youtube.com/watch?v=UpGIJG02-Mw (CNBC 'Warren Buffett on Apple stake: Apple is a better business than any other we own')
 #        · 대안 https://www.youtube.com/watch?v=kfzp_IgA6YQ (CNBC 'Berkshire's 2023 annual shareholder meeting: Watch the full morning session') — '두 번째 차' 구간 찾기
-#   Q3 ap_clip3 (27 뒤 · 15초) 2026.6.8 WWDC 2026 시리 AI 시연 — https://www.youtube.com/watch?v=hF8swzNR1-o (Apple 'Apple WWDC 2026 June 8: Introducing Siri AI and more')
-#   Q4 ap_clip4 (26 뒤 · 17초) 2026.9.9 애플 이벤트 듀오 공개(존 터너스 CEO 첫 발표) — https://www.youtube.com/watch?v=39BalPDuTo0 (Apple 'Apple Event September 9 2026: Introducing iPhone Duo and more')
+#   Q3 ap_clip3 (27 뒤 · 14.3초 · 원본 0:04.6~0:18.9 · 내레이션 + 배경 음악) 애플 공식 영상 — https://www.youtube.com/watch?v=2PW5y3zAvPE (Apple 'Apple's next big step for Siri and iPhone')
+#   Q4 ap_clip4 (26 뒤 · 15초 · 원본 0:00~0:15 · 대사 없음 · 노래 BGM · 0:28 뒤 통신사 로고 구간 안 씀) 애플 공식 영상 — https://www.youtube.com/watch?v=6DPaNzHxq-w (Apple 'The new iPhone Duo: A foldable iPhone with the largest iPhone display ever')
 #
 # ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
 #   주가: data/*.csv = github alm0421 data/prices(야후 일봉 · 분할 반영 · 배당 제외) + 2026.12.18 종가 네이버 해외주식 API(AAPL 337.76 · MSFT 452.15 · NVDA 141.22 · GOOGL 282.49 · AMZN 264.38 · META 712.46) → calc.py → data/result.json
@@ -111,6 +111,12 @@ youtube:
     · 설비투자 · 잉여현금 · PER: 각 사 SEC 10-K/10-Q(최근 4분기) · 애플 2026 회계연도 10-K(2026.11.3)
     · 애플 2026 회계 4분기 실적 발표(2026.11) · Al Jazeera 2026.7.17 · CNBC 2026.1.12 · 2026.6.9 · Daring Fireball 2025.3.12 · WSJ 2013.1.28 · NPR 2016.4.26 · Yahoo Finance 2025.9 · 9to5Mac 2026.2.3
     · 스마트 안경 일정은 Bloomberg 보도(애플 발표 아님) · 다음 실적 날짜는 예상
+
+    ▶ 원음 클립
+    · 2007.1.9 맥월드 스티브 잡스 아이폰 발표 https://www.youtube.com/watch?v=MnrJzXM7a6o
+    · 2023.5.6 버크셔 해서웨이 주주총회 워런 버핏(CNBC) https://www.youtube.com/watch?v=UpGIJG02-Mw
+    · Apple 'Apple's next big step for Siri and iPhone' https://www.youtube.com/watch?v=2PW5y3zAvPE
+    · Apple 'The new iPhone Duo' https://www.youtube.com/watch?v=6DPaNzHxq-w
     본 영상은 교육용이며 특정 종목의 매수 · 매도 추천이 아닙니다.
   tags: [애플, 아이폰, 애플주가, AAPL, 시가총액1위, 빅테크, 엔비디아, 아이폰듀오, 시리AI, 존터너스, 워런버핏, 미국주식, 서학개미, PER, 주식악어새]
   playlist: "🔁 그때 샀다면? 결말 시리즈"
@@ -146,12 +152,14 @@ scenes:
   chapter: 인트로
   file: assets/foreign_raw/ap_clip1.mp4
   start: 0.0
-  end: 15.0
+  end: 24.9
   source: "2007.1.9 맥월드 샌프란시스코 키노트"
   who: "스티브 잡스 · 당시 애플 CEO"
   width: 0.94
   subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 아이팟, 전화, 인터넷 기기. 세 개가 아니라 하나예요)"]
+  - [0.0, 7.4, "아이팟. 전화. 이제 아시겠어요?"]
+  - [10.7, 16.4, "세 개의 기기가 아닙니다. 하나의 기기예요."]
+  - [20.9, 24.4, "이름은 아이폰입니다."]
   narration: []
 # ── 03 현재 — 시총 1위 · 서학개미 7위 · 질문(실제 매장 사진 → 서울 밤) ──
 - type: hf
@@ -266,13 +274,16 @@ scenes:
   chapter: 1부 끝났다는 말
   file: assets/foreign_raw/ap_clip2.mp4
   start: 0.0
-  end: 15.0
+  end: 17.6
   source: "2023.5.6 버크셔 해서웨이 주주총회(미국 오마하) · CNBC"
   who: "워런 버핏 · 버크셔 해서웨이 회장"
   bgv: {file: ap_arena_v, rate: 0.6, dark: 0.45, credit: '영상: ninosouza, Pixabay'}
   orig_secs: 2.0
   subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 애플은 우리가 가진 어떤 회사보다 좋은 사업 · 두 번째 차는 포기해도 아이폰은 안 놓는다)"]
+  - [0.0, 4.3, "폰 하나에 1,500달러쯤 내고,"]
+  - [5.2, 8.8, "같은 사람들이 두 번째 차에는 3만 5천 달러를 내죠."]
+  - [9.4, 14.3, "두 번째 차와 아이폰 중 하나를 포기하라면, 두 번째 차를 포기할 겁니다."]
+  - [14.5, 17.4, "정말 대단한 제품이에요."]
   narration: []
 # ── 12 [숫자 ①] 선 하나 2016 그날 → 지금 13.8배 ──
 - type: hf
@@ -468,18 +479,17 @@ scenes:
   narration:
   - 먼저 맞아야 할 것, 아이폰이에요. 9월까지 석 달 아이폰 매출은 576억 달러, 1년 전보다 17% 늘었어요.
   - 10월엔 1,999달러짜리 접는 아이폰 듀오도 나왔어요. 미국 배송은 1월 하순까지 밀렸죠.
-# ── Q4 원음: 2026.9.9 애플 이벤트 듀오 공개(존 터너스) ──
+# ── Q4 원음: 애플 공식 아이폰 듀오 영상(대사 없음 · 노래 BGM) ──
 - type: quote
   era: future
   chapter: 3부 그래서 앞으로
   file: assets/foreign_raw/ap_clip4.mp4
   start: 0.0
-  end: 13.0
-  source: "2026.9.9 애플 이벤트 · 스티브 잡스 극장"
-  who: "존 터너스 · 애플 CEO"
+  end: 15.0
+  source: "애플 공식 영상 'The new iPhone Duo'"
+  who: "아이폰 듀오 · 펼치는 장면"
   width: 0.94
-  subs:
-  - [0.0, 13.0, "(받은 뒤 STT로 자막 확정 · 아이폰 듀오를 처음 펼쳐 보이는 장면)"]
+  subs: []
   narration: []
 # ── 27 되려면 ② AI — 실제 보도 제목(제미나이) + 태그 ──
 - type: hf
@@ -496,18 +506,20 @@ scenes:
   narration:
   - 두 번째는 AI. 애플은 시리의 두뇌를 구글 제미나이에서 빌려, 손에 든 아이폰에 얹어 파는 길을 골랐어요.
   - 시리 AI는 9월에 나왔고 10월엔 한국어도 됐어요. 이걸로 폰을 바꾸는 사람이 느느냐가 관건이죠.
-# ── Q3 원음: 2026.6.8 WWDC 2026 시리 AI 시연 ──
+# ── Q3 원음: 애플 공식 영상 'Apple's next big step for Siri and iPhone'(내레이션 + 배경 음악) ──
 - type: quote
   era: future
   chapter: 3부 그래서 앞으로
   file: assets/foreign_raw/ap_clip3.mp4
   start: 0.0
-  end: 12.0
-  source: "2026.6.8 WWDC 2026 키노트 · 애플 파크"
-  who: "애플 WWDC 2026 · 시리 AI 시연"
+  end: 14.3
+  source: "애플 공식 영상 'Apple's next big step for Siri and iPhone'"
+  who: "애플 · 시리 AI 소개 영상"
   width: 0.94
   subs:
-  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · 시리 AI가 메시지 속 정보를 찾아 여러 단계를 한 번에 처리하는 시연)"]
+  - [0.0, 3.6, "안녕하세요. 시리 AI가 화면 속으로 변신해 왔어요."]
+  - [4.0, 8.1, "시리 AI의 일생일대 배역, 당신의 개인 비서."]
+  - [8.8, 14.3, "무엇이든 묻고, 새 전용 앱에서 지난 대화도 쉽게 다시 보세요."]
   narration: []
 # ── 28 되려면 ③ 서비스 · 안경 — 매장 실사 + 태그 ──
 - type: hf
