@@ -1,13 +1,14 @@
 """ep057 애플 — 아이폰 다음은? 썸네일 8안 A~H (12/20 · THUMB_PATTERNS 12/20 브랜드 규칙: 8안 모두 '애플' 또는 '아이폰'을 메인 줄 첫머리에 크게 · 다른 색,
 그리고/또는 사과 로고가 찍힌 실물(매장 · 아이폰 뒷면)이 배경에 크게 · 글자가 간판을 가리지 않게)
-  A 매장 사과 간판 오른쪽 + 왼쪽 세 줄(시의성 질문)   'AI 꼴찌라던 / 애플 / 아이폰 다음은?'  ← 영상 첫 장면 그대로     ★ pick ① 기본
-  B 숫자 변화형(12/17 A/B 1등 공식) 매장 정면 어둡게      '2013년 “끝났다”던 날 5천만 원 / 애플 / 그 돈의 결말은?'(결말 숨김)       ★ pick ②
+  12/21 사용자 피드백: A·B·F 로고가 가려지거나 어두움 → 밝고 선명한 매장 사진(명동 · 상하이 · 밤 매장)을 어둡게 하지 않고 글자는 검정 무대 쪽에만 · B는 2013 → 챗GPT 공개일(AI 시대)
+  A 명동 매장 큰 사과 로고 오른쪽 + 왼쪽 네 줄   'AI 꼴찌라던 / 애플 / 시총 1위, / 다음은?'  ← 영상 첫 장면 그대로     ★ pick ① 기본
+  B 숫자 변화형(12/17 A/B 1등 공식) 상하이 매장 로고 오른쪽  '챗GPT 나온 날 5천만 원 / 애플 vs MS / 결말은?'(결말 숨김 · 1억 1,408만 vs 8,861만)  ★ pick ②
   C 아이폰 듀오 뒷면(사과 로고) + 질문                   '아이폰 다음 / 접는 폰?'
   D 매장 기둥 간판 + 말풍선(실제 발언 번역 · 날짜)          '2007 MS 발머 “아이폰? 가능성 없다” / 그 뒤 애플은?'
   E 잡스 2007 실제 사진(사과 로고 배경) + 한 줄 박스(단정)   '아이폰 20년' / '애플, 그다음은?' (인물 옆 권유 문구 없음)
-  F 한 색 강조 + 감정 스티커(tools/thumb_onecolor 틀)     회색 2005~2026 차트 · '끝났다'던 하락 구간만 빨강 · 노랑 곡선 화살표 · 스티커 「애플 “끝났다” 6번」 · 배경 흐린 매장 로고   ★ pick ③
+  F 한 색 강조 + 감정 스티커(tools/thumb_onecolor 틀)     올해 주가 막대(회색) · 애플 +24%만 호박색 · 스티커 「AI 꼴찌 애플이 1위?」 · 오른쪽 밤 매장 빛나는 로고   ★ pick ③
   G 인물 오른쪽 + 아래 두 줄(12/19 참고 채널 응용)        잡스 2007 사진 오른쪽 · '끝났다는 말 여섯 번 / 애플, 아이폰 다음은?'
-  H 시절형 흑백 + 빨강 띠(단정)                          흑백 가로수길 매장 · 'AI 꼴찌 소리 들은 애플 / 주가는 사상 최고'
+  H 시절형 흑백 + 빨강 띠(단정)                          흑백 가로수길 매장 · 'AI 꼴찌 소리 들은 애플 / 시총 다시 1위'
   결말(10억 · 13.8배 · 6억 9천만)은 숨김 · 로고를 그려 넣지 않음(사진 속 간판 · 제품만)
   python3 tools/thumb_ep057.py [비교표 복사 경로] → out/ep057_apple_next/thumbs/A..H.png + 비교표.jpg
 """
@@ -48,25 +49,45 @@ def right_photo(name, x0, focus=(0.5, 0.45), fade=(0.30, 0.52)):
 
 
 def A():
-    im = right_photo("ap_store2.jpg", 373, (0.5, 0.4))
-    x0 = 64
-    big(im, (x0 + 4, 168), "AI 꼴찌라던", 52, WHT, fnt=FB, stroke=7, anchor="ls")
-    big(im, (x0 - 4, 360), "애플", 200, AMB, stroke=14, anchor="ls")
-    big(im, (x0, 500), "아이폰", 118, WHT, stroke=11, anchor="ls")
-    big(im, (x0, 640), "다음은?", 118, WHT, stroke=11, anchor="ls")
-    credit(im, "사진: 애플 매장 · 네이버 이미지 검색")
+    """12/21: 밝고 선명한 명동 매장 큰 사과 로고(어둡게 하지 않음) · 글자는 왼쪽 검정 무대에만"""
+    im = Image.new("RGB", (W, H), (6, 6, 8))
+    src = load("ap_store_md.jpg")
+    sw, sh_ = src.size
+    cw, ch = int(sw / 1.45), int(sw / 1.45 * H / (W - 600))
+    cx, cy = int(0.47 * sw), int(0.42 * sh_)
+    src = src.crop((max(0, cx - cw // 2), max(0, cy - ch // 2), max(0, cx - cw // 2) + cw, max(0, cy - ch // 2) + ch))
+    ph = cover(src, (W - 600, H), (0.5, 0.5))
+    ph = sharpen(ImageEnhance.Brightness(ImageEnhance.Contrast(ph).enhance(1.08)).enhance(1.06), 1.25)
+    im.paste(ph, (600, 0))
+    g = Image.new("L", (W, H))
+    d = ImageDraw.Draw(g)
+    for x in range(600, 690):
+        d.line([(x, 0), (x, H)], fill=int(235 * (1 - (x - 600) / 90)))
+    im = Image.composite(Image.new("RGB", (W, H), (6, 6, 8)), im, g)
+    x0 = 56
+    big(im, (x0 + 4, 158), "AI 꼴찌라던", 52, WHT, fnt=FB, stroke=7, anchor="ls")
+    big(im, (x0 - 4, 350), "애플", 200, AMB, stroke=14, anchor="ls")
+    big(im, (x0, 495), "시총 1위,", 104, WHT, stroke=11, anchor="ls", maxw=540)
+    big(im, (x0, 640), "다음은?", 116, WHT, stroke=11, anchor="ls")
+    credit(im, "사진: 애플 명동 매장 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
 
 
 def B():
-    ph = cover(load("ap_store3.jpg"), (W, H), (0.5, 0.42))
-    im = vign(Image.blend(sharpen(ph, 1.2), Image.new("RGB", (W, H), (0, 0, 0)), 0.45), 0.5)
-    im = bottom_dark(im, 0.35, 235, 1.0)
-    tag(im, (W // 2 - 300, 330), "2013년 “끝났다”던 날 5천만 원", 44, BLK, YEL)
-    bb = big(im, (W // 2, 560), "애플", 170, AMB, stroke=14, anchor="ms")
-    big(im, (W // 2, 690), "그 돈의 결말은?", 110, WHT, stroke=12, anchor="ms")
-    credit(im, "사진: 애플 매장 · 빙 이미지 검색")
+    """12/21: 2013 → AI 시대 출발점(챗GPT 공개 2022.11.30) · 상하이 매장 밝은 로고 오른쪽 · 글자 왼쪽"""
+    src = load("ap_store_sh.jpg")
+    sw, sh_ = src.size
+    cw, ch = int(sw / 1.3), int(sh_ / 1.3)
+    top = max(0, min(sh_ - ch, int(0.42 * sh_ - 0.45 * ch)))
+    ph = src.crop((0, top, cw, top + ch)).resize((W, H), Image.LANCZOS)
+    im = sharpen(ImageEnhance.Brightness(ph).enhance(1.05), 1.2)
+    im = T.grad(im, "left", 0.9, 0.46)
+    tag(im, (48, 150), "챗GPT 나온 날 5천만 원", 44, BLK, YEL)
+    bb = big(im, (52, 400), "애플", 190, AMB, stroke=14, anchor="ls")
+    big(im, (60, 520), "vs MS", 110, WHT, stroke=11, anchor="ls")
+    big(im, (56, 670), "결말은?", 120, WHT, stroke=12, anchor="ls")
+    credit(im, "사진: 애플 상하이 매장 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
 
@@ -110,32 +131,37 @@ def E():
 
 
 def F():
-    s = pd.read_csv(ROOT / "episodes" / EP / "data/AAPL.csv", parse_dates=["date"]).set_index("date").close
-    s = pd.to_numeric(s, errors="coerce")["2005":].resample("W").last().dropna()
-    t0, t1 = s.index[0], s.index[-1]
-    import math
-    lo, hi = math.log(1.0), math.log(420)
-    X0, X1, Y0, Y1 = 40, W - 60, H - 40, 210
-
-    def xy(dd, v):
-        return (X0 + (X1 - X0) * (dd - t0) / (t1 - t0), Y0 + (Y1 - Y0) * (math.log(v) - lo) / (hi - lo))
-    bg = ImageOps.grayscale(cover(load("ap_store2.jpg"), (W, H), (0.5, 0.4))).convert("RGB")
-    im = Image.blend(bg, Image.new("RGB", (W, H), (16, 17, 20)), 0.55)
+    """12/21: 한 색 강조 — 올해(2026) 주가 막대 회색 · 애플만 호박색 · 오른쪽 밤 매장 빛나는 로고(어둡게 하지 않음)"""
+    im = Image.new("RGB", (W, H), (12, 12, 14))
+    src = load("ap_store_night.jpg")
+    sw, sh_ = src.size
+    cw = int(sw / 1.35); ch = int(cw * H / 560)
+    cx, cy = int(0.50 * sw), int(0.47 * sh_)
+    src = src.crop((max(0, cx - cw // 2), max(0, min(sh_ - ch, cy - ch // 2)), max(0, cx - cw // 2) + cw, max(0, min(sh_ - ch, cy - ch // 2)) + ch))
+    ph = sharpen(ImageEnhance.Contrast(cover(src, (560, H), (0.5, 0.5))).enhance(1.12), 1.2)
+    im.paste(ph, (W - 560, 0))
+    g = Image.new("L", (W, H))
+    d0 = ImageDraw.Draw(g)
+    for x in range(W - 560, W - 480):
+        d0.line([(x, 0), (x, H)], fill=int(235 * (1 - (x - (W - 560)) / 80)))
+    im = Image.composite(Image.new("RGB", (W, H), (12, 12, 14)), im, g)
     d = ImageDraw.Draw(im)
-    pts = [xy(dd, v) for dd, v in s.items()]
-    d.polygon(pts + [(X1, H), (X0, H)], fill=(92, 94, 98))
-    d.line(pts, fill=(170, 172, 176), width=4, joint="curve")
-    for a, b in (("2007-12-28", "2009-01-20"), ("2012-09-19", "2013-04-19"), ("2015-02-23", "2016-05-12"), ("2018-10-03", "2019-01-03"), ("2024-12-26", "2025-04-08")):
-        seg = [xy(dd, v) for dd, v in s[a:b].items()]
-        if len(seg) > 1:
-            d.polygon(seg + [(seg[-1][0], H), (seg[0][0], H)], fill=RED)
-            d.line(seg, fill=(255, 90, 90), width=6, joint="curve")
-    now = pts[-1]
-    d.ellipse((now[0] - 13, now[1] - 13, now[0] + 13, now[1] + 13), fill=YEL, outline=WHT, width=4)
+    rows = [("애플", 24.2), ("엔비디아", -24.3), ("알파벳", -9.7), ("MS", -6.5)]   # calc.py ai_era ytd_2026
+    x0, sc, y = 330, 10.5, 250
+    for nm, v in rows:
+        hl = nm == "애플"
+        col = AMB if hl else (150, 150, 156)
+        w = abs(v) * sc
+        d.rounded_rectangle((x0 if v >= 0 else x0 - w, y, x0 + w if v >= 0 else x0, y + 70), 6, fill=col)
+        f = T.font(FH, 52 if hl else 40)
+        d.text((x0 - 14 if v >= 0 else x0 - w - 14, y + 35), nm, font=f, fill=AMB if hl else WHT, anchor="rm") if v >= 0 else d.text((x0 + 14, y + 35), nm, font=f, fill=WHT, anchor="lm")
+        if hl:
+            big(im, (x0 + w + 14, y + 60), "+24%", 72, AMB, stroke=8, anchor="ls")
+        y += 108
+    d.line((x0, 230, x0, y), fill=WHT, width=4)
+    big(im, (40, 690), "올해 주가 · 2026.12.18", 34, (200, 200, 205), fnt=FB, stroke=5, anchor="ls")
     T.logo(im, CH)
-    im, sb = sticker(im, (130, 36), [("애플 ", AMB), ("“끝났다” ", WHT), ("6번", RED)], 88)
-    label(im, (now[0] - 10, now[1] + 30), "지금은?", 64, YEL, anchor="ra")
-    curve_arrow(im, (sb[2] + 20, sb[1] + 70), (now[0] - 60, 90), (now[0] - 10, now[1] - 24))
+    im, sb = sticker(im, (150, 36), [("AI 꼴찌 ", WHT), ("애플", AMB), ("이 1위?", WHT)], 76)
     return im
 
 
@@ -163,16 +189,16 @@ def H_():
     im = im.convert("RGB")
     bb = big(im, (70, by0 - 30), "AI 꼴찌 소리 들은", 54, WHT, fnt=FB, stroke=7, anchor="ls")
     big(im, (bb[2] + 14, by0 - 22), "애플", 92, AMB, stroke=10, anchor="ls")
-    big(im, (W // 2, by0 + 84), "주가는 사상 최고", 118, WHT, stroke=10, maxw=W - 110, anchor="mm")
+    big(im, (W // 2, by0 + 84), "시총 다시 1위", 118, WHT, stroke=10, maxw=W - 110, anchor="mm")
     credit(im, "사진: 애플 가로수길 매장 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
-NOTE = {"A": "A ★① 기본 · 매장 간판 + 아이폰 다음은?(첫 장면)", "B": "B ★② 숫자 · 끝났다던 날 5천만 원", "C": "C · 아이폰 듀오 · 접는 폰?",
-        "D": "D · 말풍선 발머 2007(실제 발언)", "E": "E · 잡스 2007 + 한 줄 박스", "F": "F ★③ 한 색 강조 · “끝났다” 6번",
-        "G": "G · 인물 오른쪽 + 아래 두 줄", "H": "H · 흑백 + 빨강 띠 단정"}
+NOTE = {"A": "A ★① 기본 · 밝은 매장 로고 + 시총 1위, 다음은?(첫 장면)", "B": "B ★② 숫자 · 챗GPT 나온 날 5천만 원 애플 vs MS", "C": "C · 아이폰 듀오 · 접는 폰?",
+        "D": "D · 말풍선 발머 2007(실제 발언)", "E": "E · 잡스 2007 + 한 줄 박스", "F": "F ★③ 한 색 강조 · 올해 주가 애플만 +24%",
+        "G": "G · 인물 오른쪽 + 아래 두 줄", "H": "H · 흑백 + 빨강 띠 · 시총 다시 1위"}
 
 
 def build(sheet_to=None):

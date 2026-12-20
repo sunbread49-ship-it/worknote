@@ -10,16 +10,14 @@ OUT = ROOT / "out/ep057_apple_next"
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 FR = str(ROOT / "assets/fonts/Pretendard-Medium.otf")
 
-CLIPS = [('Q1 · 콜드 오픈(0:09) · 과거 · 15초', 'https://www.youtube.com/watch?v=MnrJzXM7a6o  (확인 필요 · 대안 9hUIxyE2Ns8)', '아이폰 공개 15초',
-          '2007.1.9 맥월드 스티브 잡스 아이폰 첫 공개 키노트 · "an iPod, a phone, an internet communicator" 구간 · 썸네일·첫 장면 매장과 이어짐'),
-         ('Q2 · 1부 반전 직후(2:05) · 과거 · 15초', 'CNBC 2023.5.6 버크셔 주총 중계 (YouTube ID 확인 필요) · 대안 iclarified.com/90428 임베드', '버핏 발언 15초',
-          '버핏 "아이폰은 두 번째 차를 포기할지언정 안 버리는 물건" 취지 · 2016.5.16 13F 첫 매수(981만 주) 이후 이야기'),
-         ('Q3 · 1부 끝(2:51) · 과거 · 10초', 'cnbc.com/2019/01/03/tim-cook-on-china-after-revenue-forecast-slashed.html (YouTube 판 ID 확인 필요)', '쿡 인터뷰 10초',
-          '2019.1.2 실적 전망 하향 서한 직후 팀 쿡 CNBC 인터뷰 · 중국 수요 · 그날 주가 −10.0%'),
-         ('Q4 · 2부(3:40) · 현재 · 15초', 'Apple 공식 WWDC 2026 키노트 (YouTube ID 확인 필요) · 대안 nonstrict.eu/wwdcindex/wwdc2026/101', 'Siri AI 데모 15초',
-          '2026.6.8 WWDC Gemini 기반 새 Siri 시연 · 다음 날 CNBC "Apple shares slide after big Siri AI reveal"(−3.6%)'),
-         ('Q5 · 3부(5:12) · 미래 · 17초', 'Apple 공식 2026.9.9 이벤트 (YouTube ID 확인 필요) · 대안 CBS 중계 / rev.com 트랜스크립트', 'Duo 공개 17초',
-          '아이폰 Duo 공개(1,999달러) · 존 터너스 무대 · 아이폰 다음 폼팩터 질문으로 연결')]
+CLIPS = [('Q1 · 인트로 0:08 · 과거 · 15초', 'https://www.youtube.com/watch?v=MnrJzXM7a6o  (대안 vN4U5FqrOdQ 전체 키노트 · zqwZWgiE698)', '아이폰 공개 15초',
+          '2007.1.9 맥월드 잡스 "an iPod, a phone, and an internet communicator" 구간 · 첫 장면(시총 1위 매장) 바로 뒤 — 20년 전 출발점'),
+         ('Q2 · 1부 반전 직후 1:38 · 과거 · 15초', 'https://www.youtube.com/watch?v=UpGIJG02-Mw  (대안 kfzp_IgA6YQ CNBC 2023 주총 오전 전체)', '버핏 발언 15초',
+          'CNBC "Warren Buffett on Apple stake: Apple is a better business than any other we own"(2023.5.6 버크셔 주총) · 두 번째 차 비유 구간 찾기'),
+         ('Q3 · 3부 AI 4:38 · 미래 · 12초', 'https://www.youtube.com/watch?v=hF8swzNR1-o', '시리 AI 시연 12초',
+          'Apple 공식 "Apple WWDC 2026 June 8: Introducing Siri AI and more" · 시리 AI 시연(화면 인식 · 여러 단계 처리) 구간'),
+         ('Q4 · 3부 아이폰 4:11 · 미래 · 13초', 'https://www.youtube.com/watch?v=39BalPDuTo0', '듀오 공개 13초',
+          'Apple 공식 "Apple Event September 9 2026: Introducing iPhone Duo and more" · 존 터너스 CEO 첫 발표 · 듀오를 처음 펼치는 장면')]
 
 
 def f(p, s):
@@ -47,7 +45,7 @@ def page(title):
 
 def main():
     pages = []
-    im, d = page('원음 클립 5개 · PD수첩형 (ap_clip1~5 자리표시 · 합계 74초)')
+    im, d = page('원음 클립 4개 · PD수첩형 수정 초안 12/21 (ap_clip1~4 자리표시 · 합계 55초)')
     y = 110
     for tag, url, seg, what in CLIPS:
         d.text((40, y), f"{tag}   ·   {seg}", font=f(FB, 28), fill=(210, 56, 46))
@@ -59,7 +57,7 @@ def main():
             d.text((60, y), ln, font=f(FR, 27), fill=(26, 29, 36))
             y += 36
         y += 14
-    d.text((40, y + 10), "※ www.youtube.com 이 작업 환경에서 막혀 영상을 열어 보지 못함(링크는 웹 검색 결과) → 원본 받아 STT로 컷 · 자막 확정 · 앵커가 읽는 구간은 뺌", font=f(FR, 24), fill=(95, 101, 112))
+    d.text((40, y + 10), "※ 링크는 youtube.com 한정 웹 검색 결과(제목 · 채널 일치) · 이 환경에서 재생 불가 → 원본 받아 STT로 컷 · 자막 확정 · 스튜디오 앵커 구간 없음", font=f(FR, 24), fill=(95, 101, 112))
     pages.append(im)
     tt = OUT / "titles.txt"
     if tt.exists():
@@ -71,7 +69,7 @@ def main():
         pages.append(im)
     th = OUT / "thumbs/비교표.jpg"
     if th.exists():
-        im, d = page('썸네일 8안 · pick3 = A 기본(첫 장면과 같은 매장) · B 숫자(끝났다던 날 5천만 원) · F 원컬러')
+        im, d = page('썸네일 8안 · pick3 = A 기본(첫 장면 · 밝은 명동 매장 로고) · B 숫자(챗GPT 나온 날 5천만 원 애플 vs MS) · F 한 색(올해 주가 애플만 +24%)')
         s = Image.open(th).convert("RGB")
         s.thumbnail((1380, 940))
         im.paste(s, (30, 110))

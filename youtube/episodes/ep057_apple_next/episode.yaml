@@ -1,46 +1,49 @@
-# EP057 · 애플 — 아이폰 다음은? '끝났다'는 말 여섯 번 (2027-01-02(토) 17:50 공개 예정 · 주식 · 미래 갈림길형)
+# EP057 · 애플 — AI 꼴찌라던 애플, 시총 1위 다음은? (2027-01-02(토) 17:50 공개 예정 · 주식 · 미래 갈림길형)
 # ※ 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 공개 2~3일 전 최신 종가로 calc.py 다시
 # ★ 선정 근거(STRATEGY 12/20 개별 종목 규칙): 서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준) — 개별 종목으로는 테슬라 · 엔비디아 · 알파벳 다음 4번째
-#   오라클 편(1/2 자리)을 빼고 애플로 교체(사용자 12/20). '○○ −XX%, 지금 사면?' 틀을 쓰지 않고 '아이폰 다음은?' 미래 갈림길로.
+#   오라클 편(1/2 자리)을 빼고 애플로 교체(사용자 12/20). '○○ −XX%, 지금 사면?' 틀을 쓰지 않고 미래 갈림길로.
+# ★ 12/21 수정(사용자 피드백): ① AI 시대(챗GPT 2022.11.30~) 중심 · 빅테크 비교 장면 ② AI 지각생이 어떻게 다시 시총 1위(2026.7.17 · 12/18 종가 기준도 1위)
+#   ③ 보는 사람 = 주주 · 예비 주주 → 미래 40%는 '그래서 애플, 앞으로 잘될까?'(되면 / 안 되면 · 값 · 확인할 날)를 간접으로 · 사라 · 팔라 없음 · 주주 유형별 칸 없음
+#   ④ 백테스트(그날 5천만 원 · 챗GPT 이후 수익률)는 과거 · 현재에만 · 미래엔 넣지 않음(1부 하락 회복은 한 줄로만 되짚음) ⑤ 배경+자막만 장면 줄이고 실제 사진 · 기사 제목 · 비교 막대
+#   비중 목표: 과거 30 / 현재 30 / 미래 40 (장면마다 era 표시 · 인트로 01 · 03 = 현재, Q1 = 과거)
 #
-# PD수첩형(ep056 노보와 같은 문법 · 새 시각 콘셉트 '키노트 무대 · 유리 매장' engine/hfwis_ep057.py apphoto/apdoc/appart/aptrace/apfork)
-# 구성: 콜드 오픈(현재 · 썸네일 A 매장) → [Q1 잡스 2007] → 1부 끝났다는 말(과거 · 발머 2007 → 잡스 병가 2009 · 별세 2011 → WSJ 2013 → 2016 첫 판매 감소 → 반전: 버크셔가 그때 샀다 → [Q2 버핏] → 13.8배 → 2019 쿡 편지 [Q3])
-#       → 2부 AI 지각생(현재 · 2024 약속 → 2025 시리 지연 → 2026.1 제미나이 → [Q4 WWDC 2026] → 주가 −3.6% → 쿡 퇴임 · 터너스 → 성적표) → 3부 아이폰 다음은(미래 · 듀오 [Q5] · 시리 AI · 안경 → 되면/안 되면 → 확인할 날 → 엔딩)
-# 숫자 · 차트 장면 4곳만(연속 2개 X): ① 08 2013 그 기사 날 5천만 → 10억 5,120만 ② 12 반전 선 차트 2016 그날 → 13.8배 ③ 19 AI 꼴찌 바닥 5천만 → 9,795만 ④ 26 되면 / 안 되면
-# 반전(약 30% 지점): 아이폰이 처음 덜 팔린 2016년, 그 분기에 버크셔 해서웨이가 처음 애플을 샀다(2016.5.16 공시) → 그날 5천만 원 = 6억 9,057만 원
-# 핵심어: '끝났다는 말'(01 · 04 · 14 · 28) · '끈끈함'(Q2 · 12 · 24) · '아이폰 다음'(01 · 03 · 20 · 22)
-# 엔딩: 첫 장면 매장 콜백 + '지금 쓰는 폰, 다음에도 같은 폰? 접는 폰?'(생활 질문)
+# PD수첩형(시각 콘셉트 '키노트 무대 · 유리 매장' engine/hfwis_ep057.py apphoto/apdoc/appart/aptrace/apfork + 12/21 apbars 비교 막대)
+# 구성: 콜드 오픈(현재 · 썸네일 A 명동 매장 · AI 꼴찌라던 애플 시총 1위) → [Q1 잡스 2007] → 03 1위 · 서학개미 7위 · '앞으로 잘될까?'
+#       → 1부 끝났다는 말(과거 · 발머 2007 → 잡스 2011 · WSJ 2013 → 2016 → 버핏 [Q2] → 13.8배 → 2019 쿡 편지 · −30% 8번 회복)
+#       → 2부 AI 지각생(현재 · 그루버 2025 → 설비투자 비교 → 시리 공개 다음 날 −3.6% → 반전: 7.17 시총 1위 → 올해 주가 비교 → 챗GPT 날 5천만 원 → 쿡 → 터너스)
+#       → 3부 그래서, 앞으로 잘될까(미래 · 되려면: 아이폰 · 듀오 [Q4] · 시리 AI [Q3] · 서비스 · 안경 · 남는 현금 / 깨질 수 있는 것: 구글 대가 · 중국 · 규제 / 값: PER / 되면·안 되면 / 확인할 날 / 우리 생각 · 질문)
+# 숫자 · 차트 장면 6곳(연속 2개까지): ① 12 13.8배 선 ② 22 올해 주가 막대 ③ 18 설비투자 막대 ④ 23 챗GPT 날 5천만 원(사이에 24 CEO 교체 · 아래 순서) ⑤ 29 남는 현금 막대 ⑥ 31 PER 막대
+# 반전: 21 (2026.7.17 AI 꼴찌 애플이 엔비디아를 제치고 시총 1위) · 1부 안의 작은 반전 = 10 버핏(2016 덜 팔릴 때 처음 샀다)
+# 엔딩: 첫 장면 매장 콜백 + '1월 실적 날 가장 먼저 볼 숫자는? 지금 쓰는 폰, 다음에도 아이폰?'(주주 · 생활 질문)
 #
-# ── 원음 클립 5개(type: quote · 합계 약 72초) — www.youtube.com 막힘 → 링크는 웹 검색 결과 · 받은 뒤 STT로 구간 확정 · clip_slots.py ──
-#   Q1 ap_clip1 (01 뒤 · 약 9초부터 · 15초) 2007.1.9 맥월드 잡스 아이폰 발표 'An iPod, a phone, and an internet communicator… are you getting it?'
-#        https://www.youtube.com/watch?v=MnrJzXM7a6o (BYU 업로드 10:19 발췌 · 확인 필요) · 대안 https://www.youtube.com/watch?v=9hUIxyE2Ns8 (Fortune 2017.1.9 링크 · 확인 필요)
-#   Q2 ap_clip2 (11 뒤 · 15초) 2023.5.6 버크셔 주주총회(오마하) 버핏 '두 번째 차를 포기하지 아이폰은 포기 안 한다' — CNBC 중계 영상 · YouTube ID 확인 필요(iclarified.com/90428 임베드)
-#   Q3 ap_clip3 (13 뒤 · 10초) 2019.1.2 팀 쿡 CNBC 인터뷰(조시 립턴 · 애플 본사) 중국 아이폰 부진 — cnbc.com/2019/01/03/tim-cook-on-china-after-revenue-forecast-slashed.html · YouTube ID 확인 필요
-#   Q4 ap_clip4 (17 뒤 · 15초) 2026.6.8 WWDC 2026 키노트 'Introducing Siri AI' 시연 — Apple 공식 채널 · YouTube ID 확인 필요 · 대안 Apple 이벤트 페이지
-#   Q5 ap_clip5 (23 뒤 · 17초) 2026.9.9 애플 이벤트 '아이폰 듀오' 공개(존 터너스 CEO 첫 발표) — Apple 공식 채널 'Apple Event September 9 2026' · YouTube ID 확인 필요
+# ── 원음 클립 4개(type: quote · 합계 62초) — 링크 = 12/21 youtube.com 한정 웹 검색(제목 · 채널 일치) · 이 환경에서 재생 불가 → 받은 뒤 STT로 구간 확정 · clip_slots.py ──
+#   Q1 ap_clip1 (01 뒤 · 약 0:09 · 15초) 2007.1.9 맥월드 잡스 'An iPod, a phone, and an internet communicator… are you getting it?'
+#        https://www.youtube.com/watch?v=MnrJzXM7a6o ('Steve Jobs introduces iPhone in 2007') · 대안 https://www.youtube.com/watch?v=vN4U5FqrOdQ (Steve Jobs iPhone 2007 Presentation (HD)) · zqwZWgiE698
+#   Q2 ap_clip2 (10 뒤 · 15초) 2023.5.6 버크셔 주주총회 버핏 애플 발언 — https://www.youtube.com/watch?v=UpGIJG02-Mw (CNBC 'Warren Buffett on Apple stake: Apple is a better business than any other we own')
+#        · 대안 https://www.youtube.com/watch?v=kfzp_IgA6YQ (CNBC 'Berkshire's 2023 annual shareholder meeting: Watch the full morning session') — '두 번째 차' 구간 찾기
+#   Q3 ap_clip3 (27 뒤 · 15초) 2026.6.8 WWDC 2026 시리 AI 시연 — https://www.youtube.com/watch?v=hF8swzNR1-o (Apple 'Apple WWDC 2026 June 8: Introducing Siri AI and more')
+#   Q4 ap_clip4 (26 뒤 · 17초) 2026.9.9 애플 이벤트 듀오 공개(존 터너스 CEO 첫 발표) — https://www.youtube.com/watch?v=39BalPDuTo0 (Apple 'Apple Event September 9 2026: Introducing iPhone Duo and more')
 #
 # ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
-#   주가: AAPL 종가(분할 반영 · 배당 제외) = github alm0421 data/prices(야후 일봉) + 네이버 해외주식 차트 API 2026.12.18 337.76 → data/AAPL.csv · calc.py → data/result.json
-#   '끝났다'는 날 5천만 원 → 2026.12.18: 2007.5.1 47억 5,384만(95.1배) · 2009.1.15 56억 7,119만(113.4배) · 2011.10.6 12억 5,305만 · 2013.1.28 10억 5,120만(21.0배)
-#      · 2016.4.27 6억 9,057만(13.8배) · 2019.1.3 4억 7,508만(9.5배) · 2025.3.12 7,783만 · 2026.6.9 5,812만 · 2025.4.8 바닥 9,795만(+95.9%)
-#   −30% 넘는 하락(2006~): 2006 −40.8% · 2008 −60.9% · 2013 −44.4% · 2016 −32.1% · 2019 −38.7% · 2020 −31.4% · 2022 −31.3% · 2025 −33.4% = 8번 모두 꼭대기 회복(가장 길게 2.0년)
-#   사상 최고 종가 2026.11.27 358.54 · 지금 −5.8% · 2026년 +24.2% · 하루 낙폭 2019.1.3 −10.0% · 2026.6.9 −3.6% · 2016.4.27 −6.3%
-#   발머: USA Today CEO 포럼 2007.4.30 “There's no chance that the iPhone is going to get any significant market share. No chance.”(MacRumors 2007.4.30 · Daring Fireball 2007.5)
-#   잡스 병가 발표 2009.1.14 · 별세 2011.10.5 / WSJ 2013.1.28 'Has Apple Lost Its Cool to Samsung?'(이안 셰어)
-#   2016.4.26 2분기(1~3월) 첫 아이폰 판매 감소 · 13년 만의 매출 감소 −13% · NPR 'Dip In iPhone Sales Results In Apple's First Revenue Decline In 13 Years'
-#   버크셔 13F 2016.5.16 공시(3.31 기준 981만 주 · Fortune 2016.5.16) · 버핏 2023.5.6 주주총회 '두 번째 차' 발언(9to5Mac 2023.5.6)
-#   2019.1.2 Letter from Tim Cook to Apple Investors(매출 전망 890~930억 → 840억 달러 · 중화권 아이폰) · NPR 2019.1.2
-#   2024.6.10 WWDC 애플 인텔리전스 · 2025.3.7 개인화 시리 연기 · Daring Fireball 2025.3.12 'Something Is Rotten in the State of Cupertino'
-#   2026.1.12 애플 · 구글 제미나이 다년 계약(CNBC 'Apple picks Google's Gemini to run AI-powered Siri coming this year') · 연 약 10억 달러(Bloomberg 보도)
-#   2026.6.8 WWDC 시리 AI 공개(쿡의 마지막 WWDC) · CNBC 2026.6.9 'Apple shares slide after big Siri AI reveal' · 2026.9.14 시리 AI(베타) 출시 · 2026.10.26 iOS 27.2 한국어(지디넷코리아 10.27)
-#   2026.4.20 쿡 퇴임 발표 → 2026.9.1 존 터너스 CEO · 쿡은 이사회 의장(Washington Post · TechCrunch 2026.4.20)
-#   2026.9.9 아이폰 듀오(첫 폴더블 · 1,999달러부터) · 10.16 사전 주문 · 10.23 출시 · 미국 256GB 배송 1.22까지 밀림(출시일 기준 보도) / 아이폰 18 프로 1,199달러
-#   2026 회계 4분기(~9.26) 매출 1,145억 달러 +12% · 아이폰 576억 달러 +17% · 서비스 316억 달러 사상 최대 · 2026 회계연도 매출 4,790억 달러 사상 최대(애플 8-K · 2026.11)
-#   스마트 안경: Bloomberg(마크 거먼) — 2027년 6월 WWDC 공개 · 연말 출시 목표(보도 · MacRumors 2026.6.22 · 10.14) · 갤럭시 폴드 첫 출시 2019
-# ── 사진: ap_store · ap_store2(네이버 · 애플 매장) · ap_jobs07(잡스 2007) · ap_ballmer · ap_buffett · ap_cook · ap_ternus · ap_duo(네이버 이미지 검색 · 원 게시자 저작물)
-# ── 실사 영상 배경(assets/video · Pixabay 실사 · AI 아님 · 각 .json): 12/20 새로 ap_*_v 25개 + 기존 it_sunrise_v · nv_calendar_v · it_server_v
-title: "애플, 아이폰 다음은? 끝났다는 말 여섯 번의 결말"
-series_tag: 아이폰 다음은 · 애플
+#   주가: data/*.csv = github alm0421 data/prices(야후 일봉 · 분할 반영 · 배당 제외) + 2026.12.18 종가 네이버 해외주식 API(AAPL 337.76 · MSFT 452.15 · NVDA 141.22 · GOOGL 282.49 · AMZN 264.38 · META 712.46) → calc.py → data/result.json
+#   시가총액 2026.12.18 종가: 네이버 증권 해외주식 기본정보(marketValue · 12/20 조회) 애플 4조 9,084억 달러 1위 · 알파벳(A+C) 3조 4,513억 · 엔비디아 3조 3,893억 · MS 3조 3,578억 · 아마존 2조 8,588억 · 스페이스X 약 2.0조(MarketScreener 12/15)
+#   다시 1위: 2026.7.17 애플 약 4.88조 > 엔비디아 약 4.86조(Al Jazeera 'Apple regains top spot as world's most valuable company' 2026.7.17 · Reuters · The Next Web)
+#   올해(2026) 주가: 애플 +24.2% · 아마존 +14.5% · 메타 +7.9% · MS −6.5% · 알파벳 −9.7% · 엔비디아 −24.3%(꼭대기 2026.10.6 대비 −41.0%) — calc.py ai_era
+#   챗GPT 공개 2022.11.30 그날 5천만 원 → 2026.12.18: 애플 1억 1,408만(2.28배) · MS 8,861만(1.77배) · 엔비디아 4억 1,724만(8.34배) · 메타 3억 163만 · 알파벳 1억 3,986만 · 아마존 1억 3,693만
+#   최근 1년 설비투자(유형자산 취득 · SEC 10-K/10-Q 현금흐름표 · 리스 원금 제외): 아마존 2,152억 · 알파벳 1,598억 · MS 1,359억 · 메타 1,044억 = 6,153억 달러 / 애플 90억(2026 회계연도 · 10-K 2026.11.3)
+#   잉여현금(영업현금흐름 − 설비투자 · 같은 기간): 애플 1,361억 · 엔비디아 1,487억 · MS 600억 · 메타 287억 · 알파벳 198억 · 아마존 −469억 달러
+#   주주환원 2026 회계연도(10-K): 자사주 매입 864억 · 배당 157억 달러 / 희석 주식 수 2018 200억 주 → 2026 147.2억 주(−26.4%)
+#   PER(2026.12.18 종가 ÷ 직전 4분기 희석 EPS · SEC): 애플 37.6(EPS 8.98) · 메타 24.3 · MS 23.6 · 아마존 21.4 · 엔비디아 15.2 · 알파벳 14.7(투자 평가이익 포함) / 애플 회계연도 말 PER 2016~2025 평균 25.2
+#   2026 회계 4분기(~9.26 · 애플 실적 발표 2026.11): 매출 1,145억 달러 +12% · 아이폰 576억 +17% · 서비스 316억 사상 최대 · 중화권 175억(1년 전 145억 · +21% · 시장 예상 밑돎 보도) · 2026 회계연도 매출 4,788억(10-K)
+#   구글 → 애플 검색 기본값 대가: 연 약 200억 달러(추정 · Yahoo Finance 2025.9) · 2025.9.2 메타 판결(지급 허용 · 독점 계약 금지 · 1년 단위) · 법무부 교차 항소(9to5Mac 2026.2.3) — 항소심 진행 중
+#   시리 AI: 2026.6.8 WWDC 공개 · 9.14 출시(영어 · 베타) · 10.26 iOS 27.2 한국어 · 중국은 규제 문제로 미출시(WWDC 2026 보도) / 구글 제미나이 다년 계약 2026.1.12(CNBC)
+#   발머 USA Today 2007.4.30 / 잡스 별세 2011.10.5 / WSJ 2013.1.28 / NPR 2016.4.26 / 버크셔 13F 2016.5.16 / 쿡 투자자 편지 2019.1.2 / Daring Fireball 2025.3.12 / CNBC 2026.6.9
+#   쿡 퇴임 발표 2026.4.20 → 터너스 CEO 2026.9.1 / 아이폰 듀오 2026.9.9 공개 · 1,999달러(256GB)부터 · 10.23 출시 · 미국 배송 1월 하순까지 / 안경: Bloomberg(마크 거먼) 2027 WWDC 공개 · 연말 출시 목표(보도)
+#   다음 실적: 애플 공지 전 · 예년 1월 말(2026은 1.29) → '1월 말 예상'
+# ── 사진(네이버 이미지 검색 · 원 게시자 저작물 · 각 .json): ap_store_md(_a) · ap_store_md2(명동) · ap_store_sh(상하이) · ap_store_night · ap_google · ap_ballmer · ap_jobs07 · ap_buffett · ap_cook · ap_ternus · ap_duo · ap_store
+# ── 실사 영상 배경(assets/video · Pixabay 실사 · AI 아님 · 각 .json)
+title: "AI 꼴찌라던 애플, 시총 1위 다음은? 끝났다는 말과 앞으로의 갈림길"
+series_tag: 시총 1위 다음은 · 애플
 theme: 08
 style: wisdom
 pace: punchy
@@ -57,66 +60,89 @@ tts:
   say:
     2007년: 이천칠 년
     2009년: 이천구 년
+    61%: 육십일 퍼센트
     2011년: 이천십일 년
     2013년: 이천십삼 년
     2016년: 이천십육 년
     2019년: 이천십구 년
+    2022년: 이천이십이 년
     2024년: 이천이십사 년
     2025년: 이천이십오 년
     2026년: 이천이십육 년
+    2018년: 이천십팔 년
     5천만 원: 오천만 원
-    10억 5,120만: 십억 오천백이십만
     6억 9천만: 육억 구천만
-    9,795만: 구천칠백구십오만
-    48억 달러: 사십팔억 달러
-    4,790억 달러: 사천칠백구십억 달러
+    1억 1,408만: 일억 천사백팔만
+    8,861만: 팔천팔백육십일만
+    4.9조 달러: 사 점 구 조 달러
+    2,152억 달러: 이천백오십이억 달러
+    6,153억 달러: 육천백오십삼억 달러
+    90억 달러: 구십억 달러
+    576억 달러: 오백칠십육억 달러
+    316억 달러: 삼백십육억 달러
+    1,361억 달러: 천삼백육십일억 달러
+    198억 달러: 백구십팔억 달러
+    864억 달러: 팔백육십사억 달러
+    200억 달러: 이백억 달러
     1,999달러: 천구백구십구 달러
+    37.6배: 삼십칠 점 육 배
     13.8배: 십삼 점 팔 배
-    21배: 이십일 배
-    61%: 육십일 퍼센트
+    2.3배: 이 점 삼 배
+    8배: 여덟 배
+    25배: 이십오 배
     44%: 사십사 퍼센트
     17%: 십칠 퍼센트
-    10%: 십 퍼센트
-    3.6%: 삼 점 육 퍼센트
+    21%: 이십일 퍼센트
+    24%: 이십사 퍼센트
+    26%: 이십육 퍼센트
     30%: 삼십 퍼센트
+    3.6%: 삼 점 육 퍼센트
     AI: 에이아이
     CEO: 씨이오
     WWDC: 더블유더블유디씨
 youtube:
-  title: "애플, 아이폰 다음은? 끝났다는 말 여섯 번의 결말"
+  title: "AI 꼴찌라던 애플, 시총 1위 다음은? 끝났다는 말과 앞으로의 갈림길"
   description: |-
     서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준) — 개별 종목으로는 테슬라 · 엔비디아 · 알파벳 다음 4번째로 많이 들고 있는 애플.
-    '애플은 끝났다'는 말이 나온 날마다 5천만 원을 넣었다면? 그리고 AI 지각생 애플의 아이폰 다음은?
-  tags: [애플, 아이폰, 애플주가, AAPL, 아이폰듀오, 폴더블아이폰, 시리AI, 애플인텔리전스, 존터너스, 팀쿡, 워런버핏, 미국주식, 서학개미, 빅테크, 주식악어새]
+    AI에 가장 덜 쓴 빅테크 애플이 어떻게 다시 세계 시가총액 1위(2026.12.18 종가 4.9조 달러 · 네이버 증권)가 됐을까요? 그리고 앞으로도 잘될까요?
+
+    ▶ 숫자 출처
+    · 주가: 종가(분할 반영 · 배당 · 세금 · 환율 제외) 2026.12.18 기준 · 5천만 원 계산은 예시
+    · 설비투자 · 잉여현금 · PER: 각 사 SEC 10-K/10-Q(최근 4분기) · 애플 2026 회계연도 10-K(2026.11.3)
+    · 애플 2026 회계 4분기 실적 발표(2026.11) · Al Jazeera 2026.7.17 · CNBC 2026.1.12 · 2026.6.9 · Daring Fireball 2025.3.12 · WSJ 2013.1.28 · NPR 2016.4.26 · Yahoo Finance 2025.9 · 9to5Mac 2026.2.3
+    · 스마트 안경 일정은 Bloomberg 보도(애플 발표 아님) · 다음 실적 날짜는 예상
+    본 영상은 교육용이며 특정 종목의 매수 · 매도 추천이 아닙니다.
+  tags: [애플, 아이폰, 애플주가, AAPL, 시가총액1위, 빅테크, 엔비디아, 아이폰듀오, 시리AI, 존터너스, 워런버핏, 미국주식, 서학개미, PER, 주식악어새]
   playlist: "🔁 그때 샀다면? 결말 시리즈"
 chapter_titles:
-  인트로: 아이폰 다음은?
+  인트로: AI 꼴찌라던 애플, 시총 1위
   1부 끝났다는 말: 2007 발머 → 2013 → 2016 버핏 → 2019
-  2부 AI 지각생: 시리 지연 · 제미나이 · 새 CEO · 성적표
-  3부 아이폰 다음은: 듀오 · 시리 AI · 안경
-  결론: 되면 · 안 되면 · 지금 쓰는 폰
+  2부 AI 지각생: 설비투자 · 다시 1위 · 빅테크 비교
+  3부 그래서 앞으로: 되려면 · 깨질 수 있는 것 · 값 · 확인할 날
 scenes:
 # ══════════ 콜드 오픈 [현재] ══════════
-# ── 01 첫 화면 = 썸네일 A 그대로(글자 왼쪽 · 오른쪽 매장 사과 간판 보이게)
+# ── 01 첫 화면 = 썸네일 A 그대로(오른쪽 명동 매장 큰 사과 로고 · 어둡게 하지 않음 · 글자는 왼쪽 검정 무대)
 - type: hf
   template: apphoto
+  era: present
   credit: ' '
   chapter: 인트로
-  full: ap_store2.jpg
-  photo_x: 560
-  pos: '50% 40%'
-  fade_a: 30
-  fade_b: 52
-  src: '사진: 애플 매장 외관 · 네이버 이미지 검색'
+  full: ap_store_md_a.jpg
+  photo_x: 900
+  pos: '50% 50%'
+  fade_a: 45
+  fade_b: 50
+  src: '사진: 애플 명동 매장 · 네이버 이미지 검색'
   lines:
-  - {text: 'AI 꼴찌라던', size: 66, color: txt, x: 100, y: 190, T: 0.0}
-  - {text: '애플', size: 270, color: amb, x: 88, y: 268, T: 0.0}
-  - {text: '아이폰', size: 150, color: txt, x: 100, y: 590, T: 0.0}
-  - {text: '다음은?', size: 150, color: txt, x: 100, y: 760, T: 0.0}
+  - {text: 'AI 꼴찌라던', size: 74, color: txt, x: 84, y: 160, T: 0.0}
+  - {text: '애플', size: 290, color: amb, x: 72, y: 240, T: 0.0}
+  - {text: '시총 1위,', size: 150, color: txt, x: 84, y: 590, T: 0.0}
+  - {text: '다음은?', size: 166, color: txt, x: 84, y: 780, T: 0.0}
   narration:
-  - 아이폰을 만든 회사, 애플. 지난 20년 동안 애플은 끝났다는 말을 여러 번 들었어요. 그날마다 5천만 원을 넣었다면, 지금 얼마일까요?
-# ── Q1 원음: 2007.1.9 맥월드 잡스 아이폰 발표(모두가 아는 그 장면) ──
+  - AI에 돈을 가장 덜 쓴 빅테크, 애플. AI 꼴찌라는 말까지 들었죠. 그런데 지금 세계에서 가장 비싼 회사는 애플이에요.
+# ── Q1 원음: 2007.1.9 맥월드 잡스 아이폰 발표 ──
 - type: quote
+  era: past
   chapter: 인트로
   file: assets/foreign_raw/ap_clip1.mp4
   start: 0.0
@@ -125,26 +151,29 @@ scenes:
   who: "스티브 잡스 · 당시 애플 CEO"
   width: 0.94
   subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 아이팟, 전화, 인터넷 기기. 세 개가 아니라 하나예요. 이름은 아이폰)"]
+  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 아이팟, 전화, 인터넷 기기. 세 개가 아니라 하나예요)"]
   narration: []
-# ── 02 현재 — 서학개미 7위 · 사상 최고가 · AI 꼴찌 ──
+# ── 03 현재 — 시총 1위 · 서학개미 7위 · 질문(실제 매장 사진 → 서울 밤) ──
 - type: hf
   template: apdoc
+  era: present
   credit: ' '
   chapter: 인트로
   bgv:
-  - {file: ap_sf_v, at: 0, until: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: Azian_andy, Pixabay'}
   - {file: ap_seoulnight_v, at: [2, 0.0], rate: 0.6, dark: 0.35, credit: '영상: RafterJr72, Pixabay'}
+  shots:
+  - {img: ap_store_md2.jpg, pos: '50% 40%', 'on': 1, offset: 0.0, hide_at: [2, 0.0]}
   tags:
-  - {text: '2007년 1월 9일 · 샌프란시스코', 'on': 1, offset: 0.3, hide_at: [2, 0.0]}
-  - {text: '서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준)', 'on': 2, offset: 1.2}
-  src: '서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준) · 개별 종목 4번째(테슬라 · 엔비디아 · 알파벳 다음) / 사상 최고 종가 2026.11.27 358.54달러(calc.py)'
+  - {text: '2026.12.18 종가 · 시가총액 4.9조 달러 · 세계 1위', 'on': 1, offset: 1.0, hide_at: [2, 0.0]}
+  - {text: '서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준)', 'on': 2, offset: 0.4}
+  src: '시가총액 2026.12.18 종가: 애플 4조 9,084억 달러 · 알파벳(A+C) 3조 4,513억 · 엔비디아 3조 3,893억(네이버 증권 해외주식) / 서학개미 보관 7위 · 48.0억 달러 (SEIBro, 12/20 캡처 기준) · 개별 종목 4번째'
   narration:
-  - 그날로부터 20년. 아이폰은 세상을 바꿨고, 애플은 지금 우리나라 개인 투자자가 많이 가진 미국 주식 7위예요. 약 48억 달러, 개별 종목으론 네 번째죠.
-  - 그런데 요즘 애플엔 질문 하나가 따라다녀요. AI에선 꼴찌라는데, 아이폰 다음은 뭘까요?
+  - 아이폰이 나온 지 20년. 애플은 시가총액 4.9조 달러로 세계 1위예요. 우리나라 개인 투자자가 많이 가진 미국 주식 7위, 개별 종목으론 네 번째죠.
+  - 그래서 다들 궁금하실 거예요. 애플, 앞으로도 잘될까요? 답을 찾으려면, 애플이 끝났다는 말을 들은 날들부터 봐야 해요.
 # ══════════ 1부 끝났다는 말 [과거] ══════════
 - type: hf
   template: appart
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   part: {no: 'PART 1', title: '끝났다는 말'}
@@ -155,6 +184,7 @@ scenes:
 # ── 05 발머 2007 — 사진 + 이름표 → 실제 발언 인용 ──
 - type: hf
   template: apdoc
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
@@ -167,69 +197,56 @@ scenes:
   - {media: 'USA Today CEO 포럼', date: '2007.4.30', en: 'There''s no chance that the iPhone is going to get any significant market share. No chance.', ko: '아이폰이 의미 있는 점유율을 얻을 가능성은 없다. 전혀.', hl: '가능성은 없다', y: 250, 'on': 2, offset: 0.2}
   src: '사진: 스티브 발머(네이버 이미지 검색) / 발언: USA Today CEO 포럼 2007.4.30(데이비드 리버먼 대담 · MacRumors 2007.4.30)'
   narration:
-  - 2007년 4월, 마이크로소프트를 이끌던 스티브 발머.
-  - 아이폰이 의미 있는 점유율을 얻을 가능성은 전혀 없다고 잘라 말했죠. 500달러나 하는 비싼 전화라는 이유였어요.
-  - 두 달 뒤 아이폰이 나왔고, 매장 앞엔 긴 줄이 섰어요.
-# ── 06 잡스 병가 2009 · 별세 2011 — 실제 사진 + 장소 태그 ──
+  - 2007년 4월, 마이크로소프트를 이끌던 스티브 발머는
+  - 아이폰이 의미 있는 점유율을 얻을 가능성은 전혀 없다고 잘라 말했죠. 두 달 뒤 아이폰이 나왔고, 매장 앞엔 긴 줄이 섰어요.
+# ── 06 2008~2009 금융 위기 · 잡스 병가 — 실사 + 태그 ──
 - type: hf
   template: apdoc
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
-  - {file: ap_rainnight_v, at: [2, 0.0], rate: 0.6, ss: 8, dark: 0.35, credit: '영상: waiguobox, Pixabay'}
+  - {file: ap_rainnight_v, at: 0, rate: 0.6, ss: 8, dark: 0.35, credit: '영상: waiguobox, Pixabay'}
+  tags:
+  - {text: '2009년 1월 14일 · 잡스 병가 발표 · 주가는 꼭대기에서 −61%', 'on': 1, offset: 0.6}
+  src: 'AAPL 꼭대기 2007.12.28 → 바닥 2009.1.20 −60.9%(calc.py) · 잡스 병가 발표 2009.1.14'
+  narration:
+  - 2009년 1월엔 금융 위기 한가운데서 잡스가 건강 때문에 병가를 냈어요. 주가는 꼭대기에서 61% 빠져 있었죠. 잡스 없는 애플을 걱정하는 말이 처음 나온 것도 이때예요.
+# ── 07 잡스 2011 → WSJ 2013 — 실제 사진 → 신문 실사 + 실제 기사 제목 ──
+- type: hf
+  template: apdoc
+  era: past
+  credit: ' '
+  chapter: 1부 끝났다는 말
+  bgv:
+  - {file: ap_newsstand_v, at: [2, 0.0], rate: 0.7, dark: 0.35, blur: 5, credit: '영상: mrpixel000, Pixabay'}
   shots:
   - {img: ap_jobs07.jpg, gray: true, pos: '50% 30%', 'on': 1, offset: 0.0, hide_at: [2, 0.0]}
   tags:
-  - {text: '2009년 1월 14일 · 잡스 병가 발표', 'on': 1, offset: 0.4, hide_at: [2, 0.0]}
-  - {text: '2011년 10월 5일', 'on': 2, offset: 0.3}
-  src: '사진: 스티브 잡스 2007 맥월드(네이버 이미지 검색) / AAPL 꼭대기 2007.12.28 → 바닥 2009.1.20 −60.9%(calc.py) · 잡스 병가 2009.1.14 · 별세 2011.10.5'
-  narration:
-  - 두 번째는 2009년 1월. 금융 위기 한가운데서 잡스가 건강 때문에 병가를 낸다고 발표했어요. 주가는 꼭대기에서 61% 빠져 있었죠.
-  - 그리고 2011년 10월, 잡스가 세상을 떠났어요. 잡스 없는 애플은 끝났다는 말이 쏟아졌죠.
-# ── 07 2013 WSJ — 신문 실사 + 실제 기사 제목 인용 ──
-- type: hf
-  template: apdoc
-  credit: ' '
-  chapter: 1부 끝났다는 말
-  bgv:
-  - {file: ap_newsstand_v, at: 0, rate: 0.7, dark: 0.35, blur: 5, credit: '영상: mrpixel000, Pixabay'}
+  - {text: '2011년 10월 5일', 'on': 1, offset: 0.4, hide_at: [2, 0.0]}
   cites:
-  - {media: 'The Wall Street Journal', date: '2013.1.28', en: 'Has Apple Lost Its Cool to Samsung?', ko: '애플, 삼성에 멋을 뺏겼나?', hl: '멋을 뺏겼나', y: 290, 'on': 1, offset: 0.6}
-  src: 'WSJ 2013.1.28(이안 셰어) / AAPL 꼭대기 2012.9.19 → 바닥 2013.4.19 −44.4%(calc.py)'
+  - {media: 'The Wall Street Journal', date: '2013.1.28', en: 'Has Apple Lost Its Cool to Samsung?', ko: '애플, 삼성에 멋을 뺏겼나?', hl: '멋을 뺏겼나', y: 290, 'on': 2, offset: 0.6}
+  src: '사진: 스티브 잡스 2007 맥월드(네이버 이미지 검색) / 잡스 별세 2011.10.5 / WSJ 2013.1.28(이안 셰어) · AAPL 꼭대기 2012.9.19 → 바닥 2013.4.19 −44.4%(calc.py)'
   narration:
-  - 세 번째는 2013년. 갤럭시가 무섭게 치고 올라오자, 월스트리트저널은 애플이 삼성에 멋을 뺏겼냐고 물었어요.
-  - 주가는 일곱 달 만에 44% 빠졌죠. 혁신은 끝났다는 말이 붙은 것도 이 무렵이에요.
-# ── 08 [숫자 ①] 그 기사가 나온 날 5천만 원 ──
+  - 2011년 잡스가 세상을 떠나자, 잡스 없는 애플은 끝났다는 말이 쏟아졌고,
+  - 2013년엔 월스트리트저널이 애플이 삼성에 멋을 뺏겼냐고 물었어요. 주가는 일곱 달 만에 44% 빠졌죠.
+# ── 09 2016 첫 판매 감소 — 실제 보도 제목 ──
 - type: hf
   template: apdoc
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
-  - {file: ap_typing_v, at: 0, rate: 0.6, dark: 0.66, blur: 3, credit: '영상: Natures_Embrace, Pixabay'}
-  bigs:
-  - {kick: '2013년 1월 28일, 그 기사가 나온 날 넣은 돈', text: '5천만 원', fs: 110, col: '#C7C7CC', y: 230, 'on': 1, offset: 0.8}
-  - {text: '10억 5,120만 원', fs: 190, col: grn, sub: '2026년 12월 18일 · 21배', y: 470, 'on': 2, offset: 0.5}
-  src: 'AAPL 종가 2013.1.28 16.07달러(분할 반영) → 2026.12.18 337.76달러 = 21.0배 · 배당 · 세금 · 환율 제외(배당 재투자면 24.9배) · 계산 예시 · calc.py'
-  narration:
-  - 그 기사가 나온 날, 애플에 5천만 원을 넣었다면 어떻게 됐을까요?
-  - 지금 10억 5,120만 원이에요. 21배가 됐죠.
-# ── 09 2016 첫 판매 감소 — 실사 + 실제 보도 제목 ──
-- type: hf
-  template: apdoc
-  credit: ' '
-  chapter: 1부 끝났다는 말
-  bgv:
-  - {file: ap_tap_v, at: 0, until: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: Coverr-Free-Footage, Pixabay'}
-  - {file: ap_trading_v, at: [2, 0.0], rate: 0.7, dark: 0.35, blur: 4, credit: '영상: gofurxp, Pixabay'}
+  - {file: ap_trading_v, at: 0, rate: 0.7, dark: 0.35, blur: 4, credit: '영상: gofurxp, Pixabay'}
   cites:
-  - {media: 'NPR', date: '2016.4.26', en: 'Dip In iPhone Sales Results In Apple''s First Revenue Decline In 13 Years', ko: '아이폰 판매 감소… 애플, 13년 만에 첫 매출 감소', hl: '13년 만에 첫 매출 감소', y: 270, 'on': 2, offset: 0.3}
+  - {media: 'NPR', date: '2016.4.26', en: 'Dip In iPhone Sales Results In Apple''s First Revenue Decline In 13 Years', ko: '아이폰 판매 감소… 애플, 13년 만에 첫 매출 감소', hl: '13년 만에 첫 매출 감소', y: 270, 'on': 1, offset: 0.3}
   src: '2016.4.26 발표 1~3월 분기 매출 −13% · 첫 아이폰 판매 감소(NPR · Reuters 2016.4.26) / 다음 날 AAPL −6.3%(calc.py)'
   narration:
-  - 네 번째는 2016년 4월이에요.
-  - 아이폰 판매가 처음으로 줄었고, 매출은 13년 만에 처음 뒷걸음쳤어요. 아이폰도 이제 끝물이라는 말이 나왔죠.
-# ── 10 반전 — 그때 산 사람(버크셔) · 사진 + 이름표 ──
+  - 2016년엔 아이폰 판매가 처음 줄었어요. 아이폰도 이제 끝물이라는 말이 나왔죠.
+# ── 10 1부 안의 반전 — 그때 산 사람(버크셔) · 사진 + 이름표 ──
 - type: hf
   template: apdoc
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
@@ -237,28 +254,30 @@ scenes:
   shots:
   - {img: ap_buffett.jpg, pos: '50% 35%', 'on': 1, offset: 0.0, hide_at: [2, 0.0]}
   names:
-  - {name: '워런 버핏', role: '버크셔 해서웨이 회장', y: 690, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {name: '워런 버핏', role: '버크셔 해서웨이 회장', y: 690, 'on': 1, offset: 1.0, hide_at: [2, 0.0]}
   tag: {text: '2016년 5월 16일 · 버크셔 해서웨이 보유 주식 공시', 'on': 2, offset: 0.3}
-  src: '사진: 워런 버핏 · 버크셔 주주총회(네이버 이미지 검색) / 버크셔 13F 2016.5.16 공시 · 3월 31일 기준 애플 981만 1,747주(Fortune 2016.5.16) · 매수는 운용역 토드 콤스 · 테드 웨슐러(WSJ)'
+  src: '사진: 워런 버핏(네이버 이미지 검색) / 버크셔 13F 2016.5.16 공시 · 3월 31일 기준 애플 981만 1,747주(Fortune 2016.5.16)'
   narration:
-  - 그런데 바로 그때, 조용히 애플을 사 모은 회사가 있었어요. 워런 버핏의 버크셔 해서웨이예요.
-  - 아이폰이 처음 덜 팔렸던 바로 그 석 달 동안, 처음으로 애플 주식을 산 거예요. 애플은 훗날 버크셔가 가진 주식 가운데 가장 큰 덩어리가 됐죠.
-# ── Q2 원음: 2023.5.6 버크셔 주주총회 버핏 '두 번째 차 vs 아이폰' ──
+  - 그런데 바로 그 석 달 동안, 애플을 처음 산 사람이 있었어요.
+  - 워런 버핏의 버크셔 해서웨이예요. 버핏은 몇 년 뒤 이렇게 말하죠.
+# ── Q2 원음: 2023.5.6 버크셔 주주총회 버핏 ──
 - type: quote
+  era: past
   chapter: 1부 끝났다는 말
   file: assets/foreign_raw/ap_clip2.mp4
   start: 0.0
   end: 15.0
-  source: "2023.5.6 버크셔 해서웨이 주주총회(미국 오마하)"
+  source: "2023.5.6 버크셔 해서웨이 주주총회(미국 오마하) · CNBC"
   who: "워런 버핏 · 버크셔 해서웨이 회장"
   bgv: {file: ap_arena_v, rate: 0.6, dark: 0.45, credit: '영상: ninosouza, Pixabay'}
   orig_secs: 2.0
   subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 두 번째 차를 포기하라면 포기해도, 아이폰은 안 놓는다)"]
+  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 애플은 우리가 가진 어떤 회사보다 좋은 사업 · 두 번째 차는 포기해도 아이폰은 안 놓는다)"]
   narration: []
-# ── 12 [숫자 ②] 반전 — 선 하나 2016 그날 → 지금 13.8배 ──
+# ── 12 [숫자 ①] 선 하나 2016 그날 → 지금 13.8배 ──
 - type: hf
   template: aptrace
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
@@ -276,117 +295,124 @@ scenes:
   - {tk: AAPL, col: '#FFFFFF'}
   stages:
   - {to: '2016-05-15', 'on': 1, offset: 0.2, d: 1.0}
-  - {to: '2026-12-18', 'on': 1, offset: 2.4, d: 3.0}
+  - {to: '2026-12-18', 'on': 1, offset: 2.0, d: 3.0}
   marks:
-  - {date: '2016-04-27', val: 24.46, lab: '$24.46', sub: '2016.4 끝물이라던 날', col: red, dx: -40, dy: -190, fs: 66, 'on': 1, offset: 1.2}
-  - {date: '2026-12-18', val: 337.76, lab: '6억 9,057만 원', sub: '그날 5천만 원 → 지금', col: grn, dx: -900, dy: -60, fs: 74, 'on': 2, offset: 0.4}
+  - {date: '2016-04-27', val: 24.46, lab: '$24.46', sub: '2016.4 끝물이라던 날', col: red, dx: -40, dy: -190, fs: 66, 'on': 1, offset: 1.0}
+  - {date: '2026-12-18', val: 337.76, lab: '6억 9,057만 원', sub: '그날 5천만 원 → 지금', col: grn, dx: -900, dy: -60, fs: 74, 'on': 1, offset: 4.6}
   bigs:
-  - {text: '13.8배', fs: 150, col: amb, align: left, x: 160, y: 250, 'on': 2, offset: 2.0}
+  - {text: '13.8배', fs: 150, col: amb, align: left, x: 160, y: 250, 'on': 1, offset: 5.4}
   src: 'AAPL 2016.4.27 24.46달러(분할 반영) → 2026.12.18 337.76달러 = 13.8배 · 5천만 원 → 6억 9,057만 원 · 배당 · 세금 · 환율 제외(배당 재투자 15.3배) · calc.py'
   narration:
-  - 버핏이 말한 그 끈끈함은 숫자로도 나타났어요. 아이폰이 끝물이라던 2016년 그날 5천만 원은, 지금 6억 9천만 원이에요.
+  - 아이폰이 끝물이라던 그날 애플에 넣은 5천만 원은, 지금 6억 9천만 원이에요. 13.8배죠.
   - 아이폰은 덜 팔려도, 아이폰을 쓰는 사람은 떠나지 않았거든요. 앱스토어, 아이클라우드, 애플뮤직. 한 번 들어온 사람에게서 매달 돈을 받는 회사가 된 거예요.
-# ── 13 2019 쿡 편지 — 상하이 실사 + 실제 문서 인용 ──
+# ── 13 2019 쿡 편지 — 상하이 실사 + 실제 문서 인용 + 하락 회복(세부 src) ──
 - type: hf
   template: apdoc
+  era: past
   credit: ' '
   chapter: 1부 끝났다는 말
   bgv:
   - {file: ap_shanghai_v, at: 0, rate: 0.8, dark: 0.35, credit: '영상: CharlesGuo, Pixabay'}
   cites:
-  - {media: 'Letter from Tim Cook to Apple Investors', date: '2019.1.2', en: 'Lower than anticipated iPhone revenue, primarily in Greater China, accounts for all of our revenue shortfall to our guidance.', ko: '예상보다 덜 팔린 아이폰, 주로 중국. 매출 부족의 전부다', hl: '주로 중국', y: 250, 'on': 2, offset: 0.2, en_fs: 48}
-  src: '애플 2019.1.2 투자자 편지(매출 전망 890~930억 → 840억 달러) / 2019.1.3 AAPL −10.0%(calc.py)'
+  - {media: 'Letter from Tim Cook to Apple Investors', date: '2019.1.2', en: 'Lower than anticipated iPhone revenue, primarily in Greater China, accounts for all of our revenue shortfall to our guidance.', ko: '예상보다 덜 팔린 아이폰, 주로 중국. 매출 부족의 전부다', hl: '주로 중국', y: 250, 'on': 1, offset: 0.4, hide_at: [2, 0.0], en_fs: 48}
+  tag: {text: '2006년 이후 꼭대기에서 −30% 넘게 빠진 8번 · 모두 회복', 'on': 2, offset: 0.8}
+  src: '애플 2019.1.2 투자자 편지 / 2019.1.3 AAPL −10.0% / 2006년 뒤 −30% 넘는 하락 8번: 2006 −40.8 · 2008 −60.9 · 2013 −44.4 · 2016 −32.1 · 2019 −38.7 · 2020 −31.4 · 2022 −31.3 · 2025 −33.4% — 모두 꼭대기 회복 · 가장 길게 약 2년(calc.py) · 과거가 미래를 보장하지 않음'
   narration:
-  - 다섯 번째는 2019년 1월이에요.
-  - 팀 쿡이 투자자들에게 편지를 보내, 중국에서 아이폰이 예상보다 덜 팔렸다고 털어놨어요. 다음 날 주가는 하루에 10% 빠졌죠.
-# ── Q3 원음: 2019.1.2 팀 쿡 CNBC 인터뷰(정적 → 실사 배경 + 이름표 · 10초) ──
-- type: quote
-  chapter: 1부 끝났다는 말
-  file: assets/foreign_raw/ap_clip3.mp4
-  start: 0.0
-  end: 10.0
-  source: "2019.1.2 CNBC 인터뷰 · 애플 본사"
-  who: "팀 쿡 · 당시 애플 CEO"
-  bgv: {file: ap_shanghai_v, rate: 0.6, ss: 20, dark: 0.45, credit: '영상: CharlesGuo, Pixabay'}
-  orig_secs: 2.0
-  subs:
-  - [0.0, 10.0, "(받은 뒤 STT로 자막 확정 · 부족분은 100% 넘게 아이폰, 그리고 중화권)"]
-  narration: []
-# ── 15 다리 — 그래도 매번 돌아왔다(세부 수치는 src) ──
-- type: hf
-  template: apdoc
-  credit: ' '
-  chapter: 1부 끝났다는 말
-  bgv:
-  - {file: ap_rainwin_v, at: 0, rate: 0.7, dark: 0.25, credit: '영상: Gam-Ol, Pixabay'}
-  src: '2006년 뒤 꼭대기에서 −30% 넘게 빠진 8번: 2006 −40.8% · 2008 −60.9% · 2013 −44.4% · 2016 −32.1% · 2019 −38.7% · 2020 −31.4% · 2022 −31.3% · 2025 −33.4% — 모두 꼭대기 회복, 가장 길게 약 2년(calc.py) · 과거가 미래를 보장하지 않음'
-  narration:
-  - 그래도 애플은 매번 돌아왔어요. 2006년 이후 꼭대기에서 30% 넘게 빠진 게 여덟 번인데, 모두 2년 안팎에 꼭대기를 되찾았죠.
+  - 2019년엔 팀 쿡이 중국에서 아이폰이 덜 팔렸다고 털어놓자, 하루에 주가가 10% 빠졌어요.
+  - 2006년 이후 애플은 꼭대기에서 30% 넘게 빠진 게 여덟 번인데, 모두 2년 안팎에 꼭대기를 되찾았어요.
 # ══════════ 2부 AI 지각생 [현재] ══════════
 - type: hf
   template: appart
+  era: present
   credit: ' '
   chapter: 2부 AI 지각생
   part: {no: 'PART 2', title: 'AI 지각생'}
   bgv:
   - {file: ap_code_v, at: 0, rate: 0.7, dark: 0.15, credit: '영상: Coverr-Free-Footage, Pixabay'}
   narration:
-  - 그래서 지금은요? 여섯 번째 끝났다는 말은, AI에서 나왔어요.
-# ── 17 2024 약속 → 2025 지연 — 코딩 실사 + 실제 글 제목 인용 ──
+  - 그리고 여섯 번째 끝났다는 말. 이번엔 AI였어요.
+# ── 17 챗GPT 이후 · 시리 지연 — 코딩 실사 + 실제 글 제목 ──
 - type: hf
   template: apdoc
+  era: present
   credit: ' '
   chapter: 2부 AI 지각생
   bgv:
   - {file: ap_coding_v, at: 0, rate: 0.8, dark: 0.3, credit: '영상: TPMotion, Pixabay'}
+  tags:
+  - {text: '2022년 11월 30일 · 챗GPT 공개', 'on': 1, offset: 0.3, hide_at: [2, 0.0]}
   cites:
-  - {media: 'Daring Fireball · 존 그루버', date: '2025.3.12', en: 'Something Is Rotten in the State of Cupertino', ko: '쿠퍼티노(애플 본사)에 뭔가 썩은 게 있다', hl: '뭔가 썩은 게 있다', y: 290, 'on': 2, offset: 1.4}
-  src: '2024.6.10 WWDC 애플 인텔리전스 · 개인화 시리 예고 / 2025.3.7 애플, 개인화 시리 출시 연기 발표 / Daring Fireball 2025.3.12'
+  - {media: 'Daring Fireball · 존 그루버', date: '2025.3.12', en: 'Something Is Rotten in the State of Cupertino', ko: '쿠퍼티노(애플 본사)에 뭔가 썩은 게 있다', hl: '뭔가 썩은 게 있다', y: 290, 'on': 2, offset: 1.6}
+  src: '챗GPT 공개 2022.11.30(OpenAI) / 2024.6.10 WWDC 애플 인텔리전스 · 개인화 시리 예고 / 2025.3.7 개인화 시리 출시 연기 / Daring Fireball 2025.3.12'
   narration:
-  - 챗GPT가 나오고 모두가 AI로 달려갈 때, 애플은 2024년 6월에야 똑똑한 시리를 약속했어요.
-  - 그런데 그 시리는 제때 나오지 못했어요. 2025년 3월 애플이 출시를 미루자, 애플을 20년 넘게 지켜본 블로거 존 그루버마저 이렇게 썼죠.
-# ── 18 2026.1 제미나이 — 서버 실사 + 실제 보도 제목 ──
+  - 2022년 11월 챗GPT가 나오고 모두가 AI로 달려갈 때, 애플은 조용했어요.
+  - 약속한 똑똑한 시리마저 미뤄지자, 애플을 오래 지켜본 존 그루버도 이렇게 썼죠.
+# ── 21 반전 — 시리 공개 다음 날 −3.6% → 한 달 뒤 시총 1위(실제 보도 제목 두 개) ──
 - type: hf
   template: apdoc
-  credit: ' '
-  chapter: 2부 AI 지각생
-  bgv:
-  - {file: it_server_v, at: 0, rate: 0.8, dark: 0.35, credit: '영상: mignic, Pixabay'}
-  cites:
-  - {media: 'CNBC', date: '2026.1.12', en: 'Apple picks Google''s Gemini to run AI-powered Siri coming this year', ko: '애플, 새 시리의 두뇌로 구글 제미나이를 골랐다', hl: '구글 제미나이', y: 290, 'on': 1, offset: 1.6}
-  src: '애플 · 구글 공동 성명 2026.1.12(다년 계약 · 제미나이 + 구글 클라우드 기반 애플 기초 모델) / 연 약 10억 달러(Bloomberg 보도) · 처리는 기기 · 프라이빗 클라우드 컴퓨트'
-  narration:
-  - 결국 애플은 자존심을 접었어요. 2026년 1월, 새 시리의 두뇌로 경쟁사 구글의 제미나이를 빌려 쓰기로 했거든요.
-# ── Q4 원음: 2026.6.8 WWDC 2026 시리 AI 시연 ──
-- type: quote
-  chapter: 2부 AI 지각생
-  file: assets/foreign_raw/ap_clip4.mp4
-  start: 0.0
-  end: 15.0
-  source: "2026.6.8 WWDC 2026 키노트 · 애플 파크"
-  who: "애플 WWDC 2026 · 시리 AI 시연"
-  width: 0.94
-  subs:
-  - [0.0, 15.0, "(받은 뒤 STT로 자막 확정 · 시리 AI가 메시지 속 정보를 찾아 여러 단계를 한 번에 처리하는 시연)"]
-  narration: []
-# ── 20 차가운 반응 → 출시 · 한국어 ──
-- type: hf
-  template: apdoc
+  era: present
   credit: ' '
   chapter: 2부 AI 지각생
   bgv:
   - {file: ap_trading_v, at: 0, until: [2, 0.0], rate: 0.6, ss: 4, dark: 0.35, blur: 4, credit: '영상: gofurxp, Pixabay'}
-  - {file: ap_subway_v, at: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: ap_nycnight_v, at: [2, 0.0], rate: 0.6, dark: 0.35, credit: '영상: Coverr-Free-Footage, Pixabay'}
   cites:
-  - {media: 'CNBC', date: '2026.6.9', en: 'Apple shares slide after big Siri AI reveal', ko: '시리 AI 공개 다음 날, 애플 주가 미끄러지다', hl: '주가 미끄러지다', y: 290, 'on': 1, offset: 1.6, hide_at: [2, 0.0]}
-  tag: {text: '2026년 10월 26일 · 시리 AI 한국어', 'on': 2, offset: 1.2}
-  src: 'AAPL 2026.6.9 −3.6%(calc.py) / 시리 AI 2026.9.14 출시(영어 · 베타) · iOS 27.2(2026.10.26) 한국어 추가(지디넷코리아 2026.10.27) · EU 제외'
+  - {media: 'CNBC', date: '2026.6.9', en: 'Apple shares slide after big Siri AI reveal', ko: '시리 AI 공개 다음 날, 애플 주가 미끄러지다', hl: '주가 미끄러지다', y: 290, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {media: 'Al Jazeera', date: '2026.7.17', en: 'Apple regains top spot as world''s most valuable company', ko: '애플, 세계에서 가장 비싼 회사 자리를 되찾다', hl: '자리를 되찾다', y: 290, 'on': 2, offset: 0.9}
+  src: 'AAPL 2026.6.9 −3.6%(calc.py) / 2026.7.17 애플 약 4.88조 달러 > 엔비디아 약 4.86조(Al Jazeera · Reuters · The Next Web 2026.7.17) · 2025년 4월 이후 처음 / 12.18 종가 기준도 1위(네이버 증권)'
   narration:
-  - 6월 개발자 회의에서 마침내 새 시리를 보여 줬지만, 시장은 차가웠어요. 다음 날 주가는 3.6% 빠졌죠.
-  - 그래도 시리 AI는 9월에 나왔고, 10월 말엔 한국어도 들어왔어요. 지금 아이폰 쓰시는 분들, 한 번 말 걸어 보셨나요?
-# ── 21 CEO 교체 — 사진 + 이름표 ──
+  - 6월 새 시리를 공개한 다음 날엔 주가가 3.6% 빠졌죠.
+  - 그런데 한 달 뒤, 반전이 일어나요. 7월 17일, 애플이 엔비디아를 제치고 다시 세계 시가총액 1위에 올랐어요.
+# ── 22 [숫자 ③] 올해 주가 — 빅테크 막대(애플만 강조) ──
+- type: hf
+  template: apbars
+  era: present
+  credit: ' '
+  chapter: 2부 AI 지각생
+  bgv:
+  - {file: ap_nyc_v, at: 0, rate: 0.6, dark: 0.6, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  title: '올해 주가 (2025.12.31 → 2026.12.18)'
+  top: 330
+  gap: 100
+  bh: 54
+  x0: 900
+  bars:
+  - {name: '애플', val: 24.2, lab: '+24%', hl: true, 'on': 1, offset: 0.5}
+  - {name: '아마존', val: 14.5, lab: '', 'on': 1, offset: 0.8}
+  - {name: '메타', val: 7.9, lab: '', 'on': 1, offset: 1.0}
+  - {name: 'MS', val: -6.5, lab: '', 'on': 1, offset: 1.2}
+  - {name: '알파벳', val: -9.7, lab: '', 'on': 1, offset: 1.4}
+  - {name: '엔비디아', val: -24.3, lab: '−24%', 'on': 1, offset: 1.6}
+  src: '종가(배당 제외) 2025.12.31 → 2026.12.18: 애플 +24.2 · 아마존 +14.5 · 메타 +7.9 · MS −6.5 · 알파벳 −9.7 · 엔비디아 −24.3%(꼭대기 2026.10.6 대비 −41.0%) · calc.py'
+  narration:
+  - 올해 주가를 보면 이유가 보여요. 애플은 24% 올랐는데, 엔비디아는 24% 빠졌고 알파벳과 마이크로소프트도 뒷걸음쳤어요.
+  - AI에 쏟은 돈이 언제 돌아오냐는 걱정이 커지자, 돈을 가장 덜 쓴 애플이 가장 잘 버틴 거예요. 얼마나 덜 썼냐면요.
+# ── 18 [숫자 ②] 빅테크 설비투자 비교 — 서버 실사 위 막대 ──
+- type: hf
+  template: apbars
+  era: present
+  credit: ' '
+  chapter: 2부 AI 지각생
+  bgv:
+  - {file: it_server_v, at: 0, rate: 0.7, dark: 0.55, credit: '영상: mignic, Pixabay'}
+  title: '최근 1년 설비투자 (AI 데이터센터 · 달러)'
+  subtitle: '2025.10~2026.9 · 각 사 10-K/10-Q'
+  top: 360
+  gap: 110
+  bars:
+  - {name: '아마존', val: 215.19, lab: '2,152억', 'on': 1, offset: 1.2}
+  - {name: '알파벳', val: 159.80, lab: '', 'on': 1, offset: 1.5}
+  - {name: 'MS', val: 135.92, lab: '', 'on': 1, offset: 1.8}
+  - {name: '메타', val: 104.44, lab: '', 'on': 1, offset: 2.1}
+  - {name: '애플', val: 9.04, lab: '90억', hl: true, 'on': 2, offset: 0.4}
+  src: '유형자산 취득(현금흐름표 · 리스 원금 제외) SEC 10-K/10-Q: 아마존 2,152억 · 알파벳 1,598억 · MS 1,359억 · 메타 1,044억(2025.10~2026.9 · 합계 6,153억) / 애플 90억(2026 회계연도 2025.9~2026.9 · 10-K 2026.11.3) · calc.py'
+  narration:
+  - 다른 빅테크는 AI 데이터센터에 돈을 쏟아부었거든요. 최근 1년 설비투자, 아마존 혼자 2,152억 달러. 네 회사를 합치면 6,153억 달러예요.
+  - 애플은 90억 달러였어요.
+# ── 24 CEO 교체 — 사진 + 이름표 ──
 - type: hf
   template: apdoc
+  era: present
   credit: ' '
   chapter: 2부 AI 지각생
   shots:
@@ -397,146 +423,230 @@ scenes:
   - {name: '존 터너스', role: '애플 CEO · 2026년 9월 1일부터', y: 690, 'on': 2, offset: 0.5}
   src: '사진: 팀 쿡 · 존 터너스(네이버 이미지 검색) / 2026.4.20 발표 · 2026.9.1 교체 · 쿡은 이사회 의장(Washington Post · TechCrunch 2026.4.20)'
   narration:
-  - 그사이 회사의 얼굴도 바뀌었어요. 15년 동안 애플을 이끈 팀 쿡이 물러났고,
-  - 9월 1일부터 새 CEO는 하드웨어를 만들던 존 터너스예요.
-# ── 22 [숫자 ③] 성적표 — AI 꼴찌라던 바닥 5천만 원 ──
+  - 그사이 회사의 얼굴도 바뀌었어요. 15년 동안 애플을 이끈 팀 쿡이 물러나고,
+  - 9월 1일부터는 아이폰 하드웨어를 만들던 존 터너스가 CEO예요. 그의 첫 무대가 바로 접는 아이폰이었죠.
+# ── 23 [숫자 ④] 챗GPT 나온 날 5천만 원 — 애플 vs 챗GPT 파트너 MS(썸네일 B) ──
 - type: hf
   template: apdoc
+  era: present
   credit: ' '
   chapter: 2부 AI 지각생
   bgv:
-  - {file: ap_scroll_v, at: 0, rate: 0.6, dark: 0.66, blur: 3, credit: '영상: magicmore, Pixabay'}
+  - {file: ap_typing_v, at: 0, rate: 0.6, dark: 0.66, blur: 3, credit: '영상: Natures_Embrace, Pixabay'}
   bigs:
-  - {kick: '2025년 4월 8일, AI 꼴찌 · 관세 공포 바닥에 넣은 돈', text: '5천만 원', fs: 110, col: '#C7C7CC', y: 230, 'on': 1, offset: 1.4}
-  - {text: '9,795만 원', fs: 200, col: grn, sub: '2026년 12월 18일 · 지난달 27일 사상 최고가', y: 470, 'on': 1, offset: 3.4}
-  src: 'AAPL 2025.4.8 172.42달러 → 2026.12.18 337.76달러(+95.9%) · 사상 최고 종가 2026.11.27 358.54 · 배당 · 세금 · 환율 제외 · calc.py / 2026 회계연도 매출 4,790억 달러 · 4분기 아이폰 576억 달러 +17%(애플 8-K 2026.11)'
+  - {kick: '2022년 11월 30일, 챗GPT가 나온 날 넣은 5천만 원', text: '애플 1억 1,408만 원', fs: 150, col: amb, y: 300, 'on': 1, offset: 1.6}
+  - {text: 'MS 8,861만 원', fs: 110, col: '#C7C7CC', sub: '2026년 12월 18일 · 챗GPT 파트너 마이크로소프트', y: 560, 'on': 2, offset: 0.5}
+  src: '2022.11.30 종가 → 2026.12.18: 애플 148.03 → 337.76달러(2.28배) · MS 255.14 → 452.15(1.77배) · 엔비디아 8.34배 · 메타 6.03배 · 알파벳 2.80배 · 아마존 2.74배 · 배당 · 세금 · 환율 제외 · 계산 예시 · calc.py'
   narration:
-  - 그럼 AI 꼴찌 소리를 듣던 애플의 성적표는요? 관세 공포까지 겹친 2025년 4월 바닥에 5천만 원을 넣었다면, 지금 9,795만 원이에요. 거의 두 배죠.
-  - 9월까지 1년 매출은 4,790억 달러로 사상 최대였고, 마지막 석 달 아이폰 매출도 1년 전보다 17% 늘었어요.
-# ── 23 큰 질문 — 화면 글자 없음 ──
-- type: hf
-  template: apdoc
-  credit: ' '
-  chapter: 2부 AI 지각생
-  bgv:
-  - {file: ap_walkphone_v, at: 0, until: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: Yoniteck, Pixabay'}
-  - {file: ap_tokyo_v, at: [2, 0.0], rate: 0.7, dark: 0.35, credit: '영상: RafterJr72, Pixabay'}
-  src: '2026 회계 4분기 매출 1,145억 달러 중 아이폰 576억 달러(약 50% · 애플 8-K) / 아이폰 듀오(2026.10) · 시리 AI(2026.9) · 스마트 안경(2027 보도)'
-  narration:
-  - 이상하죠. AI는 늦었는데, 돈은 더 잘 벌어요. 답은 여전히 아이폰이거든요. 그래서 질문은 다시 처음으로 돌아가요. 아이폰 다음은 뭘까요?
-  - 취재해 보니, 애플이 준비한 다음은 세 갈래였어요. 접는 아이폰, 새 시리, 그리고 안경이에요.
-# ══════════ 3부 아이폰 다음은 [미래] ══════════
+  - 물론 챗GPT가 나온 날부터 길게 보면, 엔비디아는 8배가 넘게 올랐고 애플은 2.3배였어요. 그날 애플에 넣은 5천만 원은 지금 1억 1,408만 원이에요.
+  - 챗GPT의 파트너였던 마이크로소프트에 넣었다면 8,861만 원이고요. AI를 가장 먼저 잡은 회사가 꼭 가장 많이 번 건 아니었던 거죠.
+# ══════════ 3부 그래서, 앞으로 잘될까 [미래] ══════════
 - type: hf
   template: appart
+  era: future
   credit: ' '
-  chapter: 3부 아이폰 다음은
-  part: {no: 'PART 3', title: '아이폰 다음은'}
+  chapter: 3부 그래서 앞으로
+  part: {no: 'PART 3', title: '그래서, 앞으로 잘될까'}
   bgv:
   - {file: it_sunrise_v, at: 0, rate: 0.7, dark: 0.25, credit: '영상: Life-Of-Vids, Pixabay'}
   narration:
-  - 잘될까요? 첫 번째 갈래는 접는 아이폰이에요.
-# ── 25 듀오 — 실제 사진 + 태그 ──
+  - 그래서 애플, 앞으로도 잘될까요? 잘되려면 맞아야 할 것부터 볼게요.
+# ── 26 되려면 ① 아이폰 — 듀오 실제 사진 + 태그 ──
 - type: hf
   template: apdoc
+  era: future
   credit: ' '
-  chapter: 3부 아이폰 다음은
+  chapter: 3부 그래서 앞으로
   bgv:
   - {file: ap_phonephoto_v, at: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: jemafg, Pixabay'}
   shots:
   - {img: ap_duo.jpg, fit: true, box: [380, 130, 1160, 640], 'on': 1, offset: 0.0, hide_at: [2, 0.0]}
-  tag: {text: '2026년 10월 23일 · 아이폰 듀오 출시', 'on': 1, offset: 0.6, hide_at: [2, 0.0]}
-  src: '사진: 아이폰 듀오(네이버 이미지 검색) / 2026.9.9 공개 · 1,999달러(256GB)부터 · 10.23 출시 · 미국 배송 2027.1.22까지 밀림(출시일 기준 보도) · 삼성 갤럭시 폴드 2019 첫 출시'
+  tags:
+  - {text: '2026년 7~9월 아이폰 매출 576억 달러 · 1년 전보다 +17%', 'on': 1, offset: 1.2, hide_at: [2, 0.0]}
+  - {text: '2026년 10월 23일 · 아이폰 듀오 출시 · 1,999달러부터', 'on': 2, offset: 0.4}
+  src: '애플 2026 회계 4분기 실적(2026.11): 아이폰 576억 달러 +17% / 사진: 아이폰 듀오(네이버 이미지 검색) · 2026.9.9 공개 · 1,999달러(256GB)부터 · 10.23 출시 · 미국 배송 1월 하순까지 밀림(출시일 기준 보도)'
   narration:
-  - 10월에 나온 첫 폴더블 아이폰, 듀오. 값은 1,999달러부터예요.
-  - 그래도 첫 물량은 금세 동났고, 미국에선 주문하면 1월 하순에야 받을 정도였어요. 삼성이 7년 먼저 연 길을, 애플은 늦게 들어와 비싸게 팔고 있는 거죠.
-# ── Q5 원음: 2026.9.9 애플 이벤트 듀오 공개(존 터너스 첫 발표 · 지금의 아이콘) ──
+  - 먼저 맞아야 할 것, 아이폰이에요. 9월까지 석 달 아이폰 매출은 576억 달러, 1년 전보다 17% 늘었어요.
+  - 10월엔 1,999달러짜리 접는 아이폰 듀오도 나왔어요. 미국 배송은 1월 하순까지 밀렸죠.
+# ── Q4 원음: 2026.9.9 애플 이벤트 듀오 공개(존 터너스) ──
 - type: quote
-  chapter: 3부 아이폰 다음은
-  file: assets/foreign_raw/ap_clip5.mp4
+  era: future
+  chapter: 3부 그래서 앞으로
+  file: assets/foreign_raw/ap_clip4.mp4
   start: 0.0
-  end: 17.0
+  end: 13.0
   source: "2026.9.9 애플 이벤트 · 스티브 잡스 극장"
   who: "존 터너스 · 애플 CEO"
   width: 0.94
   subs:
-  - [0.0, 17.0, "(받은 뒤 STT로 자막 확정 · 아이폰 듀오를 처음 펼쳐 보이는 장면)"]
+  - [0.0, 13.0, "(받은 뒤 STT로 자막 확정 · 아이폰 듀오를 처음 펼쳐 보이는 장면)"]
   narration: []
-# ── 27 얻을 게 있나 — 늦게 와도 쓰는 사람이 있다(교훈) ──
+# ── 27 되려면 ② AI — 실제 보도 제목(제미나이) + 태그 ──
 - type: hf
   template: apdoc
+  era: future
   credit: ' '
-  chapter: 3부 아이폰 다음은
+  chapter: 3부 그래서 앞으로
   bgv:
-  - {file: ap_mall_v, at: 0, rate: 0.8, dark: 0.3, credit: '영상: Coverr-Free-Footage, Pixabay'}
-  src: '스마트폰 · MP3 · 태블릿 · 스마트워치: 애플이 처음 만든 범주가 아님 · 시리 AI는 아이폰 15 프로 이후 기기에서 작동(애플 지원 문서)'
+  - {file: ap_tap_v, at: 0, rate: 0.8, dark: 0.35, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  cites:
+  - {media: 'CNBC', date: '2026.1.12', en: 'Apple picks Google''s Gemini to run AI-powered Siri coming this year', ko: '애플, 새 시리의 두뇌로 구글 제미나이를 골랐다', hl: '구글 제미나이', y: 270, 'on': 1, offset: 1.2, hide_at: [2, 0.0]}
+  tag: {text: '2026.9.14 시리 AI 출시 · 10.26 한국어', 'on': 2, offset: 0.4}
+  src: '애플 · 구글 공동 성명 2026.1.12(다년 계약) · 연 약 10억 달러(Bloomberg 보도) / 시리 AI 2026.9.14 출시(영어 · 베타) · iOS 27.2(2026.10.26) 한국어(지디넷코리아 10.27) · 중국 미출시'
   narration:
-  - 두 번째 갈래는 AI예요. 애플은 AI를 직접 가장 잘 만들기보다, 이미 손에 든 아이폰 안에 넣어 파는 길을 골랐어요.
-  - 사실 애플은 MP3도, 스마트폰도 처음 만든 회사가 아니었어요. 늦게 와도, 쓰는 사람이 이미 있다는 것. 버핏이 말한 그 끈끈함이 애플의 진짜 무기예요.
-# ── 28 세 번째 갈래 안경(보도) — 구독 요청은 마지막 갈래 직전 ──
+  - 두 번째는 AI. 애플은 시리의 두뇌를 구글 제미나이에서 빌려, 손에 든 아이폰에 얹어 파는 길을 골랐어요.
+  - 시리 AI는 9월에 나왔고 10월엔 한국어도 됐어요. 이걸로 폰을 바꾸는 사람이 느느냐가 관건이죠.
+# ── Q3 원음: 2026.6.8 WWDC 2026 시리 AI 시연 ──
+- type: quote
+  era: future
+  chapter: 3부 그래서 앞으로
+  file: assets/foreign_raw/ap_clip3.mp4
+  start: 0.0
+  end: 12.0
+  source: "2026.6.8 WWDC 2026 키노트 · 애플 파크"
+  who: "애플 WWDC 2026 · 시리 AI 시연"
+  width: 0.94
+  subs:
+  - [0.0, 12.0, "(받은 뒤 STT로 자막 확정 · 시리 AI가 메시지 속 정보를 찾아 여러 단계를 한 번에 처리하는 시연)"]
+  narration: []
+# ── 28 되려면 ③ 서비스 · 안경 — 매장 실사 + 태그 ──
 - type: hf
   template: apdoc
+  era: future
   credit: ' '
-  chapter: 3부 아이폰 다음은
+  chapter: 3부 그래서 앞으로
   bgv:
-  - {file: ap_crowd_v, at: 0, until: [2, 0.0], rate: 0.7, dark: 0.35, credit: '영상: Coverr-Free-Footage, Pixabay'}
-  - {file: ap_walkphone_v, at: [2, 0.0], rate: 0.6, ss: 2, dark: 0.3, credit: '영상: Yoniteck, Pixabay'}
-  tag: {text: '2027년 6월 공개 · 연말 출시 목표 (Bloomberg 보도)', 'on': 2, offset: 1.6}
-  src: '애플 첫 스마트 안경(코드명 N50): 2027 WWDC 공개 · 연말 출시 목표 · 화면 없는 1세대(Bloomberg 마크 거먼 · MacRumors 2026.6.22 · 10.14) — 애플 발표 아님'
+  - {file: ap_mall_v, at: 0, until: [2, 0.0], rate: 0.8, dark: 0.3, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: ap_crowd_v, at: [2, 0.0], rate: 0.7, dark: 0.35, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  tags:
+  - {text: '2026년 7~9월 서비스 매출 316억 달러 · 사상 최대', 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {text: '2027년 6월 공개 · 연말 출시 목표 (Bloomberg 보도)', 'on': 2, offset: 1.4}
+  src: '애플 2026 회계 4분기 실적: 서비스 316억 달러(1년 전 288억) 사상 최대 / 애플 첫 스마트 안경: 2027 WWDC 공개 · 연말 출시 목표 · 화면 없는 1세대(Bloomberg 마크 거먼 · MacRumors 2026.6.22 · 10.14) — 애플 발표 아님'
   narration:
-  - 세 번째 갈래로 가기 전에, 영상이 도움이 됐다면 구독 한 번 눌러 주세요.
-  - 세 번째는 안경이에요. 블룸버그는 애플이 내년 6월 개발자 회의에서 첫 스마트 안경을 보여 주고, 연말에 내놓을 계획이라고 보도했어요. 아직은 애플 발표가 아니라 보도예요.
-# ══════════ 결론 [미래] ══════════
-# ── 29 [숫자 ④] 잘될까? 되면 / 안 되면 — 실사 위 갈림길 ──
+  - 세 번째는 서비스와 다음 기기. 서비스 매출은 지난 분기 316억 달러로 사상 최대였고,
+  - 블룸버그는 내년 6월 첫 스마트 안경 공개를 보도했어요. 아직 애플 발표는 아니에요.
+# ── 29 [숫자 ⑤] 받쳐 주는 돈 — 남는 현금 막대 + 자사주 ──
+- type: hf
+  template: apbars
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 앞으로
+  bgv:
+  - {file: ap_scroll_v, at: 0, rate: 0.6, dark: 0.6, credit: '영상: magicmore, Pixabay'}
+  title: '최근 1년 남는 현금 (영업현금흐름 − 설비투자 · 달러)'
+  top: 330
+  gap: 100
+  bh: 54
+  x0: 800
+  bars:
+  - {name: '애플', val: 136.06, lab: '1,361억', hl: true, 'on': 1, offset: 2.4}
+  - {name: 'MS', val: 59.96, lab: '', 'on': 1, offset: 2.7}
+  - {name: '메타', val: 28.65, lab: '', 'on': 1, offset: 2.9}
+  - {name: '알파벳', val: 19.75, lab: '198억', 'on': 1, offset: 3.1}
+  - {name: '아마존', val: -46.89, lab: '마이너스', 'on': 1, offset: 3.3}
+  tag: {text: '2026 회계연도 자사주 매입 864억 달러 · 주식 수 2018년보다 −26%', 'on': 2, offset: 0.6, y: 900, fs: 38}
+  src: 'SEC 10-K/10-Q 최근 4분기 영업현금흐름 − 유형자산 취득: 애플 1,361억 · MS 600억 · 메타 287억 · 알파벳 198억 · 아마존 −469억(엔비디아 1,487억 · AI 칩 파는 쪽이라 뺌) / 애플 10-K 2026: 자사주 864억 · 배당 157억 · 희석 주식 수 200억 → 147.2억 주 · calc.py'
+  narration:
+  - 이걸 받쳐 주는 건 돈이에요. 번 현금에서 투자를 빼고 남은 돈이 1년에 1,361억 달러. 알파벳은 198억 달러, 아마존은 마이너스예요.
+  - 애플은 이 돈으로 자사주를 사들여, 주식 수가 2018년보다 26% 줄었어요. 한 주의 몫이 커진 거죠.
+# ── 30 깨질 수 있는 것 — 구글 본사 사진 → 상하이 매장 사진 + 태그 ──
+- type: hf
+  template: apdoc
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 앞으로
+  shots:
+  - {img: ap_google.jpg, pos: '50% 45%', 'on': 1, offset: 0.0, hide_at: [3, 0.0]}
+  - {img: ap_store_sh.jpg, pos: '45% 40%', 'on': 3, offset: 0.0}
+  tags:
+  - {text: '구글 → 애플 검색 기본값 대가 · 연 약 200억 달러(추정) · 미 법무부 항소 중', 'on': 2, offset: 0.2, hide_at: [3, 0.0], fs: 38}
+  - {text: '2026년 7~9월 중화권 매출 175억 달러 · 중국 시리 AI 미출시', 'on': 3, offset: 0.6, fs: 38}
+  src: '사진: 구글 본사 · 애플 상하이 매장(네이버 이미지 검색) / 검색 대가 연 약 200억 달러(추정 · Yahoo Finance 2025.9) · 2025.9.2 메타 판결: 지급 허용 · 독점 금지 · 1년 단위 · 법무부 교차 항소(9to5Mac 2026.2.3) / 중화권 175억(1년 전 145억) · 시장 예상 밑돎 보도 · 일본 스마트폰법 2025.12.18 시행 · EU DMA'
+  narration:
+  - 이제 깨질 수 있는 것들이에요.
+  - 첫째, 구글이 아이폰 기본 검색 자리 값으로 애플에 주는 돈. 1년에 200억 달러 안팎으로 추정되는데, 미국 법무부가 항소해 있어요.
+  - 둘째, 중국. 매출은 늘었지만 기대엔 못 미쳤고, 시리 AI는 아직 중국에 못 나왔어요.
+# ── 31 [숫자 ⑥] 지금 값 — PER 막대(애플 지금 · 애플 10년 평균 · 빅테크) ──
+- type: hf
+  template: apbars
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 앞으로
+  bgv:
+  - {file: ap_trading_v, at: 0, rate: 0.5, ss: 8, dark: 0.62, blur: 3, credit: '영상: gofurxp, Pixabay'}
+  title: 'PER · 주가가 1년 이익의 몇 배인가'
+  subtitle: '2026.12.18 종가 ÷ 최근 4분기 이익(희석 EPS)'
+  top: 340
+  gap: 96
+  bh: 52
+  bars:
+  - {name: '애플 지금', val: 37.6, lab: '37.6배', hl: true, 'on': 1, offset: 1.4}
+  - {name: '애플 10년 평균', val: 25.2, lab: '25배', 'on': 1, offset: 2.6}
+  - {name: '메타', val: 24.3, lab: '', 'on': 2, offset: 0.3}
+  - {name: 'MS', val: 23.6, lab: '', 'on': 2, offset: 0.5}
+  - {name: '아마존', val: 21.4, lab: '', 'on': 2, offset: 0.7}
+  - {name: '알파벳', val: 14.7, lab: '', 'on': 2, offset: 0.9}
+  src: 'PER = 2026.12.18 종가 ÷ 직전 4분기 희석 EPS(SEC 10-K/10-Q): 애플 337.76 ÷ 8.98 = 37.6 · 메타 24.3 · MS 23.6 · 아마존 21.4 · 엔비디아 15.2 · 알파벳 14.7(투자 평가이익 포함) / 애플 회계연도 말 PER 2016~2025 평균 25.2 · calc.py'
+  narration:
+  - 그리고 가장 중요한 값. 지금 애플 주가는 1년 이익의 37.6배예요. 지난 10년 평균 25배보다 높고,
+  - 다른 빅테크보다도 비싸요. 시장이 앞으로의 이익을 그만큼 미리 믿어 주고 있다는 뜻이죠.
+# ── 32 되면 / 안 되면 — 실사 위 갈림길(숫자 없음) ──
 - type: hf
   template: apfork
+  era: future
   credit: ' '
-  chapter: 결론
+  chapter: 3부 그래서 앞으로
   bgv:
-  - {file: ap_nycnight_v, at: 0, rate: 0.55, dark: 0.68, credit: '영상: Coverr-Free-Footage, Pixabay'}
-  now: '지금 $337.76'
-  up: {kick: '되면 · 듀오 · 시리 AI로 새 아이폰 바꾸는 사람이 늘면', text: '사상 최고가 다시 위로', subs: ['2026.11.27 $358.54'], 'on': 1, offset: 1.6}
-  down: {kick: '안 되면 · 비싼 값에 망설이고 AI가 또 늦으면', text: '꼭대기에서 −30%', subs: ['2006년 뒤 8번 있었던 일'], 'on': 2, offset: 0.6}
-  src: '되면 = 사상 최고 종가 2026.11.27 358.54(지금 대비 +6.2%) / 안 되면 = 2006년 뒤 −30% 넘는 하락 8번(calc.py) · 과거가 미래를 보장하지 않음 · 매수 · 매도 추천 아님'
+  - {file: ap_nycnight_v, at: 0, rate: 0.55, dark: 0.66, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  now: '지금 애플'
+  up: {kick: '이게 되면', text: '비싼 값이 이해되는 회사', subs: ['시리 AI로 아이폰 바꾸는 사람이 늘고', '듀오 · 안경이 새 매출이 되면'], 'on': 1, offset: 0.8}
+  down: {kick: '이게 안 되면', text: '비싼 값부터 빠진다', subs: ['교체 주기가 그대로이거나', '구글 대가 · 중국이 흔들리면'], 'on': 2, offset: 0.6}
+  src: '되면 / 안 되면은 위 근거(아이폰 576억 +17% · 시리 AI · 서비스 316억 · PER 37.6 vs 10년 평균 25.2 · 검색 대가 항소 · 중화권)를 정리한 시나리오 · 예측 · 매수 · 매도 추천 아님 / 1부 −30% 넘는 하락 8번(13 장면)'
   narration:
-  - 그래서, 잘될까요? 듀오와 새 시리 덕분에 아이폰을 바꾸는 사람이 늘면, 지난달 사상 최고가는 다시 출발선이 될 수 있어요.
-  - 반대로 비싼 값에 손님이 망설이고 AI가 또 늦으면, 꼭대기에서 30% 넘게 빠지는 일도 다시 올 수 있어요. 2006년 이후 여덟 번이나 있었던 일이죠.
-# ── 30 기자 클로징 — 확인할 날(태그만) ──
+  - 시리 AI로 아이폰을 바꾸는 사람이 늘고 듀오와 안경이 새 매출이 되면, 비싼 값은 이해되는 값이 돼요.
+  - 반대로 교체가 늘지 않거나 구글 돈, 중국이 흔들리면 비싼 값부터 빠져요. 1부의 큰 하락들도 늘 이런 실망에서 시작됐죠.
+# ── 33 확인할 날 — 달력 실사 + 태그 세 줄 ──
 - type: hf
   template: apdoc
+  era: future
   credit: ' '
-  chapter: 결론
+  chapter: 3부 그래서 앞으로
   bgv:
-  - {file: nv_calendar_v, at: 0, rate: 0.8, dark: 0.3, credit: '영상: padrinan, Pixabay'}
+  - {file: nv_calendar_v, at: 0, rate: 0.8, dark: 0.35, credit: '영상: padrinan, Pixabay'}
   tags:
-  - {text: '1월 말 예상 · 연말 분기 실적(듀오 첫 성적표)', y: 680, fs: 42, 'on': 1, offset: 0.6}
-  - {text: '2027년 6월 · 개발자 회의(안경 공개 보도)', y: 780, fs: 42, 'on': 2, offset: 0.3}
-  src: '애플 회계 1분기 실적 발표: 공지 전 · 예년 1월 말(2026은 1.29) / WWDC 2027 6월 예상 · 안경은 보도'
+  - {text: '1월 말(예상) · 연말 분기 실적 — 아이폰 · 듀오 · 중국 숫자', y: 560, fs: 42, 'on': 1, offset: 1.0}
+  - {text: '2027년 6월 · 개발자 회의 — 시리 다음 · 안경(보도)', y: 680, fs: 42, 'on': 2, offset: 0.2}
+  - {text: '2027년 9월(예년) · 새 아이폰 발표', y: 800, fs: 42, 'on': 2, offset: 1.4}
+  src: '애플 회계 1분기 실적 발표: 공지 전 · 예년 1월 말(2026은 1.29) / WWDC 예년 6월 · 안경은 Bloomberg 보도 / 9월 신제품 이벤트는 예년 일정(2026.9.9) · 법무부 항소심 일정 미정'
   narration:
-  - 답이 나올 날은 정해져 있어요. 1월 말로 예상되는 연말 분기 실적에서 듀오가 얼마나 팔렸는지,
-  - 그리고 6월 개발자 회의에서 안경이 정말 나오는지. 이 두 장면이 아이폰 다음을 알려 줄 거예요.
-# ── 31 엔딩 — 첫 장면 매장 콜백 + 생활 질문 ──
+  - 답이 나올 날은 정해져 있어요. 1월 말 예상되는 실적의 아이폰과 중국 숫자,
+  - 6월 개발자 회의, 그리고 9월 새 아이폰이에요.
+# ── 34 우리 생각 + 엔딩 질문 — 첫 장면 매장 콜백 ──
 - type: hf
   template: apdoc
+  era: future
   credit: ' '
-  chapter: 결론
+  chapter: 3부 그래서 앞으로
   bgv:
-  - {file: ap_phonecon_v, at: [2, 0.0], rate: 0.6, ss: 6, dark: 0.3, credit: '영상: ninosouza, Pixabay'}
+  - {file: ap_seoulnight_v, at: [3, 0.0], rate: 0.6, ss: 6, dark: 0.3, credit: '영상: RafterJr72, Pixabay'}
   shots:
-  - {img: ap_store.jpg, pos: '50% 45%', 'on': 1, offset: 0.0, hide_at: [2, 0.0]}
-  src: '사진: 애플 가로수길 매장(네이버 이미지 검색)'
+  - {img: ap_store_md2.jpg, pos: '50% 40%', 'on': 1, offset: 0.0, hide_at: [3, 0.0]}
+  src: '사진: 애플 명동 매장(네이버 이미지 검색) / 데이터 근거: 2026 주가 +24.2% · 남는 현금 1,361억 · PER 37.6 vs 10년 평균 25.2(calc.py) · 의견이며 매수 · 매도 추천 아님'
   narration:
-  - 처음 본 애플 매장. 애플은 끝났다는 말을 여섯 번 듣고도, 매번 아이폰으로 돌아왔어요. 아이폰 다음의 희망도, 결국 지금 우리 손에 든 폰에서 시작하죠.
-  - 여러분이 지금 쓰는 폰은 뭔가요? 다음에도 같은 폰을 사실 건가요, 아니면 접는 폰으로 갈아타실 건가요? 댓글로 남겨 주세요.
+  - 숫자로 보면, 애플은 AI에 덜 쓰고 더 남기는 회사라는 게 올해 확인됐어요. 다만 그 장점은 이미 값에 꽤 들어가 있죠.
+  - 그래서 앞으로의 애플은 AI 자체보다, 사람들이 다시 아이폰을 바꾸느냐에 달려 있다고 저희는 봐요.
+  - 여러분은 1월 실적 날 어떤 숫자부터 보실 건가요? 지금 손에 든 폰, 다음에도 아이폰인가요? 댓글로 알려 주세요.
 - type: outro
-  chapter: 결론
-  heading: '지금 쓰는 폰, 다음에도?'
-  highlight: 다음에도
-  sub: '접는 폰으로 갈아탈지도 댓글로'
+  era: future
+  chapter: 3부 그래서 앞으로
+  heading: '1월 실적 날, 무엇부터 볼까?'
+  highlight: 무엇부터
+  sub: '지금 쓰는 폰, 다음에도 아이폰?'
   signature: 오늘도 감 말고, 숫자로 투자하세요.
   signature_on: 2
-  disclaimer: '본 영상은 과거 주가로 계산한 교육용 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 5천만 원 계산은 예시(가상)입니다.
+  disclaimer: '본 영상은 과거 주가 · 공시로 계산한 교육용 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 5천만 원 계산은 예시(가상)입니다.
 
-    애플(AAPL) 종가(분할 반영 · 배당 제외) · 세금 · 수수료 · 환율 제외 · 2026년 12월 18일 기준. 스마트 안경 일정은 보도입니다.'
+    종가(분할 반영 · 배당 제외) · 세금 · 수수료 · 환율 제외 · 2026년 12월 18일 기준. 스마트 안경 일정은 보도, 다음 실적 날짜는 예상입니다.'
   narration:
   - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정 부탁드려요.
   - 오늘도 감 말고, 숫자로 투자하세요.

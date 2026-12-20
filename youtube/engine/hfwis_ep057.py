@@ -8,6 +8,7 @@
   appart   부 제목 카드('PART 1' + 제목 한 줄 · 스포트라이트 아래)
   aptrace  선 하나 차트(격자 없이 끝점 숫자만)
   apfork   지금에서 갈라지는 두 길(되면 / 안 되면) — 실사 위
+  apbars   빅테크 비교 막대(12/21 사용자 피드백 · 박스 없이 막대 + 강조 1개)
   새 효과(승인 요청): ① 부 제목 카드에서 스포트라이트가 위에서 천천히 밝아짐 ② 인용 문장 밑줄이 왼쪽에서 오른쪽으로 그어짐 — 화면 밀기 · 확대 없음
 """
 import csv
@@ -22,7 +23,7 @@ D = "font-family:'A57D',sans-serif"
 M = "font-family:'A57M',sans-serif"
 SERIF = "font-family:'A57S',serif"
 SH = "text-shadow:0 3px 18px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)"
-P57 = ("apphoto", "apdoc", "appart", "aptrace", "apfork")
+P57 = ("apphoto", "apdoc", "appart", "aptrace", "apfork", "apbars")
 COL = {"red": RED, "grn": GRN, "amb": AMB, "gold": AMB, "txt": TXT, "gray": GRAY, "blu": BLU}
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -263,7 +264,51 @@ def t_apfork(v, th, dur):
     return _wrap(v, body + b, js + j)
 
 
-TEMPLATES.update({"apphoto": t_apphoto, "apdoc": t_apdoc, "appart": t_appart, "aptrace": t_aptrace, "apfork": t_apfork})
+def t_apbars(v, th, dur):
+    """빅테크 비교 막대(12/21 추가) — 칸 · 박스 없이 실사 위 가로 막대 · 강조 1개(호박색) · 나머지 은회색 · 음수는 0선 왼쪽(빨강)
+    bars: [{name, val, lab, hl}] · title · x0(0선) · top · gap · bar_on/offset(막대가 위에서부터 차례로)"""
+    bars = v.get("bars", [])
+    mx = max(abs(b["val"]) for b in bars) or 1
+    neg = any(b["val"] < 0 for b in bars)
+    x0 = v.get("x0", 900 if neg else 560)
+    right, left = v.get("right", 1640), v.get("left_lim", 620)
+    sc = min((right - x0) / mx, ((x0 - left) / mx) if neg else 1e9)
+    top, gap, bh = v.get("top", 330), v.get("gap", 104), v.get("bh", 58)
+    body = '<div class="abs" style="inset:0;background:rgba(4,4,6,.55)"></div>'
+    if v.get("title"):
+        body += (f'<div id="bt" class="abs" style="left:150px;top:{v.get("title_y", 190)}px;opacity:0;{SH}">'
+                 f'<div class="w57" style="font-size:{v.get("title_fs", 60)}px;color:#fff">{_esc(v["title"])}</div>'
+                 + (f'<div style="{M};font-size:30px;color:rgba(255,255,255,.7);margin-top:8px">{_esc(v["subtitle"])}</div>' if v.get("subtitle") else "")
+                 + '</div>')
+    js = _fade("bt", v.get("T", .2), None, .4) if v.get("title") else ""
+    body += f'<div class="abs" style="left:{x0 - 2}px;top:{top - 18}px;width:4px;height:{gap * len(bars) + 6}px;background:rgba(245,245,247,.5)"></div>'
+    T0, step = v.get("bars_T", .8), v.get("step", .35)
+    for i, b in enumerate(bars):
+        y = top + i * gap
+        w = abs(b["val"]) * sc
+        hl = b.get("hl")
+        col = AMB if hl else (RED if b["val"] < 0 else "rgba(245,245,247,.42)")
+        nx = x0 - 40 if not neg or b["val"] >= 0 else x0 + 40
+        name_css = (f'right:{1920 - (x0 - 36)}px;text-align:right' if (not neg or b["val"] >= 0) else f'left:{x0 + 36}px')
+        bx = x0 if b["val"] >= 0 else x0 - w
+        org = "left" if b["val"] >= 0 else "right"
+        lab_css = (f'left:{x0 + w + 22}px' if b["val"] >= 0 else f'right:{1920 - (x0 - w - 22)}px')
+        fsn = 46 if hl else 38
+        body += (f'<div id="bn{i}" class="abs w57" style="{name_css};top:{y + (bh - fsn) / 2 - 4}px;font-size:{fsn}px;color:{AMB if hl else "#fff"};opacity:0;{SH}">{_esc(b["name"])}</div>'
+                 f'<div id="bb{i}" class="abs" style="left:{bx:.0f}px;top:{y}px;width:{max(w, 4):.0f}px;height:{bh}px;background:{col};border-radius:4px;'
+                 f'transform-origin:{org};transform:scaleX(0)"></div>'
+                 f'<div id="bl{i}" class="abs w57" style="{lab_css};top:{y + (bh - (58 if hl else 44)) / 2 - 4}px;font-size:{58 if hl else 44}px;color:{AMB if hl else (RED if b["val"] < 0 else "#fff")};opacity:0;{SH}">{_esc(b["lab"])}</div>')
+        T = b.get("T", T0 + i * step)
+        js += (f'tl.set("#bn{i}",{{opacity:1}},{T:.3f});\n'
+               f'tl.to("#bb{i}",{{scaleX:1,duration:.55,ease:"power2.out"}},{T:.3f});\n'
+               f'tl.fromTo("#bl{i}",{{opacity:0}},{{opacity:1,duration:.3}},{T + .45:.3f});\n')
+    for f in (_bigs, _tag):
+        b, j = f(v)
+        body, js = body + b, js + j
+    return _wrap(v, body, js)
+
+
+TEMPLATES.update({"apbars": t_apbars, "apphoto": t_apphoto, "apdoc": t_apdoc, "appart": t_appart, "aptrace": t_aptrace, "apfork": t_apfork})
 SFX.update({k: [] for k in P57})
 
 from .hfscene import HFScene as _HF  # noqa: E402
