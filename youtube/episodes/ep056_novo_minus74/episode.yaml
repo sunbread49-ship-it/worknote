@@ -114,8 +114,8 @@ scenes:
   src: '사진: 노보 노디스크 본사(덴마크 바그스베르) · 네이버 이미지 검색'
   items_x: 1035
   items:
-  - {kick: '위고비 만든 그 회사', kick_fill: true, kick_fs: 54, text: '노보', size: 190, color: gold, y: 150, T: 0.0}
-  - {text: '꼭대기에서', size: 100, color: txt, x: 1420, y: 290, T: 0.0}
+  - {kick: '꼭대기에서', kick_fill: true, kick_fs: 54, text: '위고비', size: 190, color: gold, y: 150, T: 0.0}
+  - {text: '회사', size: 100, color: txt, x: 1545, y: 290, T: 0.0}
   - {text: '−74%', size: 250, color: red, x: 1025, y: 430, T: 0.0}
   - {text: '지금 사면?', size: 130, color: txt, x: 1035, y: 730, T: 0.0}
   narration:

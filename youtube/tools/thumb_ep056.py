@@ -1,7 +1,8 @@
-"""ep056 노보 노디스크(위고비) -74% 썸네일 8안 A~H (12/20 · 12/16 구성 원칙 + 12/17 A/B 결과 숫자 변화형 1등 → pick3 ①숫자 변화 · 단정 ②시의성 질문 ③실험)
+"""12/20 사용자: 8안 모두 주어 '위고비'가 글자로 크게 들어가거나 위고비 브랜드(상자 · 펜)가 배경에 보이게(블랙아이드피스 참고 썸네일처럼).
+ep056 노보 노디스크(위고비) -74% 썸네일 8안 A~H (12/20 · 12/16 구성 원칙 + 12/17 A/B 결과 숫자 변화형 1등 → pick3 ①숫자 변화 · 단정 ②시의성 질문 ③실험)
   A 노보 본사 간판 사진 꽉 + 오른쪽 세 줄(F3 단정 · 숫자 변화)  '위고비 만든 그 회사 / 노보 꼭대기에서 -74% / 지금 사면?'  ← 영상 첫 장면   ★ pick ①
   B 검정 바탕 + 작은 사진 2장(위고비 · 젭바운드) + 숫자(F6)     '같은 날 5천만 원 / 위고비 vs 마운자로 → ?'
-  C 더스트다 CEO 사진 + 시의성 질문(F1)                           '위고비 -74% / 지금 사면?'                               ★ pick ②
+  C 위고비 펜 사진(12/20 CEO 사진에서 교체) + 시의성 질문(F1)    '위고비 -74% / 지금 사면?'                               ★ pick ②
   D 위고비 펜 사진 + 말풍선 · 답글(F7)                            '위고비 품절 대란 그때 / 꼭대기에 산 그 사람은?'(지어낸 인용 X) ↳ '계좌 공개'
   E 위고비 알약 사진 + 한 줄 박스(F1 · 단정)                       '주사 대신 알약 → 위고비의 반격'
   F 한 색 강조 + 감정 스티커(tools/thumb_onecolor.py 틀)        회색 2015~2026 차트 · 2024.6 이후만 빨강 · 노랑 곡선 화살표 · 스티커 「위고비 주식 반의반」
@@ -36,9 +37,9 @@ def A():
     im = sharpen(ImageEnhance.Contrast(cover(load("nv_hq2.jpg"), (W, H), (0.3, 0.5))).enhance(1.08), 1.3)
     im = T.grad(vign(im, 0.35), "right", 0.94, 0.58)
     x0 = 640
-    tag(im, (x0 + 14, 92), "위고비 만든 그 회사", 46, BLK, YEL)
-    bb = big(im, (x0, 150), "노보", 150, YEL, stroke=13)
-    big(im, (bb[2] + 18, 205), "꼭대기에서", 88, WHT, stroke=10, maxw=W - 40 - bb[2])
+    tag(im, (x0 + 14, 92), "꼭대기에서", 46, BLK, YEL)
+    bb = big(im, (x0, 150), "위고비", 150, YEL, stroke=13)
+    big(im, (bb[2] + 18, 205), "회사", 88, WHT, stroke=10, maxw=W - 40 - bb[2])
     big(im, (x0 - 6, 330), "-74%", 210, RED, stroke=14, maxw=W - 30 - x0)
     big(im, (x0 + 4, 570), "지금 사면?", 104, WHT, stroke=11, maxw=W - 40 - x0)
     credit(im, "사진: 노보 노디스크 본사(덴마크) · 네이버 이미지 검색")
@@ -48,11 +49,13 @@ def A():
 
 def B():
     im = Image.new("RGB", (W, H), (12, 12, 14))
-    p1 = sharpen(cover(load("nv_pen.jpg"), (420, 300), (0.5, 0.5)), 1.3)
-    p2 = sharpen(cover(load("nv_zep.jpg"), (420, 300), (0.5, 0.5)), 1.3)
-    im = paste_shadow(im, p1.convert("RGBA"), (W - 900, 50))
-    im = paste_shadow(im, p2.convert("RGBA"), (W - 460, 50))
-    big(im, (60, 400), "같은 날 5천만 원, 위고비 vs 마운자로", 66, WHT, stroke=8, maxw=W - 120)
+    p1 = sharpen(cover(load("nv_pen.jpg"), (420, 270), (0.5, 0.5)), 1.3)
+    p2 = sharpen(cover(load("nv_zep.jpg"), (420, 270), (0.5, 0.5)), 1.3)
+    im = paste_shadow(im, p1.convert("RGBA"), (W - 900, 30))
+    im = paste_shadow(im, p2.convert("RGBA"), (W - 460, 30))
+    big(im, (60, 330), "같은 날 5천만 원", 56, WHT, stroke=7)
+    bw = big(im, (56, 392), "위고비", 100, YEL, stroke=10)
+    big(im, (bw[2] + 20, 400), "vs 마운자로", 90, WHT, stroke=9)
     bb = big(im, (50, 500), "-74%", 200, RED, stroke=14)
     big(im, (bb[2] + 30, 540), "vs", 130, YEL, fnt=FB, stroke=10)
     big(im, (bb[2] + 210, 520), "?", 190, YEL, stroke=14)
@@ -62,12 +65,13 @@ def B():
 
 
 def C():
-    im = sharpen(ImageEnhance.Contrast(cover(load("nv_ceo.jpg"), (W, H), (0.5, 0.3))).enhance(1.08), 1.3)
+    im = sharpen(ImageEnhance.Contrast(cover(load("nv_pen2.jpg"), (W, H), (0.65, 0.5))).enhance(1.08), 1.3)   # 12/20: CEO 사진 → 위고비 펜(브랜드 마크가 보이게 · 인물 권유 오해 방지)
     im = T.grad(vign(im, 0.4), "left", 0.9, 0.62)
     tag(im, (70, 260), "2024년 6월 꼭대기에서", 50, BLK, YEL)
-    big(im, (56, 350), "위고비 -74%", 140, RED, stroke=13, maxw=720)
+    bw = big(im, (56, 350), "위고비", 140, YEL, stroke=13)
+    big(im, (bw[2] + 24, 350), "-74%", 140, RED, stroke=13)
     big(im, (60, 530), "지금 사면?", 130, WHT, stroke=12, maxw=720)
-    credit(im, "사진: 마이크 더스트다 노보 노디스크 CEO · 네이버 이미지 검색")
+    credit(im, "사진: 위고비 펜 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
 
@@ -75,12 +79,9 @@ def C():
 def D():
     ph = cover(load("nv_pen2.jpg"), (W, H), (0.6, 0.5))
     im = vign(Image.blend(sharpen(ph, 1.3), Image.new("RGB", (W, H), (0, 0, 0)), 0.3), 0.45)
-    b1 = bubble([("위고비 품절 대란 그때", FB, 50, (60, 60, 66)), ("꼭대기에 산", FH, 116, (14, 14, 16)), ("그 사람은?", FH, 124, RED)],
+    b1 = bubble([("품절 대란 그때", FB, 50, (60, 60, 66)), ("위고비", FH, 132, (20, 110, 210)), ("꼭대기에 산 사람은?", FH, 96, RED)],
                 (255, 255, 255, 255), tail_x=0.7)
     im = paste_shadow(im, b1, (130, 40))
-    b2 = bubble([("↳ 2024년 6월부터 계좌 공개", FB, 44, (14, 14, 16))], YEL + (255,), pad=(34, 22), radius=28)
-    b2 = b2.crop((0, 0, b2.width, b2.height - 60))
-    im = paste_shadow(im, b2, (W - b2.width - 50, H - b2.height - 46))
     credit(im, "사진: 위고비 펜 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
@@ -131,8 +132,10 @@ def F():
 
 
 def G():
-    im = Image.new("RGB", (W, H), (12, 26, 30))
-    big(im, (140, 40), "노보 -40% 넘게 빠진 4번", 70, WHT, stroke=6, maxw=900)
+    bg = cover(load("nv_pen.jpg"), (W, H), (0.5, 0.5))   # 12/20: 위고비 브랜드가 배경에 보이게
+    im = Image.blend(bg, Image.new("RGB", (W, H), (12, 26, 30)), 0.72)
+    bw = big(im, (140, 34), "위고비", 84, YEL, stroke=8)
+    big(im, (bw[2] + 18, 44), "회사 -40% 넘게 빠진 4번", 66, WHT, stroke=6, maxw=W - 60 - bw[2])
     d = ImageDraw.Draw(im)
     yrs = [("1998", "외환 위기"), ("2001", "닷컴 버블"), ("2008", "금융 위기"), ("2015", "약값 압박")]
     tw, gap, x0, y0 = 270, 30, 60, 190
@@ -157,7 +160,7 @@ def H_():
     im.alpha_composite(band.rotate(-2, expand=True, resample=Image.BICUBIC), (-30, by0 - 20))
     im = im.convert("RGB")
     tag(im, (70, by0 - 92), "품절 대란 비만 주사", 50)
-    big(im, (W // 2, by0 + 84), "그 회사 주식은 반의반", 112, WHT, stroke=10, maxw=W - 110, anchor="mm")
+    big(im, (W // 2, by0 + 84), "위고비 주식은 반의반", 112, WHT, stroke=10, maxw=W - 110, anchor="mm")
     credit(im, "사진: 위고비 펜 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
@@ -165,7 +168,7 @@ def H_():
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
 NOTE = {"A": "A ★① 위고비 회사 꼭대기에서 -74%(간판)", "B": "B · 같은 날 위고비 vs 마운자로 → ?", "C": "C ★② 시의성 '지금 사면?'",
-        "D": "D · 말풍선 + 답글", "E": "E · 한 줄 박스 '주사 대신 알약'", "F": "F · 한 색 강조 + 스티커 '위고비 주식 반의반'",
+        "D": "D · 말풍선 '위고비 꼭대기에 산 사람은?'", "E": "E · 한 줄 박스 '주사 대신 알약'", "F": "F · 한 색 강조 + 스티커 '위고비 주식 반의반'",
         "G": "G ★③ 실험 타일 4장(본전까지?)", "H": "H · 시절형 흑백 + 빨강 띠"}
 
 
