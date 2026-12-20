@@ -3487,6 +3487,13 @@
  },
  {
   "channel": "science",
+  "id": "nCujMEwAmsY",
+  "at": "2027-01-28T17:50",
+  "note": "sci35_great_circle long",
+  "done": null
+ },
+ {
+  "channel": "science",
   "id": "9yybIPNmnQk",
   "at": "2027-01-28T18:20",
   "note": "sci35_great_circle 전용쇼츠1",
