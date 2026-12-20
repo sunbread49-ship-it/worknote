@@ -23,8 +23,8 @@ SI, DIE, TXT = "#0B1E22", "#133036", "#EEF6F4"
 BLU, GOLD, RED, GRN, GRAY = "#3D8BFF", "#F2C14E", "#FF4D5E", "#3FD6A0", "#8FA8A6"
 D = "font-family:'S56D',sans-serif"
 B = "font-family:'Pretendard',sans-serif"
-FONTS56 = {"S56D": "SUIT-Heavy.otf"}
-P56 = ("nvphoto", "nvline", "nvnum", "nvdays", "nvgrid", "nvfork")
+FONTS56 = {"S56D": "SUIT-Heavy.otf", "S56M": "Pretendard-SemiBold.otf", "S56S": "NotoSerifKR-Black.otf"}
+P56 = ("nvphoto", "nvline", "nvnum", "nvdays", "nvgrid", "nvfork", "nvdoc", "nvpart", "nvtrace")
 COL = {"red": RED, "grn": GRN, "gold": GOLD, "blu": BLU, "txt": TXT, "gray": GRAY, "si": SI}
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,8 +51,8 @@ _TR = _traces()
 
 def _wrap(v, body, css, js):
     faces = "".join(f'@font-face{{font-family:"{k}";src:url("assets/{f}");}}' for k, f in FONTS56.items())
-    lay = (f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#123238 0%,{SI} 72%)"></div>' + _TR
-           + BGV_MARK)   # 12/19 실사 영상 배경(bgv mode under)은 회로 무늬 위 · 카드 아래
+    lay = (f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#123238 0%,{SI} 72%)"></div>' + ("" if v.get("doc") else _TR)
+           + BGV_MARK)   # 12/20 doc: true = PD수첩형(블리스터 무늬 없음)   # 12/19 실사 영상 배경(bgv mode under)은 회로 무늬 위 · 카드 아래
     over = ""
     if v.get("src"):
         over += (f'<div class="abs" style="right:40px;top:36px;max-width:1150px;{B};font-weight:600;font-size:19px;color:rgba(238,246,244,.55);text-align:right">'
@@ -368,7 +368,186 @@ def t_nvfork(v, th, dur):
     return _wrap(v, body + cb + sb, "", js + cj + sj)
 
 
-TEMPLATES.update({"nvphoto": t_nvphoto, "nvline": t_nvline, "nvnum": t_nvnum, "nvdays": t_nvdays, "nvgrid": t_nvgrid, "nvfork": t_nvfork})
+# ══ 12/20 PD수첩형(시사보도 + 다큐 + 분석 + 인사이트) — 칩 · 박스 · 킥 라벨 · 글머리표 · 카드형 사진 틀 없음 ══
+#   nvdoc   실사 풀화면(bgv under · 옅은 덮개) 위에 방송 요소만: 장소·날짜 태그 · 인물 이름표 · 실제 사진 풀화면(shots)
+#           · 기사 제목 인용(cite: 매체 · 날짜 · 원문 한 줄 + 우리말) · 큰 숫자 하나(bigs)
+#   nvpart  부 제목 카드('1부' + 제목 한 줄 · 어두운 화면)
+#   nvtrace 선 하나(또는 둘) 차트 — 눈금 · 격자 거의 없이, 끝점 숫자 1~2개만
+#   전환은 조용한 페이드만(화면 밀기 · 확대 없음 · 사진도 정지)
+M = "font-family:'S56M',sans-serif"
+SERIF = "font-family:'S56S',serif"
+SH = "text-shadow:0 3px 18px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)"
+
+
+def _fade(eid, T, X=None, d=.5):
+    js = (f'tl.set("#{eid}",{{opacity:1}},0);\n' if T < 0.05 else
+          f'tl.fromTo("#{eid}",{{opacity:0}},{{opacity:1,duration:{d},ease:"none"}},{T:.3f});\n')
+    if X is not None:
+        js += f'tl.to("#{eid}",{{opacity:0,duration:{d},ease:"none"}},{X:.3f});\n'
+    return js
+
+
+def _doc_wrap(v, body, js):
+    v = dict(v, doc=True)
+    return _wrap(v, body, "", js)
+
+
+def _shots(v):
+    """실제 사진 풀화면: fill(꽉 채움) 또는 fit(같은 사진 흐린 바탕 + 가운데 원본 · 테두리 없음)"""
+    body, js = "", ""
+    for i, s in enumerate(v.get("shots", [])):
+        pos = s.get("pos", "center")
+        flt = "filter:grayscale(1) contrast(1.05);" if s.get("gray") else ""
+        if s.get("fit"):
+            bx = s.get("box", [360, 120, 1200, 760])
+            inner = (f'<div class="abs" style="inset:-60px;background:url(assets/{s["img"]}) center/cover;filter:blur(30px) brightness(.32) saturate(.5)"></div>'
+                     f'<div class="abs" style="left:{bx[0]}px;top:{bx[1]}px;width:{bx[2]}px;height:{bx[3]}px;background:url(assets/{s["img"]}) {pos}/contain no-repeat;{flt}'
+                     f'filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) {"grayscale(1)" if s.get("gray") else ""}"></div>')
+        else:
+            inner = (f'<div class="abs" style="inset:0;background:url(assets/{s["img"]}) {pos}/cover;{flt}"></div>'
+                     f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)"></div>')
+        body += f'<div id="sh{i}" class="abs" style="inset:0;opacity:0;overflow:hidden">{inner}</div>'
+        js += _fade(f"sh{i}", s.get("T", 0.0), s.get("X"), .45)
+    return body, js
+
+
+def _tag(v):
+    """장소 · 날짜 태그(왼쪽 아래 · 자막 위) — 금색 세로 줄 + 흰 글씨"""
+    body, js = "", ""
+    tags = v.get("tags") or ([v["tag"]] if v.get("tag") else [])
+    for i, t in enumerate(tags):
+        body += (f'<div id="tg{i}" class="abs" style="left:96px;top:{t.get("y", 800)}px;opacity:0;display:flex;align-items:center;gap:18px;{SH}">'
+                 f'<div style="width:6px;height:44px;background:{GOLD}"></div>'
+                 f'<div style="{M};font-size:{t.get("fs", 36)}px;color:#fff;white-space:nowrap;letter-spacing:.5px">{_esc(t["text"])}</div></div>')
+        js += _fade(f"tg{i}", t.get("T", .3), t.get("X"), .4)
+    return body, js
+
+
+def _names(v):
+    """인물 이름표(하단 3분의 1 · 박스 없이 금색 줄 + 이름 + 설명)"""
+    body, js = "", ""
+    for i, n in enumerate(v.get("names", [])):
+        body += (f'<div id="nm{i}" class="abs" style="left:{n.get("x", 96)}px;top:{n.get("y", 700)}px;opacity:0;{SH}">'
+                 f'<div style="width:70px;height:5px;background:{GOLD};margin-bottom:14px"></div>'
+                 f'<div class="w56n" style="font-size:{n.get("fs", 56)}px;color:#fff">{_esc(n["name"])}</div>'
+                 f'<div style="{M};font-size:30px;color:rgba(255,255,255,.82);white-space:nowrap;margin-top:6px">{_esc(n.get("role", ""))}</div></div>')
+        js += _fade(f"nm{i}", n.get("T", .4), n.get("X"), .4)
+    return body, js
+
+
+def _cites(v):
+    """실제 보도 제목 인용: '매체 · 날짜' + 원문 한 줄(명조) + 우리말 한 줄(강조어 밑줄) — 박스 없이 어두운 화면 위"""
+    body, js = "", ""
+    for i, c in enumerate(v.get("cites", [])):
+        ko = _esc(c["ko"])
+        if c.get("hl"):
+            ko = ko.replace(_esc(c["hl"]), f'<span style="color:{GOLD};box-shadow:inset 0 -10px 0 rgba(242,193,78,.28)">{_esc(c["hl"])}</span>')
+        y = c.get("y", 300)
+        body += (f'<div id="ct{i}" class="abs" style="left:{c.get("x", 150)}px;top:{y}px;width:{c.get("w", 1620)}px;opacity:0;{SH}">'
+                 f'<div style="{M};font-size:32px;color:{GOLD};letter-spacing:1px">{_esc(c["media"])}  ·  {_esc(c["date"])}</div>'
+                 f'<div style="{SERIF};font-size:{c.get("en_fs", 54)}px;line-height:1.3;color:#fff;margin-top:22px">“{_esc(c["en"])}”</div>'
+                 f'<div style="height:2px;width:220px;background:rgba(255,255,255,.4);margin:30px 0 26px"></div>'
+                 f'<div class="w56n" style="font-size:{c.get("ko_fs", 70)}px;color:#fff;white-space:normal;line-height:1.3">{ko}</div></div>')
+        js += _fade(f"ct{i}", c.get("T", .3), c.get("X"), .45)
+    if v.get("cites"):   # 인용이 떠 있는 동안 화면을 한 겹 더 어둡게
+        T0 = min(c.get("T", .3) for c in v["cites"])
+        X0 = max((c.get("X") or 0) for c in v["cites"]) or None
+        body = f'<div id="cdk" class="abs" style="inset:0;background:rgba(4,10,12,.55);opacity:0"></div>' + body
+        js += _fade("cdk", T0, X0, .45)
+    return body, js
+
+
+def _bigs(v):
+    """방송 그래픽 큰 숫자: 한 화면 1~2개 · 박스 없이 실사 위"""
+    body, js = "", ""
+    for i, b in enumerate(v.get("bigs", [])):
+        al = b.get("align", "center")
+        pos = (f'left:0;right:0;text-align:center' if al == "center" else f'left:{b.get("x", 150)}px')
+        body += (f'<div id="bg{i}" class="abs" style="{pos};top:{b.get("y", 360)}px;opacity:0;{SH}">'
+                 + (f'<div style="{M};font-size:{b.get("kfs", 38)}px;color:rgba(255,255,255,.85);margin-bottom:8px">{_esc(b["kick"])}</div>' if b.get("kick") else "")
+                 + f'<div class="w56n" style="font-size:{b.get("fs", 190)}px;line-height:1.05;color:{_c(b.get("col", "txt"), TXT)};{"text-decoration:line-through;text-decoration-thickness:8px;" if b.get("strike") else ""}">{_esc(b["text"])}</div>'
+                 + (f'<div style="{M};font-size:{b.get("sfs", 40)}px;color:rgba(255,255,255,.85);margin-top:10px">{_esc(b["sub"])}</div>' if b.get("sub") else "")
+                 + '</div>')
+        js += _fade(f"bg{i}", b.get("T", .4), b.get("X"), .4)
+    return body, js
+
+
+def t_nvdoc(v, th, dur):
+    body, js = "", ""
+    for f in (_shots, _cites, _bigs, _names, _tag):
+        b, j = f(v)
+        body, js = body + b, js + j
+    return _doc_wrap(v, body, js)
+
+
+def t_nvpart(v, th, dur):
+    p = v.get("part", {})
+    body = (f'<div class="abs" style="inset:0;background:rgba(3,8,10,{v.get("veil", .62)})"></div>'
+            f'<div id="pt" class="abs" style="left:0;right:0;top:{p.get("y", 380)}px;text-align:center;opacity:0;{SH}">'
+            f'<div style="{M};font-size:46px;color:{GOLD};letter-spacing:10px">{_esc(p.get("no", ""))}</div>'
+            f'<div style="width:120px;height:3px;background:{GOLD};margin:26px auto 30px"></div>'
+            f'<div class="w56n" style="font-size:{p.get("fs", 120)}px;color:#fff;letter-spacing:-1px">{_esc(p.get("title", ""))}</div></div>')
+    js = f'tl.fromTo("#pt",{{opacity:0}},{{opacity:1,duration:.7,ease:"none"}},.2);\n'
+    if v.get("part_X") is not None:
+        js += f'tl.to("#pt",{{opacity:0,duration:.5,ease:"none"}},{v["part_X"]:.3f});\n'
+    b, j = _tag(v)
+    return _doc_wrap(v, body + b, js + j)
+
+
+def t_nvtrace(v, th, dur):
+    X0, X1, Y0, Y1 = v.get("x0", 160), v.get("x1", 1500), v.get("y0", 300), v.get("y1", 820)
+    d0, d1, hi, lo = v.get("d0"), v.get("d1"), v.get("hi", 160.0), v.get("lo", 0.0)
+
+    def xy(d, val):
+        return (X0 + (X1 - X0) * (_yr(d) - _yr(d0)) / (_yr(d1) - _yr(d0)), Y1 - (Y1 - Y0) * (val - lo) / (hi - lo))
+    svg = (f'<line x1="{X0}" x2="{X1}" y1="{Y1}" y2="{Y1}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>'
+           + "".join(f'<text x="{xy(f"{y}-01-01", lo)[0]:.0f}" y="{Y1 + 46}" fill="rgba(255,255,255,.75)" font-size="28" font-family="S56M" text-anchor="middle">{y}</text>'
+                     for y in v.get("years", ())))
+    js, tails = "", ""
+    for k, sr in enumerate(v.get("series", [])):
+        pts = [(d, c) for d, c in _series(sr["tk"]) if d0[:10] <= d <= d1[:10]]
+        if sr.get("norm"):
+            c0 = pts[0][1]
+            pts = [(d, c / c0 * sr["norm"]) for d, c in pts]
+        P = [xy(d, c) for d, c in pts]
+        col = _c(sr.get("col", "txt"), TXT)
+        svg += (f'<clipPath id="tc{k}"><rect id="tcr{k}" x="0" y="0" width="0" height="1080"/></clipPath>'
+                f'<g clip-path="url(#tc{k})"><polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in P)}" fill="none" stroke="{col}" stroke-width="{sr.get("w", 7)}" '
+                f'stroke-linejoin="round" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))"/></g>')
+        stg = sr.get("stages") or (v.get("stages") if k == 0 else None)   # 단계 그리기는 장면 수준 stages(on/offset 변환됨)
+        for st in stg or [{"to": d1, "T": sr.get("T", .3), "d": sr.get("d", 2.0)}]:
+            js += f'tl.to("#tcr{k}",{{attr:{{width:{xy(st["to"], lo)[0] + 8:.0f}}},duration:{st.get("d", 1.6):.2f},ease:"power1.inOut"}},{st.get("T", .3):.3f});\n'
+        if sr.get("name"):
+            ex, ey = P[-1]
+            tails += (f'<div id="tn{k}" class="abs" style="left:{ex + 24:.0f}px;top:{ey - 30 + sr.get("dy", 0):.0f}px;opacity:0;white-space:nowrap;{SH}">'
+                      f'<div style="{M};font-size:34px;color:{col}">{_esc(sr["name"])}</div></div>')
+            js += _fade(f"tn{k}", sr.get("name_T", 1.5), None, .3)
+    if v.get("base") is not None:
+        by = xy(d0, v["base"])[1]
+        svg += f'<line id="tb" x1="{X0}" x2="{X1}" y1="{by:.1f}" y2="{by:.1f}" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="10 12" opacity="0"/>'
+        tails += f'<div id="tbl" class="abs" style="left:{X0}px;top:{by - 50:.0f}px;{M};font-size:30px;color:rgba(255,255,255,.85);opacity:0;{SH}">{_esc(v.get("base_lab", ""))}</div>'
+        js += _fade("tb", v.get("base_T", .3), None, .4) + _fade("tbl", v.get("base_T", .3), None, .4)
+    body = f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + tails
+    for i, m in enumerate(v.get("marks", [])):   # {date, val, lab, sub, col, T, dx, dy, fs}
+        x, y = xy(m["date"], m["val"])
+        col = _c(m.get("col", "txt"), TXT)
+        body += (f'<div id="tm{i}" class="abs" style="left:{x - 14:.0f}px;top:{y - 14:.0f}px;width:28px;height:28px;border-radius:14px;background:{col};border:5px solid #fff;opacity:0"></div>'
+                 f'<div id="tml{i}" class="abs" style="left:{x + m.get("dx", -150):.0f}px;top:{y + m.get("dy", -130):.0f}px;opacity:0;white-space:nowrap;{SH}">'
+                 + (f'<div style="{M};font-size:30px;color:rgba(255,255,255,.85)">{_esc(m["sub"])}</div>' if m.get("sub") else "")
+                 + f'<div class="w56n" style="font-size:{m.get("fs", 84)}px;color:{col}">{_esc(m.get("lab", ""))}</div></div>')
+        T = m.get("T", 1.0)
+        js += _fade(f"tm{i}", T, m.get("X"), .3) + _fade(f"tml{i}", T + .1, m.get("X"), .35)
+    if v.get("title"):   # 방송 그래픽 제목(작게 · 왼쪽 위)
+        body += f'<div class="abs" style="left:{X0}px;top:190px;{M};font-size:34px;color:rgba(255,255,255,.8);{SH}">{_esc(v["title"])}</div>'
+    for f in (_bigs, _tag):
+        b, j = f(v)
+        body, js = body + b, js + j
+    return _doc_wrap(v, body, js)
+
+
+
+TEMPLATES.update({"nvphoto": t_nvphoto, "nvline": t_nvline, "nvnum": t_nvnum, "nvdays": t_nvdays, "nvgrid": t_nvgrid, "nvfork": t_nvfork,
+                  "nvdoc": t_nvdoc, "nvpart": t_nvpart, "nvtrace": t_nvtrace})
 SFX.update({k: [] for k in P56})
 
 from .hfscene import HFScene as _HF  # noqa: E402
