@@ -21,9 +21,9 @@ from .hfstock import SFX
 PAP, INK, RED, BLU, YEL, GRN, GRAY = "#EAF0F2", "#1B2A3A", "#E2483D", "#1F6FD1", "#F2B33D", "#2E9E6A", "#6E7C88"
 D = "font-family:'F35D',sans-serif"
 B = "font-family:'Pretendard',sans-serif"
-FONTS35 = {"F35D": "IBMPlexSansKR-Bold.ttf"}
-P35 = ("flphoto", "flmap", "flnum", "flboard", "flvs")
-COL = {"red": RED, "blu": BLU, "yel": YEL, "grn": GRN, "ink": INK, "gray": GRAY, "pap": PAP}
+FONTS35 = {"F35D": "IBMPlexSansKR-Bold.ttf", "F35M": "Pretendard-SemiBold.otf", "F35S": "NotoSerifKR-Black.otf", "F35H": "Pretendard-ExtraBold.otf"}
+P35 = ("flphoto", "flmap", "flnum", "flboard", "flvs", "fldoc", "flpart")
+COL = {"red": RED, "blu": BLU, "yel": YEL, "grn": GRN, "ink": INK, "gray": GRAY, "pap": PAP, "wht": "#FFFFFF", "gold": "#F2C14E", "arc": "#FF3B30"}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -50,11 +50,16 @@ _GRID = _grid()
 
 def _wrap(v, body, css, js):
     faces = "".join(f'@font-face{{font-family:"{k}";src:url("assets/{f}");}}' for k, f in FONTS35.items())
-    lay = f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#F6F9FA 0%,{PAP} 62%,#DCE5E9 100%)"></div>' + _GRID + BGV_MARK
+    if v.get("doc"):   # 12/20 PD수첩형: 어두운 방송 톤 · 격자 · 나침반 없음 · 실사(bgv under)가 바로 바탕 위
+        lay = '<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#18222C 0%,#0A0F14 75%)"></div>' + BGV_MARK
+        sc = "rgba(255,255,255,.55)"
+    else:
+        lay = f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#F6F9FA 0%,{PAP} 62%,#DCE5E9 100%)"></div>' + _GRID + BGV_MARK
+        sc = "rgba(27,42,58,.55)"
     over = ""
     if v.get("src"):
-        over += (f'<div class="abs" style="right:46px;top:40px;max-width:1150px;{B};font-weight:600;font-size:19px;color:rgba(27,42,58,.55);text-align:right">'
-                 f'{_esc(v["src"])}</div>')
+        over += (f'<div class="abs" style="right:46px;top:40px;max-width:1150px;{B};font-weight:600;font-size:19px;color:{sc};text-align:right;'
+                 + ('text-shadow:0 1px 6px rgba(0,0,0,.8)' if v.get("doc") else "") + f'">{_esc(v["src"])}</div>')
     return lay + f'<div class="abs" style="inset:0">{body}</div>' + over, faces + css + _SUP_CSS, js
 
 
@@ -262,15 +267,16 @@ def t_flmap(v, th, dur):
         if name in shade:
             s = shade[name]
             sh += f'<polygon class="shd{list(shade).index(name)}" points="{d}" fill="{_c(s.get("col", "red"), RED)}" fill-opacity="0" stroke="none"/>'
-        land += f'<polygon points="{d}" fill="#D3DEE3" stroke="#B4C3CB" stroke-width="1.2"/>'
+        land += (f'<polygon points="{d}" fill="{v.get("land", "rgba(226,234,238,.30)")}" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>' if v.get("doc") else
+                 f'<polygon points="{d}" fill="#D3DEE3" stroke="#B4C3CB" stroke-width="1.2"/>')
     clip = ""
     if proj == "polar":
         cx, cy, R = v.get("cx", 1180), v.get("cy", 560), v.get("R", 470)
         clip = f'<clipPath id="pc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>'
         rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{R * (90 - la) / (90 - v.get("lat_min", 15)):.0f}" fill="none" stroke="rgba(31,111,209,.18)" stroke-width="2" stroke-dasharray="6 8"/>' for la in (30, 60))
-        base = (f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#F5F8F9" stroke="{INK}" stroke-width="3"/>'
+        base = (f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="{"rgba(8,14,20,.55)" if v.get("doc") else "#F5F8F9"}" stroke="{"rgba(255,255,255,.6)" if v.get("doc") else INK}" stroke-width="3"/>'
                 f'<g clip-path="url(#pc)">{land}{sh}{rings}</g>'
-                f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="24" fill="{GRAY}">북극</text>')
+                f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="24" fill="{"rgba(255,255,255,.7)" if v.get("doc") else GRAY}">북극</text>')
     else:
         base = land + sh
     svg = f'<svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs>{clip}</defs>{base}'
@@ -282,7 +288,7 @@ def t_flmap(v, th, dur):
         if s.get("lab"):
             x, y = p(*s["lab_ll"])
             tags += (f'<div id="shl{i}" class="abs" style="left:{x - 160:.0f}px;top:{y - 24:.0f}px;width:320px;text-align:center;{B};font-weight:800;font-size:{s.get("fs", 34)}px;'
-                     f'color:{_c(s.get("col", "red"), RED)};opacity:0;white-space:nowrap">{_esc(s["lab"])}</div>')
+                     f'color:{"#fff;" + SH35 if v.get("doc") else _c(s.get("col", "red"), RED)};opacity:0;white-space:nowrap">{_esc(s["lab"])}</div>')
             js += f'tl.to("#shl{i}",{{opacity:1,duration:.3}},{s.get("T", 1.0) + .2:.3f});\n'
             if s.get("X") is not None:
                 js += f'tl.to("#shl{i}",{{opacity:0,duration:.3}},{s["X"]:.3f});\n'
@@ -325,8 +331,10 @@ def t_flmap(v, th, dur):
                    f'tl.to("#pl{i}",{{opacity:0,duration:.3}},{T + dd + .4:.3f});\n')
         if r.get("lab"):
             x, y = p(*r["lab_ll"]) if r.get("lab_ll") else P[len(P) // 2]
+            lst = (f'{M35};font-size:{r.get("fs", 38)}px;color:#fff;{SH35}' if v.get("doc") else
+                   f'background:#fff;border:3px solid {col};border-radius:8px;padding:6px 14px 8px;{B};font-weight:800;font-size:{r.get("fs", 32)}px;color:{col}')
             tags += (f'<div id="rl{i}" class="abs" style="left:{x + r.get("dx", -150):.0f}px;top:{y + r.get("dy", -60):.0f}px;opacity:0;white-space:nowrap;'
-                     f'background:#fff;border:3px solid {col};border-radius:8px;padding:6px 14px 8px;{B};font-weight:800;font-size:{r.get("fs", 32)}px;color:{col}">{_esc(r["lab"])}</div>')
+                     f'{lst}">{_esc(r["lab"])}</div>')
             js += f'tl.fromTo("#rl{i}",{{opacity:0,y:8}},{{opacity:1,y:0,duration:.3}},{r.get("lab_T", T + dd):.3f});\n'
         if r.get("X") is not None:
             js += f'tl.to("#rt{i},#rl{i}",{{opacity:.18,duration:.35}},{r["X"]:.3f});\n'
@@ -334,16 +342,19 @@ def t_flmap(v, th, dur):
     body = svg + tags
     for i, c in enumerate(v.get("cities", [])):   # {name, ll, T, dx, dy, col}
         x, y = p(*c["ll"])
-        col = _c(c.get("col", "ink"), INK)
+        col = _c(c.get("col", "wht" if v.get("doc") else "ink"), INK)
         body += (f'<div id="cp{i}" class="abs" style="left:{x - 11:.0f}px;top:{y - 11:.0f}px;width:22px;height:22px;border-radius:11px;background:{col};border:5px solid #fff;opacity:0"></div>'
                  f'<div id="cl{i}" class="abs w35n" style="left:{x + c.get("dx", 20):.0f}px;top:{y + c.get("dy", -24):.0f}px;font-size:{c.get("fs", 36)}px;color:{col};opacity:0;'
-                 f'text-shadow:0 0 6px #fff,0 0 6px #fff">{_esc(c["name"])}</div>')
+                 + (f'{SH35}">' if v.get("doc") else 'text-shadow:0 0 6px #fff,0 0 6px #fff">') + f'{_esc(c["name"])}</div>')
         T = c.get("T", .3)
         js += (f'tl.fromTo("#cp{i}",{{opacity:0,scale:.2}},{{opacity:1,scale:1,duration:.25,ease:"back.out(2)"}},{T:.3f});\n'
                f'tl.to("#cl{i}",{{opacity:1,duration:.25}},{T + .1:.3f});\n')
     sb_, sj_ = _stamps(v, "ms")
     cb, cj = _chips(v, "mc")
     sb, sj = _sups(v, v.get("items_x", 120), v.get("items_top", 160), v.get("items_gap", 130))
+    for f in (_heads, _tag):   # PD수첩형: 헤드라인 한 줄 · 장소 · 날짜 태그
+        b, j = f(v)
+        body, js = body + b, js + j
     return _wrap(v, body + sb_ + cb + sb, "", js + sj_ + cj + sj)
 
 
@@ -425,7 +436,146 @@ def t_flvs(v, th, dur):
     return _wrap(v, body + sb_ + cb + sb, "", js + sj_ + cj + sj)
 
 
-TEMPLATES.update({"flphoto": t_flphoto, "flmap": t_flmap, "flnum": t_flnum, "flboard": t_flboard, "flvs": t_flvs})
+# ══ 12/20 PD수첩형(시사보도 + 다큐 + 분석 + 인사이트) — 노보 편(hfwis_ep056 nvdoc · nvpart)과 같은 문법, 이 편 전용 ══
+#   칩 · 박스 · 킥 라벨 · 글머리표 · 창문형 사진 틀 없음. 화면 글자 = 하단 자막 + 장소·날짜 태그 + 이름표 + 헤드라인 한 줄
+#   fldoc   실사 풀화면(bgv under) 위: tag(장소 · 날짜) · names(이름표) · shots(실제 사진 풀화면) · cites(실제 보도 제목: 매체 · 날짜 · 원문 + 우리말)
+#           · bigs(큰 숫자 하나) · heads(헤드라인 한 줄 · 화면 가운데)
+#   flpart  부 제목 카드('1부' + 제목 한 줄 · 어두운 화면 위 실사)
+#   flmap   doc: true → 어두운 방송 지도(반투명 땅 · 길 이름은 박스 없이 흰 글씨) + heads · tag
+#   전환은 조용한 페이드만(화면 밀기 · 확대 없음 · 사진 정지)
+M35 = "font-family:'F35M',sans-serif"
+H35 = "font-family:'F35H',sans-serif"
+S35 = "font-family:'F35S',serif"
+SH35 = "text-shadow:0 3px 18px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)"
+GOLD35 = "#F2C14E"
+
+
+def _fd(eid, T, X=None, d=.5):
+    js = (f'tl.set("#{eid}",{{opacity:1}},0);\n' if T < 0.05 else
+          f'tl.fromTo("#{eid}",{{opacity:0}},{{opacity:1,duration:{d},ease:"none"}},{T:.3f});\n')
+    if X is not None:
+        js += f'tl.to("#{eid}",{{opacity:0,duration:{d},ease:"none"}},{X:.3f});\n'
+    return js
+
+
+def _shots(v):
+    """실제 사진 풀화면: fill(꽉 채움) 또는 fit(같은 사진 흐린 바탕 + 원본 · 테두리 없음)"""
+    body, js = "", ""
+    for i, s in enumerate(v.get("shots", [])):
+        pos = s.get("pos", "center")
+        g = "grayscale(1) " if s.get("gray") else ("sepia(.45) " if s.get("sepia") else "")
+        if s.get("fit"):
+            bx = s.get("box", [360, 120, 1200, 760])
+            inner = (f'<div class="abs" style="inset:-60px;background:url(assets/{s["img"]}) center/cover;filter:blur(30px) brightness(.32) saturate(.5)"></div>'
+                     f'<div class="abs" style="left:{bx[0]}px;top:{bx[1]}px;width:{bx[2]}px;height:{bx[3]}px;background:url(assets/{s["img"]}) {pos}/contain no-repeat;'
+                     f'filter:{g}drop-shadow(0 20px 40px rgba(0,0,0,.6))"></div>')
+        else:
+            inner = (f'<div class="abs" style="inset:0;background:url(assets/{s["img"]}) {pos}/cover;{"filter:" + g if g else ""}"></div>'
+                     f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)"></div>')
+        body += f'<div id="fs{i}" class="abs" style="inset:0;opacity:0;overflow:hidden">{inner}</div>'
+        js += _fd(f"fs{i}", s.get("T", 0.0), s.get("X"), .45)
+    return body, js
+
+
+def _tag(v):
+    """장소 · 날짜 태그(왼쪽 아래 · 자막 위) — 금색 세로 줄 + 흰 글씨"""
+    body, js = "", ""
+    tags = v.get("tags") or ([v["tag"]] if v.get("tag") else [])
+    for i, t in enumerate(tags):
+        body += (f'<div id="ftg{i}" class="abs" style="left:{t.get("x", 96)}px;top:{t.get("y", 790)}px;opacity:0;display:flex;align-items:center;gap:18px;{SH35}">'
+                 f'<div style="width:6px;height:44px;background:{GOLD35}"></div>'
+                 f'<div style="{M35};font-size:{t.get("fs", 36)}px;color:#fff;white-space:nowrap;letter-spacing:.5px">{_esc(t["text"])}</div></div>')
+        js += _fd(f"ftg{i}", t.get("T", .3), t.get("X"), .4)
+    return body, js
+
+
+def _names(v):
+    """인물 · 사물 이름표(하단 3분의 1 · 박스 없이 금색 줄 + 이름 + 설명)"""
+    body, js = "", ""
+    for i, n in enumerate(v.get("names", [])):
+        body += (f'<div id="fnm{i}" class="abs" style="left:{n.get("x", 96)}px;top:{n.get("y", 640)}px;opacity:0;{SH35}">'
+                 f'<div style="width:70px;height:5px;background:{GOLD35};margin-bottom:14px"></div>'
+                 f'<div style="{H35};font-size:{n.get("fs", 58)}px;color:#fff;white-space:nowrap">{_esc(n["name"])}</div>'
+                 f'<div style="{M35};font-size:30px;color:rgba(255,255,255,.85);white-space:nowrap;margin-top:6px">{_esc(n.get("role", ""))}</div></div>')
+        js += _fd(f"fnm{i}", n.get("T", .4), n.get("X"), .4)
+    return body, js
+
+
+def _cites(v):
+    """실제 보도 제목 인용: '매체 · 날짜' + 원문 한 줄(명조) + 우리말 한 줄(강조어 밑줄) — 박스 없이. 한국 신문이면 원문(ko)만"""
+    body, js = "", ""
+    for i, c in enumerate(v.get("cites", [])):
+        ko = _esc(c["ko"])
+        if c.get("hl"):
+            ko = ko.replace(_esc(c["hl"]), f'<span style="color:{GOLD35};box-shadow:inset 0 -10px 0 rgba(242,193,78,.28)">{_esc(c["hl"])}</span>')
+        en = (f'<div style="{S35};font-size:{c.get("en_fs", 52)}px;line-height:1.3;color:#fff;margin-top:22px">“{_esc(c["en"])}”</div>'
+              f'<div style="height:2px;width:220px;background:rgba(255,255,255,.4);margin:30px 0 26px"></div>') if c.get("en") else '<div style="height:24px"></div>'
+        kof = f'{S35};font-size:{c.get("ko_fs", 66)}px' if not c.get("en") else f'{H35};font-size:{c.get("ko_fs", 64)}px'
+        body += (f'<div id="fct{i}" class="abs" style="left:{c.get("x", 150)}px;top:{c.get("y", 280)}px;width:{c.get("w", 1620)}px;opacity:0;{SH35}">'
+                 f'<div style="{M35};font-size:32px;color:{GOLD35};letter-spacing:1px">{_esc(c["media"])}  ·  {_esc(c["date"])}</div>{en}'
+                 f'<div style="{kof};color:#fff;line-height:1.3">{"“" + ko + "”" if not c.get("en") and not c["ko"].startswith("“") else ko}</div></div>')
+        js += _fd(f"fct{i}", c.get("T", .3), c.get("X"), .45)
+    if v.get("cites"):   # 인용이 떠 있는 동안 화면을 한 겹 더 어둡게
+        T0 = min(c.get("T", .3) for c in v["cites"])
+        X0 = max((c.get("X") or 0) for c in v["cites"]) or None
+        body = '<div id="fcdk" class="abs" style="inset:0;background:rgba(4,8,12,.55);opacity:0"></div>' + body
+        js += _fd("fcdk", T0, X0, .45)
+    return body, js
+
+
+def _bigs(v):
+    """방송 그래픽 큰 숫자: 한 화면 1~2개 · 박스 없이 실사 위"""
+    body, js = "", ""
+    for i, b in enumerate(v.get("bigs", [])):
+        pos = 'left:0;right:0;text-align:center' if b.get("align", "center") == "center" else f'left:{b.get("x", 150)}px'
+        body += (f'<div id="fbg{i}" class="abs" style="{pos};top:{b.get("y", 330)}px;opacity:0;{SH35}">'
+                 + (f'<div style="{M35};font-size:{b.get("kfs", 40)}px;color:rgba(255,255,255,.88);margin-bottom:8px">{_esc(b["kick"])}</div>' if b.get("kick") else "")
+                 + f'<div style="{H35};font-size:{b.get("fs", 190)}px;line-height:1.05;color:{_c(b.get("col", "wht"), "#fff")};white-space:nowrap">{_esc(b["text"])}</div>'
+                 + (f'<div style="{M35};font-size:{b.get("sfs", 40)}px;color:rgba(255,255,255,.88);margin-top:12px">{_esc(b["sub"])}</div>' if b.get("sub") else "")
+                 + '</div>')
+        js += _fd(f"fbg{i}", b.get("T", .4), b.get("X"), .4)
+    return body, js
+
+
+def _heads(v):
+    """헤드라인 한 줄(가운데 · 박스 없음) — 작은 윗줄(lead) 선택"""
+    body, js = "", ""
+    for i, h in enumerate(v.get("heads", [])):
+        t = _esc(h["text"])
+        if h.get("hl"):
+            t = t.replace(_esc(h["hl"]), f'<span style="color:{_c(h.get("hl_col", "gold"), GOLD35)}">{_esc(h["hl"])}</span>')
+        al = h.get("align", "center")
+        pos = 'left:0;right:0;text-align:center' if al == "center" else f'left:{h.get("x", 110)}px'
+        body += (f'<div id="fhd{i}" class="abs" style="{pos};top:{h.get("y", 150)}px;opacity:0;{SH35}">'
+                 + (f'<div style="{M35};font-size:{h.get("lfs", 40)}px;color:rgba(255,255,255,.9);margin-bottom:10px">{_esc(h["lead"])}</div>' if h.get("lead") else "")
+                 + f'<div style="{H35};font-size:{h.get("fs", 96)}px;line-height:1.12;color:#fff;letter-spacing:-1px;white-space:nowrap">{t}</div></div>')
+        js += _fd(f"fhd{i}", h.get("T", .3), h.get("X"), .4)
+    return body, js
+
+
+def t_fldoc(v, th, dur):
+    v = dict(v, doc=True)
+    body, js = "", ""
+    for f in (_shots, _cites, _bigs, _heads, _names, _tag):
+        b, j = f(v)
+        body, js = body + b, js + j
+    return _wrap(v, body, "", js)
+
+
+def t_flpart(v, th, dur):
+    v = dict(v, doc=True)
+    p = v.get("part", {})
+    body = (f'<div class="abs" style="inset:0;background:rgba(3,6,10,{v.get("veil", .55)})"></div>'
+            f'<div id="fpt" class="abs" style="left:0;right:0;top:{p.get("y", 370)}px;text-align:center;opacity:0;{SH35}">'
+            f'<div style="{M35};font-size:46px;color:{GOLD35};letter-spacing:10px">{_esc(p.get("no", ""))}</div>'
+            f'<div style="width:120px;height:3px;background:{GOLD35};margin:26px auto 30px"></div>'
+            f'<div style="{H35};font-size:{p.get("fs", 124)}px;color:#fff;letter-spacing:-1px;white-space:nowrap">{_esc(p.get("title", ""))}</div></div>')
+    js = 'tl.fromTo("#fpt",{opacity:0},{opacity:1,duration:.7,ease:"none"},.2);\n'
+    b, j = _tag(v)
+    return _wrap(v, body + b, "", js + j)
+
+
+TEMPLATES.update({"flphoto": t_flphoto, "flmap": t_flmap, "flnum": t_flnum, "flboard": t_flboard, "flvs": t_flvs, "fldoc": t_fldoc, "flpart": t_flpart})
 SFX.update({k: [] for k in P35})
 
 from .hfscene import HFScene as _HF  # noqa: E402

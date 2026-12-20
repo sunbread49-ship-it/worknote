@@ -11,7 +11,7 @@ OUT = ROOT / "out/sci35_great_circle"
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 FR = str(ROOT / "assets/fonts/Pretendard-Medium.otf")
 
-CLIPS = [('Q1 · 약 10초 자리 · 과거', 'https://www.youtube.com/watch?v=vLvECO9hEu8', '약 14초', '1983.9.5 레이건 대국민 연설(KAL 007) · 대안 LdkgVSOvvX0'), ('Q2 · 현재', 'https://www.youtube.com/watch?v=wSRgJz2M8Tk', '약 15초', 'KBS 9시 뉴스 2024.11.19 전쟁이 바꾼 비행 항로 · 대안 b_toH_0iAyQ(연합뉴스) · UpKkiVYOLuU'), ('Q3 · 과거', 'https://www.youtube.com/watch?v=8tyMkC5AkaI', '약 10초', '2003.10.24 콩코드 마지막 착륙(히스로) · 음악 없는 현장음 구간 · 대안 TUb_WpWCwUk'), ('Q4 · 미래', 'https://www.youtube.com/watch?v=927Kotgj0RA', '약 12초', '2025.1.28 Boom XB-1 음속 돌파(공식) · 관제 교신 Mach 1 구간'), ('Q5 · 미래', 'https://www.youtube.com/watch?v=EdeKVMANcSs', '약 12초', '2025.10.28 NASA X-59 첫 비행(이륙 · 비행 장면)')]
+CLIPS = [('Q1 · 0:13 · 과거 · 유지', 'https://www.youtube.com/watch?v=vLvECO9hEu8', '약 12초', '1983.9.5 레이건 대국민 연설(KAL 007) · 첫 15초 안 현장 목소리 · 대안 LdkgVSOvvX0 · 확인 필요'), ('Q2 · 3:05 · 현재 · 유지', 'https://www.youtube.com/watch?v=wSRgJz2M8Tk', '약 15초', 'KBS 9시 뉴스 2024.11.19 전쟁이 바꾼 비행 항로 · 역전(장면14) 직후 증언 · 대안 b_toH_0iAyQ · UpKkiVYOLuU · 확인 필요'), ('Q3 · 4:07 · 과거 · 유지', 'https://www.youtube.com/watch?v=8tyMkC5AkaI', '약 10초', '2003.10.24 콩코드 마지막 착륙(히스로) · 음악 없는 현장음 · 대안 TUb_WpWCwUk · 확인 필요'), ('Q4 · 4:29 · 미래 · 유지', 'https://www.youtube.com/watch?v=927Kotgj0RA', '약 12초', '2025.1.28 Boom XB-1 음속 돌파(공식) · 관제 교신 Mach 1 · 확인 필요'), ('Q5 · 4:55 · 미래 · 유지', 'https://www.youtube.com/watch?v=EdeKVMANcSs', '약 12초', '2025.10.28 NASA X-59 첫 비행 이륙 · 확인 필요')]
 
 
 def shorts():
