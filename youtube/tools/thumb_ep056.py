@@ -30,18 +30,19 @@ YEL, WHT, RED, BLK = T.YEL, T.WHT, (226, 38, 40), (10, 10, 12)
 NVB = (70, 150, 255)                            # 노보 파랑(검정 스티커 위에서 보이게 밝힘)
 FH, FB = T.FH, T.FB
 CH = "stock"
-PICK = ("A", "C", "G")
+PICK = ("C", "B", "F")   # 12/20 사용자: C 기본 · B · F 테스트
 
 
 def A():
+    # 12/20 사용자: 글자를 왼쪽(건물 위)으로 → 오른쪽 노보 노디스크 간판이 가리지 않게 · 자간 · 줄 간격을 영상 첫 장면처럼 고르게
     im = sharpen(ImageEnhance.Contrast(cover(load("nv_hq2.jpg"), (W, H), (0.3, 0.5))).enhance(1.08), 1.3)
-    im = T.grad(vign(im, 0.35), "right", 0.94, 0.58)
-    x0 = 640
-    tag(im, (x0 + 14, 92), "꼭대기에서", 46, BLK, YEL)
-    bb = big(im, (x0, 150), "위고비", 150, YEL, stroke=13)
-    big(im, (bb[2] + 18, 205), "회사", 88, WHT, stroke=10, maxw=W - 40 - bb[2])
-    big(im, (x0 - 6, 330), "-74%", 210, RED, stroke=14, maxw=W - 30 - x0)
-    big(im, (x0 + 4, 570), "지금 사면?", 104, WHT, stroke=11, maxw=W - 40 - x0)
+    im = T.grad(vign(im, 0.35), "left", 0.93, 0.6)
+    x0 = 64
+    tag(im, (x0 + 14, 116), "꼭대기에서", 46, BLK, YEL)
+    bb = big(im, (x0, 330), "위고비", 160, YEL, stroke=13, anchor="ls")
+    big(im, (bb[2] + 14, 330), "회사", 96, WHT, stroke=10, anchor="ls")
+    big(im, (x0 - 8, 530), "-74%", 210, RED, stroke=14, anchor="ls")
+    big(im, (x0 + 2, 668), "지금 사면?", 104, WHT, stroke=11, anchor="ls")
     credit(im, "사진: 노보 노디스크 본사(덴마크) · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
@@ -50,7 +51,7 @@ def A():
 def B():
     im = Image.new("RGB", (W, H), (12, 12, 14))
     p1 = sharpen(cover(load("nv_pen.jpg"), (420, 270), (0.5, 0.5)), 1.3)
-    p2 = sharpen(cover(load("nv_zep.jpg"), (420, 270), (0.5, 0.5)), 1.3)
+    p2 = sharpen(cover(load("nv_mounjaro.jpg"), (420, 270), (0.5, 0.5)), 1.3)
     im = paste_shadow(im, p1.convert("RGBA"), (W - 900, 30))
     im = paste_shadow(im, p2.convert("RGBA"), (W - 460, 30))
     big(im, (60, 330), "같은 날 5천만 원", 56, WHT, stroke=7)
@@ -59,7 +60,7 @@ def B():
     bb = big(im, (50, 500), "-74%", 200, RED, stroke=14)
     big(im, (bb[2] + 30, 540), "vs", 130, YEL, fnt=FB, stroke=10)
     big(im, (bb[2] + 210, 520), "?", 190, YEL, stroke=14)
-    credit(im, "사진: 위고비 · 젭바운드 펜 · 네이버 이미지 검색")
+    credit(im, "사진: 위고비 · 마운자로 펜 상자 · 네이버 이미지 검색")
     T.logo(im, CH)
     return im
 
@@ -110,9 +111,9 @@ def F():
 
     def xy(d, v):
         return (X0 + (X1 - X0) * (d - t0) / (t1 - t0), Y0 + (Y1 - Y0) * (v - lo) / (hi - lo))
-    bg = ImageOps.grayscale(load("nv_pen.jpg")).convert("RGB")
+    bg = ImageOps.grayscale(load("nv_pill.jpg")).convert("RGB")   # 12/20 사용자: 뒷배경을 위고비 로고(상자 · 알약)로
     bg = cover(bg, (W, H), (0.5, 0.5))
-    im = Image.blend(bg.filter(ImageFilter.GaussianBlur(3)), Image.new("RGB", (W, H), (16, 17, 20)), 0.8)
+    im = Image.blend(bg, Image.new("RGB", (W, H), (16, 17, 20)), 0.5)
     d = ImageDraw.Draw(im)
     pts = [xy(dd, v) for dd, v in s.items()]
     d.polygon(pts + [(X1, H), (X0, H)], fill=(92, 94, 98))
@@ -167,9 +168,9 @@ def H_():
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
-NOTE = {"A": "A ★① 위고비 회사 꼭대기에서 -74%(간판)", "B": "B · 같은 날 위고비 vs 마운자로 → ?", "C": "C ★② 시의성 '지금 사면?'",
-        "D": "D · 말풍선 '위고비 꼭대기에 산 사람은?'", "E": "E · 한 줄 박스 '주사 대신 알약'", "F": "F · 한 색 강조 + 스티커 '위고비 주식 반의반'",
-        "G": "G ★③ 실험 타일 4장(본전까지?)", "H": "H · 시절형 흑백 + 빨강 띠"}
+NOTE = {"A": "A · 위고비 회사 -74%(글자 왼쪽 · 간판 보이게)", "B": "B ★② 같은 날 위고비 vs 마운자로 → ?", "C": "C ★① 기본: 위고비 펜 · 지금 사면?",
+        "D": "D · 말풍선 '위고비 꼭대기에 산 사람은?'", "E": "E · 한 줄 박스 '주사 대신 알약'", "F": "F ★③ 한 색 강조 · 위고비 로고 배경",
+        "G": "G · 실험 타일 4장(본전까지?)", "H": "H · 시절형 흑백 + 빨강 띠"}
 
 
 def build(sheet_to=None):

@@ -103,21 +103,20 @@ chapter_titles:
   결론: 되면 · 안 되면 · 주사 vs 알약
 scenes:
 # ══════════ 콜드 오픈 [현재] ══════════
-# ── 01 첫 화면 = 썸네일 A 그대로(노보 간판 + '노보 · 꼭대기에서 · −74% · 지금 사면?') ──
+# ── 01 첫 화면 = 썸네일 A 그대로(12/20 사용자: 글자 왼쪽 · 오른쪽 노보 노디스크 간판이 보이게)
 - type: hf
   template: nvphoto
   credit: ' '
   chapter: 인트로
   full: nv_hq2.jpg
-  full_dir: right
   pos: '30% 50%'
   src: '사진: 노보 노디스크 본사(덴마크 바그스베르) · 네이버 이미지 검색'
-  items_x: 1035
+  items_x: 110
   items:
-  - {kick: '꼭대기에서', kick_fill: true, kick_fs: 54, text: '위고비', size: 190, color: gold, y: 150, T: 0.0}
-  - {text: '회사', size: 100, color: txt, x: 1545, y: 290, T: 0.0}
-  - {text: '−74%', size: 250, color: red, x: 1025, y: 430, T: 0.0}
-  - {text: '지금 사면?', size: 130, color: txt, x: 1035, y: 730, T: 0.0}
+  - {kick: '꼭대기에서', kick_fill: true, kick_fs: 54, text: '위고비', size: 190, color: gold, y: 215, T: 0.0}
+  - {text: '회사', size: 100, color: txt, x: 625, y: 355, T: 0.0}
+  - {text: '−74%', size: 250, color: red, x: 100, y: 490, T: 0.0}
+  - {text: '지금 사면?', size: 130, color: txt, x: 110, y: 770, T: 0.0}
   narration:
   - 비만 주사 위고비를 만든 회사, 노보 노디스크. 유럽에서 가장 비싼 회사였는데, 꼭대기에서 74%가 사라졌어요.
 # ── Q1 원음(약 7초~): 2026.2.3 더스트다 CEO 2026 전망 — 정적 인터뷰 → 실사 배경 + 이름표 + 오른쪽 위 작은 창 ──
@@ -309,7 +308,7 @@ scenes:
   - {media: 'euronews', date: '2025.7.29', en: 'Novo Nordisk shares plummet over 20% on weight-loss drug sale slump', ko: '노보 주가 20% 넘게 폭락… 비만약 판매 부진', hl: '20% 넘게 폭락', y: 270, 'on': 2, offset: 0.4}
   src: '미국 품귀 동안 조제 복제 세마글루타이드 확산 · 라이벌 일라이 릴리 젭바운드(2023.11 FDA 비만 승인) / 2025.7.29 전망 하향 · 새 CEO 마이크 더스트다 발표 · NVO −21.8%(calc.py · Bioworld)'
   narration:
-  - 첫 균열은 미국에서 왔어요. 위고비가 모자라던 사이 약국에서 만든 값싼 복제 주사가 퍼졌고, 라이벌 일라이 릴리의 젭바운드가 살을 더 빼 준다며 손님을 가져갔죠.
+  - 첫 균열은 미국에서 왔어요. 위고비가 모자라던 사이 약국에서 만든 값싼 복제 주사가 퍼졌고, 라이벌 일라이 릴리의 마운자로가 살을 더 빼 준다며 손님을 가져갔죠.
   - 2025년 7월, 노보는 올해 전망을 낮추고 대표까지 바꿨어요. 주가는 하루에 21.8% 빠졌죠.
 # ── 12 백악관 — 장소 태그 + 실사 ──
 - type: hf
@@ -343,10 +342,10 @@ scenes:
   bgv:
   - {file: nv_vial_v, at: 0, rate: 0.8, dark: 0.35, credit: '영상: u_bziv55ajln, Pixabay'}
   cites:
-  - {media: 'BioSpace', date: '2026.2.23', en: 'Novo''s CagriSema Falls to Lilly''s Zepbound in Daring Head-to-Head Test', ko: '카그리세마, 릴리 젭바운드와 정면 대결에서 졌다', hl: '정면 대결에서 졌다', y: 270, 'on': 2, offset: 0.3}
+  - {media: 'BioSpace', date: '2026.2.23', en: 'Novo''s CagriSema Falls to Lilly''s Zepbound in Daring Head-to-Head Test', ko: '카그리세마, 릴리 마운자로(미국 이름 젭바운드)와 정면 대결에서 졌다', hl: '정면 대결에서 졌다', y: 270, 'on': 2, offset: 0.3}
   src: 'REDEFINE 4: 84주 체중 −23.0% vs −25.5% · 비열등성 미달(STAT · BioSpace 2026.2.23) / NVO 2026.2.23 종가 −16.4%(calc.py)'
   narration:
-  - 올해 2월엔 결정타가 이어졌어요. 매출 감소 전망 3주 뒤, 기대했던 다음 비만약 카그리세마가 릴리의 젭바운드와 맞붙었거든요.
+  - 올해 2월엔 결정타가 이어졌어요. 매출 감소 전망 3주 뒤, 기대했던 다음 비만약 카그리세마가 릴리의 마운자로와 맞붙었거든요.
   - 결과는 체중 감소 23% 대 25.5%. 노보가 졌고, 주가는 그날 또 16% 넘게 빠졌어요.
 # ── 15 [숫자 ③] 같은 날 같은 돈 — 노보 vs 릴리 두 선 ──
 - type: hf
