@@ -53,8 +53,9 @@ def fetch():
         for k in sorted(px):
             w.writerow([k, px[k]])
     c = lambda s: int(s.replace(",", "").replace("+", ""))
+    redo = set(sorted(px)[-2:])   # 12/23: 장 마감 직후 값은 잠정(시간외 거래로 바뀜) → 마지막 이틀은 매번 다시 받음
     for d in sorted(px):
-        if d <= last and d in inv:
+        if d < "2005-01-03" or (d <= last and d in inv and d not in redo):
             continue
         t = _get("https://m.stock.naver.com/api/index/KOSPI/trend?bizdate=" + d.replace("-", ""))
         if t.get("bizdate") != d.replace("-", ""):
@@ -134,8 +135,8 @@ def main():
                        hold_to_end=round((px[D[b]] / p0 - 1) * 100, 1),   # 11일째 → 연속 매도 마지막 날
                        first_buy=D[b + 1] if ended else None,
                        r1y_from_buy=(round((px[P[jb + 252]] / px[P[jb]] - 1) * 100, 1) if ended and jb + 252 < len(P) else None)))
-    past = [x for x in ev if not x["ongoing"] and x["signal"] < last]
     cur = ev[-1] if ev and ev[-1]["end"] >= D[-12] else None
+    past = [x for x in ev if not x["ongoing"] and x["signal"] < last and x is not cur]   # 12/23: 끊긴 경우에도 '이번'은 과거 29번에서 뺌
 
     def stat(k, rows):
         v = [x[k] for x in rows if x[k] is not None]
@@ -196,6 +197,32 @@ def main():
     V["HOLD_AVOID"] = f"{abs(HOLD['min']):.0f}%"
     V["HOLD_MISSED"] = f"{HOLD['max']:.0f}%"
     V["S_NOW2"] = (f"그사이 코스피는 {V['KOSPI_STREAK_CHG_ABS']} 빠졌고" if chg < 0 else f"그사이 코스피는 오히려 {V['KOSPI_STREAK_CHG_ABS']} 올랐지만")
+    V["THUMB_LINE"] = f"{n_now}일 연속 팔자" if state == "ongoing" else f"{n_now}일 팔고 멈췄다"   # 첫 장면 · 썸네일 A · 챕터
+    # 12/23: 최근 사흘 매도 규모(줄었다 · 다시 커졌다)를 실제 숫자로 — '규모는 오락가락해도 멈추지 않았다'
+    def eok_say(x):
+        x = abs(int(x))
+        if x >= 10000:
+            j, c = divmod(x, 10000)
+            return f"{j}조 {c // 1000}천억 원" if c >= 1000 else f"{j}조 원"
+        return f"{x // 1000}천억 원대" if x >= 1000 else f"{x}억 원"
+    V["S_SWING"] = "규모는 날마다 달랐지만, 하루도 멈추지 않았어요."
+    V["S_SWING_SRC"] = ""
+    if state == "ongoing" and n_now >= 3:
+        l3 = D[-3:]
+        a = [inv[d] for d in l3]
+        dd = [int(d[-2:]) for d in l3]
+        V["S_SWING_SRC"] = " · ".join(f"{int(d[5:7])}.{int(d[-2:])} {v:,}억" for d, v in zip(l3, a))
+        if abs(a[0]) < abs(a[1]) and abs(a[2]) < abs(a[1]) / 10:
+            V["S_SWING"] = (f"{dd[0]}일엔 판 돈이 {eok_say(a[0])}로 줄었다가, {dd[1]}일엔 다시 {eok_say(a[1])}을 팔았어요. "
+                            f"{dd[2]}일엔 {eok_say(a[2])}으로 거의 0이었지만, 그래도 판 쪽이었죠. 규모는 오락가락해도, 멈추지는 않은 거예요.")
+    if state == "broken" and n_now >= 2:   # 마지막 날 순매수 = 끊긴 날
+        l3 = D[-3:]
+        a = [inv[d] for d in l3]
+        dd = [int(d[-2:]) for d in l3]
+        V["S_SWING_SRC"] = " · ".join(f"{int(d[5:7])}.{int(d[-2:])} {v:+,}억" for d, v in zip(l3, a))
+        if a[0] < 0 and a[1] < 0 and a[2] > 0:
+            V["S_SWING"] = (f"{dd[0]}일엔 판 돈이 {eok_say(a[0])}로 줄었다가, {dd[1]}일엔 다시 {eok_say(a[1])}을 팔았어요. "
+                            f"규모는 오락가락했어도, {dd[2]}일 전까진 하루도 멈추지 않았던 거죠. {dd[2]}일에 산 것도 아주 적은 금액이었고요.")   # 23일 금액은 장 마감 뒤에도 수십억 원씩 바뀌어(−29 → +119 → +100억) 말로는 숫자 대신 '아주 적은 금액' · 정확한 값은 화면 출처(src)
     # 이대로 이어지면 20일째 되는 날(주말 · 12/25 · 12/31 · 1/1 휴장 가정 — KRX 휴장일 공지로 확인)
     import datetime as _dt
     hol = {"2026-12-25", "2026-12-31", "2027-01-01"}

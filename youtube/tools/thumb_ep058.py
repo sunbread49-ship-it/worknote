@@ -37,6 +37,7 @@ CH = "stock"
 PICK = ("A", "E", "F")
 V = json.loads((EPD / "data" / "result.json").read_text())["vars"]
 N = V["THUMB_N"]               # '11일 연속'
+SELLW = f"{N} 팔자" if V["STATE"] == "ongoing" else f"{V['STREAK_N']}일 팔고 멈췄다"   # 12/23: 끊겼으면 '13일 팔고 멈췄다'(사용자 확인 필요)
 
 
 def left_stage(name, x0, focus=(0.5, 0.5), bright=1.05):
@@ -54,7 +55,7 @@ def left_stage(name, x0, focus=(0.5, 0.5), bright=1.05):
 def A():
     im = left_stage("fx_krx_bull.jpg", 560, (0.55, 0.5))
     big(im, (52, 250), "외국인", 190, SELL, stroke=14, anchor="ls")
-    big(im, (58, 420), f"{N} 팔자", 104, WHT, stroke=11, anchor="ls", maxw=640)
+    big(im, (58, 420), SELLW, 104, WHT, stroke=11, anchor="ls", maxw=640)
     big(im, (56, 610), "코스피는?", 140, YEL, stroke=13, anchor="ls", maxw=660)
     credit(im, "사진: 한국거래소 황소상 · 네이버 이미지 검색")
     T.logo(im, CH)
@@ -170,7 +171,7 @@ def G():
     im = T.grad(im, "left", 0.95, 0.6)
     im = bottom_dark(im, 0.5, 235, 1.0)
     bb = big(im, (60, 560), "외국인", 104, SELL, stroke=11, anchor="ls")
-    big(im, (bb[2] + 18, 560), f"{N} 팔자", 90, WHT, stroke=10, anchor="ls", maxw=W - bb[2] - 70)
+    big(im, (bb[2] + 18, 560), SELLW, 90, WHT, stroke=10, anchor="ls", maxw=W - bb[2] - 70)
     big(im, (58, 680), "코스피 바닥일까?", 104, YEL, stroke=11, anchor="ls", maxw=W - 120)
     credit(im, "사진: SK하이닉스 이천 정문 · 네이버 이미지 검색")
     T.logo(im, CH)
@@ -194,7 +195,7 @@ def H_():
 
 
 SET = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=G, H=H_)
-NOTE = {"A": f"A ★① 기본 · 황소상 + 외국인 {N} 팔자(첫 장면)", "B": "B · 숫자형 · 따라 팔았다면 1년 뒤는?",
+NOTE = {"A": f"A ★① 기본 · 황소상 + 외국인 {SELLW}(첫 장면)", "B": "B · 숫자형 · 따라 팔았다면 1년 뒤는?",
         "C": "C · 단정 · 외국인이 판 건 반도체", "D": "D · 한 줄 박스 · 20년간 29번",
         "E": "E ★② 한 색 강조 · 2026 연속 매도 구간 파랑", "F": "F ★③ 실제 기사 제목 · 외국인, 돌아올까?",
         "G": "G · 하이닉스 정문 + 아래 두 줄", "H": "H · 흑백 + 파랑 띠 · 2008년엔 33일"}

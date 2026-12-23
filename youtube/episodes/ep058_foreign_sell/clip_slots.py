@@ -16,7 +16,7 @@ PORTRAIT = ("split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,
 # 번호: (원본 ID · 파일 이름에 들어갈 표식, 시작 초, 길이 초, 화면 처리) — ★ 시작 초는 원본을 받은 뒤 받아쓰기(STT)로 확정(지금은 추정 · 앵커 구간 피함)  — 12/21 사용자 드라이브 원본(1GxOIW9l9mNO5HW66w19jzTBytVd4D8W5) 4개 → faster-whisper medium 단어 타임코드로 구간 확정 · 합계 71.8초
 FIT = "scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2"
 CUTS = {1: ("zRgaOaz2X6k", 15.0, 12.0, FIT),   # YTN '장중 200만닉스 붕괴...코스피 급락에 매도 사이드카' — 이번 연속 매도 첫날 12/4 추정(날짜 확인 필요) · 딜링룸 · 거래소 현장 화면 · 스튜디오 앵커 첫 구간 뺌
-        2: ("AVIrUDEw5Gs", 0.0, 18.0, FIT),    # 'Interviews with staff who have been let go, boxes being moved'(2008.9.15 리먼 브라더스 뉴욕 본사 앞 · 직원 인터뷰 · 상자) — 원음 영어 → 우리 자막
+        2: ("AVIrUDEw5Gs", 52.0, 22.3, FIT),   # AP 'Interviews with staff who have been let go, boxes being moved'(2008.9.15 리먼 브라더스 런던 카나리 워프 · Evening Standard 'BLACK MONDAY') — 12/23 faster-whisper: 0:54.1 'how are you feeling?' · 'How do you think?' · 1:04.7~1:14.0 신입 'career halted at the first hurdle' · 원음 영어 → 우리 자막 · 음악 없음
         3: ("X-dbADLlP7c", 12.0, 15.0, FIT),   # MBC '한국거래소, 유가증권시장 거래 일시 정지 (2020.03.19/12MBC뉴스)' — 앵커 멘트 뒤 현장(거래소 · 딜링룸) 구간 · 한국어 원음(우리 자막 X)
         4: ("GMtpAzu3Lfs", 10.0, 14.0, FIT),   # KBS '코스피 장중 6,000선 밑으로…'매도 사이드카' 발동 / KBS 2026.10.13.' — 직전 연속 매도 11일째 날 · 현장 구간 · 한국어 원음
         5: ("zn0dsniNM8Q", 0.0, 12.0, PORTRAIT)}   # CNBC 쇼츠 'Micron CEO: 'We cannot fulfill' demand for memory chips'(산제이 메로트라 · 2026.10 추정) · 세로 원본 · 영어 → 우리 자막
