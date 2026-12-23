@@ -19,7 +19,7 @@
 #   연말 종가(S&P500 / 나스닥 종합 / 나스닥100): 2015 2,043.94 / 5,007.41 / 4,593.27 · 2016 2,238.83 / 5,383.12 / 4,863.62 · 2017 2,673.61 / 6,903.39 / 6,396.42
 #   2018 2,506.85 / 6,635.28 / 6,329.96 · 2019 3,230.78 / 8,972.60 / 8,733.07 · 2020 3,756.07 / 12,888.28 / 12,888.28(두 지수 같은 값 · 실제 기록) · 2021 4,766.18 / 15,644.97 / 16,320.08
 #   2022 3,839.50 / 10,466.48 / 10,939.76 · 2023 4,769.83 / 15,011.35 / 16,825.93 · 2024 5,881.63 / 19,310.79 / 21,012.17 · 2025 6,845.50 / 23,241.99 / 25,249.85
-#   2026-12-11 현재 7,066.17 / 23,587.96 / 26,312.85
+#   2026-12-11 현재 7,066.17 / 23,587.96 / 26,312.85 → 12/23 갱신: 2026-12-22(미국 마감) 7,318.07 / 24,745.98 / 27,528.26 (12/14~ 네이버 증권 해외지수 API · api.stock.naver.com)
 # [전망] S&P500 연말 목표(전년 12월) — 조사마다 1~2% 차이 있음 · 한 해 한 숫자로 고정(calc.py CONS):
 #   2016 2,215 USA Today 17곳 평균(2015.12) · Reuters 중앙값 2,207 · Bloomberg 2,213 — pressreader.com/usa/usa-today-us-edition/20151231/281539404931451
 #   2017 2,356 Bloomberg 평균(2016.12) — bloomberg.com/gadfly/articles/2016-12-23/s-p-500-forecasts-mostly-hit-mark-until-they-matter-most
@@ -40,16 +40,16 @@
 #     ※ 코디네이터 메모의 'Bloomberg 조사 8곳 평균 8,638'은 원문(bnnbloomberg.ca · 이 세션 네트워크 차단)을 직접 못 봐서 대본에 쓰지 않음. 검색 요약상 그 기사는 로이터 팩트박스이고 평균은 8,591 → 8,493.
 # [나스닥 전망] 10년 이어지는 나스닥(종합 · 100) 연말 목표 시리즈는 찾지 못함 — 대형 증권사 연간 전망은 S&P500 숫자만 내는 게 보통(검색: 'no bank publishes a Nasdaq 100 target' 류 2차 자료 ·
 #   S&P 목표를 나스닥으로 환산한 블로그뿐) → 이번 편은 'S&P500 전망 vs 실제 나스닥'으로 구성 · 화면 · 대본에 '나스닥 전망'이라는 숫자는 없음
-# 계산(우리 계산 · calc.py → data/result.json · 2016~2025 10번 · 2026은 12/11까지 진행 중):
+# 계산(우리 계산 · calc.py → data/result.json · 2016~2025 10번 · 2026은 12/22(미국 마감)까지 진행 중):
 #   빗나감 = 실제 연말 ÷ 전망 - 1: 2016 +1.1 · 2017 +13.5 · 2018 -12.2 · 2019 +5.7 · 2020 +13.1 · 2021 +17.5 · 2022 -22.4 · 2023 +19.0 · 2024 +21.3 · 2025 +3.7 (%) → ±5% 안 2번(2016 · 2025) · 평균 13.0%
 #     전망보다 높게 끝난 해 8번 · 낮게 끝난 해 2번(2018 · 2022 = 지수가 떨어진 바로 그 두 해, 둘 다 상승 전망)
 #   전망한 상승률(전망 ÷ 전년 말 종가): 8.4 5.2 6.7 21.9 2.8 8.0 3.9 4.4 1.7 12.2 → 평균 7.5% · 0~10% 사이 8번
 #   실제 나스닥 종합: 7.5 28.2 -3.9 35.2 43.6 21.4 -33.1 43.4 28.6 20.4 → 0~10% 1번(2016) · S&P500도 0~10%는 2016 한 번
 #   전망 상승률과 실제의 차이(10년 평균 절댓값): S&P500 13.6%p · 나스닥 21.3%p · 나스닥이 더 크게 빗나간 해 7번(2017 2019 2020 2022 2023 2024 2025)
 #   2023 전망 4,009 = 조사일(2022.12.1) 4,076.57 대비 -1.7% · 실제 S&P500 +24.2% · 나스닥 +43.4% · 나스닥100 +53.8%
-#   2026: 전망 7,555(전년 말 대비 +10.4%) · 12/11 현재 S&P500 +3.2% · 나스닥 +1.5% · 나스닥100 +4.2% · 평균 목표까지 +6.9% 남음
-#   2027: 로이터 중앙값 8,150 = 12/11 종가 대비 +15.3%
-#   ※ 12/31 공개라 2026 숫자는 본 렌더 직전(12/30 종가)으로 다시 계산해 바꿀 것
+#   2026: 전망 7,555(전년 말 대비 +10.4%) · 12/22 현재 S&P500 +6.9% · 나스닥 +6.5% · 나스닥100 +9.0% · 평균 목표까지 +3.2% 남음 (12/11: +3.2% · +1.5% · +4.2% · +6.9%)
+#   2027: 로이터 중앙값 8,150 = 12/22 종가 7,318.07 대비 +11.4% (12/11 7,066.17 대비 +15.3% → 내레이션 '15% 넘게' → '10% 남짓 더')
+#   ※ 12/23 숫자 갱신(12/28 공개 · D-2 원칙): 미국 12/22 마감 기준으로 재계산 · 재녹음 3묶음 · 재렌더 · 새 비공개로 교체
 # 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 인물 조롱 없음(맞힘 · 빗나감 같은 형식으로) · 발언은 확인된 원문만 · SNS 화면 재현 없음(인용 카드 · 보도 출처로)
 #   '경기침체가 왔다/안 왔다'는 판정하지 않음(주가만 비교) · 뉴스 알림 · 종이 카드 문장은 우리 요약(언론사 이름만 표기 · 로고 · 형식 흉내 없음) · 인물이 채널을 추천하는 듯한 연출 없음
 # ── 인용 (원문 · 날짜 · 출처 · 그 뒤 나스닥 종합 = FRED NASDAQCOM 계산) ──
@@ -68,11 +68,11 @@
 #     uk.investing.com/news/stock-market-news/big-short-investor-michael-burry-says-he-was-wrong-to-tell-investors-to-sell-432SI-2970225 · 11,584.55 → 2023-12-29 15,011.35 = +29.6%
 #     ※ 2023년 한 해 나스닥 +43.4%는 1/1 기준 · 'Sell' 뒤로는 +29.6% → 화면 · 썸네일은 +30%(+29.6%)로만
 #   캐시 우드(아크 인베스트 CEO) 2021-11-24 CNBC 기사 제목 "Cathie Wood says her funds should quadruple over the next 5 years" — 본인 발언 원문(직접 인용) 확인 못 함 → '기사 제목'으로 표기
-#     ARKK(수정주가 · github alm0421 데이터) 106.004 → 2022-12-28 29.39 = -72.3% → 2026-12-11 69.29 = -34.6% · 같은 기간 나스닥 15,845.23 → 23,587.96 = +48.9%
+#     ARKK(수정주가 · github alm0421 데이터) 106.004 → 2022-12-28 29.39 = -72.3% → 2026-12-22 75.71 = -28.6% · 같은 기간 나스닥 15,845.23 → 24,745.98 = +56.2% (12/11: 69.29 -34.6% · +48.9%)
 #   달리오(브리지워터 창업자) 2020-01-21 다보스 CNBC 인터뷰 — "Cash is trash." ("Get out of cash.") · 9,370.81 → 3/23 6,860.67 = -26.8% → 2020-12-31 12,888.28 = +37.5%
 #   버핏(버크셔 해서웨이 회장) 2021-02-27 2020년 주주 서한 — "Our unwavering conclusion: Never bet against America."
 #     cnbc.com/2021/02/27/warren-buffett-says-never-bet-against-america-in-letter-trumpeting-berkshires-us-based-assets.html
-#     13,192.35(2/26 종가) → 2026-12-11 23,587.96 = +78.8% · 중간 고점(2021-11-19 16,057.44) → 2022-12-28 = -36.4%
+#     13,192.35(2/26 종가) → 2026-12-22 24,745.98 = +87.6% (12/11: +78.8%) · 중간 고점(2021-11-19 16,057.44) → 2022-12-28 = -36.4%
 #   지금(2026 하반기) 입장은 검색 요약뿐이라 대본에 안 씀(그랜섬 2026.1 GMO 'Valuing AI: Extreme Bubble, New Golden Era, or Both?' · 다이먼 '시장 회의적' 등) → 엔딩은 증권사 2027 목표만
 # ── 사진 (Wikimedia Commons · 자유 라이선스 · assets/photos/*.json) ──
 #   wf_dimon(Steve Jurvetson, CC BY 2.0) · wf_musk(Tesla Owners Club Belgium, CC BY 2.0) · wf_wood(Caroline Wood, CC BY-SA 4.0) · wf_dalio(Hedge Funds, CC BY 3.0)
@@ -133,9 +133,9 @@ tts:
     37.5%: 삼십칠 점 오 퍼센트
     29.6%: 이십구 점 육 퍼센트
     12.7%: 십이 점 칠 퍼센트
-    34.6%: 삼십사 점 육 퍼센트
-    48.9%: 사십팔 점 구 퍼센트
-    78.8%: 칠십팔 점 팔 퍼센트
+    28.6%: 이십팔 점 육 퍼센트
+    56.2%: 오십육 점 이 퍼센트
+    87.6%: 팔십칠 점 육 퍼센트
     ARKK: 아크 케이
     JP모건: 제이피모건
     GMO: 지엠오
@@ -175,8 +175,8 @@ scenes:
   - {img: wf_grantham_face.jpg, name: 제러미 그랜섬, cap: '2022.1 · 슈퍼버블', x: 100, 'y': 260, w: 215, rot: 3, pin: 2, tag: '−26.1%', 'on': 2, offset: 1.4}
   - {img: wf_dimon.jpg, name: 제이미 다이먼, cap: '2022.6 · 허리케인', x: 340, 'y': 240, w: 215, rot: -3, pin: 3, tag: '−12.7%', 'on': 2, offset: 2.0}
   - {img: wf_musk_face.jpg, name: 일론 머스크, cap: '2022.6 · 나쁜 예감', x: 580, 'y': 270, w: 215, rot: 2, pin: 4, tag: '−15.0%', 'on': 2, offset: 2.6}
-  - {img: wf_wood.jpg, name: 캐시 우드, cap: '2021.11 · 5년 4배', x: 1110, 'y': 260, w: 215, rot: -2, pin: 5, tag: '−34.6%', 'on': 3, offset: 0.4}
-  - {img: wf_buffett.jpg, name: 워런 버핏, cap: '2021.2 · 미국', x: 1350, 'y': 235, w: 215, rot: 3, pin: 6, tag: '+78.8%', tag_col: yel, 'on': 3, offset: 2.2}
+  - {img: wf_wood.jpg, name: 캐시 우드, cap: '2021.11 · 5년 4배', x: 1110, 'y': 260, w: 215, rot: -2, pin: 5, tag: '−28.6%', 'on': 3, offset: 0.4}
+  - {img: wf_buffett.jpg, name: 워런 버핏, cap: '2021.2 · 미국', x: 1350, 'y': 235, w: 215, rot: 3, pin: 6, tag: '+87.6%', tag_col: yel, 'on': 3, offset: 2.2}
   - {img: wf_dalio_cnbc.jpg, name: 레이 달리오, cap: '2020.1 · 현금', x: 1590, 'y': 270, w: 215, rot: -3, pin: 7, tag: '+37.5%', tag_col: yel, 'on': 3, offset: 3.8}
   notes:
   - {kick: '월가 평균 전망 · 2016~2025', text: '5% 안쪽 적중 10번 중 2번', key: '10번 중 2번', x: 170, 'y': 700, w: 760, rot: -2, 'on': 4, offset: 2.6}
@@ -307,9 +307,9 @@ scenes:
   cal: [2021, 11, 24]
   where: '아크 인베스트 CEO · CNBC 인터뷰'
   quote: {img: wf_wood.jpg, pos: '50% 25%', name: 캐시 우드, role: '아크 인베스트 CEO', date: '2021.11.24', where: 'CNBC 기사 제목', doc: 'CNBC · 2021.11.24 · 기사 제목', quote: 'Cathie Wood says her funds should quadruple over the next 5 years', key: 'quadruple over the next 5 years', ko: '"우리 펀드, 앞으로 5년 동안 4배 될 것"', ko_key: '4배', src: 'CNBC 기사 제목 (2021.11.24) · 본인 발언 원문은 기사 안 인용', qfs: 46}
-  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-11-24', end: '2026-12-11', label: 나스닥, d0: '2021.11.24', d1: '2026.12.11', what: '그 뒤 ARKK(대표 펀드) vs 나스닥 종합 · 그날 = 0%', extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/ARKK.csv, label: 'ARKK', col: '#F5C542'}], shade: [['2021-11-24', '2022-12-28', '−72%']], shade_on: 1}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-11-24', end: '2026-12-22', label: 나스닥, d0: '2021.11.24', d1: '2026.12.22', what: '그 뒤 ARKK(대표 펀드) vs 나스닥 종합 · 그날 = 0%', extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/ARKK.csv, label: 'ARKK', col: '#F5C542'}], shade: [['2021-11-24', '2022-12-28', '−72%']], shade_on: 1}
   head: '"5년 안에 4배" 그 뒤 · 5년'
-  res_text: 'ARKK −34.6%'
+  res_text: 'ARKK −28.6%'
   res_col: red
   assets: [wf_wood.jpg]
   at_card: [2, 0.0]
@@ -320,7 +320,7 @@ scenes:
   narration:
   - 이번엔 낙관론이에요. 2021년 11월, 혁신 기업 투자로 유명한 아크 인베스트의 캐시 우드가 CNBC 인터뷰를 했어요.
   - 그날 기사 제목은 이랬죠. 캐시 우드, 우리 펀드는 앞으로 5년 동안 네 배가 될 것.
-  - 대표 펀드 ARKK는 1년 남짓 만에 72% 빠졌고, 5년이 지난 지금도 34.6% 아래예요. 같은 기간 나스닥은 48.9% 올랐어요.
+  - 대표 펀드 ARKK는 1년 남짓 만에 72% 빠졌고, 5년이 지난 지금도 28.6% 아래예요. 같은 기간 나스닥은 56.2% 올랐어요.
   - 기술주 시장은 올랐는데, 펀드는 다른 길을 간 거죠.
 # ── 07 달리오 (2020.1 · ③ 왜) ──
 - type: hf
@@ -363,9 +363,9 @@ scenes:
   where: '버크셔 해서웨이 · 해마다 쓰는 주주 서한'
   alert: {when: '2021.2.27', title: '버핏 "절대 미국에 반대로 걸지 마라"', body: '버크셔 해서웨이 주주 서한', outlet: 'CNBC'}
   quote: {img: wf_buffett.jpg, pos: '50% 20%', name: 워런 버핏, role: '버크셔 해서웨이 회장', date: '2021.2.27', where: '주주 서한', quote: 'Our unwavering conclusion: Never bet against America.', key: 'Never bet against America', ko: '우리의 흔들림 없는 결론: 절대 미국에 반대로 걸지 마라.', ko_key: '미국에 반대로 걸지 마라', src: '버크셔 해서웨이 2020년 주주 서한 (2021.2.27) · CNBC 보도'}
-  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-02-26', end: '2026-12-11', d0: '2021.2.26', d1: '2026.12.11', shade: [['2021-11-19', '2022-12-28', '−36%']], extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/SP500.csv, label: 'S&P500', col: '#F5C542'}], end_dy: [44, -44]}
+  chart_spec: {file: episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv, start: '2021-02-26', end: '2026-12-22', d0: '2021.2.26', d1: '2026.12.22', shade: [['2021-11-19', '2022-12-28', '−36%']], extra: [{file: episodes/ep048_wallst_forecast_nasdaq/data/SP500.csv, label: 'S&P500', col: '#F5C542'}], end_dy: [44, -44]}
   head: '"미국에 반대로 걸지 마라" 뒤 · 5년 10개월'
-  res_text: '나스닥 +78.8%'
+  res_text: '나스닥 +87.6%'
   res_col: yel
   assets: [wf_buffett.jpg]
   at_card: [2, 0.0]
@@ -376,7 +376,7 @@ scenes:
   narration:
   - 마지막은 워런 버핏. 2021년 2월, 해마다 쓰는 주주 서한에 이런 문장을 넣었어요.
   - 우리의 흔들림 없는 결론, 절대 미국에 반대로 걸지 마라.
-  - 그 뒤 나스닥은 2022년에 고점보다 36% 넘게 빠지기도 했지만, 지금은 그날보다 78.8% 위에 있어요.
+  - 그 뒤 나스닥은 2022년에 고점보다 36% 넘게 빠지기도 했지만, 지금은 그날보다 87.6% 위에 있어요.
   - 1년 뒤를 맞히는 예언이 아니라, 오래 보라는 말이었죠.
 # ── 09 한 줄로 세우면 (라인업 · 흑백 + 그룹 컬러) ──
 - type: hf
@@ -394,9 +394,9 @@ scenes:
   - {img: wf_dimon.jpg, name: 다이먼, sub: '2022 · −12.7%', group: bear, 'on': 1, offset: 0.7}
   - {img: wf_musk_face.jpg, name: 머스크, sub: '2022 · −15.0%', group: bear, 'on': 1, offset: 1.0}
   - {img: wf_burry_face.jpg, name: 버리, sub: '2023 · +29.6%', group: bear, 'on': 1, offset: 1.3}
-  - {img: wf_wood.jpg, name: 캐시 우드, sub: 'ARKK −34.6%', group: bull, 'on': 1, offset: 2.6}
+  - {img: wf_wood.jpg, name: 캐시 우드, sub: 'ARKK −28.6%', group: bull, 'on': 1, offset: 2.6}
   - {img: wf_dalio_cnbc.jpg, name: 달리오, sub: '2020 · +37.5%', group: bull, 'on': 1, offset: 2.9}
-  - {img: wf_buffett.jpg, name: 버핏, sub: '5년 · +78.8%', group: bull, 'on': 1, offset: 3.2}
+  - {img: wf_buffett.jpg, name: 버핏, sub: '5년 · +87.6%', group: bull, 'on': 1, offset: 3.2}
   groups:
   - {name: bear, label: '비관 · 떨어진다', col: red, x: 120, w: 960}
   - {name: bull, label: '낙관 · 오른다', col: yel, x: 1110, w: 700}
@@ -440,7 +440,7 @@ scenes:
   chapter: 2027 전망
   bg: wf_ms_hq.jpg
   bw: true
-  src_tr: '증권사 목표: 로이터 팩트박스(2026.12) · 중앙값: 로이터 설문 42명(2026.11) / 지금: 12/11 종가 · 영상: CNBC (Fundstrat 톰 리 · 6곳 목록과 별개)'
+  src_tr: '증권사 목표: 로이터 팩트박스(2026.12) · 중앙값: 로이터 설문 42명(2026.11) / 지금: 12/22 종가 · 영상: CNBC (Fundstrat 톰 리 · 6곳 목록과 별개)'
   title: 2027년 말 S&P500 · 증권사 목표
   title_top: 40
   top: 260
@@ -457,7 +457,7 @@ scenes:
   - {name: up, label: '6곳 모두 상승 · 하락 전망 0곳', col: yel, x: 120, w: 1690}
   events:
   - {group: up, 'on': 3, offset: 0.2}
-  concl: '로이터 설문 중앙값 8,150 · 지금(7,066)보다 +15.3%'
+  concl: '로이터 설문 중앙값 8,150 · 지금(7,318)보다 +11.4%'
   concl_top: 790
   at_n: [2, 4.4]
   clips:
@@ -465,7 +465,7 @@ scenes:
   narration:
   - 그리고 지금, 2027년 전망이 또 나왔어요.
   - 가장 낮은 뱅크오브아메리카가 7,800, 가장 높은 도이체방크가 9,000. 로이터가 전략가 42명에게 물은 중간값은 8,150이에요.
-  - 지금보다 15% 넘게 오른다는 거죠. 떨어진다고 한 곳은, 이번에도 없었어요.
+  - 지금보다 10% 남짓 더 오른다는 거죠. 떨어진다고 한 곳은, 이번에도 없었어요.
 # ── 12 엔딩 보드 (콜백 + 질문 · 찬반 아님) ──
 - type: hf
   template: wboard
@@ -506,7 +506,7 @@ scenes:
   signature_on: 2
   disclaimer: '본 영상은 공개 발언 · 보도와 과거 지수로 계산한 결과이며, 특정 지수 · 상품의 매수 · 매도 추천이 아닙니다. 인물 발언은 원문 출처를 화면에 표기했고, 영상에 나온 인물은 이 채널과 관계가 없습니다.
 
-    지수 = FRED(나스닥 종합 · S&P500) 종가 · ARKK 수정주가 · 2026년은 12월 11일 기준 · 전망치는 블룸버그 · 로이터 보도 기준이며 조사마다 1~2% 차이가 있습니다.'
+    지수 = FRED · 네이버 증권(나스닥 종합 · S&P500) 종가 · ARKK 수정주가 · 2026년은 12월 22일(미국) 기준 · 전망치는 블룸버그 · 로이터 보도 기준이며 조사마다 1~2% 차이가 있습니다.'
   narration:
   - 영상이 도움이 됐다면 구독과 좋아요 부탁드려요.
   - 오늘도 감 말고, 숫자로 투자하세요.

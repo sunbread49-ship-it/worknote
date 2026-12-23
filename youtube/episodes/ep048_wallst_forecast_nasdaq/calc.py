@@ -1,5 +1,5 @@
 """월가 새해 전망 vs 실제 (12/12 · 나스닥 편) — 숫자는 전부 여기서 계산 → data/result.json
-전망 = 전년 12월 전략가 S&P500 연말 목표 평균(출처는 episode.yaml 머리말) · 실제 = FRED 종가(SP500 · NASDAQCOM · NASDAQ100, 2026-12-11까지)
+전망 = 전년 12월 전략가 S&P500 연말 목표 평균(출처는 episode.yaml 머리말) · 실제 = FRED 종가(SP500 · NASDAQCOM · NASDAQ100, 2026-12-11까지) + 12/14~12/22 네이버 증권 해외지수(api.stock.naver.com · 12/23 갱신)
 SP500 FRED 는 2016년부터라 2015년 말 종가는 assets/data/spx_daily.csv(같은 값 교차 확인)."""
 import json
 from pathlib import Path

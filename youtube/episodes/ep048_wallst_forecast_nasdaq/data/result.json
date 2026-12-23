@@ -1,5 +1,5 @@
 {
- "last_day": "2026-12-11",
+ "last_day": "2026-12-22",
  "rows": [
   {
    "year": 2016,
@@ -136,13 +136,13 @@
    "target": 7555,
    "src": "Bloomberg 평균(2025.12 · 21명)",
    "prev": 6845.5,
-   "close": 7066.17,
+   "close": 7318.07,
    "ytd": true,
    "fc_ret": 10.4,
-   "sp_ret": 3.2,
-   "miss": -6.5,
-   "comp_ret": 1.5,
-   "ndx_ret": 4.2
+   "sp_ret": 6.9,
+   "miss": -3.1,
+   "comp_ret": 6.5,
+   "ndx_ret": 9.0
   }
  ],
  "hit5": [
@@ -166,7 +166,7 @@
  "skip2023": 16167,
  "y2023_5000": 7170,
  "y2022_5000": 3345,
- "comp_close": 23587.96,
- "ndx_close": 26312.85,
- "sp_close": 7066.17
+ "comp_close": 24745.98,
+ "ndx_close": 27528.26,
+ "sp_close": 7318.07
 }

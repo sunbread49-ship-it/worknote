@@ -738,9 +738,9 @@ def doac(face, face_side, face_focus, file, start, end, tag0, tag1, line1, line2
 
 
 def ep048_buffett():
-    """A · DOAC 변주: 버핏(왼쪽) + 그 뒤 나스닥 실제 차트(2021.2.26 → 2026.12.11, +78.8%)"""
-    return doac("wf_buffett.jpg", "left", (0.5, 0.2), "episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv", "2021-02-26", "2026-12-11",
-                "2021.2", "+79%", "버핏 \"미국에 반대로 걸지 마라\" 그 뒤", "나스닥 5년 만에 +79%")
+    """A · DOAC 변주: 버핏(왼쪽) + 그 뒤 나스닥 실제 차트(2021.2.26 → 2026.12.22, +87.6% · 12/23 갱신 · 이전 12/11 +78.8%)"""
+    return doac("wf_buffett.jpg", "left", (0.5, 0.2), "episodes/ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv", "2021-02-26", "2026-12-22",
+                "2021.2", "+88%", "버핏 \"미국에 반대로 걸지 마라\" 그 뒤", "나스닥 5년 만에 +88%")
 
 
 def _credit_tr(im, s):
