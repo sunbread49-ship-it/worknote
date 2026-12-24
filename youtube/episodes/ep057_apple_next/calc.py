@@ -1,7 +1,7 @@
 """ep057 애플 — 아이폰 다음은? (12/20 초안 · 2027-01-02(토) 17:50 공개 예정) — 숫자는 전부 여기서 → data/result.json
 AAPL · MSFT = data/*.csv (github alm0421/alm0421 data/prices · Yahoo 일봉 · close = 분할 반영 · 배당 제외 / adj_close = 배당 재투자)
-  + AAPL 2026-12-18 줄은 네이버 해외주식 차트 API(api.stock.naver.com · AAPL.O)에서 수동 추가(원본은 12/17까지) · 종가 337.76
-나스닥 종합 = data/NASDAQCOM.csv (FRED NASDAQCOM · ep056과 같은 파일 · 마지막 2026-12-17)
+  + 2026-12-18~12-23 줄은 네이버 해외주식 차트 API(api.stock.naver.com · AAPL.O 등)에서 수동 추가(원본은 12/17까지) · AAPL 12/23 종가 342.43 (12/24 갱신)
+나스닥 종합 = data/NASDAQCOM.csv (FRED NASDAQCOM ~2026-12-17 + 12/18~12/23 네이버 해외지수 .IXIC · 12/24 추가)
 세금 · 수수료 · 환율 제외 · 5천만 원 = 그날 종가에 전부 매수 · 배당 제외(close) 가 기본, 배당 재투자(adj_close)는 참고로만
 '끝났다'는 말이 나온 날(실제 보도 · 발표 날짜 · 장 마감 뒤 발표면 다음 거래일 종가)
 """
@@ -113,9 +113,9 @@ for t, s in px.items():
                  peak_since_2025=[str(pk.date()), float(s[pk])], now_vs_peak=round(100 * (last / float(s[pk]) - 1), 1),
                  last=[str(s.index[-1].date()), last])
 res["ai_era"] = ai
-# 10) 시가총액 순위 2026.12.18 종가 — 네이버 증권 해외주식 기본정보(api.stock.naver.com/stock/{코드}/basic · marketValue) 12/20 조회 · 알파벳 = A + C
-res["mcap_20261218_usd_tn"] = {"애플": 4.9084, "알파벳(A+C)": round(1.8969 + 1.5544, 4), "엔비디아": 3.3893, "마이크로소프트": 3.3578, "아마존": 2.8588,
-                               "스페이스X(참고 · 12/15 MarketScreener 약 2.03)": 2.03, "브로드컴": 1.8708, "메타": 1.8497, "TSMC": 1.8415, "테슬라": 1.5547}
+# 10) 시가총액 순위 2026.12.23 종가 — 네이버 증권 해외주식 기본정보(api.stock.naver.com/stock/{코드}/basic · marketValue) 12/24 조회 · 알파벳 = A + C
+res["mcap_20261223_usd_tn"] = {"애플": 4.9763, "알파벳(A+C)": round(1.9435 + 1.5928, 4), "마이크로소프트": 3.4176, "엔비디아": 3.3794, "아마존": 2.9546,
+                               "스페이스X(참고 · 12/15 MarketScreener 약 2.03)": 2.03, "브로드컴": 1.9119, "메타": 1.8958, "TSMC": 1.8145, "테슬라": 1.5575}
 # 11) 최근 1년(약 2025.10~2026.9) 설비투자 · 영업현금흐름 · 잉여현금(= 영업현금흐름 − 설비투자) · 단위 10억 달러
 #     SEC EDGAR XBRL(companyfacts) 10-K/10-Q 현금흐름표 'Payments to acquire property and equipment'(아마존 = productive assets · 리스 원금 제외)
 #     애플 = 2026 회계연도(~2026.9.26 · 10-K 2026.11.3) / MS = 2025.10~2026.9(10-K 2026.7.29 + 10-Q) / 알파벳 · 메타 · 아마존 = 2025.10~2026.9(10-K 2026.1~2 + 10-Q 2026.10) / 엔비디아 = ~2026.10.25(10-Q 2026.12.9)
@@ -134,9 +134,9 @@ pe = {d[:4]: round(float(ap[:d].iloc[-1]) / e, 1) for d, e in EPS.items()}
 res["pe_fy_end"] = pe
 res["pe_now"] = round(now / 8.98, 1)
 res["pe_avg_2016_2025"] = round(sum(pe[str(y)] for y in range(2016, 2026)) / 10, 1)
-#   빅테크 직전 4분기 희석 EPS(SEC 10-K/10-Q) 기준 PER · 2026.12.18 종가 — 알파벳은 투자 평가이익 포함(2026 2분기 EPS 9.11)이라 낮게 나옴
-res["pe_peers_ttm"] = {"애플": res["pe_now"], "메타": round(712.46 / 29.32, 1), "마이크로소프트": round(452.15 / 19.16, 1), "아마존": round(264.38 / 12.37, 1),
-                       "엔비디아": round(141.22 / 9.31, 1), "알파벳": round(282.49 / 19.16, 1)}
+#   빅테크 직전 4분기 희석 EPS(SEC 10-K/10-Q) 기준 PER · 2026.12.23 종가 — 알파벳은 투자 평가이익 포함(2026 2분기 EPS 9.11)이라 낮게 나옴
+res["pe_peers_ttm"] = {"애플": res["pe_now"], "메타": round(730.22 / 29.32, 1), "마이크로소프트": round(460.21 / 19.16, 1), "아마존": round(273.24 / 12.37, 1),
+                       "엔비디아": round(140.81 / 9.31, 1), "알파벳": round(289.42 / 19.16, 1)}
 #   주주환원(10-K 현금흐름표): 자사주 매입 · 배당(10억 달러) · 희석 주식 수(10억 주 · 분할 반영)
 res["buyback_div_fy2026_bn"] = dict(buyback=86.39, dividend=15.72, total=round(86.39 + 15.72, 2))
 res["shares_diluted_bn"] = {"2018": 20.0, "2026": 14.72, "chg_pct": round(100 * (14.72 / 20.0 - 1), 1)}

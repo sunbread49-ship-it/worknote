@@ -2948,30 +2948,30 @@
  },
  {
   "channel": "stock",
-  "id": "7aL1i5KgvY8",
-  "at": "2027-01-02T17:50",
-  "note": "ep046_sector_first_last long · 12/20 12/28→12/26(주식 월목토)",
+  "id": "kXQAYv4dYbM",
+  "at": "2026-12-26T17:50",
+  "note": "ep057_apple_next long",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "JODuiCrg9CI",
-  "at": "2027-01-02T18:20",
-  "note": "ep046_sector_first_last 전용쇼츠1 · 12/20 12/28→12/26(주식 월목토)",
+  "id": "yRrd7o7oa_M",
+  "at": "2026-12-26T18:20",
+  "note": "ep057_apple_next 전용쇼츠1",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "su1Wm5l8QSQ",
-  "at": "2027-01-02T21:20",
-  "note": "ep046_sector_first_last 전용쇼츠2 · 12/20 12/28→12/26(주식 월목토)",
+  "id": "J-cgAkqIKRM",
+  "at": "2026-12-26T21:20",
+  "note": "ep057_apple_next 전용쇼츠2",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "4V_O8zhZdck",
-  "at": "2027-01-03T12:20",
-  "note": "ep046_sector_first_last 전용쇼츠3 · 12/20 12/29→12/27(주식 월목토)",
+  "id": "fpNt_TrOJGU",
+  "at": "2026-12-27T12:20",
+  "note": "ep057_apple_next 전용쇼츠3",
   "done": null
  },
  {
@@ -3095,9 +3095,30 @@
  },
  {
   "channel": "stock",
-  "id": "rpI7UF4hZFY",
-  "at": "2027-01-05T16:20",
-  "note": "ep049_newyear_first_week 전용쇼츠3 · 12/20 01/05→01/01(주식 월목토) · 12/22 01/01→01/05 16:20(1/1 휴장 · 대사 \"지금 진행 중\")",
+  "id": "7aL1i5KgvY8",
+  "at": "2027-01-02T17:50",
+  "note": "ep046_sector_first_last long · 12/20 12/28→12/26(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "JODuiCrg9CI",
+  "at": "2027-01-02T18:20",
+  "note": "ep046_sector_first_last 전용쇼츠1 · 12/20 12/28→12/26(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "su1Wm5l8QSQ",
+  "at": "2027-01-02T21:20",
+  "note": "ep046_sector_first_last 전용쇼츠2 · 12/20 12/28→12/26(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "4V_O8zhZdck",
+  "at": "2027-01-03T12:20",
+  "note": "ep046_sector_first_last 전용쇼츠3 · 12/20 12/29→12/27(주식 월목토)",
   "done": null
  },
  {
@@ -3182,6 +3203,13 @@
   "id": "DdkoE-e3Xk0",
   "at": "2027-01-05T12:20",
   "note": "ep051_netflix_minus50 전용쇼츠3 · 12/20 01/12→01/05(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "rpI7UF4hZFY",
+  "at": "2027-01-05T16:20",
+  "note": "ep049_newyear_first_week 전용쇼츠3 · 12/20 01/05→01/01(주식 월목토) · 12/22 01/01→01/05 16:20(1/1 휴장 · 대사 \"지금 진행 중\")",
   "done": null
  },
  {
