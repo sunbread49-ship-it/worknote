@@ -2975,24 +2975,10 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "SuQDI7NBMhM",
-  "at": "2026-12-28T17:50",
-  "note": "sci25_static_spark long",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "aNuh_edlvN0",
   "at": "2026-12-28T17:50",
   "note": "ep048_wallst_forecast_nasdaq long · 12/20 12/31→12/28(주식 월목토) · 12/23 숫자 갱신 교체(구 jaTMMbhBVS4)",
-  "done": null
- },
- {
-  "channel": "science",
-  "id": "z0H3XmhYRLk",
-  "at": "2026-12-28T18:20",
-  "note": "sci25_static_spark 전용쇼츠1",
   "done": null
  },
  {
@@ -3003,13 +2989,6 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "MtN-TMX2ZXo",
-  "at": "2026-12-28T21:20",
-  "note": "sci25_static_spark 전용쇼츠2",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "YAHfRV0xSlw",
   "at": "2026-12-28T21:20",
@@ -3017,17 +2996,38 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "X2CTtx1O4D4",
-  "at": "2026-12-29T12:20",
-  "note": "sci25_static_spark 전용쇼츠3",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "Av1g7yJCCds",
   "at": "2026-12-29T12:20",
   "note": "ep048_wallst_forecast_nasdaq 전용쇼츠3 · 12/20 01/01→12/29(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "SuQDI7NBMhM",
+  "at": "2026-12-29T17:50",
+  "note": "sci25_static_spark long · 12/28→12/29(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "z0H3XmhYRLk",
+  "at": "2026-12-29T18:20",
+  "note": "sci25_static_spark 전용쇼츠1 · 12/28→12/29(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "MtN-TMX2ZXo",
+  "at": "2026-12-29T21:20",
+  "note": "sci25_static_spark 전용쇼츠2 · 12/28→12/29(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "X2CTtx1O4D4",
+  "at": "2026-12-30T12:20",
+  "note": "sci25_static_spark 전용쇼츠3 · 12/29→12/30(12/25 지식 화목토)",
   "done": null
  },
  {
@@ -3122,24 +3122,10 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "-XnCrgnWVTA",
-  "at": "2027-01-04T17:50",
-  "note": "sci27_lost_newyear long",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "Avv9br6Uz3g",
   "at": "2027-01-04T17:50",
   "note": "ep051_netflix_minus50 long · 12/20 01/11→01/04(주식 월목토)",
-  "done": null
- },
- {
-  "channel": "science",
-  "id": "UI2bv87B5gg",
-  "at": "2027-01-04T18:20",
-  "note": "sci27_lost_newyear 전용쇼츠1",
   "done": null
  },
  {
@@ -3154,13 +3140,6 @@
   "id": "X4OzLcp6m_Y",
   "at": "2027-01-04T18:20",
   "note": "ep051_netflix_minus50 전용쇼츠1 · 12/20 01/11→01/04(주식 월목토)",
-  "done": null
- },
- {
-  "channel": "science",
-  "id": "ecagKeNEWxg",
-  "at": "2027-01-04T21:20",
-  "note": "sci27_lost_newyear 전용쇼츠2",
   "done": null
  },
  {
@@ -3185,13 +3164,6 @@
   "done": "replaced 12/13 ③ 루프 엔딩 재렌더 · 삭제"
  },
  {
-  "channel": "science",
-  "id": "KR4FspsXs8I",
-  "at": "2027-01-05T12:20",
-  "note": "sci27_lost_newyear 전용쇼츠3",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "3Rxi6QLBLTE",
   "at": "2027-01-05T12:20",
@@ -3210,6 +3182,34 @@
   "id": "rpI7UF4hZFY",
   "at": "2027-01-05T16:20",
   "note": "ep049_newyear_first_week 전용쇼츠3 · 12/20 01/05→01/01(주식 월목토) · 12/22 01/01→01/05 16:20(1/1 휴장 · 대사 \"지금 진행 중\")",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "-XnCrgnWVTA",
+  "at": "2027-01-05T17:50",
+  "note": "sci27_lost_newyear long · 01/04→01/05(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "UI2bv87B5gg",
+  "at": "2027-01-05T18:20",
+  "note": "sci27_lost_newyear 전용쇼츠1 · 01/04→01/05(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "ecagKeNEWxg",
+  "at": "2027-01-05T21:20",
+  "note": "sci27_lost_newyear 전용쇼츠2 · 01/04→01/05(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "KR4FspsXs8I",
+  "at": "2027-01-06T12:20",
+  "note": "sci27_lost_newyear 전용쇼츠3 · 01/05→01/06(12/25 지식 화목토)",
   "done": null
  },
  {
@@ -3297,24 +3297,10 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "EbCzlQjn7mQ",
-  "at": "2027-01-11T17:50",
-  "note": "sci29_travel_ban long",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "LC7mPg-XM14",
   "at": "2027-01-11T17:50",
   "note": "ep055_intel_minus58 long · 12/20 01/25→01/11(주식 월목토)",
-  "done": null
- },
- {
-  "channel": "science",
-  "id": "l4pIRT5_JOM",
-  "at": "2027-01-11T18:20",
-  "note": "sci29_travel_ban 전용쇼츠1",
   "done": null
  },
  {
@@ -3325,13 +3311,6 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "nnmP_c8Skos",
-  "at": "2027-01-11T21:20",
-  "note": "sci29_travel_ban 전용쇼츠2",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "8xLRg0qxMTU",
   "at": "2027-01-11T21:20",
@@ -3339,17 +3318,38 @@
   "done": null
  },
  {
-  "channel": "science",
-  "id": "U5wENZ0SE5w",
-  "at": "2027-01-12T12:20",
-  "note": "sci29_travel_ban 전용쇼츠3",
-  "done": null
- },
- {
   "channel": "stock",
   "id": "ZtDZ-1mnw_s",
   "at": "2027-01-12T12:20",
   "note": "ep055_intel_minus58 전용쇼츠3 · 12/20 01/26→01/12(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "EbCzlQjn7mQ",
+  "at": "2027-01-12T17:50",
+  "note": "sci29_travel_ban long · 01/11→01/12(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "l4pIRT5_JOM",
+  "at": "2027-01-12T18:20",
+  "note": "sci29_travel_ban 전용쇼츠1 · 01/11→01/12(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "nnmP_c8Skos",
+  "at": "2027-01-12T21:20",
+  "note": "sci29_travel_ban 전용쇼츠2 · 01/11→01/12(12/25 지식 화목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "U5wENZ0SE5w",
+  "at": "2027-01-13T12:20",
+  "note": "sci29_travel_ban 전용쇼츠3 · 01/12→01/13(12/25 지식 화목토)",
   "done": null
  },
  {
@@ -3425,29 +3425,29 @@
  {
   "channel": "science",
   "id": "2LHZ5wWBruI",
-  "at": "2027-01-18T17:50",
-  "note": "sci32_padding_air long",
+  "at": "2027-01-19T17:50",
+  "note": "sci32_padding_air long · 01/18→01/19(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "Kh8i6ez3btA",
-  "at": "2027-01-18T18:20",
-  "note": "sci32_padding_air 전용쇼츠1",
+  "at": "2027-01-19T18:20",
+  "note": "sci32_padding_air 전용쇼츠1 · 01/18→01/19(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "FrP19I-bJ_k",
-  "at": "2027-01-18T21:20",
-  "note": "sci32_padding_air 전용쇼츠2",
+  "at": "2027-01-19T21:20",
+  "note": "sci32_padding_air 전용쇼츠2 · 01/18→01/19(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "V3KSxKzwTAM",
-  "at": "2027-01-19T12:20",
-  "note": "sci32_padding_air 전용쇼츠3",
+  "at": "2027-01-20T12:20",
+  "note": "sci32_padding_air 전용쇼츠3 · 01/19→01/20(12/25 지식 화목토)",
   "done": null
  },
  {
@@ -3488,29 +3488,29 @@
  {
   "channel": "science",
   "id": "dxOkuc95sFE",
-  "at": "2027-01-25T17:50",
-  "note": "sci34_samsung_noodle long",
+  "at": "2027-01-26T17:50",
+  "note": "sci34_samsung_noodle long · 01/25→01/26(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "Gy00CTNBiFU",
-  "at": "2027-01-25T18:20",
-  "note": "sci34_samsung_noodle 전용쇼츠1",
+  "at": "2027-01-26T18:20",
+  "note": "sci34_samsung_noodle 전용쇼츠1 · 01/25→01/26(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "bUHNJGahyqU",
-  "at": "2027-01-25T21:20",
-  "note": "sci34_samsung_noodle 전용쇼츠2",
+  "at": "2027-01-26T21:20",
+  "note": "sci34_samsung_noodle 전용쇼츠2 · 01/25→01/26(12/25 지식 화목토)",
   "done": null
  },
  {
   "channel": "science",
   "id": "rq4tiRQmIIA",
-  "at": "2027-01-26T12:20",
-  "note": "sci34_samsung_noodle 전용쇼츠3",
+  "at": "2027-01-27T12:20",
+  "note": "sci34_samsung_noodle 전용쇼츠3 · 01/26→01/27(12/25 지식 화목토)",
   "done": null
  },
  {

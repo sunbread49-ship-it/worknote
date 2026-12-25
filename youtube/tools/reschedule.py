@@ -14,7 +14,7 @@ import upload as U  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
 # ep → (옛 롱폼 날짜, 새 롱폼 날짜) · 주식 채널 (12/20 확정)
-MOVES = {
+MOVES_STOCK = {
     "ep052_nike_minus80": ("2027-01-14", "2026-12-20"),
     "ep046_sector_first_last": ("2026-12-28", "2026-12-26"),
     "ep048_wallst_forecast_nasdaq": ("2026-12-31", "2026-12-28"),
@@ -26,7 +26,19 @@ MOVES = {
     "ep055_intel_minus58": ("2027-01-25", "2027-01-11"),
     "ep056_novo_minus74": ("2027-01-28", "2027-01-14"),
 }
-CH = "stock"
+# 12/25 사용자: 지식 = 화 · 목 · 토 → 월요일 편을 화요일로 하루씩
+MOVES_SCIENCE = {
+    "sci25_static_spark": ("2026-12-28", "2026-12-29"),
+    "sci27_lost_newyear": ("2027-01-04", "2027-01-05"),
+    "sci29_travel_ban": ("2027-01-11", "2027-01-12"),
+    "sci32_padding_air": ("2027-01-18", "2027-01-19"),
+    "sci34_samsung_noodle": ("2027-01-25", "2027-01-26"),
+}
+CH = "science" if "--science" in sys.argv else "stock"
+MOVES = MOVES_SCIENCE if CH == "science" else MOVES_STOCK
+TAG = "12/25 지식 화목토" if CH == "science" else "주식 월목토"
+if CH == "science":
+    U.CHANNEL = "SCIENCE"
 
 
 def main(dry):
@@ -61,7 +73,7 @@ def main(dry):
             chk = U.call("GET", f"{U.API}/youtube/v3/videos?part=status&id={e['id']}", tok)["items"][0]["status"].get("publishAt")
             print("  publishAt", e["id"], chk)
         e["at"] = new.strftime("%Y-%m-%dT%H:%M")
-        e["note"] = (e.get("note") or "") + f" · 12/20 {old:%m/%d}→{new:%m/%d}(주식 월목토)"
+        e["note"] = (e.get("note") or "") + f" · {old:%m/%d}→{new:%m/%d}({TAG})"
     q.sort(key=lambda x: x["at"])
     (ROOT / "publish_queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")
     # uploads.json publish_at(있으면) 같이 갱신
