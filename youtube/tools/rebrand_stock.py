@@ -2,6 +2,7 @@
 
   python tools/rebrand_stock.py [출력폴더]          # 1차 시안 1·2·3
   python tools/rebrand_stock.py --v2 [출력폴더]     # 2차: 2번 '차트 새' 개선 2a·2b·2c (출력/v2/)
+  python tools/rebrand_stock.py --v3 [출력폴더]     # 3차: 2b 종이접기 새 변형 2b1~2b4 (출력/v3/)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/주식/
 검정 단일 배경 + 노랑 #FFD400 단일 포인트색, 기하학 SDF 로고(캐릭터·그라데이션 없음).
 도형 함수·미리보기 도우미는 rebrand_science.py 에서 import 만 한다(수정 금지).
@@ -177,6 +178,61 @@ LOGOS_V2 = {"bird_a": sd_bird_a, "bird_b": sd_bird_b, "bird_c": sd_bird_c}
 LOGOS = {"rewind": sd_rewind, "bird": sd_bird, "candle": sd_candle, **LOGOS_V2}
 
 
+# ---------------- v3: 2b 종이접기 새 변형 4안 (차트는 더 분명히, 비행기 아닌 새로) ----------------
+def _cut(shape, *cuts):
+    for c in cuts:
+        shape = np.maximum(shape, -c)
+    return shape
+
+
+BODY_2B = [(0.10, 0.74), (0.42, 0.685), (0.68, 0.47), (0.92, 0.315), (0.74, 0.33), (0.60, 0.415),
+           (0.27, 0.535), (0.13, 0.715)]  # 2b 몸(배의 꺾은선은 날개로 옮김)
+
+
+def sd_b1(x, y):
+    """2b-1 꺾은선 날개: 날개 앞변이 3번 꺾이며 올라가는 상승 꺾은선 + 2b 몸·쐐기 부리."""
+    body = sd_poly(x, y, BODY_2B)
+    wing = sd_poly(x, y, [(0.24, 0.56), (0.35, 0.40), (0.42, 0.45), (0.52, 0.28), (0.58, 0.33),
+                          (0.71, 0.12), (0.66, 0.40)])
+    gap = sd_seg(x, y, (0.25, 0.56), (0.68, 0.392), 0.022)
+    return _cut(np.minimum(body, wing), gap)
+
+
+def sd_b2(x, y):
+    """2b-2 솟구치는 새: 2b를 45도 가까이 세워 수직 상승, 배는 깊은 상승 꺾은선, 날개 2장(앞·뒤)을 위로."""
+    a = np.radians(17)  # 화면에서 반시계 17도 더 세움
+    cx, cy = 0.5, 0.5
+    xr = cx + (x - cx) * np.cos(a) - (y - cy) * np.sin(a)
+    yr = cy + (x - cx) * np.sin(a) + (y - cy) * np.cos(a)
+    x, y = xr, yr
+    body = sd_poly(x, y, [(0.17, 0.72), (0.29, 0.56), (0.43, 0.69), (0.68, 0.47), (0.92, 0.315),
+                          (0.74, 0.33), (0.60, 0.415), (0.26, 0.50), (0.16, 0.66)])  # 꼬리 두껍게
+    near = sd_poly(x, y, [(0.36, 0.52), (0.50, 0.10), (0.66, 0.40)])
+    far = sd_poly(x, y, [(0.58, 0.42), (0.66, 0.15), (0.72, 0.37)])  # 뒤쪽 날개(작게)
+    g1 = sd_seg(x, y, (0.35, 0.522), (0.67, 0.392), 0.022)
+    g2 = sd_seg(x, y, (0.50, 0.10), (0.66, 0.40), 0.03)  # 앞·뒤 날개 사이 틈
+    return _cut(np.minimum(np.minimum(body, near), _cut(far, g2)), g1)
+
+
+def sd_b3(x, y):
+    """2b-3 음각 차트 새: 꽉 찬 각진 새 실루엣에 상승 꺾은선을 음각으로 (은밀한 상식과 같은 문법)."""
+    bird = sd_poly(x, y, [(0.10, 0.70), (0.34, 0.74), (0.62, 0.66), (0.80, 0.48), (0.94, 0.40),
+                          (0.80, 0.34), (0.70, 0.36), (0.60, 0.44), (0.50, 0.12), (0.32, 0.50)])
+    chart = sd_polyline(x, y, [(0.22, 0.665), (0.37, 0.56), (0.47, 0.625), (0.69, 0.445)], 0.05)
+    return _cut(bird, chart)
+
+
+def sd_b4(x, y):
+    """2b-4 삼각형 3개: 꼬리·몸 / 날개 / 위를 향한 머리·부리. 조각 사이 틈, 전체가 오른쪽 위로 상승."""
+    body = sd_poly(x, y, [(0.12, 0.78), (0.61, 0.50), (0.63, 0.67)])
+    wing = sd_poly(x, y, [(0.33, 0.58), (0.47, 0.13), (0.62, 0.45)])
+    head = sd_poly(x, y, [(0.64, 0.475), (0.84, 0.22), (0.655, 0.64)])
+    return np.minimum(np.minimum(body, wing), head)
+
+
+LOGOS.update(b1=sd_b1, b2=sd_b2, b3=sd_b3, b4=sd_b4)
+
+
 def render(kind, s, fg=YELLOW, scale=1.0, k=4):
     """큰 캔버스(s*k)에 SDF 커버리지로 그린 뒤 LANCZOS 축소."""
     S = s * k
@@ -344,7 +400,39 @@ def main_v2():
         print(p.name, p.stat().st_size)
 
 
+SETS_V3 = [
+    dict(n="2b1", logo="b1", concept="꺾은선 날개", scale=0.88,
+         desc="날개 앞변이 3번 꺾이며 오르는 상승 꺾은선"),
+    dict(n="2b2", logo="b2", concept="솟구치는 새", scale=0.86,
+         desc="2b를 더 세워 위로 솟구침, 배 = 상승 꺾은선, 날개 2장"),
+    dict(n="2b3", logo="b3", concept="음각 차트 새", scale=0.88,
+         desc="꽉 찬 새 실루엣에 상승 꺾은선 음각 (은밀한 상식 문법)"),
+    dict(n="2b4", logo="b4", concept="삼각형 3조각", scale=0.88,
+         desc="꼬리·몸 / 날개 / 위를 향한 부리, 삼각형 3개만"),
+]
+for _c in SETS_V3:
+    _c.update(name=NAME_NOW, handle="@stock_channel", tag=TAG_V2, bg=BG, fg=YELLOW)
+
+
+def main_v3():
+    out = OUT / "v3"
+    out.mkdir(parents=True, exist_ok=True)
+    sister = Image.open(SISTER).convert("RGB")
+    orig = dict(SETS_V2[1], n="2b", concept="종이접기 새 (원안)", desc="차트로 덜 읽히고 종이비행기처럼 보인다는 의견")
+    items = [(orig, make_profile(orig), make_banner(orig))]
+    for c in SETS_V3:
+        prof, ban = make_profile(c), make_banner(c)
+        prof.save(out / f"profile_{c['n']}.png")
+        ban.save(out / f"banner_{c['n']}.png", optimize=True)
+        items.append((c, prof, ban))
+    compare(items, sister).save(out / "비교_v3.jpg", quality=90)
+    for p in sorted(out.iterdir()):
+        print(p.name, p.stat().st_size)
+
+
 def main():
+    if "--v3" in sys.argv:
+        return main_v3()
     if "--v2" in sys.argv:
         return main_v2()
     OUT.mkdir(parents=True, exist_ok=True)
