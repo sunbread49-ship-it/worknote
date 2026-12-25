@@ -787,10 +787,309 @@ EPISODES.update({
 })
 
 
+# ════════════════════════════════════════════════════════════════
+# 12/25 형식 비교 샘플 — '셋 다 비슷해 보여 A/B 인사이트가 없다'(사용자 지적) → 형식이 눈에 확 다른 3종
+#  A · 계산 증거형  : 어두운 배경 + 단순 표 2행 + 결과 칸 모자이크 '?'(기존 틀)
+#  B · 숫자 한 방형 : 실사 사진 화면 가득 + 거대한 숫자 하나(결과 공개 · 가리지 않음) + 2~3단어 + 손글씨 한 마디
+#  C · 밝은 손그림형: 흰 줄 공책 + 실제 주가 모양을 따라 손으로 그린 굵은 선 + 결말 지점 빨간 동그라미 '?' + 손글씨 1줄
+#  python3 tools/thumb_v3_rescue.py --fmt [애플 SOXL] [--out 폴더]  → <키>_A/B/C.jpg + <키>_비교.jpg + 휴대폰크기_비교.jpg
+# ════════════════════════════════════════════════════════════════
+INK = (28, 28, 32)            # 검정 마커
+PEN_BLUE = (28, 62, 160)      # 파란 볼펜
+PAPER = (251, 249, 242)
+FMT_OUT = DEFAULT_OUT / "형식샘플"
+
+
+def load_close(csv_path, d0, d1, col="close"):
+    """CSV(date, ..., close) → [(date, 값)] d0~d1"""
+    import csv
+    out = []
+    with open(csv_path) as f:
+        for r in csv.DictReader(f):
+            if d0 <= r["date"] <= d1 and r.get(col):
+                out.append((r["date"], float(r[col])))
+    return out
+
+
+def val_on(series, date):
+    return next(v for d, v in series if d >= date)
+
+
+def format_B_bignum(photo_name, num, words_top, focus=(0.5, 0.5), zoom=1.0, dark=0.12, top_xy=(60, 40),
+                    top_size=130, pen_note=None, pen_xy=None, pen_col=YEL, num_size=270, credit_s=None,
+                    band=0.62, sat=0.95, tag=None, tag_xy=None, pen_size=150):
+    """B · 숫자 한 방 공개형: 사진 꽉 채움(간판 · 로고 가리지 않게 글자는 위 · 아래 띠에만)
+    num=[(글자, 색), ...] 거대한 숫자 한 줄(결과 그대로 공개) · words_top=[(글자, 색)] 2~3단어"""
+    im = photo(photo_name, focus=focus, dark=dark, sat=sat, zoom=zoom)
+    f = font(F_BIG, num_size)
+    asc, desc = f.getmetrics()
+    y_num = H - asc - desc - 22
+    darken_rect(im, (0, y_num - 30, W, H), band)
+    words(im, (W / 2, y_num), num, num_size, stroke=6, scol=BLK, maxw=W - 100, anchor="c")
+    if words_top:
+        words(im, top_xy, words_top, top_size, stroke=6, scol=BLK, maxw=W - 120)
+    if tag:
+        label(im, tag_xy, tag[0], tag[1], bg=tag[2], tilt=tag[3])
+    if pen_note:
+        pen(im, pen_xy, pen_note, pen_size, col=pen_col, tilt=-6, edge=BLK)
+    if credit_s:
+        credit(im, credit_s, (W - 12, 12 + 32))
+    return grain(im, 5)
+
+
+def paper_bg(lines=True, margin=True):
+    """줄 공책: 미색 종이 + 옅은 파란 가로줄 + 빨간 여백선 + 아주 옅은 종이 결"""
+    im = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    if lines:
+        for y in range(150, H, 66):
+            d.line((0, y, W, y), fill=(196, 214, 236), width=3)
+    if margin:
+        d.line((130, 0, 130, H), fill=(236, 150, 150), width=4)
+    n = Image.effect_noise((W // 3, H // 3), 30).resize((W, H)).convert("RGB")
+    return Image.blend(im, n, 0.035)
+
+
+def hand_path(series, box, lo, hi, n=130, smooth=2, seed=1, amp=4.5, log=False, keep=()):
+    """실제 시계열을 n점으로 줄이고 살짝 다듬어(손으로 따라 그린 듯) 화면 좌표로"""
+    vals = [v for _, v in series]
+    m = len(vals)
+    pick = [vals[min(m - 1, int(i * (m - 1) / (n - 1)))] for i in range(n)]
+    # 꼭짓점(최저 · 최고)은 살린다
+    imin, imax = vals.index(min(vals)), vals.index(max(vals))
+    pick[round(imin * (n - 1) / (m - 1))] = vals[imin]
+    pick[round(imax * (n - 1) / (m - 1))] = vals[imax]
+    sm = []
+    for i in range(n):
+        w_ = pick[max(0, i - smooth):i + smooth + 1]
+        sm.append(sum(w_) / len(w_))
+    sm[round(imin * (n - 1) / (m - 1))] = vals[imin]
+    sm[round(imax * (n - 1) / (m - 1))] = vals[imax]
+    sm[0], sm[-1] = vals[0], vals[-1]
+    dates = [d for d, _ in series]
+    for k in keep:   # 꼭 살릴 날짜(꼭대기 · 바닥 등)
+        j = dates.index(next(d for d in dates if d >= k))
+        sm[round(j * (n - 1) / (m - 1))] = vals[j]
+    x0, y0, x1, y1 = box
+    f = (lambda v: math.log(v)) if log else (lambda v: v)
+    nz = _noise(seed, n, amp, 4)
+    return [(x0 + (x1 - x0) * i / (n - 1), y1 - (y1 - y0) * (f(v) - f(lo)) / (f(hi) - f(lo)) + nz[i])
+            for i, v in enumerate(sm)]
+
+
+def marker_line(im, pts, col=INK, width=16):
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    _stroke(ImageDraw.Draw(lay), pts, width, col + (255,), taper=False)
+    im.paste(lay, (0, 0), lay)
+
+
+def dashed(im, x0, x1, y, col=(120, 120, 128), width=6, dash=34, gap=22, seed=4):
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(seed)
+    x = x0
+    while x < x1:
+        e = min(x1, x + dash)
+        d.line((x, y + rnd.uniform(-2, 2), e, y + rnd.uniform(-2, 2)), fill=col, width=width)
+        x = e + gap
+
+
+def hand_axes(im, box, col=(70, 70, 76), width=7, seed=9):
+    x0, y0, x1, y1 = box
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    n = 60
+    nz = _noise(seed, n, 2.0, 1.5)
+    _stroke(d, [(x0 + nz[i], y0 + (y1 - y0) * i / (n - 1)) for i in range(n)], width, col + (255,), taper=False)
+    _stroke(d, [(x0 + (x1 - x0) * i / (n - 1), y1 + nz[i]) for i in range(n)], width, col + (255,), taper=False)
+    im.paste(lay, (0, 0), lay)
+
+
+def photo_card(im, name, xy, size, tilt=4.0, focus=(0.5, 0.5), zoom=1.0, border=18, cap=None):
+    """작은 실사 사진 카드(흰 테두리 + 위쪽 마스킹테이프 · 평평한 그림자)"""
+    pw, ph_ = size
+    p = photo(name, pw, ph_, focus=focus, zoom=zoom, sat=1.0)
+    capH = 64 if cap else 0
+    card = Image.new("RGBA", (pw + border * 2, ph_ + border * 2 + capH), (255, 255, 255, 255))
+    card.paste(p, (border, border))
+    if cap:
+        ImageDraw.Draw(card).text((border + 4, ph_ + border + 8), cap, font=font(F_PEN, 56), fill=INK + (255,))
+    tape = Image.new("RGBA", (170, 54), (236, 226, 190, 205))
+    tp = tape.rotate(-tilt * 2 + 6, expand=True, resample=Image.BICUBIC)
+    card.paste(tp, (card.width // 2 - tp.width // 2, -12), tp)
+    paste_panel(im, card, xy, tilt=tilt)
+
+
+def format_C_paper(series, title, chart_box, lo, hi, end_q=True, log=False, seed=2, keep=()):
+    """C · 밝은 손그림형 바탕: 줄 공책 + 제목(검정 마커 굵은 고딕) + 손 축 + 굵은 손그림 주가 선.
+    title=[[(글자, 색)], ...] 줄 목록. 반환 (im, pts) — 표시 · 동그라미 · 메모는 편마다 pts 좌표로 붙인다"""
+    im = paper_bg()
+    hand_axes(im, (chart_box[0] - 30, chart_box[1] - 20, chart_box[2] + 40, chart_box[3] + 30))
+    pts = hand_path(series, chart_box, lo, hi, seed=seed, log=log, keep=keep)
+    marker_line(im, pts, INK, 20)
+    y = 34
+    for parts, size in title:
+        b = words(im, (60, y), parts, size)
+        y = b[3] - size * 0.08
+    return im, pts
+
+
+def end_question(im, p, r=110, seed=61, qsize=230):
+    """결말 지점: 빨간 '?' + 손 동그라미"""
+    cx, cy = p
+    words(im, (cx, cy - qsize * 0.62), [("?", PEN_RED)], qsize, anchor="c", stroke=8, scol=PAPER)
+    circle(im, (cx - r, cy - r * 1.05, cx + r, cy + r * 0.95), seed=seed, width=16)
+
+
+# ── 애플 · ep057_apple_next(kXQAYv4dYbM) · episode.yaml 대본 · calc.py(2026.12.23 종가) ──
+AAPL_CSV = ROOT / "episodes/ep057_apple_next/data/AAPL.csv"
+SOXL_CSV = ROOT / "assets/data/soxl_daily.csv"
+
+
+def apple_fmtA():
+    """A · 계산 증거형: 첫 장면 주제 그대로(AI 꼴찌 애플 = 시총 1위) · 최근 1년 설비투자 빅테크 4곳 6,153억 달러 vs 애플 90억 달러(가림)"""
+    return apple_A()
+
+
+def apple_fmtB():
+    """B · 숫자 한 방: 2016.4.27 '아이폰 끝물'이라던 날 5천만 원 → 2026.12.23 7억 12만 원(14.0배 · 대본 316~321행) — 공개"""
+    return format_B_bignum(
+        "ap_store_5th_wide", [("5천만 ", WHT), ("→ ", WHT), ("7억", YEL)],
+        [("끝물이라던 날", WHT)], focus=(0.5, 0.0), zoom=1.0, dark=0.05, top_xy=(1010, 60), top_size=135,
+        tag=([("2016년", BLK)], 74, YEL, -2), tag_xy=(1020, 250),
+        pen_note="14배", pen_xy=(1330, 370), pen_col=YEL, pen_size=210, num_size=255, credit_s="사진: 네이버 이미지 검색", band=0.3)
+
+
+def apple_fmtC():
+    """C · 손그림: AAPL 종가 2015.1 → 2026.12.23 실제 모양 · 2016.4 끝물이라던 날($24.46) 표시 · 지금 '?'(7억 · 대본 321행)"""
+    s = load_close(AAPL_CSV, "2015-01-01", "2026-12-23")
+    box = (250, 420, 1560, 940)
+    im, pts = format_C_paper(s, [([("애플", INK), (" 끝물이라던 날", INK)], 140), ([("5천만 원 샀다면", PEN_RED)], 100)],
+                             box, 0, 400, seed=5, keep=("2016-04-27",))
+    n = len(pts)
+    i16 = round([d for d, _ in s].index(next(d for d, _ in s if d >= "2016-04-27")) * (n - 1) / (len(s) - 1))
+    x16, y16 = pts[i16]
+    d = ImageDraw.Draw(im)
+    d.ellipse((x16 - 18, y16 - 18, x16 + 18, y16 + 18), fill=PEN_RED)
+    pen(im, (x16 - 70, y16 + 34), "2016 끝물", 84, col=PEN_BLUE, tilt=-3)
+    ex, ey = pts[-1]
+    end_question(im, (ex, ey), r=120, seed=63)
+    pen(im, (1000, 235), "지금 얼마?", 150, col=PEN_RED, tilt=-6)
+    for yr, xx in (("2015", box[0] - 30), ("2026", box[2] - 70)):
+        pen(im, (xx, box[3] + 40), yr, 66, col=(90, 90, 96), tilt=0)
+    photo_card(im, "ap_store4", (1585, 600), (290, 290), tilt=5, focus=(0.5, 0.4), zoom=1.15)
+    credit(im, "사진: 빙 이미지 검색")
+    return im
+
+
+# ── SOXL · ep018_soxl(s395qQjzRno) · episode.yaml 대본 272~303행 ──
+def soxl_fmtA():
+    """A · 계산 증거형: 상장 첫날(2010.3.11) 1,000만 원 → 16년 8억 2천(가림 · 대본 303행) · 그 사이 −90%"""
+    im = Image.new("RGB", (W, H), (26, 26, 28))
+    im.paste(photo("soxl_wafer", 700, H, focus=(0.4, 0.5), dark=0.2), (W - 700, 0))
+    words(im, (60, 30), [("SOXL", YEL)], 230)
+    label(im, (700, 95), [("반도체 3배", WHT)], 58, bg=(200, 20, 26), tilt=3)
+    words(im, (60, 290), [("16년 버텼다면", WHT)], 140, maxw=1130)
+    rows = [["상장 첫날", "1,000만"], ["16년 뒤", "8억 2천"]]
+    cw = [480, 560]
+    tbl_hide(im, (70, 540), rows, cw, 1, row_h=160, seed=19)
+    pen(im, (110, 910), "중간에 -90%", 120, col=YEL, tilt=-4)
+    return grain(im)
+
+
+def soxl_fmtB():
+    """B · 숫자 한 방: 상장 첫날 1,000만 원 → 16년 8억 2천만(82배 · 대본 303행) — 공개 · 손글씨 '중간에 −90%'"""
+    im = format_B_bignum(
+        "soxl_wafer_close", [("1,000만 → ", WHT), ("8억 2천", YEL)],
+        [("SOXL", YEL), (" 16년", WHT)], focus=(0.5, 0.5), zoom=1.0, dark=0.0, sat=1.35, top_xy=(60, 30), top_size=230,
+        tag=([("반도체 3배", WHT)], 60, (200, 20, 26), 3), tag_xy=(1200, 110),
+        pen_note="중간에 -90%", pen_xy=(1000, 380), pen_col=WHT, pen_size=190, num_size=280,
+        credit_s="사진: 네이버 이미지 검색", band=0.5)
+    return im
+
+
+def soxl_fmtC():
+    """C · 손그림: 2021.12.27 꼭대기 1,000만 원 → 2022.10.14 바닥 95만(−90%) → 본전 날 '?'(4년 2개월 · 대본 272~278행) · SOXL 수정 종가"""
+    s = load_close(SOXL_CSV, "2021-12-27", "2026-02-25", col="adj_close")
+    p0 = val_on(s, "2021-12-27")
+    s = [(d, v / p0 * 1000) for d, v in s]   # 만 원(꼭대기 1,000만 기준)
+    box = (250, 400, 1720, 950)
+    im, pts = format_C_paper(s, [([("SOXL", INK)], 230)], box, 0, 1300, seed=7, keep=("2021-12-27", "2022-10-14"))
+    label(im, (740, 90), [("반도체 3배", WHT)], 56, bg=(200, 20, 26), tilt=3)
+    words(im, (740, 190), [("꼭대기 몰빵", PEN_RED)], 100)
+    n, m = len(pts), len(s)
+    idx = lambda date: round([d for d, _ in s].index(next(d for d, _ in s if d >= date)) * (n - 1) / (m - 1))
+    ytop = box[3] - (box[3] - box[1]) * 1000 / 1300
+    dashed(im, box[0], box[2], ytop)
+    pen(im, (980, ytop - 92), "본전", 74, col=(110, 110, 118), tilt=0)
+    xt, yt = pts[idx("2021-12-27")]
+    ImageDraw.Draw(im).ellipse((xt - 16, yt - 16, xt + 16, yt + 16), fill=PEN_BLUE)
+    pen(im, (xt + 30, yt - 112), "1,000만", 86, col=PEN_BLUE, tilt=-3)
+    xb, yb = pts[idx("2022-10-14")]
+    ImageDraw.Draw(im).ellipse((xb - 16, yb - 16, xb + 16, yb + 16), fill=PEN_RED)
+    pen(im, (xb + 30, yb - 92), "95만 (-90%)", 116, col=PEN_RED, tilt=-3)
+    xr, yr = pts[idx("2026-02-25")]
+    end_question(im, (xr, ytop), r=110, seed=67)
+    pen(im, (1235, 235), "본전까지 몇 년?", 116, col=PEN_RED, tilt=-5)
+    pen(im, (box[0] - 30, box[3] + 40), "2021.12", 66, col=(90, 90, 96), tilt=0)   # 끝 연도는 쓰지 않는다(답 '4년 2개월'이 보이므로)
+    return im
+
+
+FMT_EPISODES = {
+    "애플": [apple_fmtA, apple_fmtB, apple_fmtC],
+    "SOXL": [soxl_fmtA, soxl_fmtB, soxl_fmtC],
+}
+FMT_NAMES = ["A · 계산 증거형", "B · 숫자 한 방 공개형", "C · 밝은 손그림형"]
+
+
+def compare_fmt(paths, out, title):
+    tiles = [Image.open(p).convert("RGB") for p in paths]   # 원본 크기(1280x720) 나란히
+    gap = 40
+    sh = Image.new("RGB", (1280 * 3 + gap * 4, 720 + 190), (245, 245, 245))
+    d = ImageDraw.Draw(sh)
+    d.text((gap, 30), title, font=font(F_BIG, 56), fill=BLK)
+    for i, t in enumerate(tiles):
+        x = gap + i * (1280 + gap)
+        sh.paste(t, (x, 110))
+        d.text((x, 110 + 730), FMT_NAMES[i], font=font(F_BIG, 40), fill=(80, 80, 80))
+    sh.save(out, "JPEG", quality=88)
+
+
+def compare_phone(groups, out):
+    """휴대폰 피드 크기(320x180)로 줄여 6장: 한눈에 서로 다른 썸네일로 보이는지 확인용"""
+    tw_, th_, gap = 320, 180, 24
+    sh = Image.new("RGB", (gap + 3 * (tw_ + gap), 70 + len(groups) * (th_ + 60)), (255, 255, 255))
+    d = ImageDraw.Draw(sh)
+    d.text((gap, 18), "휴대폰 크기(320x180) 비교", font=font(F_BIG, 28), fill=BLK)
+    for r, (k, paths) in enumerate(groups):
+        y = 70 + r * (th_ + 60)
+        for i, p in enumerate(paths):
+            x = gap + i * (tw_ + gap)
+            sh.paste(Image.open(p).convert("RGB").resize((tw_, th_), Image.LANCZOS), (x, y))
+            d.text((x, y + th_ + 8), f"{k} {FMT_NAMES[i]}", font=font(F_CELL_R, 20), fill=(70, 70, 70))
+    sh.save(out, "JPEG", quality=92)
+
+
+def main_fmt(argv, out):
+    out.mkdir(parents=True, exist_ok=True)
+    groups = []
+    for k in (argv or list(FMT_EPISODES)):
+        paths = []
+        for tag, fn in zip("ABC", FMT_EPISODES[k]):
+            p = save(fn(), out / f"{k}_{tag}.jpg")
+            paths.append(p)
+            print(p, p.stat().st_size // 1024, "KB")
+        compare_fmt(paths, out / f"{k}_비교.jpg", f"{k} · 형식 3종 비교(A 계산 증거 · B 숫자 공개 · C 손그림)")
+        groups.append((k, paths))
+    compare_phone(groups, out / "휴대폰크기_비교.jpg")
+
+
 def main(argv):
     out = DEFAULT_OUT
     if "--out" in argv:
         i = argv.index("--out"); out = Path(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
+    if "--fmt" in argv:
+        argv = [a for a in argv if a != "--fmt"]
+        return main_fmt(argv, out if out != DEFAULT_OUT else FMT_OUT)
     out.mkdir(parents=True, exist_ok=True)
     keys = argv or list(EPISODES)
     for k in keys:
