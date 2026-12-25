@@ -657,7 +657,7 @@ def wallst_B():
 def wallst_C():
     """캐시 우드 '5년 4배'(2021.11) → 5년 뒤 ARKK −28.6% vs 나스닥 +56.2%(가림 · 대본 322~323행)"""
     im = Image.new("RGB", (W, H), (22, 22, 24))
-    im.paste(photo("wf_nasdaq_inside", 720, H, focus=(0.5, 0.5), dark=0.15), (W - 720, 0))
+    im.paste(photo("ev_wallst", 720, H, focus=(0.45, 0.5), dark=0.1), (W - 720, 0))   # 12/25: 사람 없는 사진(제복 인물이 캐시 우드로 오인될 수 있어 교체)
     words(im, (60, 40), [("캐시 우드", YEL)], 165)
     words(im, (60, 250), [("“5년 뒤 4배”", WHT)], 140, maxw=1130)
     rows = [["나스닥", "+56.2%"], ["ARKK", "−28.6%"]]
