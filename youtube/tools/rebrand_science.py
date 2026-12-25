@@ -1,6 +1,7 @@
 """지식 채널 리브랜딩 시안: 프로필(800x800) + 배너(2560x1440) + 미리보기 시트.
 
-  python tools/rebrand_science.py [출력폴더]
+  python tools/rebrand_science.py [출력폴더]          # 1차 시안 1·2·3
+  python tools/rebrand_science.py --v2 [출력폴더]     # 2차 시안 A·B·C (은밀한 상식)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/
 단일 배경색 + 단일 포인트색 로고(기하학 도형). 캐릭터·그라데이션 없음.
 """
@@ -11,7 +12,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "assets" / "fonts"
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/user/worknote/morning_1206/채널리브랜딩")
+V2 = "--v2" in sys.argv
+_args = [a for a in sys.argv[1:] if a != "--v2"]
+OUT = Path(_args[0]) if _args else Path("/home/user/worknote/morning_1206/채널리브랜딩")
 
 F_BLACK = str(FONT / "Pretendard-Black.otf")
 F_BOLD = str(FONT / "Pretendard-Bold.otf")
@@ -24,6 +27,17 @@ SETS = [
          logo="bars", tag="통장·연봉·생활비, 남들은 진짜 얼마일까"),
     dict(n=3, name="은밀한 통계", handle="@eunmil_stats", bg=(0, 0, 0), fg=(255, 255, 255),
          logo="keyhole", tag="대놓고 묻기 어려운 것들, 통계로 답합니다"),
+]
+# 2차: 채널명·문구 확정, 로고만 A(열쇠구멍 유지)·B·C 비교
+NAME_V2 = "은밀한 상식"
+TAG_V2 = "궁금했지만 아무도 제대로 말 안 해 준 것들"
+SETS_V2 = [
+    dict(n="A", name=NAME_V2, handle="@eunmil_sangsik", bg=(0, 0, 0), fg=(255, 255, 255),
+         logo="keyhole", tag=TAG_V2, concept="열쇠구멍 (1차 세트3 유지)"),
+    dict(n="B", name=NAME_V2, handle="@eunmil_sangsik", bg=(0, 0, 0), fg=(255, 212, 0),
+         logo="peek", tag=TAG_V2, sub=(235, 235, 235), concept="반쯤 뜬 눈 (엿보기)"),
+    dict(n="C", name=NAME_V2, handle="@eunmil_sangsik", bg=(255, 255, 255), fg=(226, 18, 27),
+         logo="curtain", tag=TAG_V2, concept="커튼 틈 (살짝 열린 장막)"),
 ]
 SCHED = "매주 화 · 목 · 토 저녁 업로드"
 
@@ -71,6 +85,26 @@ def logo(kind, s, fg):
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
         d.polygon([(cx - r * 0.42, cy + r * 0.4), (cx + r * 0.42, cy + r * 0.4),
                    (cx + r * 0.8, S * 0.80), (cx - r * 0.8, S * 0.80)], fill=255)
+    elif kind == "peek":
+        # 반쯤 뜬 눈: 수평 눈꺼풀 선 + 아래 눈매 호 + 눈꺼풀에 걸린 반원 동공
+        t = S * 0.085
+        cx, ly = S * 0.5, S * 0.37
+        hw, hh = S * 0.42, S * 0.30
+        d.rectangle((cx - hw, ly - t / 2, cx + hw, ly + t / 2), fill=255)
+        d.chord((cx - hw, ly - hh, cx + hw, ly + hh), 0, 180, fill=255)
+        d.chord((cx - hw + t, ly - hh + t, cx + hw - t, ly + hh - t), 0, 180, fill=0)
+        r = S * 0.15
+        d.chord((cx - r, ly - r, cx + r, ly + r), 0, 180, fill=255)
+    elif kind == "curtain":
+        # 커튼 틈: 위 커튼봉 + 두 장의 판, 오른쪽 판만 살짝 젖혀 아래로 갈수록 틈이 벌어짐
+        L, R = S * 0.20, S * 0.80
+        top, rod, bot = S * 0.18, S * 0.07, S * 0.82
+        d.rectangle((L - S * 0.03, top, R + S * 0.03, top + rod), fill=255)
+        pt = top + rod + S * 0.035
+        mid = S * 0.5
+        g0 = S * 0.018
+        d.polygon([(L, pt), (mid - g0, pt), (mid - g0, bot), (L, bot)], fill=255)
+        d.polygon([(mid + g0, pt), (R, pt), (R, bot), (mid + S * 0.21, bot)], fill=255)
     mask = im.resize((s, s), Image.LANCZOS)
     out = Image.new("RGBA", (s, s), fg + (0,))
     out.putalpha(mask)
@@ -79,7 +113,7 @@ def logo(kind, s, fg):
 
 def make_profile(c):
     im = Image.new("RGB", (800, 800), c["bg"])
-    ls = 620 if c["logo"] == "bars" else 720
+    ls = {"bars": 620, "peek": 700, "curtain": 660}.get(c["logo"], 720)
     lg = logo(c["logo"], ls, c["fg"])
     o = (800 - ls) // 2
     im.paste(lg, (o, o - (20 if c["logo"] == "bars" else 0)), lg)
@@ -96,7 +130,7 @@ def make_banner(c):
     im = Image.new("RGB", (W, H), c["bg"])
     d = ImageDraw.Draw(im)
     fg = c["fg"]
-    sub = fg if c["bg"] != (255, 255, 255) else (20, 20, 20)
+    sub = c.get("sub") or (fg if c["bg"] != (255, 255, 255) else (20, 20, 20))
     # 안전 영역 1546x423 (507..2053, 508..931)
     lsz = 300
     f_name = font(F_BLACK, 150)
@@ -241,14 +275,15 @@ def compare(items):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items = []
-    for c in SETS:
+    sfx = "_v2" if V2 else ""
+    for c in (SETS_V2 if V2 else SETS):
         prof = make_profile(c)
         ban = make_banner(c)
-        prof.save(OUT / f"profile_{c['n']}.png")
-        ban.save(OUT / f"banner_{c['n']}.png", optimize=True)
-        preview(c, prof, ban).save(OUT / f"preview_{c['n']}.jpg", quality=90)
+        prof.save(OUT / f"profile_{c['n']}{sfx}.png")
+        ban.save(OUT / f"banner_{c['n']}{sfx}.png", optimize=True)
+        preview(c, prof, ban).save(OUT / f"preview_{c['n']}{sfx}.jpg", quality=90)
         items.append((c, prof, ban))
-    compare(items).save(OUT / "비교.jpg", quality=90)
+    compare(items).save(OUT / f"비교{sfx}.jpg", quality=90)
     for p in sorted(OUT.iterdir()):
         print(p.name, p.stat().st_size)
 
