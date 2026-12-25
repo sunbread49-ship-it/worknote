@@ -586,6 +586,175 @@ EPISODES = {
 }
 
 
+# ════════════════════════════════════════════════════════════════
+# 공개 대기 4편(12/25 추가 · 같은 규칙) — 영상 첫 장면과 같은 주제 · 숫자(재렌더 없음)
+# ════════════════════════════════════════════════════════════════
+# ── 애플 · ep057_apple_next (kXQAYv4dYbM) · 출처 episode.yaml 대본(2026.12.23 종가) ──
+def apple_A():
+    """첫 장면과 같은 주제: AI에 가장 덜 쓴 애플 = 시총 1위 · 최근 1년 설비투자 빅테크 4곳 6,153억 달러 vs 애플 90억 달러(가림 · 대본 428~429행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("ap_store_md", 720, H, focus=(0.5, 0.35), dark=0.08), (W - 720, 0))
+    words(im, (60, 40), [("AI 꼴찌 ", WHT), ("애플", YEL)], 165, maxw=1130)
+    words(im, (60, 250), [("세계 1위 됐다", WHT)], 140, maxw=1130)
+    rows = [["빅테크 4곳", "6,153억 달러"], ["애플", "90억 달러"]]
+    cw = [400, 640]
+    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=101)
+    pen(im, (110, 900), "1년 AI 투자", 120, col=YEL, tilt=-4)
+    return grain(im)
+
+
+def apple_B():
+    """2016 '아이폰 끝물'이라던 날 애플 5천만 원 → 지금 7억(14배 · 가림 · 대본 321행)"""
+    im = photo("ap_store_night", focus=(0.5, 0.45), dark=0.35)
+    darken_rect(im, (0, 0, W, 460), 0.45)
+    darken_rect(im, (0, 700, W, H), 0.55)
+    words(im, (60, 40), [("애플", YEL), (" 끝물이라던 날", WHT)], 150, maxw=1800, stroke=4)
+    label(im, (70, 260), [("2016년 · 아이폰 처음 덜 팔린 해", BLK)], 66, bg=YEL, tilt=-1)
+    words(im, (60, 770), [("5천만 → ", WHT)], 175, stroke=4)
+    hidden_value(im, (740, 770), "7억", 175, col=YEL, seed=103)
+    pen(im, (1350, 560), "지금은?", 150, col=WHT, tilt=-6, edge=BLK)
+    return grain(im)
+
+
+def apple_C():
+    """올해(2026 · 12/23 종가) 주가: 엔비디아 −24% vs 애플 +26%(가림 · 대본 405행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("ap_store_md_a", 720, H, focus=(0.5, 0.4), dark=0.1), (W - 720, 0))
+    words(im, (60, 40), [("AI 1등", WHT), (" vs ", (170, 170, 170)), ("애플", YEL)], 160, maxw=1130)
+    words(im, (60, 250), [("올해 주가는?", WHT)], 140, maxw=1130)
+    rows = [["엔비디아", "−24%"], ["애플", "+26%"]]
+    cw = [520, 520]
+    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=105)
+    pen(im, (110, 900), "AI에 덜 썼는데?", 120, col=YEL, tilt=-4)
+    return grain(im)
+
+
+# ── 월가 전망 · ep048_wallst_forecast_nasdaq (aNuh_edlvN0) · 출처 episode.yaml 대본(2026-12-22 미국 종가) ──
+def wallst_A():
+    """첫 장면 그대로: 2023.1 버리 'Sell' → 그날부터 연말까지 나스닥 +29.6%(가림 · 대본 188 · 298행) · 인물 사진 없이(인용 문구라도 얼굴 옆 X)"""
+    im = photo("wf_nasdaq_site", focus=(0.5, 0.5), dark=0.35)
+    darken_rect(im, (0, 0, W, 470), 0.5)
+    darken_rect(im, (0, 700, W, H), 0.6)
+    words(im, (60, 40), [("빅쇼트 버리 ", WHT), ("“팔아라”", YEL)], 150, maxw=1800, stroke=4)
+    label(im, (70, 260), [("2023년 1월", BLK)], 70, bg=YEL, tilt=-1)
+    words(im, (60, 770), [("그 뒤 나스닥 ", WHT)], 160, stroke=4)
+    hidden_value(im, (1060, 760), "+29.6%", 175, col=YEL, seed=111)
+    return grain(im)
+
+
+def wallst_B():
+    """월가 평균 전망 10년 채점: 연말 지수가 전망 ±5% 안에 든 건 10번 중 2번(가림 · 대본 436행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("bt_nasdaq", 640, H, focus=(0.5, 0.4), dark=0.1), (W - 640, 0))
+    words(im, (60, 50), [("월가 새해 전망", YEL)], 165, maxw=1200)
+    words(im, (60, 270), [("몇 번 맞았나?", WHT)], 165, maxw=1200)
+    label(im, (70, 520), [("10년 다 채점함", BLK)], 80, bg=YEL, tilt=-1)
+    words(im, (60, 780), [("10번 중 ", WHT)], 175)
+    hidden_value(im, (760, 770), "2번", 180, col=YEL, q="?번", qsize=190, seed=113)
+    return grain(im)
+
+
+def wallst_C():
+    """캐시 우드 '5년 4배'(2021.11) → 5년 뒤 ARKK −28.6% vs 나스닥 +56.2%(가림 · 대본 322~323행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("wf_nasdaq_inside", 720, H, focus=(0.5, 0.5), dark=0.15), (W - 720, 0))
+    words(im, (60, 40), [("캐시 우드", YEL)], 165)
+    words(im, (60, 250), [("“5년 뒤 4배”", WHT)], 140, maxw=1130)
+    rows = [["나스닥", "+56.2%"], ["ARKK", "−28.6%"]]
+    cw = [480, 560]
+    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=115)
+    pen(im, (110, 900), "진짜 5년 뒤", 120, col=YEL, tilt=-4)
+    return grain(im)
+
+
+# ── 새해 첫 주 · ep049_newyear_first_week (f61J23yZ8Y0) · 출처 episode.yaml 대본 · data/result.json ──
+def newyear_A():
+    """첫 장면 주제: 2016 첫 주 S&P500 −6.0%(1928년 이후 최악) · 그 주 금요일 5천만 원 → 연말 5,824만(가림 · 대본 420행)"""
+    im = photo("ev_wallst", focus=(0.5, 0.5), dark=0.4)
+    darken_rect(im, (0, 0, W, 470), 0.45)
+    darken_rect(im, (0, 700, W, H), 0.6)
+    words(im, (60, 40), [("새해 첫 주", YEL), (" −6%", WHT)], 170, stroke=4)
+    label(im, (70, 270), [("2016년 · 1928년 이후 최악", BLK)], 70, bg=YEL, tilt=-1)
+    words(im, (60, 770), [("5천만 → ", WHT)], 175, stroke=4)
+    hidden_value(im, (740, 770), "5,824만", 175, col=YEL, seed=121)
+    pen(im, (1450, 560), "그해 연말", 130, col=WHT, tilt=-6, edge=BLK)
+    return grain(im)
+
+
+def newyear_B():
+    """1950년부터 76번 중 첫 주가 빠진 해 27번 → 그해 연말 오른 해 15번(가림 · 대본 250행)"""
+    im = photo("nyse_floor", focus=(0.5, 0.4), dark=0.3, sat=0.0)
+    darken_rect(im, (0, 0, W, 470), 0.5)
+    darken_rect(im, (0, 700, W, H), 0.6)
+    words(im, (60, 40), [("새해 첫 주", YEL), (" 빠지면", WHT)], 165, stroke=4)
+    words(im, (60, 250), [("그해 망할까?", WHT)], 165, stroke=4)
+    words(im, (60, 780), [("27번 중 오른 해 ", WHT)], 140, stroke=4)
+    hidden_value(im, (1180, 760), "15번", 170, col=YEL, q="?번", qsize=180, seed=123)
+    pen(im, (1300, 540), "76년 다 돌려봄", 110, col=YEL, tilt=-5, edge=BLK)
+    return grain(im)
+
+
+def newyear_C():
+    """같은 −6%대 출발: 2016 연말 +9.5% vs 2008 −38.5%(가림 · 대본 211~212행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("wt_nyse", 720, H, focus=(0.5, 0.3), dark=0.12), (W - 720, 0))
+    words(im, (60, 40), [("첫 주 폭락", YEL)], 170)
+    words(im, (60, 260), [("출발은 똑같았다", WHT)], 130, maxw=1130)
+    rows = [["2016년", "+9.5%"], ["2008년", "−38.5%"]]
+    cw = [460, 580]
+    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=125)
+    pen(im, (110, 900), "그해 연말 S&P500", 110, col=YEL, tilt=-4)
+    return grain(im)
+
+
+# ── 넷플릭스 · ep051_netflix_minus50 (Avv9br6Uz3g) · 출처 episode.yaml 대본 ──
+def netflix_A():
+    """첫 장면과 같은 주제(간판 + −54%): 2025.6 꼭대기 5천만 원 → 지금 2,311만(가림 · 대본 182행) · 글자는 위쪽 띠에만(간판 안 가림)"""
+    im = photo("nf_sign", focus=(0.5, 0.75), dark=0.2)
+    darken_rect(im, (0, 0, W, 520), 0.6)
+    words(im, (60, 30), [("넷플릭스", YEL), (" −54%", WHT)], 170, stroke=4)
+    words(im, (60, 270), [("꼭대기 5천만 → ", WHT)], 140, stroke=4)
+    hidden_value(im, (1080, 262), "2,311만", 150, col=YEL, seed=131)
+    pen(im, (1500, 40), "지금", 130, col=WHT, tilt=-6, edge=BLK)
+    return grain(im)
+
+
+def netflix_B():
+    """같은 반토막 날 5천만 원, 1년 뒤: 2002년 2억 5,290만 vs 2011년 1,984만(가림 · 대본 253 · 281행)"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    im.paste(photo("nf_envelopes", 720, H, focus=(0.5, 0.5), dark=0.15), (W - 720, 0))
+    words(im, (60, 40), [("넷플릭스", YEL), (" 반토막 날", WHT)], 150, maxw=1130)
+    words(im, (60, 240), [("샀다면 1년 뒤", WHT)], 140, maxw=1130)
+    rows = [["2002년", "2억 5,290만"], ["2011년", "1,984만"]]
+    cw = [420, 620]
+    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=133)
+    pen(im, (110, 900), "5천만 원 넣었다면", 110, col=YEL, tilt=-4)
+    return grain(im)
+
+
+def netflix_C():
+    """애크먼 2022.1 매수 → 석 달 만에 전부 매도 · 안 팔았다면 산 날부터 3년 뒤 5천만 → 1억 3,732만(가림 · 대본 313 · 349행) · 인물 사진 없음"""
+    im = Image.new("RGB", (W, H), (22, 22, 24))
+    ph = photo("nf_envelope_box", 600, 337, focus=(0.5, 0.5), sat=0.95)
+    pnl = Image.new("RGBA", (ph.width + 28, ph.height + 28), (255, 255, 255, 255)); pnl.paste(ph, (14, 14))
+    paste_panel(im, pnl, (1240, 300), tilt=4)
+    words(im, (60, 40), [("억만장자도", WHT)], 150)
+    words(im, (60, 230), [("석 달 만에 손절", YEL)], 150, maxw=1150)
+    label(im, (70, 450), [("2022년 넷플릭스 · 빌 애크먼", BLK)], 66, bg=YEL, tilt=-1)
+    words(im, (60, 770), [("버텼다면 ", WHT)], 170)
+    hidden_value(im, (790, 765), "1억 3,732만", 160, col=YEL, seed=135)
+    pen(im, (1420, 720), "3년 뒤", 130, col=WHT, tilt=-6)
+    return grain(im)
+
+
+EPISODES.update({
+    "애플": [apple_A, apple_B, apple_C],
+    "월가전망": [wallst_A, wallst_B, wallst_C],
+    "새해첫주": [newyear_A, newyear_B, newyear_C],
+    "넷플릭스": [netflix_A, netflix_B, netflix_C],
+})
+
+
 def main(argv):
     out = DEFAULT_OUT
     if "--out" in argv:
