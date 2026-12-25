@@ -3,6 +3,7 @@
   python tools/rebrand_stock.py [출력폴더]          # 1차 시안 1·2·3
   python tools/rebrand_stock.py --v2 [출력폴더]     # 2차: 2번 '차트 새' 개선 2a·2b·2c (출력/v2/)
   python tools/rebrand_stock.py --v3 [출력폴더]     # 3차: 2b 종이접기 새 변형 2b1~2b4 (출력/v3/)
+  python tools/rebrand_stock.py --v4 [출력폴더]     # 4차: 2b 원안 + 배 아래 상승 차트선 3색 w·r·g (출력/v4/)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/주식/
 검정 단일 배경 + 노랑 #FFD400 단일 포인트색, 기하학 SDF 로고(캐릭터·그라데이션 없음).
 도형 함수·미리보기 도우미는 rebrand_science.py 에서 import 만 한다(수정 금지).
@@ -233,6 +234,41 @@ def sd_b4(x, y):
 LOGOS.update(b1=sd_b1, b2=sd_b2, b3=sd_b3, b4=sd_b4)
 
 
+# ---------------- v4: 2b 원안 + 배 윤곽을 따라가는 상승 차트선(두 번째 색) ----------------
+LINE_PTS = [(0.115, 0.765), (0.29, 0.60), (0.42, 0.708), (0.69, 0.49)]  # 꼬리 끝 → V 눌림 → 부리 쪽 (배 가장자리에 살짝 겹침)
+LINE_T = 0.056  # 36px에서도 보이는 굵기 (둥근 끝)
+
+
+def _line_arrow(x, y):
+    line = sd_polyline(x, y, LINE_PTS, LINE_T)
+    (ax, ay), (bx, by) = LINE_PTS[-2], LINE_PTS[-1]
+    L = np.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / L, (by - ay) / L
+    nx, ny = -uy, ux
+    tip = (bx + ux * 0.07, by + uy * 0.07)  # 작은 화살촉(↗)
+    w = 0.052
+    head = sd_poly(x, y, [(bx + nx * w, by + ny * w), tip, (bx - nx * w, by - ny * w)])
+    return np.minimum(line, head)
+
+
+def sd_b2b_cut(x, y):
+    """2b 몸에서 차트선 둘레(검은 테두리 0.016)만큼 비움 → 선이 노랑 위에서도 또렷."""
+    return np.maximum(sd_bird_b(x, y), -(_line_arrow(x, y) - 0.014))
+
+
+LOGOS.update(b2b_cut=sd_b2b_cut, b2b_line=_line_arrow)
+
+
+def logo_img(c, s, scale=1.0):
+    """시안 로고 RGBA. c['line'] 이 있으면 2b 몸(노랑) + 차트선(두 번째 색)을 겹쳐 그림."""
+    if not c.get("line"):
+        return render(c["logo"], s, scale=scale)
+    im = render("b2b_cut", s, scale=scale)
+    ln = render("b2b_line", s, fg=c["line"], scale=scale)
+    im.alpha_composite(ln)
+    return im
+
+
 def render(kind, s, fg=YELLOW, scale=1.0, k=4):
     """큰 캔버스(s*k)에 SDF 커버리지로 그린 뒤 LANCZOS 축소."""
     S = s * k
@@ -259,7 +295,7 @@ for _c in SETS:
 
 def make_profile(c):
     im = Image.new("RGB", (800, 800), BG)
-    lg = render(c["logo"], 800, scale=c.get("scale", 1.0))  # 원형 크롭에 안 잘리게
+    lg = logo_img(c, 800, scale=c.get("scale", 1.0))  # 원형 크롭에 안 잘리게
     im.paste(lg, (0, 0), lg)
     return im
 
@@ -273,7 +309,7 @@ def make_banner(c):
     f_name, f_tag, f_sch = font(F_BLACK, 150), font(F_BOLD, 52), font(F_MED, 38)
     nw, nh, nb = text_w(d, c["name"], f_name)
     tw, th, tb = text_w(d, c["tag"], f_tag)
-    lg = render(c["logo"], lsz)
+    lg = logo_img(c, lsz)
     bb = lg.getchannel("A").getbbox()
     lw = bb[2] - bb[0]
     gap = 70
@@ -430,7 +466,34 @@ def main_v3():
         print(p.name, p.stat().st_size)
 
 
+SETS_V4 = [
+    dict(n="w", line=(255, 255, 255), concept="흰 차트선", desc="흰색 #FFFFFF - 가장 깔끔, 채널명(흰 글자)과 통일"),
+    dict(n="r", line=(255, 59, 48), concept="빨강 차트선", desc="빨강 #FF3B30 - 썸네일 손그림 동그라미와 같은 계열"),
+    dict(n="g", line=(0, 210, 106), concept="초록 차트선", desc="초록 #00D26A - 은밀한 상식과 자매 연결, '상승' 색"),
+]
+for _c in SETS_V4:
+    _c.update(logo="bird_b", scale=0.88, name=NAME_NOW, handle="@stock_channel", tag=TAG_V2, bg=BG, fg=YELLOW)
+
+
+def main_v4():
+    out = OUT / "v4"
+    out.mkdir(parents=True, exist_ok=True)
+    sister = Image.open(SISTER).convert("RGB")
+    orig = dict(SETS_V2[1], n="2b", concept="종이접기 새 (원안)", desc="선 없음 (비교용)")
+    items = [(orig, make_profile(orig), make_banner(orig))]
+    for c in SETS_V4:
+        prof, ban = make_profile(c), make_banner(c)
+        prof.save(out / f"profile_{c['n']}.png")
+        ban.save(out / f"banner_{c['n']}.png", optimize=True)
+        items.append((c, prof, ban))
+    compare(items, sister).save(out / "비교_v4.jpg", quality=90)
+    for p in sorted(out.iterdir()):
+        print(p.name, p.stat().st_size)
+
+
 def main():
+    if "--v4" in sys.argv:
+        return main_v4()
     if "--v3" in sys.argv:
         return main_v3()
     if "--v2" in sys.argv:
