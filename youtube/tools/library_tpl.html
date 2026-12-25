@@ -137,7 +137,7 @@ function draw(){
   document.getElementById('eps').innerHTML=order.map(e=>{
     const th=Object.keys(e.thumbs).map(k=>`<div class="th"><button class="pv" data-pv="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k.split(' ')[0]+'.jpg'))}"><img src="${esc(e.thumbs[k])}" alt="${k}안" loading="lazy"><i>${k}</i></button><button class="dl" data-dl="${esc(e.thumbs[k])}" data-n="${esc(nm(e,k.split(' ')[0]+'.jpg'))}">⬇ 받기</button></div>`).join('');
     const ln=[];
-    if(Object.keys(e.thumbs).length)ln.push(`<button class="btn solid" data-zip="${esc(e.ep)}">⬇ A·B·C 한번에</button>`);
+    if(Object.keys(e.thumbs).length)ln.push(`<button class="btn solid" data-zip="${esc(e.ep)}">⬇ A·B·C 한번에 (파일 3개)</button>`);
     if(e.pdf)ln.push(`<button class="btn" data-dl="${esc(e.pdf)}" data-n="${esc(nm(e,'드래프트.pdf'))}">⬇ 드래프트 PDF</button>`);
     e.sheets.forEach((s,i)=>ln.push(`<button class="btn" data-pv="${esc(s)}" data-n="${esc(nm(e,'쇼츠'+(i+1)+'_시트.jpg'))}">쇼츠${i+1} 시트</button>`));
     if(e.id){ln.push(`<a class="btn" href="${studio(e.id)}" target="_blank" rel="noopener">Studio</a>`);ln.push(`<a class="btn" href="${watch(e.id)}" target="_blank" rel="noopener">youtu.be/${esc(e.id)}</a>`)}
@@ -169,7 +169,7 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.vid){cur={src:b.dataset.vid,n:b.dataset.n};lbi.hidden=true;lbv.hidden=false;lbv.src=cur.src;lb.hidden=false;lbv.play().catch(()=>{});return}
   if(b.id==='lbdl'){if(cur)save(cur.n,await blob(cur.src));return}
   if(b.id==='allzip'){zipOf(D.eps.flatMap(thumbsOf),'악어새_썸네일_ABC_전체.zip');return}
-  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);zipOf(thumbsOf(e),nm(e,'썸네일ABC.zip'));return}
+  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);const L=thumbsOf(e);say(L.length+'장 따로 저장해요');for(const [n,src] of L){await save(n,await blob(src));await new Promise(r=>setTimeout(r,400))}return}
   if(b.dataset.dl){try{save(b.dataset.n,await blob(b.dataset.dl))}catch(_){say('파일을 못 불러왔어요')}return}
   if(b.dataset.pv){cur={src:b.dataset.pv,n:b.dataset.n};lbv.hidden=true;lbi.hidden=false;lbi.src=cur.src;lb.hidden=false}
 });
@@ -200,7 +200,7 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.vid){cur={src:b.dataset.vid,n:b.dataset.n};lbi.hidden=true;lbv.hidden=false;lbv.src=cur.src;lb.hidden=false;lbv.play().catch(()=>{});return}
   if(b.id==='lbdl'){if(cur)save(cur.n,await blob(cur.src));return}
   if(b.id==='allzip'){zipOf(D.eps.flatMap(thumbsOf),'악어새_썸네일_ABC_전체.zip');return}
-  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);zipOf(thumbsOf(e),nm(e,'썸네일ABC.zip'));return}
+  if(b.dataset.zip){const e=D.eps.find(x=>x.ep===b.dataset.zip);const L=thumbsOf(e);say(L.length+'장 따로 저장해요');for(const [n,src] of L){await save(n,await blob(src));await new Promise(r=>setTimeout(r,400))}return}
   if(b.dataset.dl){try{save(b.dataset.n,await blob(b.dataset.dl))}catch(_){say('파일을 못 불러왔어요')}return}
   if(b.dataset.pv){cur={src:b.dataset.pv,n:b.dataset.n};lbv.hidden=true;lbi.hidden=false;lbi.src=cur.src;lb.hidden=false}
 });
