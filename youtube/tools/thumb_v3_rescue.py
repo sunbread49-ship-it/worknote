@@ -1083,10 +1083,471 @@ def main_fmt(argv, out):
     compare_phone(groups, out / "휴대폰크기_비교.jpg")
 
 
+# ════════════════════════════════════════════════════════════════
+# 12/25 형식 3종 확대판(사용자: '주식 썸네일 수정본이 훨씬 낫다 → 나머지도 전부 이 스타일로')
+#  9편 × A 계산 증거형 · B 숫자 한 방 공개형 · C 밝은 손그림형
+#  백테스트 기간 = 현실적인 최대 10년(사용자 12/25) · 필요하면 저점 기준 · 영상에 나오는 숫자 우선
+#  ※ NanumPenScript 글꼴의 '중' 글자는 ㅈ이 머리카락처럼 가늘게 나오는 글꼴 버그 → 손글씨에 '중'을 쓰지 않는다
+#  python3 tools/thumb_v3_rescue.py --fmt9 [키 ...]  → 형식/<키>_A/B/C.jpg + <키>_비교.jpg + 휴대폰크기_비교_주식.jpg
+# ════════════════════════════════════════════════════════════════
+FMT9_OUT = DEFAULT_OUT / "형식"
+EP = ROOT / "episodes"
+SR = (200, 20, 26)            # 꼬리표 빨강
+
+
+def fmtA(photo_name, pw, title, rows, cw, pen_note=None, focus=(0.5, 0.5), zoom=1.0, dark=0.12, tag=None,
+         seed=201, credit_s=None, table_y=None, sub=None, pen_xy=(110, 905), pen_size=116, row_h=160, name_tag=None):
+    """A · 계산 증거형: 어두운 바탕 + 오른쪽 실사 사진 + 큰 글씨 1~2줄 + 표 2행 × 2열(결과 칸 모자이크 '?') + 손글씨 1줄
+    title=[([(글자, 색)], 크기), ...] · rows의 둘째 행 둘째 칸이 가린 값"""
+    im = Image.new("RGB", (W, H), (24, 24, 26))
+    im.paste(photo(photo_name, pw, H, focus=focus, dark=dark, zoom=zoom), (W - pw, 0))
+    y = 36
+    for parts, size in title:
+        b = words(im, (60, y), parts, size, maxw=W - pw - 110)
+        y = b[3] + 6
+    if tag:
+        label(im, tag[0], tag[1], tag[2], bg=tag[3], tilt=tag[4])
+    if sub:
+        words(im, (66, y), [(sub, (170, 170, 175))], 40)
+    tbl_hide(im, (70, table_y or 520), rows, cw, 1, row_h=row_h, seed=seed)
+    if pen_note:
+        pen(im, pen_xy, pen_note, pen_size, col=YEL, tilt=-4)
+    if name_tag:
+        label(im, (W - pw + 60, 940), [(name_tag, BLK)], 56, bg=YEL, tilt=-1)
+    if credit_s:
+        credit(im, credit_s)
+    return grain(im)
+
+
+def pt_at(series, pts, date):
+    n, m = len(pts), len(series)
+    j = [d for d, _ in series].index(next(d for d, _ in series if d >= date))
+    return pts[round(j * (n - 1) / (m - 1))]
+
+
+def dot(im, p, col, r=17):
+    ImageDraw.Draw(im).ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=col)
+
+
+def check(im, p, s=60, col=PEN_BLUE, width=13, seed=3):
+    """손 체크 표시(✓)"""
+    x, y = p
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    a = [(x - s * 0.5 + s * 0.5 * t, y + s * 0.5 * t) for t in [i / 12 for i in range(13)]]
+    b = [(x + s * 1.1 * t, y + s * 0.5 - s * 1.25 * t) for t in [i / 20 for i in range(21)]]
+    _stroke(d, a + b, width, col + (255,), taper=False)
+    im.paste(lay, (0, 0), lay)
+
+
+def yr_marks(im, box, left, right):
+    pen(im, (box[0] - 40, box[3] + 40), left, 66, col=(90, 90, 96), tilt=0)
+    if right:
+        pen(im, (box[2] - 90, box[3] + 40), right, 66, col=(90, 90, 96), tilt=0)
+
+
+def rows_csv(path, col="adj_close", dcol="date", d0="0000", d1="9999"):
+    import csv
+    out = []
+    with open(path) as f:
+        for r in csv.DictReader(f):
+            v = r.get(col)
+            if v not in (None, "", ".") and d0 <= r[dcol] <= d1:
+                out.append((r[dcol], float(v)))
+    return out
+
+
+# ── SOXL(수정) · ep018_soxl · 사용자 12/25: 16년 → 최대 10년 · 저점에서 10년 ──
+#  soxl_daily.csv 수정 종가: 2016.2.11 바닥 $0.934872 → 2026.2.11 $68.0054 = 72.7배 → 1,000만 원이 7억 2,743만
+#  그 사이 2021.12.27 꼭대기(7억 5,717만) → 2022.10.14 바닥(7,223만) −90%  ※ 이 '2016 바닥 10년' 숫자는 영상에 직접 안 나온다
+#  (영상: 상장 첫날 16년 8억 2천 · 꼭대기 몰빵 −90% · 본전 4년 2개월)
+def soxl_f9A():
+    """A · 2016 바닥에서 1,000만 원 → 10년 뒤 7억 2천(가림) · 한때 −90%"""
+    im = Image.new("RGB", (W, H), (26, 26, 28))
+    im.paste(photo("soxl_wafer", 700, H, focus=(0.4, 0.5), dark=0.2), (W - 700, 0))
+    words(im, (60, 30), [("SOXL", YEL)], 230)
+    label(im, (700, 95), [("반도체 3배", WHT)], 58, bg=SR, tilt=3)
+    words(im, (60, 290), [("바닥에서 10년", WHT)], 140, maxw=1130)
+    rows = [["2016 바닥", "1,000만"], ["10년 뒤", "7억 2천"]]
+    tbl_hide(im, (70, 540), rows, [480, 560], 1, row_h=160, seed=19)
+    pen(im, (110, 905), "한때 -90%", 120, col=YEL, tilt=-4)
+    return grain(im)
+
+
+def soxl_f9B():
+    """B · 2016 바닥 1,000만 원 → 10년 뒤 7억 2천(공개) · 손글씨 '한때 −90%'"""
+    return format_B_bignum(
+        "soxl_wafer_close", [("1,000만 → ", WHT), ("7억 2천", YEL)],
+        [("SOXL", YEL), (" 10년", WHT)], focus=(0.5, 0.5), zoom=1.0, dark=0.0, sat=1.35, top_xy=(60, 30), top_size=230,
+        tag=([("2016 바닥부터", BLK)], 70, YEL, -2), tag_xy=(70, 300),
+        pen_note="한때 -90%", pen_xy=(1060, 330), pen_col=WHT, pen_size=190, num_size=280,
+        credit_s="사진: 네이버 이미지 검색", band=0.5)
+
+
+def soxl_f9C():
+    """C · 2016.2.11 바닥 → 2026.2.11 수정 종가 손그림(로그) · 1,000만 → 꼭대기 → −90% → 10년 뒤 '?'(7억 2,743만)"""
+    s = rows_csv(SOXL_CSV, d0="2016-02-11", d1="2026-02-11")
+    p0 = s[0][1]
+    s = [(d, v / p0 * 1000) for d, v in s]
+    box = (260, 420, 1600, 950)
+    im, pts = format_C_paper(s, [([("SOXL", INK)], 230)], box, 0, 80000, seed=7,
+                             keep=("2021-12-27", "2022-10-14"))
+    label(im, (740, 90), [("반도체 3배", WHT)], 56, bg=SR, tilt=3)
+    words(im, (740, 190), [("바닥에서 10년", PEN_RED)], 100)
+    p_s = pts[0]
+    dot(im, p_s, PEN_BLUE)
+    pen(im, (p_s[0] + 20, p_s[1] - 130), "1,000만", 86, col=PEN_BLUE, tilt=-3)
+    pb = pt_at(s, pts, "2022-10-14")
+    dot(im, pb, PEN_RED)
+    pen(im, (pb[0] + 26, pb[1] - 10), "-90%", 110, col=PEN_RED, tilt=-3)
+    end_question(im, pts[-1], r=110, seed=67)
+    pen(im, (1090, 440), "10년 뒤 얼마?", 96, col=PEN_RED, tilt=-5)
+    yr_marks(im, box, "2016.2", "2026")
+    return im
+
+
+# ── 나이키 · ep052_nike_minus80 · data/result.json · 대본 ──
+NKE_CSV = EP / "ep052_nike_minus80/data/NKE.csv"
+
+
+def nike_f9A():
+    """A · 2021.11 꼭대기 5천만 원 → 지금 894만(가림 · 대본 '지금 894만') · 4년째"""
+    return fmtA("nk_storefront", 720, [([("나이키", YEL)], 200), ([("꼭대기에 물렸다면", WHT)], 120)],
+                [["2021 꼭대기", "5,000만"], ["지금", "894만"]], [450, 440], pen_note="4년째 물려 있음",
+                focus=(0.55, 0.3), zoom=1.0, seed=21, table_y=530)
+
+
+def nike_f9B():
+    """B · 1984 반토막 날 5천만 원 → 10년 뒤 3억 6,455만(공개 · 대본 '10년 뒤 3억 6,455만')"""
+    return format_B_bignum(
+        "nk_aj1", [("5천만 → ", WHT), ("3억 6천", YEL)], [("나이키", YEL), (" 반토막 날", WHT)],
+        focus=(0.6, 0.55), zoom=1.0, dark=0.12, top_xy=(60, 40), top_size=150,
+        tag=([("1984년", BLK)], 74, YEL, -2), tag_xy=(70, 250),
+        pen_note="10년 뒤", pen_xy=(1340, 330), pen_col=YEL, pen_size=190, num_size=270,
+        credit_s="사진: 네이버 이미지 검색", band=0.5)
+
+
+def nike_f9C():
+    """C · NKE 수정 종가 1982~2026.12.18 손그림(로그) · 반토막 3번(1984 · 1993 · 2000 바닥) 모두 회복 ✓ · 지금 4번째 '?'"""
+    s = rows_csv(NKE_CSV, d0="1982-06-01", d1="2026-12-18")
+    box = (250, 430, 1620, 950)
+    im, pts = format_C_paper(s, [([("나이키", INK), (" 반토막 3번", INK)], 140), ([("다 회복했다", PEN_RED)], 100)],
+                             box, 0.06, 220, log=True, seed=9, keep=("1984-10-31", "1993-12-21", "2000-02-25", "2021-11-05"))
+    for dte, lab in (("1984-10-31", "1984"), ("1993-12-21", "1993"), ("2000-02-25", "2000")):
+        p = pt_at(s, pts, dte)
+        dot(im, p, PEN_BLUE, 15)
+        check(im, (p[0] - 10, p[1] + 50), 56, seed=5)
+        pen(im, (p[0] + 36, p[1] - 30), lab, 62, col=PEN_BLUE, tilt=-3)
+    end_question(im, pts[-1], r=105, seed=69)
+    pen(im, (1290, 250), "4번째는?", 140, col=PEN_RED, tilt=-5)
+    return im
+
+
+# ── 테슬라 · ep041_tesla_spacex · 대본 ──
+TSLA_CSV = ROOT / "assets/data/ep041_tsla_daily.csv"
+
+
+def tesla_f9A():
+    """A · 사용자 '−40% 물린 사람들: 지하실 있나?' — 꼭대기에서 40% 넘게 빠진 뒤 또 하루 −10%: 10번 → 1년 뒤 플러스 10번(가림 · 대본)"""
+    return fmtA("ts_redsign", 680, [([("테슬라", YEL)], 180), ([("-40% 물렸는데", WHT)], 115), ([("또 폭락하면?", WHT)], 115)],
+                [["그런 날 산 사람", "10번"], ["1년 뒤 플러스", "10번"]], [520, 430], pen_note="바닥 밑에 또 바닥?",
+                focus=(0.35, 0.5), zoom=1.05, dark=0.05, seed=31, table_y=600, row_h=140, credit_s="사진: 네이버 이미지 검색",
+                pen_xy=(110, 915), pen_size=110)
+
+
+def tesla_f9B():
+    """B · 2016.6 솔라시티 발표 다음 날(−10.45%) 5천만 원 → 10년 뒤 12억 5,700만(공개 · 대본 '12억 5,700만 · 25배')"""
+    return format_B_bignum(
+        "ts_redsign", [("5천만 → ", WHT), ("12억 5천", YEL)], [("테슬라", YEL), (" 폭락 날", WHT)],
+        focus=(0.3, 0.35), zoom=1.0, dark=0.1, top_xy=(820, 50), top_size=150,
+        tag=([("2016년 · 하루 -10%", BLK)], 70, YEL, -2), tag_xy=(830, 250),
+        pen_note="10년 뒤", pen_xy=(1380, 390), pen_col=YEL, pen_size=180, num_size=260,
+        credit_s="사진: 네이버 이미지 검색", band=0.5)
+
+
+def tesla_f9C():
+    """C · TSLA 2025.6~2026.12.7 손그림: 2025.12.16 꼭대기 $489.88 → 지금 $368(−25%) · −40% 선 $294 · 그 아래서 사면 1년 뒤 '?'"""
+    s = rows_csv(TSLA_CSV, d0="2025-06-01", d1="2026-12-07")
+    box = (250, 430, 1400, 950)
+    im, pts = format_C_paper(s, [([("테슬라", INK), (" -40% 오면", INK)], 140), ([("그때 사면?", PEN_RED)], 100)],
+                             box, 200, 520, seed=11, keep=("2025-12-16",))
+    y40 = box[3] - (box[3] - box[1]) * (294 - 200) / (520 - 200)
+    ytop = box[3] - (box[3] - box[1]) * (489.88 - 200) / (520 - 200)
+    dashed(im, box[0], 1760, ytop)
+    pen(im, (box[0] + 10, ytop - 92), "꼭대기", 70, col=(110, 110, 118), tilt=0)
+    dashed(im, box[0], 1760, y40, col=PEN_RED)
+    pen(im, (1080, y40 + 14), "-40% 선 (294달러)", 76, col=PEN_RED, tilt=-2)
+    pe = pts[-1]
+    dot(im, pe, PEN_BLUE)
+    pen(im, (pe[0] - 140, pe[1] - 130), "지금 -25%", 76, col=PEN_BLUE, tilt=-3)
+    end_question(im, (1640, y40 - 120), r=110, seed=71)
+    arrow(im, (pe[0] + 30, pe[1] + 40), (1560, y40 - 20), col=(110, 110, 118), width=9, bend=0.2, seed=4, head=34)
+    pen(im, (1500, 250), "1년 뒤?", 130, col=PEN_RED, tilt=-5)
+    return im
+
+
+# ── 엔비디아 · ep039_nvidia_hearing · 대본 ──
+NVDA_CSV = ROOT / "assets/data/ep039_nvda_daily.csv"
+
+
+def nvidia_f9A():
+    """A · −30% 날 5천만 원: 1년 뒤 6번 중 3번 손해 · 3년 뒤 = 모두 원금 이상(가림 · 대본)"""
+    return fmtA("bt_nvda", 720, [([("엔비디아", YEL)], 190), ([("-30% 날 샀다면", WHT)], 130)],
+                [["1년 뒤", "절반 손해"], ["3년 뒤", "모두 원금 이상"]], [330, 720], pen_note="6번 다 돌려봄",
+                focus=(0.3, 0.5), dark=0.08, seed=41, table_y=530, credit_s="사진: 네이버 이미지 검색")
+
+
+def nvidia_f9B():
+    """B · 2022 −30% 날 5천만 원 → 3년 뒤 3억 1,943만(공개 · 대본 '3년 뒤 3억 1,943만')"""
+    return format_B_bignum(
+        "nvidia_hq", [("5천만 → ", WHT), ("3억 2천", YEL)], [("엔비디아", YEL), (" 폭락 날", WHT)],
+        focus=(0.85, 0.6), zoom=1.0, dark=0.1, top_xy=(60, 40), top_size=150,
+        tag=([("2022년 · -30%", BLK)], 72, YEL, -2), tag_xy=(70, 245),
+        pen_note="3년 뒤", pen_xy=(1300, 330), pen_col=YEL, pen_size=190, num_size=270,
+        credit_s="사진: Coolcaesar, CC BY-SA 4.0 (Wikimedia Commons)", band=0.5)
+
+
+def nvidia_f9C():
+    """C · NVDA 2025.1~2026.12.4 손그림: 2025 관세 −37% 회복 ✓ · 2026.10.6 꼭대기 $239 → 12.4 $138(−42%) · 본전 '?'(대본: 2달~4년 7개월)"""
+    s = rows_csv(NVDA_CSV, d0="2025-01-02", d1="2026-12-04")
+    box = (250, 430, 1380, 950)
+    im, pts = format_C_paper(s, [([("엔비디아", INK), (" 꼭대기 물림", INK)], 140), ([("본전까지 몇 년?", PEN_RED)], 100)],
+                             box, 70, 260, seed=13, keep=("2025-04-04", "2026-10-06"))
+    ytop = box[3] - (box[3] - box[1]) * (239.24 - 70) / (260 - 70)
+    dashed(im, box[0], 1780, ytop)
+    pen(im, (box[0] + 10, ytop - 92), "본전 239달러", 70, col=(110, 110, 118), tilt=0)
+    pa = pt_at(s, pts, "2025-04-04")
+    check(im, (pa[0] - 10, pa[1] + 50), 56)
+    pen(im, (pa[0] + 50, pa[1] + 10), "2025 -37%", 66, col=PEN_BLUE, tilt=-3)
+    pe = pts[-1]
+    dot(im, pe, PEN_RED)
+    pen(im, (pe[0] - 120, pe[1] + 30), "-42%", 100, col=PEN_RED, tilt=-3)
+    end_question(im, (1660, ytop), r=110, seed=73)
+    return im
+
+
+# ── 적립 · ep033_monthly_dca · assets/data/ep033_dca_path.csv(만 원) · 대본 ──
+DCA_CSV = ROOT / "assets/data/ep033_dca_path.csv"
+
+
+def dca_f9A():
+    """A · 2000.1 꼭대기부터 매달 50만 원 9년: 넣은 돈 5,550만 → 2009.3 계좌 3,934만(가림 · 대본)"""
+    return fmtA("wt_nyse", 700, [([("S&P500", YEL), (" 매달 50만", WHT)], 135), ([("9년 넣었더니", WHT)], 135)],
+                [["넣은 돈", "5,550만"], ["9년 뒤 계좌", "3,934만"]], [430, 610], pen_note="2000년 꼭대기에서 시작",
+                focus=(0.5, 0.3), dark=0.1, seed=61, table_y=500)
+
+
+def dca_f9B():
+    """B · 2008.10부터 1년 3개월만 적립 쉼 → 계속한 사람보다 8,500만 원 적음(공개 · 대본)"""
+    return format_B_bignum(
+        "nyse_floor", [("덜 번 돈 ", WHT), ("8,500만", YEL)], [("폭락장에 잠깐 쉬었더니", WHT)],
+        focus=(0.5, 0.35), zoom=1.0, dark=0.15, sat=0.0, top_xy=(60, 40), top_size=140,
+        tag=([("매달 50만 원 적립", BLK)], 70, YEL, -2), tag_xy=(70, 240),
+        pen_note="1년 3개월 쉬었을 뿐", pen_xy=(980, 380), pen_col=YEL, pen_size=130, num_size=270, band=0.55)
+
+
+def dca_f9C():
+    """C · 2000.1~2009.3 넣은 돈(점선) vs 계좌(굵은 선) 손그림 · 9년 넣었는데 원금 아래 → 그 다음 '?'(대본: 멈추면 −8,500만 · 계속하면 9억 9천)"""
+    rs = rows_csv(DCA_CSV, col="value", dcol="month", d0="2000-01", d1="2009-03")
+    inv = rows_csv(DCA_CSV, col="invested", dcol="month", d0="2000-01", d1="2009-03")
+    box = (250, 430, 1360, 950)
+    im, pts = format_C_paper(rs, [([("매달 50만 원", INK)], 140), ([("최악의 꼭대기에서 시작", PEN_RED)], 100)],
+                             box, 0, 6500, seed=15)
+    y = lambda v: box[3] - (box[3] - box[1]) * v / 6500
+    xs = lambda i: box[0] + (box[2] - box[0]) * i / (len(inv) - 1)
+    d = ImageDraw.Draw(im)
+    for i in range(0, len(inv) - 1, 3):
+        d.line((xs(i), y(inv[i][1]), xs(min(i + 2, len(inv) - 1)), y(inv[min(i + 2, len(inv) - 1)][1])), fill=(130, 130, 138), width=7)
+    pen(im, (xs(int(len(inv) * 0.42)), y(inv[int(len(inv) * 0.42)][1]) + 40), "넣은 돈", 76, col=(110, 110, 118), tilt=-3)
+    pe = pts[-1]
+    dot(im, pe, PEN_RED)
+    pen(im, (pe[0] - 300, pe[1] + 20), "9년째 -29%", 92, col=PEN_RED, tilt=-3)
+    end_question(im, (1640, 560), r=110, seed=75)
+    arrow(im, (pe[0] + 30, pe[1] - 10), (1540, 600), col=(110, 110, 118), width=9, bend=0.2, seed=6, head=34)
+    pen(im, (1130, 250), "멈출까 계속할까?", 104, col=PEN_RED, tilt=-5)
+    yr_marks(im, box, "2000", "2009")
+    return im
+
+
+# ── 월가 전망 · ep048_wallst_forecast_nasdaq · data/result.json · 대본 ──
+NASDAQ48 = EP / "ep048_wallst_forecast_nasdaq/data/NASDAQCOM.csv"
+
+
+def wallst_f9A():
+    """A · 버리 2023.1.31 'Sell' 트윗 → 그날부터 연말까지 나스닥 +29.6%(가림 · 대본) · 오른쪽 버리 사진(네이버 · 권유 문구 X)"""
+    return fmtA("wf_burry_web", 820, [([("빅쇼트 버리", YEL)], 150), ([("“팔아라” 그 뒤", WHT)], 130)],
+                [["2023년 1월", "“Sell”"], ["그해 나스닥", "+29.6%"]], [480, 470], pen_note="2023.1.31 트윗",
+                focus=(1.0, 0.15), zoom=1.3, dark=0.0, seed=111, table_y=500, name_tag="마이클 버리",
+                credit_s="사진: 네이버 이미지 검색")
+
+
+def wallst_f9B():
+    """B · 캐시 우드 CNBC 2021.11 기사 제목 '5년 안에 4배' → 5년 뒤 ARKK −28.6%(공개 · 대본) · 얼굴 크게(Commons CC BY-SA 4.0)"""
+    im = photo("wf_wood", focus=(0.5, 0.16), zoom=1.0, dark=0.0, sat=0.95)
+    f = font(F_BIG, 260)
+    asc, desc = f.getmetrics()
+    y_num = H - asc - desc - 22
+    darken_rect(im, (0, y_num - 30, W, H), 0.62)
+    words(im, (W / 2, y_num), [("ARKK ", WHT), ("−28.6%", YEL)], 260, stroke=6, scol=BLK, maxw=W - 100, anchor="c")
+    darken_rect(im, (1180, 0, W, 520), 0.55)
+    words(im, (1210, 50), [("“5년 안에", WHT)], 120, stroke=5, scol=BLK, maxw=690)
+    words(im, (1210, 200), [("4배”", YEL)], 150, stroke=5, scol=BLK)
+    words(im, (1216, 395), [("2021.11 CNBC 기사 제목", (215, 215, 220))], 40, stroke=2, scol=BLK)
+    pen(im, (1240, 520), "진짜 5년 뒤", 120, col=YEL, tilt=-6, edge=BLK)
+    label(im, (60, 60), [("돈나무 언니 · 캐시 우드", BLK)], 60, bg=YEL, tilt=-1)
+    credit(im, "사진: Caroline Wood, CC BY-SA 4.0 (Wikimedia Commons)", (W - 12, 12 + 32))
+    return grain(im, 5)
+
+
+def wallst_f9C():
+    """C · 나스닥 2022.1~2023.12 손그림: '거품이다'(그랜섬 2022.1.20) · '허리케인'(다이먼 6.1) → 2022 하락 ✓ · '팔아라'(버리 2023.1.31) → 연말 '?'(+29.6%)"""
+    s = rows_csv(NASDAQ48, col="NASDAQCOM", dcol="observation_date", d0="2022-01-03", d1="2023-12-29")
+    box = (250, 440, 1560, 950)
+    im, pts = format_C_paper(s, [([("월가 대가들의 경고", INK)], 130), ([("그 뒤 나스닥은?", PEN_RED)], 100)],
+                             box, 9500, 16500, seed=17, keep=("2022-12-28", "2023-01-31"))
+    pg = pt_at(s, pts, "2022-01-20")
+    dot(im, pg, PEN_BLUE)
+    pen(im, (pg[0] - 20, pg[1] - 120), "“거품이다”", 76, col=PEN_BLUE, tilt=-3)
+    pdm = pt_at(s, pts, "2022-06-01")
+    dot(im, pdm, PEN_BLUE)
+    pen(im, (pdm[0] - 60, pdm[1] - 125), "“허리케인”", 76, col=PEN_BLUE, tilt=-3)
+    pb = pt_at(s, pts, "2023-01-31")
+    dot(im, pb, PEN_RED)
+    pen(im, (pb[0] - 40, pb[1] + 30), "“팔아라”", 96, col=PEN_RED, tilt=-3)
+    end_question(im, pts[-1], r=110, seed=77)
+    yr_marks(im, box, "2022", "2023")
+    return im
+
+
+# ── 새해 첫 주 · ep049_newyear_first_week · data/result.json · 대본 ──
+SPX49 = EP / "ep049_newyear_first_week/data/SPX.csv"
+
+
+def newyear_f9A():
+    """A · 첫 주가 빠진 해 27번 → 그해 연말 오른 해 15번(가림 · 대본)"""
+    return fmtA("ev_wallst", 680, [([("새해 첫 주", YEL), (" 빠지면", WHT)], 135), ([("그해 망할까?", WHT)], 135)],
+                [["첫 주 빠진 해", "27번"], ["연말엔 오른 해", "15번"]], [580, 400], pen_note="76년 다 돌려봄",
+                focus=(0.4, 0.5), dark=0.08, seed=121, table_y=500)
+
+
+def newyear_f9B():
+    """B · 2016 첫 주 S&P500 −6.0%(1928년 이후 최악) → 그해 +9.5%(공개 · 대본)"""
+    return format_B_bignum(
+        "ny_nyse_warm", [("-6% → ", WHT), ("+9.5%", YEL)], [("새해 첫 주 폭락", WHT)],
+        focus=(0.5, 0.4), zoom=1.0, dark=0.15, top_xy=(60, 40), top_size=150,
+        tag=([("2016년 · 1928년 이후 최악", BLK)], 64, YEL, -2), tag_xy=(70, 245),
+        pen_note="그해 연말", pen_xy=(1250, 370), pen_col=YEL, pen_size=170, num_size=290,
+        credit_s="사진: 네이버 이미지 검색", band=0.55)
+
+
+def newyear_f9C():
+    """C · S&P500 2016 · 2008 한 해 손그림(전년 말 = 0%) · 출발은 같았다 · 2016 +9.5% · 2008 연말 '?'(−38.5%)"""
+    def year(y):
+        prev = rows_csv(SPX49, col="close", d0=f"{y - 1}-12-01", d1=f"{y - 1}-12-31")[-1][1]
+        return [(d, (v / prev - 1) * 100) for d, v in rows_csv(SPX49, col="close", d0=f"{y}-01-01", d1=f"{y}-12-31")]
+    s16, s08 = year(2016), year(2008)
+    box = (250, 430, 1560, 960)
+    lo, hi = -50, 16
+    im, pts = format_C_paper(s16, [([("새해 첫 주 폭락", INK)], 140), ([("출발은 똑같았다", PEN_RED)], 100)],
+                             box, lo, hi, seed=19)
+    p8 = hand_path(s08, box, lo, hi, seed=21)
+    marker_line(im, p8, (120, 120, 128), 16)
+    y0 = box[3] - (box[3] - box[1]) * (0 - lo) / (hi - lo)
+    dashed(im, box[0], box[2], y0)
+    pen(im, (box[0] + 10, y0 - 95), "0%", 64, col=(110, 110, 118), tilt=0)
+    e16 = pts[-1]
+    pen(im, (e16[0] + 20, e16[1] - 70), "2016 +9.5%", 84, col=PEN_BLUE, tilt=-3)
+    e08 = p8[-1]
+    pen(im, (p8[int(len(p8) * 0.55)][0] - 120, p8[int(len(p8) * 0.55)][1] + 40), "2008", 84, col=(110, 110, 118), tilt=-3)
+    end_question(im, (e08[0] + 30, e08[1]), r=105, seed=79)
+    return im
+
+
+# ── 넷플릭스 · ep051_netflix_minus50 · data/result.json · 대본 ──
+NFLX_CSV = EP / "ep051_netflix_minus50/data/NFLX.csv"
+
+
+def netflix_f9A():
+    """A · 반토막 날 5천만 원, 1년 뒤: 2002년 2억 5,290만 vs 2011년 1,984만(가림 · 대본)"""
+    return fmtA("nf_envelopes", 720, [([("넷플릭스", YEL), (" 반토막 날", WHT)], 135), ([("샀다면 1년 뒤", WHT)], 135)],
+                [["2002년", "2억 5,290만"], ["2011년", "1,984만"]], [420, 620], pen_note="5천만 원 넣었다면",
+                seed=133, table_y=500)
+
+
+def netflix_f9B():
+    """B · 2008 반토막 날 5천만 원 → 5년 뒤 8억 7,393만(공개 · 대본)"""
+    return format_B_bignum(
+        "nf_sign", [("5천만 → ", WHT), ("8억 7천", YEL)], [("넷플릭스", YEL), (" 반토막 날", WHT)],
+        focus=(0.5, 0.75), zoom=1.0, dark=0.1, top_xy=(60, 40), top_size=150,
+        tag=([("2008년", BLK)], 74, YEL, -2), tag_xy=(70, 250),
+        pen_note="5년 뒤", pen_xy=(1380, 260), pen_col=WHT, pen_size=190, num_size=270,
+        credit_s="사진: 네이버 이미지 검색", band=0.45)
+
+
+def netflix_f9C():
+    """C · NFLX 2022.1.26(애크먼 매수 $35.97) → 4.20 전부 매도(−35.1% 날) → 3년 뒤 2025.1.27 '?'(안 팔았다면 1억 3,732만)"""
+    s = rows_csv(NFLX_CSV, d0="2022-01-26", d1="2025-01-27")
+    box = (250, 440, 1560, 950)
+    im, pts = format_C_paper(s, [([("억만장자가 석 달 만에", INK)], 125), ([("던진 주식", PEN_RED)], 110)],
+                             box, 12, 110, seed=23, keep=("2022-04-20", "2022-05-11"))
+    pb = pts[0]
+    dot(im, pb, PEN_BLUE)
+    pen(im, (pb[0] - 30, pb[1] - 120), "샀다", 84, col=PEN_BLUE, tilt=-3)
+    ps = pt_at(s, pts, "2022-04-20")
+    dot(im, ps, PEN_RED)
+    pen(im, (ps[0] + 24, ps[1] - 10), "전부 팔았다", 90, col=PEN_RED, tilt=-3)
+    end_question(im, pts[-1], r=105, seed=81)
+    pen(im, (1150, 250), "안 팔았다면?", 120, col=PEN_RED, tilt=-5)
+    pen(im, (box[0] - 40, box[3] + 40), "2022.1 넷플릭스", 62, col=(90, 90, 96), tilt=0)
+    pen(im, (box[2] - 120, box[3] + 40), "3년 뒤", 66, col=(90, 90, 96), tilt=0)
+    return im
+
+
+FMT9 = {
+    "애플": [apple_fmtA, apple_fmtB, apple_fmtC],
+    "SOXL": [soxl_f9A, soxl_f9B, soxl_f9C],
+    "나이키": [nike_f9A, nike_f9B, nike_f9C],
+    "테슬라": [tesla_f9A, tesla_f9B, tesla_f9C],
+    "엔비디아": [nvidia_f9A, nvidia_f9B, nvidia_f9C],
+    "적립": [dca_f9A, dca_f9B, dca_f9C],
+    "월가전망": [wallst_f9A, wallst_f9B, wallst_f9C],
+    "새해첫주": [newyear_f9A, newyear_f9B, newyear_f9C],
+    "넷플릭스": [netflix_f9A, netflix_f9B, netflix_f9C],
+}
+FMT9_EP = {"애플": "ep057", "SOXL": "ep018", "나이키": "ep052", "테슬라": "ep041", "엔비디아": "ep039",
+           "적립": "ep033", "월가전망": "ep048", "새해첫주": "ep049", "넷플릭스": "ep051"}
+LIB_FILES = Path("/home/user/worknote/morning_1206/자료실/files")
+
+
+def main_fmt9(argv, out):
+    """9편 형식 3종 · 애플은 형식샘플 그대로 복사 · 자료실 files/<ep>_1225f_{A,B,C}.jpg 도 함께"""
+    import shutil
+    out.mkdir(parents=True, exist_ok=True)
+    keys = argv or list(FMT9)
+    for k in keys:
+        paths = []
+        for tag, fn in zip("ABC", FMT9[k]):
+            p = out / f"{k}_{tag}.jpg"
+            if k == "애플":
+                shutil.copyfile(FMT_OUT / f"애플_{tag}.jpg", p)
+            else:
+                save(fn(), p)
+            paths.append(p)
+            if LIB_FILES.exists():
+                shutil.copyfile(p, LIB_FILES / f"{FMT9_EP[k]}_1225f_{tag}.jpg")
+            print(p, p.stat().st_size // 1024, "KB")
+        compare_fmt(paths, out / f"{k}_비교.jpg", f"{k} · 형식 3종(A 계산 증거 · B 숫자 공개 · C 손그림)")
+    groups = [(k, [out / f"{k}_{t}.jpg" for t in "ABC"]) for k in FMT9 if (out / f"{k}_C.jpg").exists()]
+    compare_phone(groups, out / "휴대폰크기_비교_주식.jpg")
+
+
 def main(argv):
     out = DEFAULT_OUT
     if "--out" in argv:
         i = argv.index("--out"); out = Path(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
+    if "--fmt9" in argv:
+        argv = [a for a in argv if a != "--fmt9"]
+        return main_fmt9(argv, out if out != DEFAULT_OUT else FMT9_OUT)
     if "--fmt" in argv:
         argv = [a for a in argv if a != "--fmt"]
         return main_fmt(argv, out if out != DEFAULT_OUT else FMT_OUT)
