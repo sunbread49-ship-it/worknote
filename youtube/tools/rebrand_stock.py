@@ -1,6 +1,7 @@
 """주식 채널 로고·프로필·배너 시안 (지식 채널 '은밀한 상식'과 같은 디자인 체계).
 
-  python tools/rebrand_stock.py [출력폴더]
+  python tools/rebrand_stock.py [출력폴더]          # 1차 시안 1·2·3
+  python tools/rebrand_stock.py --v2 [출력폴더]     # 2차: 2번 '차트 새' 개선 2a·2b·2c (출력/v2/)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/주식/
 검정 단일 배경 + 노랑 #FFD400 단일 포인트색, 기하학 SDF 로고(캐릭터·그라데이션 없음).
 도형 함수·미리보기 도우미는 rebrand_science.py 에서 import 만 한다(수정 금지).
@@ -96,8 +97,84 @@ def sd_candle(x, y):
         cut = np.minimum(cut, sd_rrect(x, y, cx - wt / 2, wtop, cx + wt / 2, wbot, wt / 2 - 1e-4))
     return np.maximum(badge, -cut)
 
+# ---------------- v2: 차트 새 개선 3안 (올챙이처럼 안 보이게: 둥근 머리 제거) ----------------
+def _bez(p0, p1, p2, n=24):
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 2 * np.array(p0) + 2 * (1 - t) * t * np.array(p1) + t ** 2 * np.array(p2)
 
-LOGOS = {"rewind": sd_rewind, "bird": sd_bird, "candle": sd_candle}
+
+def sd_taper(x, y, pts, t0, t1):
+    """두께가 t0 → t1 로 가늘어지는 곡선(짧은 캡슐 이어 붙이기)."""
+    d = np.full_like(x, 9.0)
+    n = len(pts) - 1
+    for i in range(n):
+        t = t0 + (t1 - t0) * (i + 0.5) / n
+        d = np.minimum(d, sd_seg(x, y, tuple(pts[i]), tuple(pts[i + 1]), t))
+    return d
+
+
+def sd_polyline(x, y, pts, t):
+    d = np.full_like(x, 9.0)
+    for p, q in zip(pts, pts[1:]):
+        d = np.minimum(d, sd_seg(x, y, p, q, t))
+    return d
+
+
+def sd_bird_a(x, y):
+    """2a 날개 차트: 상승 꺾은선 끝(V자 바닥)에서 ⌒V⌒ 갈매기 날개가 펼쳐짐. 머리 없음."""
+    t = 0.074
+    B = (0.54, 0.47)  # 꺾은선 끝 = 날개가 갈라지는 몸 중심 (V는 얕고 넓게 → 'Y'로 안 보이게)
+    line = sd_polyline(x, y, [(0.10, 0.78), (0.27, 0.63), (0.37, 0.70), B], t)
+    wings = np.full_like(x, 9.0)
+    for sgn, span in ((1, 0.38), (-1, 0.33)):  # 오른쪽 날개가 조금 더 길게(상승 방향)
+        S = (B[0] + sgn * span * 0.42, 0.335)  # 어깨(가장 높은 곳)
+        p1 = _bez(B, (B[0] + sgn * span * 0.20, 0.39), S, 14)
+        p2 = _bez(S, (B[0] + sgn * span * 0.74, 0.285), (B[0] + sgn * span, 0.375), 18)
+        wings = np.minimum(wings, sd_taper(x, y, p1, t * 1.1, t * 0.9))
+        wings = np.minimum(wings, sd_taper(x, y, p2, t * 0.9, 0.02))
+    return np.minimum(line, wings)
+
+
+def sd_bird_b(x, y):
+    """2b 종이접기 새: 아랫변이 상승 꺾은선인 각진 몸 + 음각 접힘선으로 나뉜 삼각 날개 + 쐐기 부리."""
+    body = sd_poly(x, y, [
+        (0.10, 0.74),  # 꼬리 끝
+        (0.29, 0.575), (0.42, 0.685),  # 배 = 꺾은선
+        (0.68, 0.47),  # 가슴
+        (0.92, 0.315),  # 부리 끝
+        (0.74, 0.33),  # 머리 위
+        (0.60, 0.415),  # 등
+        (0.27, 0.535),  # 꼬리 윗변
+        (0.13, 0.715),
+    ])
+    wing = sd_poly(x, y, [(0.35, 0.53), (0.49, 0.12), (0.66, 0.40)])
+    gap = sd_seg(x, y, (0.35, 0.528), (0.67, 0.392), 0.022)  # 날개 뿌리 음각 접힘선
+    return np.maximum(np.minimum(body, wing), -gap)
+
+
+def sd_bird_c(x, y):
+    """2c 앉은 새: 상승 꺾은선 고점에 각진 기하학 새가 앉음 = 악어새가 올라탄 차트."""
+    line = sd_polyline(x, y, [(0.12, 0.79), (0.31, 0.61), (0.43, 0.70), (0.70, 0.455)], 0.07)
+    bird = sd_poly(x, y, [
+        (0.45, 0.245),  # 꼬리 끝 (위로 치켜든 꼬리)
+        (0.58, 0.325),  # 등
+        (0.655, 0.225),  # 머리 뒤
+        (0.735, 0.195),  # 머리 위
+        (0.86, 0.235),  # 부리 끝
+        (0.765, 0.268),  # 턱
+        (0.78, 0.345),  # 가슴
+        (0.72, 0.418),  # 배
+        (0.605, 0.412),
+        (0.535, 0.345),  # 꼬리 아랫변
+    ])
+    sep = np.maximum(line, -(bird - 0.022))  # 새 둘레만큼 선을 비워 실루엣 분리
+    return np.minimum(sep, bird)
+
+
+LOGOS_V2 = {"bird_a": sd_bird_a, "bird_b": sd_bird_b, "bird_c": sd_bird_c}
+
+
+LOGOS = {"rewind": sd_rewind, "bird": sd_bird, "candle": sd_candle, **LOGOS_V2}
 
 
 def render(kind, s, fg=YELLOW, scale=1.0, k=4):
@@ -126,7 +203,7 @@ for _c in SETS:
 
 def make_profile(c):
     im = Image.new("RGB", (800, 800), BG)
-    lg = render(c["logo"], 800)
+    lg = render(c["logo"], 800, scale=c.get("scale", 1.0))  # 원형 크롭에 안 잘리게
     im.paste(lg, (0, 0), lg)
     return im
 
@@ -162,7 +239,7 @@ def make_banner(c):
 
 
 def compare(items, sister):
-    cols, cw = 3, 820
+    cols, cw = len(items), 820
     W, H = cw * cols, 1300
     sheet = Image.new("RGB", (W, H), (236, 236, 236))
     d = ImageDraw.Draw(sheet)
@@ -237,7 +314,39 @@ def write_names(path):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+TAG_V2 = "직접 다 돌려 본 숫자로 분석하고 전망합니다"
+SETS_V2 = [
+    dict(n="2a", logo="bird_a", concept="날개 차트",
+         scale=0.86,
+         desc="꺾은선 끝이 갈매기형 V자 날개로 펼쳐짐 (머리 없음)"),
+    dict(n="2b", logo="bird_b", concept="종이접기 새", scale=0.88,
+         desc="배 = 상승 꺾은선, 각진 몸 + 삼각 날개 + 쐐기 부리"),
+    dict(n="2c", logo="bird_c", concept="차트 위에 앉은 새", scale=0.86,
+         desc="상승 꺾은선 고점에 각진 새가 앉음 (악어새가 올라탄 차트)"),
+]
+for _c in SETS_V2:
+    _c.update(name=NAME_NOW, handle="@stock_channel", tag=TAG_V2, bg=BG, fg=YELLOW)
+
+
+def main_v2():
+    out = OUT / "v2"
+    out.mkdir(parents=True, exist_ok=True)
+    sister = Image.open(SISTER).convert("RGB")
+    orig = dict(SETS[1], n="2", concept="차트 새 (원안)", desc="둥근 머리 + 꼬리선 → 올챙이처럼 보인다는 의견", tag=TAG_V2)
+    items = [(orig, make_profile(orig), make_banner(orig))]
+    for c in SETS_V2:
+        prof, ban = make_profile(c), make_banner(c)
+        prof.save(out / f"profile_{c['n']}.png")
+        ban.save(out / f"banner_{c['n']}.png", optimize=True)
+        items.append((c, prof, ban))
+    compare(items, sister).save(out / "비교_v2.jpg", quality=92)
+    for p in sorted(out.iterdir()):
+        print(p.name, p.stat().st_size)
+
+
 def main():
+    if "--v2" in sys.argv:
+        return main_v2()
     OUT.mkdir(parents=True, exist_ok=True)
     sister = Image.open(SISTER).convert("RGB")
     items = []
