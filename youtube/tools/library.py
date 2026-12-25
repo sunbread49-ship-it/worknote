@@ -234,10 +234,19 @@ CASUAL = [  # (ep, 파일 키워드, 제목(변경 없음), A · B · C 한 줄)
 EPS = [(f"{e}@1226", "주식", t, {f"{k} · 12/26 구어체 3종 (주식)": str(R26C / f"{kw}_{k}.jpg") for k in "ABC"},
         f"★ 12/26 구어체 3종 (주식) — 문구만 카톡 말투로 · 스튜디오 '테스트 및 비교'에 A · B · C 직접 등록 · 제목 변경 없음 · {line} · 비교표 썸네일교체_1225/구어체/{kw}_비교.jpg · 휴대폰 크기 비교 구어체/휴대폰크기_비교_주식.jpg")
        for e, kw, t, line in CASUAL] + EPS
+# ★ 12/25 사용자: "자료실에 예전 버전 썸네일은 다 없애줘. 헷갈린다. 최종적으로 내가 스튜디오에 넣을 것만 남겨줘."
+#   → 12/26 최종본(주식 구어체 9편 · 지식 장면형 10편)만 표시. 엘리베이터는 사용자 확정 A · B1 · C만. 옛 묶음 데이터는 위에 남아 있음(FINAL_ONLY=False로 복원).
+FINAL_ONLY = True
+if FINAL_ONLY:
+    EPS = [(e, c, t, ({k: v for k, v in th.items() if k.split(" ")[0] in ("A", "B1", "C")} if e.startswith("sci33_elevator_fall@") else th),
+            (m.replace("A 기본 + B1 · B2 · B3 중 고르기 · C", "A 기본 + B1 · C (사용자 확정)") if e.startswith("sci33_elevator_fall@") else m))
+           for (e, c, t, th, m) in EPS if e.endswith("@1226")]
 EXTRA = [  # (표시 이름, 경로)
     ("업로드 일정표 12/12~12/31", f"{M}/업로드일정_1212_1231.png"),
     ("업로드 일정표 12/9~12/21 (지난 판)", f"{M}/업로드일정_1209_1221.png"),
 ]
+if FINAL_ONLY:
+    EXTRA = []  # 지난 업로드 일정표도 숨김(주기 바뀜)
 UPCOMING_PDF = True  # 공개 전 편만 PDF 포함(용량 64MB 제한)
 
 
