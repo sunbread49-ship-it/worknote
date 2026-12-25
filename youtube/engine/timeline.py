@@ -212,6 +212,26 @@ def chunks(text, max_chars=36):
     return merged
 
 
+def _px_split(p):
+    """12/25 WIS_BIG 1줄 원칙: 실제 폭(SUB_MAX_PX)을 넘는 조각은 글자를 줄이지 않고 단어 경계에서 둘로 (넘치지 않을 때까지)"""
+    from . import style as S
+    fnt = S.font(*S.SUB_FONT)
+    if fnt.getlength(p.replace("**", "").replace("!!", "")) + 16 <= S.SUB_MAX_PX:
+        return [p]
+    ws = p.split(" ")
+    if len(ws) < 2:
+        return [p]
+    best = min(range(1, len(ws)), key=lambda i: abs(len(" ".join(ws[:i])) - len(" ".join(ws[i:]))))
+    return _px_split(" ".join(ws[:best])) + _px_split(" ".join(ws[best:]))
+
+
+def _fit_px(parts):
+    from . import style as S
+    if not S.WIS_BIG:
+        return parts
+    return [q for p in parts for q in _px_split(p)]
+
+
 def _balance(parts):
     """자막 조각 사이에서 끊긴 강조 표시(**, !!)를 이어 붙임"""
     out, open_ = [], {"**": False, "!!": False}
@@ -228,6 +248,11 @@ def _balance(parts):
     return out
 
 
+def _sub_max():
+    from . import style as S
+    return S.SUB_MAX
+
+
 def cues(scenes):
     """[(global_start, global_end, text)]"""
     out = []
@@ -242,7 +267,7 @@ def cues(scenes):
                     for k, p_ in enumerate([pre] + ps[-3:]):
                         out.append((sc.start + st[k], sc.start + st[k + 1], p_))
                     continue
-            parts = _balance(chunks(text.replace("[낮게]", "").strip()))
+            parts = _balance(_fit_px(chunks(text.replace("[낮게]", "").strip(), _sub_max())))
             w = [max(1, syllables(p)) for p in parts]
             tot, acc = sum(w), s
             for p, wi in zip(parts, w):
@@ -250,7 +275,16 @@ def cues(scenes):
                 out.append((sc.start + acc, sc.start + acc + d, p))
                 acc += d
         for a, b, p in (sc.extra_cues() if hasattr(sc, "extra_cues") else []):   # quote 원문 영상의 한국어 자막
-            out.append((sc.start + a, sc.start + b, p))
+            ps = _balance(_fit_px([p]))   # WIS_BIG: 한 줄에 안 들어가면 단어 경계에서 나눠 시간도 글자 수대로 (기본은 그대로 1조각)
+            if len(ps) == 1:
+                out.append((sc.start + a, sc.start + b, p))
+                continue
+            w = [max(1, syllables(x)) for x in ps]
+            acc = a
+            for x, wi in zip(ps, w):
+                d = (b - a) * wi / sum(w)
+                out.append((sc.start + acc, sc.start + acc + d, x))
+                acc += d
     return sorted(out, key=lambda x: x[0])
 
 

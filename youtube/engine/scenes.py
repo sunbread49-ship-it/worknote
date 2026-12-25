@@ -921,14 +921,14 @@ def _sub_img(text):
     if text not in _subs:
         segs = _sub_segments(text)
         if S.WIS:   # 12/8 wisdom: 상자 없이 흰 글자 + 얇은 검은 테두리 · 핵심 단어만 노랑
-            fnt = S.font("Bold", 54)
+            fnt = S.font(*S.SUB_FONT)   # 기본 Bold 54 · WIS_BIG = ExtraBold 66
             w = int(sum(fnt.getlength(t) for t, _ in segs)) + 16
             asc, desc = fnt.getmetrics()
             tx = Image.new("RGBA", (w, asc + desc + 16), (0, 0, 0, 0))
             d = ImageDraw.Draw(tx)
             x = 8
             for t_, c in segs:
-                d.text((x, 6), t_, font=fnt, fill=(S.GOLD if c != S.FG else (255, 255, 255)), stroke_width=4, stroke_fill=(0, 0, 0, 220))
+                d.text((x, 6), t_, font=fnt, fill=(S.GOLD if c != S.FG else (255, 255, 255)), stroke_width=S.SUB_STROKE, stroke_fill=(0, 0, 0, 220))
                 x += fnt.getlength(t_)
             _subs[text] = tx
             return tx

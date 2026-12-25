@@ -35,6 +35,8 @@ for _a in sys.argv[1:]:   # 에피소드 YAML의 theme: 08 → 엔진 import 전
             _os.environ.setdefault("HF_CALM", "1")
         if _re.search(r"^style:\s*wisdom", _p.read_text(), _re.M):   # 12/8 사용자 벤치마킹: 흐린 사진 배경 + 가운데 물건 하나 (여백의 미)
             _os.environ.setdefault("HF_WIS", "1")
+        if _re.search(r"^wis_big:\s*true", _p.read_text(), _re.M):   # 12/25 사용자: 위즈덤 그대로 · 자막(1줄) · 화면 글자만 조금씩 크게 — 새 편부터
+            _os.environ.setdefault("HF_WIS_BIG", "1")
         _f = _re.search(r"^slide_font:\s*'?([\w.\-]+)", _p.read_text(), _re.M)   # 12/5 사용자: 슬라이드 폰트 바꾸기 (예: NanumSquareRoundEB.ttf)
         if _f:
             _os.environ.setdefault("HF_FONT", _f.group(1))

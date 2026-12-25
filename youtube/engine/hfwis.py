@@ -5,6 +5,7 @@
 """
 import math
 
+from . import style as S
 from .hfscene import TEMPLATES, _esc
 from .hfstock import SFX
 
@@ -18,6 +19,8 @@ F = 'font-family:Pretendard'
 def _title(v, top=150):
     if not v.get("title") and not v.get("kicker"):
         return "", "", ""
+    if S.WIS_BIG:   # 12/25 글자가 커진 만큼 제목 줄을 살짝 위로 (아래 머리글과 안 붙게)
+        top -= 12
     b = '<div id="wt" class="abs wt">'
     if v.get("kicker"):
         b += f'<em>{_esc(v["kicker"])}</em>'
@@ -126,7 +129,7 @@ def t_wbars(v, th, dur):
         body += f'<div id="wbnote" class="abs wbnote">{_esc(v["concl"])}</div>'
         js += f'tl.fromTo("#wbnote",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5}},{v.get("n", dur - 2):.3f});\n'
     css = f"""
-.wbnote{{left:0;right:0;top:{v.get("concl_top", 830)}px;text-align:center;{F};font-size:56px;font-weight:800;color:{YEL};opacity:0}}
+.wbnote{{left:0;right:0;top:{v.get("concl_top", 790 if S.WIS_BIG else 830)}px;text-align:center;{F};font-size:56px;font-weight:800;color:{YEL};opacity:0}}
 .wbt{{left:0;right:0;text-align:center;{F};font-size:54px;font-weight:800;color:{INK};opacity:0}}
 .wbn{{left:300px;width:390px;text-align:right;{F};font-size:46px;font-weight:700;color:{INK};opacity:0}}
 .wbb{{left:720px;height:46px;border-radius:4px;transform-origin:left}}
@@ -233,7 +236,7 @@ def t_wcompare(v, th, dur):
         js += f'tl.fromTo("#wcc",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.5}},{v.get("n", dur - 2):.3f});\n'
     css = f"""
 {tc}
-.wcc{{left:0;right:0;top:{v.get("concl_top", 860)}px;text-align:center;{F};font-size:56px;font-weight:800;color:{YEL};opacity:0}}
+.wcc{{left:0;right:0;top:{v.get("concl_top", 800 if S.WIS_BIG else 860)}px;text-align:center;{F};font-size:56px;font-weight:800;color:{YEL};opacity:0}}
 .wch{{top:{top - 130}px;width:640px;text-align:center;{F};font-size:52px;font-weight:800;color:{INK};opacity:0}}
 .wcl{{left:200px;width:1520px;height:2px;background:rgba(255,255,255,.3);transform-origin:center}}
 .wcl2{{left:200px;width:1520px;height:1px;background:rgba(255,255,255,.1)}}

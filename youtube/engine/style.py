@@ -41,6 +41,14 @@ if WIS:
     GOLD = (245, 197, 66)
 SAFE_X = 120          # 좌우 여백
 SUB_Y = 1032          # 자막 기준선(하단)
+# 12/25 사용자(경쟁 채널 비교): 위즈덤 스타일은 유지하고 자막 · 화면 글자만 '조금씩' 키움 — 새 편부터 (episode.yaml `wis_big: true` → HF_WIS_BIG=1)
+#   기본 꺼짐: 이미 올린 편 · 공개 대기 편을 다시 렌더해도 결과가 같아야 함
+WIS_BIG = WIS and _os.environ.get("HF_WIS_BIG") == "1"
+SUB_FONT = ("ExtraBold", 66) if WIS_BIG else ("Bold", 54)   # 66px = 한글 높이 60px(화면 5.6%) · 예전 54px = 49px(4.5%)
+SUB_STROKE = 5 if WIS_BIG else 4
+SUB_MAX = 28 if WIS_BIG else 36   # 한 줄 최대 글자 수 · 66px 한글 한 자 57px → 28자(띄어쓰기 없이 한글만이어도) ≈ 1,600px < 1,640px
+SUB_MAX_PX = 1640                 # 1줄 원칙: 이보다 넓으면 글자를 줄이지 않고 단어 경계에서 다음 자막으로 (WIS_BIG만)
+WIS_SCALE = (1.15, 1.25, 28) if WIS_BIG else None   # 슬라이드 글자 배수: (제목 · 라벨 · 본문, 큰 숫자 120px 이상, 깨알 글씨 최소 px)
 
 
 @lru_cache(maxsize=None)

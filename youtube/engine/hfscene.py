@@ -12,6 +12,7 @@ type: hf
 """
 import fcntl
 import hashlib
+import re
 import html
 import json
 import shutil
@@ -449,6 +450,23 @@ def bgv_html(bgv, dur):
     return under, cover, js
 
 
+_FS_CSS = re.compile(r"(font-size\s*:\s*)(\d+(?:\.\d+)?)px")
+_FS_SVG = re.compile(r'(font-size=")(\d+(?:\.\d+)?)(")')
+_FS_JS = re.compile(r"(fontSize\s*:\s*['\"]?)(\d+(?:\.\d+)?)(px)")
+
+
+def _wis_big(text):
+    """font-size 값에 배수: 120px 이상(큰 숫자 · 큰 연도) ×1.25 · 나머지(제목 · 라벨 · 본문) ×1.15 · 깨알 글씨는 최소 28px
+    (출처 한 줄 src_tr · PIL로 그리는 credit 은 이 바깥 — 길어서 키우면 제목을 덮음)"""
+    norm, big, mn = S.WIS_SCALE
+
+    def f(m):
+        v = float(m.group(2))
+        nv = max(mn, v * (big if v >= 120 else norm))
+        return f"{m.group(1)}{nv:.0f}{m.group(3) if m.lastindex >= 3 else 'px'}"
+    return _FS_JS.sub(f, _FS_SVG.sub(f, _FS_CSS.sub(f, text)))
+
+
 def build(template, v, theme, dur):
     th = THEMES.get(theme, THEMES["paper"])
     if v.get("tone") == "muted":   # 12/1 사용자: 진한 빨강 · 파랑이 계속 나오면 싸 보임 → 채도를 낮춘 고급 톤
@@ -467,6 +485,8 @@ def build(template, v, theme, dur):
         body = (body.replace(BGV_MARK, ub, 1) if BGV_MARK in body else ub + body) + cb
         js += bj
     body = body.replace(BGV_MARK, "")   # bgv 없는 장면은 예전과 같은 페이지(렌더 캐시 해시 유지)
+    if wis and S.WIS_SCALE:   # 12/25 WIS_BIG: 슬라이드 글자만 조금씩 크게 (모든 도안 공통 · 기본 꺼짐이라 예전 편 페이지 해시 그대로)
+        body, css, js = (_wis_big(x) for x in (body, css, js))
     if v.get("tone") == "muted":
         css += "\n#root>*:not(#grid){filter:saturate(.6) brightness(.97);}"
     if calm:   # 12/8 2차 사용자: '여백 = 글자 줄이기 아님' → 축소 · 흐리게 없앰. 무채색 바탕 · 빛 번짐/그림자만 걷어냄 (여백은 장면 설계로)
@@ -483,7 +503,7 @@ def build(template, v, theme, dur):
                       f'opacity:{wa};mix-blend-mode:normal"></div>')
         body = layer + f'<div id="stage" class="abs" style="inset:0;">{body}</div>'
         if v.get("src_tr"):   # 12/12 벤치마킹 9번: 모든 프레임 오른쪽 위에 작은 출처 표기
-            body += f'<div class="abs" style="right:34px;top:26px;max-width:900px;text-align:right;font-family:Pretendard;font-size:19px;font-weight:600;color:rgba(235,235,235,.62);letter-spacing:.2px">{_esc(v["src_tr"])}</div>'
+            body += f'<div class="abs" style="right:34px;top:26px;max-width:900px;text-align:right;font-family:Pretendard;font-size:{22 if S.WIS_BIG else 19}px;font-weight:600;color:rgba(235,235,235,.62);letter-spacing:.2px">{_esc(v["src_tr"])}</div>'
         css += "\n#grid{display:none;}\n#stage *{box-shadow:none !important;}"
         if bg:
             js += f'tl.fromTo("#wbg",{{scale:1.0}},{{scale:1.08,duration:{dur:.2f},ease:"none"}},0);\n'
