@@ -654,16 +654,48 @@ def wallst_B():
     return grain(im)
 
 
+def credit(im, s, xy=None):
+    """귀퉁이 작은 출처('사진: ○○') · 기본 오른쪽 아래"""
+    d = ImageDraw.Draw(im)
+    f = font(F_CELL_R, 22)
+    w_ = f.getlength(s)
+    x1, y1 = xy or (W - 12, H - 12)
+    d.rectangle((x1 - w_ - 18, y1 - 32, x1, y1), fill=(0, 0, 0))
+    d.text((x1 - 9, y1 - 16), s, font=f, fill=(225, 225, 225), anchor="rm")
+
+
 def wallst_C():
-    """캐시 우드 '5년 4배'(2021.11) → 5년 뒤 ARKK −28.6% vs 나스닥 +56.2%(가림 · 대본 322~323행)"""
-    im = Image.new("RGB", (W, H), (22, 22, 24))
-    im.paste(photo("ev_wallst", 720, H, focus=(0.45, 0.5), dark=0.1), (W - 720, 0))   # 12/25: 사람 없는 사진(제복 인물이 캐시 우드로 오인될 수 있어 교체)
-    words(im, (60, 40), [("캐시 우드", YEL)], 165)
-    words(im, (60, 250), [("“5년 뒤 4배”", WHT)], 140, maxw=1130)
+    """캐시 우드(돈나무 언니) CNBC 2021.11.24 기사 제목 '5년 안에 4배'(episode.yaml 70 · 155 · 309행)
+    → 5년 뒤 ARKK −28.6% vs 나스닥 +56.2%(가림 · 대본 322~323행)
+    12/25 v2: 사용자 '월가 배경보다 캐시 우드 인물 사진을 시인성 좋게' → 오른쪽 절반 얼굴 크게(wf_wood · Commons CC BY-SA 4.0)
+    인용 = 기사 제목이라 작은 글씨로 'CNBC 기사 제목' 표기 · 권유 문구 X · ARK 로고 그리지 않음"""
+    im = Image.new("RGB", (W, H), (20, 20, 22))
+    pw = 1000
+    im.paste(photo("wf_wood", pw, H, focus=(0.55, 0.12), zoom=1.25, sat=0.95), (W - pw, 0))
+    words(im, (60, 40), [("돈나무 언니", YEL)], 150, maxw=860)
+    words(im, (60, 235), [("“5년 안에 4배”", WHT)], 118, maxw=860)
+    words(im, (66, 385), [("2021년 11월 · CNBC 기사 제목", (170, 170, 175))], 38)
     rows = [["나스닥", "+56.2%"], ["ARKK", "−28.6%"]]
-    cw = [480, 560]
-    tbl_hide(im, (70, 520), rows, cw, 1, row_h=160, seed=115)
-    pen(im, (110, 900), "진짜 5년 뒤", 120, col=YEL, tilt=-4)
+    tbl_hide(im, (70, 500), rows, [340, 440], 1, row_h=160, seed=115)
+    pen(im, (110, 905), "진짜 5년 뒤", 120, col=YEL, tilt=-4)
+    label(im, (W - pw + 70, 930), [("캐시 우드", BLK)], 58, bg=YEL, tilt=-1)
+    credit(im, "사진: Caroline Wood, CC BY-SA 4.0 (Wikimedia Commons)")
+    return grain(im)
+
+
+def wallst_A2():
+    """비교용 B안(기존 A 유지): A와 같은 주제(버리 2023.1.31 트윗 'Sell' → 연말 나스닥 +29.6% 가림)
+    + 오른쪽 버리 얼굴(wf_burry_web · 네이버 이미지 검색 · 자유 라이선스 아님) · 인용은 실제 트윗 · 날짜 표기"""
+    im = Image.new("RGB", (W, H), (20, 20, 22))
+    pw = 900
+    im.paste(photo("wf_burry_web", pw, H, focus=(1.0, 0.15), zoom=1.35, sat=0.95), (W - pw, 0))
+    words(im, (60, 40), [("빅쇼트 버리", YEL)], 150, maxw=950)
+    words(im, (60, 235), [("“팔아라”", WHT)], 150, maxw=950)
+    label(im, (70, 445), [("2023년 1월 트윗", BLK)], 62, bg=YEL, tilt=-1)
+    words(im, (60, 650), [("그 뒤 나스닥", WHT)], 120, maxw=900)
+    hidden_value(im, (130, 830), "+29.6%", 120, col=YEL, seed=111)
+    label(im, (W - pw + 70, 930), [("마이클 버리", BLK)], 58, bg=YEL, tilt=-1)
+    credit(im, "사진: 마이클 버리 · 네이버 이미지 검색")
     return grain(im)
 
 
