@@ -3,6 +3,7 @@
   python tools/rebrand_science.py [출력폴더]          # 1차 시안 1·2·3
   python tools/rebrand_science.py --v2 [출력폴더]     # 2차 시안 A·B·C (은밀한 상식)
   python tools/rebrand_science.py --v4 [--rec=2,6] [출력폴더]  # 4차: 초록 열쇠구멍 업그레이드 시안 1~6 (출력/v4/)
+  python tools/rebrand_science.py --final [출력폴더]  # 최종: 6번 아치문, 열쇠구멍 1.3/1.45/1.6x 비교 + 확정본 (출력/final/)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/
 단일 배경색 + 단일 포인트색 로고(기하학 도형). 캐릭터·그라데이션 없음.
 """
@@ -275,6 +276,8 @@ def compare(items):
 
 
 def main():
+    if "--final" in sys.argv:
+        return main_final()
     if V4:
         return main_v4()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -363,6 +366,28 @@ def sd_rrect(x, y, x0, y0, x1, y1, rad):
     return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - rad
 
 
+def sd_door(x, y, f=1.0):
+    """아치문(크기 고정) + 음각 열쇠구멍(배율 f, 중심 y=0.552 기준) + 위아래 문틈."""
+    x0, x1, top, bot = 0.29, 0.71, 0.17, 0.82
+    rr = (x1 - x0) / 2
+    arch = np.minimum(sd_circle(x, y, 0.5, top + rr, rr),
+                      sd_poly(x, y, [(x0, top + rr), (x1, top + rr), (x1, bot), (x0, bot)]))
+    if f == 1.0:  # v4 원본 그대로
+        kh = sd_keyhole(x, y, 0.5, 0.50, 0.062, 0.05, 0.10, 0.665, k=0.012)
+        k_top, k_bot, hw = 0.40, 0.70, 0.006
+    else:
+        yc = 0.552
+        cy, yb = yc + (0.50 - yc) * f, yc + (0.665 - yc) * f
+        kh = sd_keyhole(x, y, 0.5, cy, 0.062 * f, 0.05 * f, 0.10 * f, yb, k=0.012 * f)
+        gap = 0.036
+        k_top, k_bot = cy - 0.062 * f - gap, yb + gap
+        hw = 0.0065 + 0.0005 * (f - 1)  # 문틈 굵기 (열쇠구멍과 함께 아주 살짝)
+    slit = np.maximum(np.abs(x - 0.5) - hw, -(y - k_bot))  # 열쇠구멍 아래 문틈
+    slit_up = np.maximum(np.abs(x - 0.5) - hw, y - k_top)  # 위쪽 문틈
+    cut = np.minimum(np.minimum(kh, slit), slit_up)
+    return np.maximum(arch, -cut)
+
+
 def logo_sdf(kind, x, y):
     """kind별 SDF(음수=칠함). 단위 정사각, 프로필 원(반지름 0.5) 안에 들어가게 설계."""
     if kind == "mono":  # 1. ㅇ + ㅅ 모노그램: 머리는 굵은 링(ㅇ), 몸통은 아래가 갈라진 ㅅ
@@ -408,21 +433,15 @@ def logo_sdf(kind, x, y):
         inner = kh + (t / 2 + 0.05)  # 외곽선과 같은 간격으로 안쪽 오프셋
         return np.minimum(outline, inner)
     if kind == "door":  # 6. 아치문 + 문틈 + 음각 열쇠구멍
-        x0, x1, top, bot = 0.29, 0.71, 0.17, 0.82
-        rr = (x1 - x0) / 2
-        arch = np.minimum(sd_circle(x, y, 0.5, top + rr, rr),
-                          sd_poly(x, y, [(x0, top + rr), (x1, top + rr), (x1, bot), (x0, bot)]))
-        kh = sd_keyhole(x, y, 0.5, 0.50, 0.062, 0.05, 0.10, 0.665, k=0.012)
-        slit = np.maximum(np.abs(x - 0.5) - 0.006, -(y - 0.70))  # 열쇠구멍 아래 문틈
-        slit_up = np.maximum(np.abs(x - 0.5) - 0.006, y - 0.40)  # 위쪽 문틈
-        cut = np.minimum(np.minimum(kh, slit), slit_up)
-        return np.maximum(arch, -cut)
+        return sd_door(x, y, 1.0)
+    if kind.startswith("door@"):  # 최종: 열쇠구멍 배율 변형 (예: door@1.45)
+        return sd_door(x, y, float(kind[5:]))
     raise ValueError(kind)
 
 
-def logo4(kind, s, fg, scale=1.0):
-    """s x s RGBA. scale<1이면 도형을 중심 기준 축소."""
-    x, y, ss = _grid(s)
+def logo4(kind, s, fg, scale=1.0, ss=2):
+    """s x s RGBA. scale<1이면 도형을 중심 기준 축소. ss=슈퍼샘플 배수."""
+    x, y, ss = _grid(s, ss)
     xs = (x - 0.5) / scale + 0.5
     ys = (y - 0.5) / scale + 0.5
     d = logo_sdf(kind, xs, ys) * scale
@@ -446,10 +465,16 @@ for _c in SETS_V4:
     _c.update(name=NAME_V2, handle="@eunmil_sangsik", tag=TAG_V2, bg=(0, 0, 0), fg=GREEN)
 
 
+def logo_hi(kind, s, fg, scale=1.0, k=4):
+    """큰 캔버스(s*k)에 그린 뒤 LANCZOS 축소 → 매끄러운 곡선."""
+    big = logo4(kind, s * k, fg, scale=scale, ss=1)
+    return big.resize((s, s), Image.LANCZOS)
+
+
 def make_profile4(c, fg=None):
     fg = fg or c["fg"]
     im = Image.new("RGB", (800, 800), c["bg"])
-    lg = logo4(c["logo"], 800, fg)
+    lg = logo_hi(c["logo"], 800, fg) if c.get("hi") else logo4(c["logo"], 800, fg)
     im.paste(lg, (0, 0), lg)
     return im
 
@@ -468,7 +493,7 @@ def make_banner4(c, fg=None):
     f_sch = font(F_MED, 38)
     nw, nh, nb = text_w(d, c["name"], f_name)
     tw, th, tb = text_w(d, c["tag"], f_tag)
-    lg = logo4(c["logo"], lsz, fg)
+    lg = logo_hi(c["logo"], lsz, fg) if c.get("hi") else logo4(c["logo"], lsz, fg)
     bb = lg.getchannel("A").getbbox()
     lw = bb[2] - bb[0]
     gap = 70
@@ -561,6 +586,32 @@ def main_v4():
         c, prof, ban = items[n - 1]
         preview(dict(c, n=f"v4-{n}"), prof, ban).save(out / f"목업_v4_{n}.jpg", quality=92)
         tones_v4(c).save(out / f"톤비교_v4_{n}.jpg", quality=92)
+    for p in sorted(out.iterdir()):
+        print(p.name, p.stat().st_size)
+
+
+# ====================== 최종: 6번 아치문, 열쇠구멍 확대 ======================
+FINAL_SCALES = [1.3, 1.45, 1.6]
+FINAL_PICK = 1.45  # 비교 후 선택한 배율
+
+
+def main_final():
+    out = OUT / "final"
+    out.mkdir(parents=True, exist_ok=True)
+    base = dict(SETS_V4[5], hi=True)
+    items = []
+    for f in [1.0] + FINAL_SCALES:
+        c = dict(base, logo="door" if f == 1.0 else f"door@{f}", n=f"{f}x",
+                 concept=("v4 원본" if f == 1.0 else "열쇠구멍 확대") + (" ★선택" if f == FINAL_PICK else ""),
+                 desc="아치문 크기·비율 동일, 열쇠구멍만 확대" if f != 1.0 else "기존 크기 (참고)")
+        items.append((c, make_profile4(c), make_banner4(c)))
+    compare_v4(items).save(out / "크기비교.jpg", quality=92)
+    c, prof, ban = next(it for it in items if it[0]["logo"] == f"door@{FINAL_PICK}")
+    prof.save(out / "profile_final.png")
+    ban.save(out / "banner_final.png", optimize=True)
+    preview(dict(c, n="최종"), prof, ban).save(out / "preview_final.jpg", quality=92)
+    # 영상 워터마크: 150x150 투명 배경, 도형을 캔버스 높이 ~90%로
+    logo_hi(c["logo"], 150, GREEN, scale=0.9 / 0.65).save(out / "logo_mark_150.png")
     for p in sorted(out.iterdir()):
         print(p.name, p.stat().st_size)
 
