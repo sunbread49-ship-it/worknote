@@ -2,6 +2,7 @@
 
   python tools/rebrand_science.py [출력폴더]          # 1차 시안 1·2·3
   python tools/rebrand_science.py --v2 [출력폴더]     # 2차 시안 A·B·C (은밀한 상식)
+  python tools/rebrand_science.py --v4 [--rec=2,6] [출력폴더]  # 4차: 초록 열쇠구멍 업그레이드 시안 1~6 (출력/v4/)
 기본 출력: /home/user/worknote/morning_1206/채널리브랜딩/
 단일 배경색 + 단일 포인트색 로고(기하학 도형). 캐릭터·그라데이션 없음.
 """
@@ -13,7 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "assets" / "fonts"
 V2 = "--v2" in sys.argv
-_args = [a for a in sys.argv[1:] if a != "--v2"]
+V4 = "--v4" in sys.argv
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = Path(_args[0]) if _args else Path("/home/user/worknote/morning_1206/채널리브랜딩")
 
 F_BLACK = str(FONT / "Pretendard-Black.otf")
@@ -273,6 +275,8 @@ def compare(items):
 
 
 def main():
+    if V4:
+        return main_v4()
     OUT.mkdir(parents=True, exist_ok=True)
     items = []
     sfx = "_v2" if V2 else ""
@@ -285,6 +289,279 @@ def main():
         items.append((c, prof, ban))
     compare(items).save(OUT / f"비교{sfx}.jpg", quality=90)
     for p in sorted(OUT.iterdir()):
+        print(p.name, p.stat().st_size)
+
+
+# ====================== 4차: 열쇠구멍 업그레이드 (SDF 렌더) ======================
+# 모든 도형을 부호 거리장(SDF, 단위 정사각 0..1, y 아래 방향)으로 정의해
+# 픽셀 단위 커버리지로 칠한다 → 어떤 크기에서도 곡선이 매끄럽고 정확한 안티에일리어싱.
+import numpy as np  # noqa: E402
+
+GREEN = (0, 210, 106)  # #00D26A
+GREENS = {"기존 (0,200,90)": (0, 200, 90), "#00D26A": (0, 210, 106), "#1ED760": (30, 215, 96)}
+
+
+def _grid(s, ss=2):
+    n = s * ss
+    v = (np.arange(n) + 0.5) / n
+    x, y = np.meshgrid(v, v)
+    return x, y, ss
+
+
+def sd_circle(x, y, cx, cy, r):
+    return np.hypot(x - cx, y - cy) - r
+
+
+def sd_poly(x, y, pts):
+    """Inigo Quilez sdPolygon (임의 단순 다각형)."""
+    pts = np.asarray(pts, float)
+    d = (x - pts[0, 0]) ** 2 + (y - pts[0, 1]) ** 2
+    sgn = np.ones_like(x)
+    n = len(pts)
+    for i in range(n):
+        j = i - 1
+        vi, vj = pts[i], pts[j]
+        ex, ey = vj - vi
+        wx, wy = x - vi[0], y - vi[1]
+        t = np.clip((wx * ex + wy * ey) / (ex * ex + ey * ey), 0, 1)
+        bx, by = wx - ex * t, wy - ey * t
+        d = np.minimum(d, bx * bx + by * by)
+        c1 = y >= vi[1]
+        c2 = y < vj[1]
+        c3 = ex * wy > ey * wx
+        flip = (c1 & c2 & c3) | (~c1 & ~c2 & ~c3)
+        sgn = np.where(flip, -sgn, sgn)
+    return sgn * np.sqrt(d)
+
+
+def sd_seg(x, y, a, b, t):
+    ax, ay = a
+    bx, by = b
+    ex, ey = bx - ax, by - ay
+    h = np.clip(((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey), 0, 1)
+    return np.hypot(x - ax - ex * h, y - ay - ey * h) - t / 2
+
+
+def smin(a, b, k):
+    if k <= 0:
+        return np.minimum(a, b)
+    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
+    return b * (1 - h) + a * h - k * h * (1 - h)
+
+
+def sd_keyhole(x, y, cx, cy, r, wt, wb, yb, k=0.0):
+    """원(cx,cy,r) + 사다리꼴(윗변 wt@cy, 아랫변 wb@yb), k=접합부 필렛."""
+    c = sd_circle(x, y, cx, cy, r)
+    t = sd_poly(x, y, [(cx - wt / 2, cy), (cx + wt / 2, cy), (cx + wb / 2, yb), (cx - wb / 2, yb)])
+    return smin(c, t, k)
+
+
+def sd_rrect(x, y, x0, y0, x1, y1, rad):
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    hx, hy = (x1 - x0) / 2 - rad, (y1 - y0) / 2 - rad
+    qx, qy = np.abs(x - cx) - hx, np.abs(y - cy) - hy
+    return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - rad
+
+
+def logo_sdf(kind, x, y):
+    """kind별 SDF(음수=칠함). 단위 정사각, 프로필 원(반지름 0.5) 안에 들어가게 설계."""
+    if kind == "mono":  # 1. ㅇ + ㅅ 모노그램: 머리는 굵은 링(ㅇ), 몸통은 아래가 갈라진 ㅅ
+        cx, cy, r, t = 0.5, 0.335, 0.15, 0.095
+        ring = np.abs(sd_circle(x, y, cx, cy, r)) - t / 2
+        top, bot = cy + r - 0.02, 0.80
+        body = sd_poly(x, y, [(cx - 0.06, top), (cx + 0.06, top), (cx + 0.185, bot), (cx - 0.185, bot)])
+        body = np.maximum(body, -(np.hypot(x - cx, y - cy) - (r - t / 2)))  # 링 안쪽 비움
+        notch = sd_poly(x, y, [(cx, 0.655), (cx + 0.06, bot + 0.01), (cx - 0.06, bot + 0.01)])
+        body = np.maximum(body, -notch)
+        return np.minimum(ring, smin(body, ring, 0.0))
+    if kind == "seal":  # 2. 원형 씰: 바깥 라인 + 꽉 찬 원판에 음각 열쇠구멍
+        outer = np.abs(sd_circle(x, y, 0.5, 0.5, 0.405)) - 0.011
+        disc = sd_circle(x, y, 0.5, 0.5, 0.355)
+        kh = sd_keyhole(x, y, 0.5, 0.43, 0.088, 0.07, 0.135, 0.665, k=0.018)
+        return np.minimum(outer, np.maximum(disc, -kh))
+    if kind == "beam":  # 3. 빛이 새는 열쇠구멍: 머리 원 둘레로 방사형 빛살
+        cx, cy, r = 0.5, 0.43, 0.115
+        kh = sd_keyhole(x, y, cx, cy, r, 0.09, 0.17, 0.69, k=0.02)
+        rays = np.full_like(x, 9.0)
+        r0, r1, t = r + 0.07, r + 0.15, 0.036
+        for ang in range(-180, 1, 30):  # 위쪽 반원에 7줄
+            ca, sa = np.cos(np.radians(ang)), np.sin(np.radians(ang))
+            rays = np.minimum(rays, sd_seg(x, y, (cx + r0 * ca, cy + r0 * sa), (cx + r1 * ca, cy + r1 * sa), t))
+        return np.minimum(kh, rays)
+    if kind == "quest":  # 4. 열쇠구멍 + 물음표
+        cx, cy, r, t = 0.5, 0.33, 0.135, 0.085
+        ring = np.abs(sd_circle(x, y, cx, cy, r)) - t / 2
+        # 왼쪽 아래 틈: 줄기 왼쪽 경계(x=cx-t/2)와 165도 방사선 사이를 잘라냄
+        nx, ny = np.sin(np.radians(165)), -np.cos(np.radians(165))
+        gap = np.maximum(x - (cx - t / 2), -((x - cx) * nx + (y - cy) * ny))
+        ring = np.maximum(np.abs(sd_circle(x, y, cx, cy, r)) - t / 2, -gap)
+        stem = sd_poly(x, y, [(cx - t / 2, cy + r - 0.01), (cx + t / 2, cy + r - 0.01),
+                              (cx + 0.07, 0.665), (cx - 0.07, 0.665)])
+        stem = np.maximum(stem, -(np.hypot(x - cx, y - cy) - (r - t / 2)))  # 고리 안쪽 침범 방지
+        dot = sd_circle(x, y, cx, 0.765, 0.045)
+        return np.minimum(np.minimum(ring, stem), dot)
+    if kind == "line":  # 5. 라인 아트: 열쇠구멍 외곽선 + 안쪽 솔리드 (인라인)
+        cx, cy, r = 0.5, 0.36, 0.168
+        kh = sd_keyhole(x, y, cx, cy, r, 0.15, 0.30, 0.80, k=0.03)
+        t = 0.034
+        outline = np.abs(kh) - t / 2
+        inner = kh + (t / 2 + 0.05)  # 외곽선과 같은 간격으로 안쪽 오프셋
+        return np.minimum(outline, inner)
+    if kind == "door":  # 6. 아치문 + 문틈 + 음각 열쇠구멍
+        x0, x1, top, bot = 0.29, 0.71, 0.17, 0.82
+        rr = (x1 - x0) / 2
+        arch = np.minimum(sd_circle(x, y, 0.5, top + rr, rr),
+                          sd_poly(x, y, [(x0, top + rr), (x1, top + rr), (x1, bot), (x0, bot)]))
+        kh = sd_keyhole(x, y, 0.5, 0.50, 0.062, 0.05, 0.10, 0.665, k=0.012)
+        slit = np.maximum(np.abs(x - 0.5) - 0.006, -(y - 0.70))  # 열쇠구멍 아래 문틈
+        slit_up = np.maximum(np.abs(x - 0.5) - 0.006, y - 0.40)  # 위쪽 문틈
+        cut = np.minimum(np.minimum(kh, slit), slit_up)
+        return np.maximum(arch, -cut)
+    raise ValueError(kind)
+
+
+def logo4(kind, s, fg, scale=1.0):
+    """s x s RGBA. scale<1이면 도형을 중심 기준 축소."""
+    x, y, ss = _grid(s)
+    xs = (x - 0.5) / scale + 0.5
+    ys = (y - 0.5) / scale + 0.5
+    d = logo_sdf(kind, xs, ys) * scale
+    px = 1.0 / (s * ss)
+    cov = np.clip(0.5 - d / px, 0, 1)
+    cov = cov.reshape(s, ss, s, ss).mean(axis=(1, 3))
+    out = Image.new("RGBA", (s, s), fg + (0,))
+    out.putalpha(Image.fromarray((cov * 255 + 0.5).astype(np.uint8), "L"))
+    return out
+
+
+SETS_V4 = [
+    dict(n=1, logo="mono", nm="white", concept="ㅇ+ㅅ 모노그램", desc="굵은 링(ㅇ) + 아래가 갈라진 몸통(ㅅ) - 채널명 이니셜이 숨어 있음"),
+    dict(n=2, logo="seal", nm="white", concept="원형 씰", desc="얇은 바깥 링 + 꽉 찬 원판에 음각 열쇠구멍 - 배지·인장 느낌"),
+    dict(n=3, logo="beam", nm="green", concept="열쇠구멍 속 빛", desc="열쇠구멍에서 새어 나오는 빛살 - 들여다보면 보인다 (전구=깨달음 연상)"),
+    dict(n=4, logo="quest", nm="white", concept="열쇠구멍 + 물음표", desc="머리 원이 물음표 고리로 열리고 몸통이 사다리꼴 - 궁금증"),
+    dict(n=5, logo="line", nm="green", concept="인라인 라인아트", desc="균일 두께 외곽선 + 같은 간격의 안쪽 솔리드 - 미니멀 브랜드"),
+    dict(n=6, logo="door", nm="white", concept="아치문 열쇠구멍", desc="아치형 문 실루엣 + 문틈 + 음각 열쇠구멍 - 닫힌 문 너머"),
+]
+for _c in SETS_V4:
+    _c.update(name=NAME_V2, handle="@eunmil_sangsik", tag=TAG_V2, bg=(0, 0, 0), fg=GREEN)
+
+
+def make_profile4(c, fg=None):
+    fg = fg or c["fg"]
+    im = Image.new("RGB", (800, 800), c["bg"])
+    lg = logo4(c["logo"], 800, fg)
+    im.paste(lg, (0, 0), lg)
+    return im
+
+
+def make_banner4(c, fg=None):
+    fg = fg or c["fg"]
+    W, H = 2560, 1440
+    im = Image.new("RGB", (W, H), c["bg"])
+    d = ImageDraw.Draw(im)
+    white = (242, 242, 242)
+    name_fill = fg if c["nm"] == "green" else white
+    sub = (200, 200, 200) if c["nm"] == "white" else white
+    lsz = 400  # 로고 캔버스(도형은 약 0.66 → 실제 ~265px)
+    f_name = font(F_BLACK, 150)
+    f_tag = font(F_BOLD, 52)
+    f_sch = font(F_MED, 38)
+    nw, nh, nb = text_w(d, c["name"], f_name)
+    tw, th, tb = text_w(d, c["tag"], f_tag)
+    lg = logo4(c["logo"], lsz, fg)
+    bb = lg.getchannel("A").getbbox()
+    lw = bb[2] - bb[0]
+    gap = 70
+    block_w = lw + gap + max(nw, tw)
+    x0 = (W - block_w) // 2
+    im.paste(lg, (x0 - bb[0], (H - lsz) // 2), lg)
+    tx = x0 + lw + gap
+    total_h = nh + 36 + th + 30 + 40
+    ty = (H - total_h) // 2
+    d.text((tx - nb[0], ty - nb[1]), c["name"], font=f_name, fill=name_fill)
+    y2 = ty + nh + 36
+    d.text((tx - tb[0], y2 - tb[1]), c["tag"], font=f_tag, fill=sub)
+    y3 = y2 + th + 30
+    d.rectangle((tx, y3 + 10, tx + 22, y3 + 32), fill=fg)
+    d.text((tx + 38, y3), SCHED, font=f_sch, fill=sub)
+    assert x0 >= 507 and tx + max(nw, tw) <= 2053, (x0, tx + max(nw, tw))
+    return im
+
+
+def compare_v4(items):
+    cols, rows = 3, 2
+    cw, rh = 820, 820
+    W, H = cw * cols, rh * rows + 20
+    sheet = Image.new("RGB", (W, H), (236, 236, 236))
+    d = ImageDraw.Draw(sheet)
+    ft, fd, fl = font(F_BLACK, 48), font(F_MED, 24), font(F_BOLD, 22)
+    for i, (c, prof, ban) in enumerate(items):
+        x = (i % cols) * cw + 30
+        y = (i // cols) * rh + 30
+        d.text((x, y), f"{c['n']}. {c['concept']}", font=ft, fill=(20, 20, 20))
+        d.text((x, y + 66), c["desc"], font=fd, fill=(90, 90, 90))
+        p = circle(prof, 380)
+        sheet.paste(p, (x, y + 120), p)
+        # 축소본: 밝은 / 어두운 배경
+        for j, bgc in enumerate([(255, 255, 255), (15, 15, 15)]):
+            bx, by = x + 410, y + 120 + j * 195
+            d.rounded_rectangle((bx, by, bx + 340, by + 180), radius=16, fill=bgc)
+            q = circle(prof, 88)
+            sheet.paste(q, (bx + 24, by + 46), q)
+            q = circle(prof, 36)
+            sheet.paste(q, (bx + 150, by + 72), q)
+            tc = (40, 40, 40) if j == 0 else (220, 220, 220)
+            d.text((bx + 24, by + 12), "88px", font=fl, fill=tc)
+            d.text((bx + 150, by + 40), "36px", font=fl, fill=tc)
+            # 영상 목록 아바타 맥락: 36px 옆 회색 제목 줄
+            d.rounded_rectangle((bx + 198, by + 78, bx + 320, by + 92), radius=6,
+                                fill=(200, 200, 200) if j == 0 else (70, 70, 70))
+            d.rounded_rectangle((bx + 198, by + 100, bx + 290, by + 110), radius=5,
+                                fill=(225, 225, 225) if j == 0 else (50, 50, 50))
+        bw = cw - 60
+        crop = ban.crop((507, 508, 2053, 931)).resize((bw, int(bw * 423 / 1546)), Image.LANCZOS)
+        d.text((x, y + 530), "모바일 배너 (안전영역 1546x423)", font=fl, fill=(90, 90, 90))
+        sheet.paste(crop, (x, y + 562))
+    return sheet
+
+
+def tones_v4(c):
+    """추천안의 초록 톤 비교 (기존 / #00D26A / #1ED760)."""
+    W, H = 2400, 660
+    sheet = Image.new("RGB", (W, H), (236, 236, 236))
+    d = ImageDraw.Draw(sheet)
+    for i, (lab, g) in enumerate(GREENS.items()):
+        x = i * 800 + 30
+        d.text((x, 24), f"{c['n']}. {c['concept']}  -  {lab}", font=font(F_BLACK, 40), fill=(20, 20, 20))
+        p = circle(make_profile4(c, g), 300)
+        sheet.paste(p, (x, 90), p)
+        q = circle(make_profile4(c, g), 88)
+        sheet.paste(q, (x + 340, 110), q)
+        q = circle(make_profile4(c, g), 36)
+        sheet.paste(q, (x + 460, 136), q)
+        ban = make_banner4(c, g)
+        crop = ban.crop((507, 508, 2053, 931)).resize((740, int(740 * 423 / 1546)), Image.LANCZOS)
+        sheet.paste(crop, (x, 420))
+    return sheet
+
+
+def main_v4():
+    out = OUT / "v4"
+    out.mkdir(parents=True, exist_ok=True)
+    items = []
+    for c in SETS_V4:
+        prof = make_profile4(c)
+        ban = make_banner4(c)
+        prof.save(out / f"profile_v4_{c['n']}.png")
+        ban.save(out / f"banner_v4_{c['n']}.png", optimize=True)
+        items.append((c, prof, ban))
+    compare_v4(items).save(out / "비교_v4.jpg", quality=92)
+    rec = [int(n) for a in sys.argv if a.startswith("--rec=") for n in a[6:].split(",")] or [2, 6]
+    for n in rec:
+        c, prof, ban = items[n - 1]
+        preview(dict(c, n=f"v4-{n}"), prof, ban).save(out / f"목업_v4_{n}.jpg", quality=92)
+        tones_v4(c).save(out / f"톤비교_v4_{n}.jpg", quality=92)
+    for p in sorted(out.iterdir()):
         print(p.name, p.stat().st_size)
 
 
