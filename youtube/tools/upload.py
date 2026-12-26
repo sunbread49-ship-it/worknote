@@ -208,7 +208,7 @@ def main():
         import yaml as _y
         _ep = Path(a.episode); _ep = _ep if _ep.is_dir() else Path("episodes") / a.episode
         _nm = ((_y.safe_load((_ep / "episode.yaml").read_text(encoding="utf-8")) or {}).get("channel") or {}).get("name", "")
-        if "지식창고" in str(_nm):
+        if "지식창고" in str(_nm) or "은밀한" in str(_nm):   # 12/26 지식 채널명 변경(은밀한 상식)
             CHANNEL = "SCIENCE"; print("  채널 자동 선택: 악어새 지식창고 (yaml channel.name)")
     if a.file:
         when = dt.datetime.fromisoformat(a.publish_at).replace(tzinfo=KST) if a.publish_at else None
