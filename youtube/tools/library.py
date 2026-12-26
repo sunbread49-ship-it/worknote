@@ -270,6 +270,16 @@ EXTRA = [  # (표시 이름, 경로)
 ]
 if FINAL_ONLY:
     EXTRA = []  # 지난 업로드 일정표도 숨김(주기 바뀜)
+    # 12/26 삭제 · 보류 편은 자료실에서 숨김(해외여행 삭제 · 노보 보류 · 신정 보류 · 옛 삼성) + 업로드된 편은 실제 유튜브 제목으로
+    _DROP = ("sci29_travel_ban", "ep056_novo_minus74", "sci27_lost_newyear", "sci34_samsung_noodle")
+    EPS = [x for x in EPS if x[0].split("@")[0] not in _DROP]
+    _U = json.load(open(ROOT / "uploads.json"))
+    EPS = [(e, c, ((_U.get(e.split("@")[0]) or {}).get("long") or {}).get("title") or t, th, m) for (e, c, t, th, m) in EPS]
+    _MEMO = {  # 12/26 업로드 끝난 새 편 메모 최신화
+        "sci36_networth_rank": "✅ 12/26 업로드 완료 · 비공개 → 1/5(화) 17:50 공개 · 쇼츠 1/5 18:20 · 1/6 21:20 · 썸네일 A 업로드 기본 / B(하이닉스 정문) · C(40대 중 상위 몇 %?)는 스튜디오 '테스트 및 비교'에 직접 등록",
+        "sci37_pension_2027": "✅ 12/26 업로드 완료 · 비공개 → 1/7(목) 17:50 공개 · 쇼츠 1/7 18:20 · 1/8 21:20 · 썸네일 A(27년 미룬 청구서 · 빨간 박스 뺌) 업로드 기본 / B(손해임? 50대는 ?배) · C(2027년 월 ? · 계단 ?)는 스튜디오 '테스트 및 비교'에 직접 등록",
+    }
+    EPS = [(e, c, t, th, _MEMO.get(e.split("@")[0], m)) for (e, c, t, th, m) in EPS]
 UPCOMING_PDF = True  # 공개 전 편만 PDF 포함(용량 64MB 제한)
 
 
