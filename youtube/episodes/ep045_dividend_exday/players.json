@@ -1,0 +1,5 @@
+[{"name": "삼성전자", "file": "samsung", "dart": "삼성전자", "split": ["2018-05-04", 50]},
+ {"name": "현대차", "file": "hyundai", "dart": "현대자동차"},
+ {"name": "KT&G", "file": "ktng", "dart": "케이티앤지"},
+ {"name": "하나금융", "file": "hana", "dart": "하나금융지주"},
+ {"name": "기업은행", "file": "ibk", "dart": "기업은행"}]

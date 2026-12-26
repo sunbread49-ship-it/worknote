@@ -1,0 +1,527 @@
+{
+ "asof": "2026-12-09",
+ "paid": 18000.0,
+ "us": {
+  "end": "2026-12-09",
+  "A": 95949,
+  "B": 92346,
+  "C": 87440,
+  "yearly": [
+   {
+    "year": 2007,
+    "jan_buy": "2007-01-03",
+    "jan_ret_in_year": 6.4,
+    "next_jan": "2008-01-02"
+   },
+   {
+    "year": 2008,
+    "jan_buy": "2008-01-02",
+    "jan_ret_in_year": -14.1,
+    "next_jan": "2009-01-02"
+   },
+   {
+    "year": 2009,
+    "jan_buy": "2009-01-02",
+    "jan_ret_in_year": 8.3,
+    "next_jan": "2010-01-04"
+   },
+   {
+    "year": 2010,
+    "jan_buy": "2010-01-04",
+    "jan_ret_in_year": 11.3,
+    "next_jan": "2011-01-03"
+   },
+   {
+    "year": 2011,
+    "jan_buy": "2011-01-03",
+    "jan_ret_in_year": 3.9,
+    "next_jan": "2012-01-03"
+   },
+   {
+    "year": 2012,
+    "jan_buy": "2012-01-03",
+    "jan_ret_in_year": 6.1,
+    "next_jan": "2013-01-02"
+   },
+   {
+    "year": 2013,
+    "jan_buy": "2013-01-02",
+    "jan_ret_in_year": 28.0,
+    "next_jan": "2014-01-02"
+   },
+   {
+    "year": 2014,
+    "jan_buy": "2014-01-02",
+    "jan_ret_in_year": 19.0,
+    "next_jan": "2015-01-02"
+   },
+   {
+    "year": 2015,
+    "jan_buy": "2015-01-02",
+    "jan_ret_in_year": 7.3,
+    "next_jan": "2016-01-04"
+   },
+   {
+    "year": 2016,
+    "jan_buy": "2016-01-04",
+    "jan_ret_in_year": 14.8,
+    "next_jan": "2017-01-03"
+   },
+   {
+    "year": 2017,
+    "jan_buy": "2017-01-03",
+    "jan_ret_in_year": 6.8,
+    "next_jan": "2018-01-02"
+   },
+   {
+    "year": 2018,
+    "jan_buy": "2018-01-02",
+    "jan_ret_in_year": -0.5,
+    "next_jan": "2019-01-02"
+   },
+   {
+    "year": 2019,
+    "jan_buy": "2019-01-02",
+    "jan_ret_in_year": 35.3,
+    "next_jan": "2020-01-02"
+   },
+   {
+    "year": 2020,
+    "jan_buy": "2020-01-02",
+    "jan_ret_in_year": 10.0,
+    "next_jan": "2021-01-04"
+   },
+   {
+    "year": 2021,
+    "jan_buy": "2021-01-04",
+    "jan_ret_in_year": 43.4,
+    "next_jan": "2022-01-03"
+   },
+   {
+    "year": 2022,
+    "jan_buy": "2022-01-03",
+    "jan_ret_in_year": -13.9,
+    "next_jan": "2023-01-03"
+   },
+   {
+    "year": 2023,
+    "jan_buy": "2023-01-03",
+    "jan_ret_in_year": 28.7,
+    "next_jan": "2024-01-02"
+   },
+   {
+    "year": 2024,
+    "jan_buy": "2024-01-02",
+    "jan_ret_in_year": 42.7,
+    "next_jan": "2025-01-02"
+   },
+   {
+    "year": 2025,
+    "jan_buy": "2025-01-02",
+    "jan_ret_in_year": 15.8,
+    "next_jan": "2026-01-02"
+   },
+   {
+    "year": 2026,
+    "jan_buy": "2026-01-02",
+    "jan_ret_in_year": -2.5,
+    "next_jan": null
+   }
+  ],
+  "per_year": [
+   {
+    "year": 2007,
+    "jan": 9410,
+    "dec": 8910,
+    "dec_wins": false
+   },
+   {
+    "year": 2008,
+    "jan": 8910,
+    "dec": 9637,
+    "dec_wins": true
+   },
+   {
+    "year": 2009,
+    "jan": 9637,
+    "dec": 8865,
+    "dec_wins": false
+   },
+   {
+    "year": 2010,
+    "jan": 8865,
+    "dec": 7926,
+    "dec_wins": false
+   },
+   {
+    "year": 2011,
+    "jan": 7926,
+    "dec": 7604,
+    "dec_wins": false
+   },
+   {
+    "year": 2012,
+    "jan": 7604,
+    "dec": 6985,
+    "dec_wins": false
+   },
+   {
+    "year": 2013,
+    "jan": 6985,
+    "dec": 5535,
+    "dec_wins": false
+   },
+   {
+    "year": 2014,
+    "jan": 5535,
+    "dec": 4600,
+    "dec_wins": false
+   },
+   {
+    "year": 2015,
+    "jan": 4600,
+    "dec": 4266,
+    "dec_wins": false
+   },
+   {
+    "year": 2016,
+    "jan": 4266,
+    "dec": 3679,
+    "dec_wins": false
+   },
+   {
+    "year": 2017,
+    "jan": 3679,
+    "dec": 3446,
+    "dec_wins": false
+   },
+   {
+    "year": 2018,
+    "jan": 3446,
+    "dec": 3440,
+    "dec_wins": false
+   },
+   {
+    "year": 2019,
+    "jan": 3440,
+    "dec": 2512,
+    "dec_wins": false
+   },
+   {
+    "year": 2020,
+    "jan": 2512,
+    "dec": 2326,
+    "dec_wins": false
+   },
+   {
+    "year": 2021,
+    "jan": 2326,
+    "dec": 1609,
+    "dec_wins": false
+   },
+   {
+    "year": 2022,
+    "jan": 1609,
+    "dec": 1861,
+    "dec_wins": true
+   },
+   {
+    "year": 2023,
+    "jan": 1861,
+    "dec": 1444,
+    "dec_wins": false
+   },
+   {
+    "year": 2024,
+    "jan": 1444,
+    "dec": 1018,
+    "dec_wins": false
+   },
+   {
+    "year": 2025,
+    "jan": 1018,
+    "dec": 878,
+    "dec_wins": false
+   }
+  ]
+ },
+ "kr": {
+  "end": "2026-12-09",
+  "A": 46223,
+  "B": 44547,
+  "C": 43824,
+  "yearly": [
+   {
+    "year": 2007,
+    "jan_buy": "2007-01-02",
+    "jan_ret_in_year": 32.2,
+    "next_jan": "2008-01-02"
+   },
+   {
+    "year": 2008,
+    "jan_buy": "2008-01-02",
+    "jan_ret_in_year": -39.3,
+    "next_jan": "2009-01-02"
+   },
+   {
+    "year": 2009,
+    "jan_buy": "2009-01-02",
+    "jan_ret_in_year": 45.4,
+    "next_jan": "2010-01-04"
+   },
+   {
+    "year": 2010,
+    "jan_buy": "2010-01-04",
+    "jan_ret_in_year": 20.9,
+    "next_jan": "2011-01-03"
+   },
+   {
+    "year": 2011,
+    "jan_buy": "2011-01-03",
+    "jan_ret_in_year": -11.8,
+    "next_jan": "2012-01-02"
+   },
+   {
+    "year": 2012,
+    "jan_buy": "2012-01-02",
+    "jan_ret_in_year": 9.3,
+    "next_jan": "2013-01-02"
+   },
+   {
+    "year": 2013,
+    "jan_buy": "2013-01-02",
+    "jan_ret_in_year": -1.0,
+    "next_jan": "2014-01-02"
+   },
+   {
+    "year": 2014,
+    "jan_buy": "2014-01-02",
+    "jan_ret_in_year": -2.6,
+    "next_jan": "2015-01-02"
+   },
+   {
+    "year": 2015,
+    "jan_buy": "2015-01-02",
+    "jan_ret_in_year": 1.8,
+    "next_jan": "2016-01-04"
+   },
+   {
+    "year": 2016,
+    "jan_buy": "2016-01-04",
+    "jan_ret_in_year": 5.6,
+    "next_jan": "2017-01-02"
+   },
+   {
+    "year": 2017,
+    "jan_buy": "2017-01-02",
+    "jan_ret_in_year": 21.8,
+    "next_jan": "2018-01-02"
+   },
+   {
+    "year": 2018,
+    "jan_buy": "2018-01-02",
+    "jan_ret_in_year": -17.7,
+    "next_jan": "2019-01-02"
+   },
+   {
+    "year": 2019,
+    "jan_buy": "2019-01-02",
+    "jan_ret_in_year": 9.3,
+    "next_jan": "2020-01-02"
+   },
+   {
+    "year": 2020,
+    "jan_buy": "2020-01-02",
+    "jan_ret_in_year": 32.1,
+    "next_jan": "2021-01-04"
+   },
+   {
+    "year": 2021,
+    "jan_buy": "2021-01-04",
+    "jan_ret_in_year": 1.1,
+    "next_jan": "2022-01-03"
+   },
+   {
+    "year": 2022,
+    "jan_buy": "2022-01-03",
+    "jan_ret_in_year": -25.2,
+    "next_jan": "2023-01-02"
+   },
+   {
+    "year": 2023,
+    "jan_buy": "2023-01-02",
+    "jan_ret_in_year": 19.3,
+    "next_jan": "2024-01-02"
+   },
+   {
+    "year": 2024,
+    "jan_buy": "2024-01-02",
+    "jan_ret_in_year": -10.1,
+    "next_jan": "2025-01-02"
+   },
+   {
+    "year": 2025,
+    "jan_buy": "2025-01-02",
+    "jan_ret_in_year": 75.7,
+    "next_jan": "2026-01-02"
+   },
+   {
+    "year": 2026,
+    "jan_buy": "2026-01-02",
+    "jan_ret_in_year": 22.1,
+    "next_jan": null
+   }
+  ],
+  "per_year": [
+   {
+    "year": 2007,
+    "jan": 3299,
+    "dec": 2555,
+    "dec_wins": false
+   },
+   {
+    "year": 2008,
+    "jan": 2555,
+    "dec": 4091,
+    "dec_wins": true
+   },
+   {
+    "year": 2009,
+    "jan": 4091,
+    "dec": 2792,
+    "dec_wins": false
+   },
+   {
+    "year": 2010,
+    "jan": 2792,
+    "dec": 2287,
+    "dec_wins": false
+   },
+   {
+    "year": 2011,
+    "jan": 2287,
+    "dec": 2592,
+    "dec_wins": true
+   },
+   {
+    "year": 2012,
+    "jan": 2592,
+    "dec": 2331,
+    "dec_wins": false
+   },
+   {
+    "year": 2013,
+    "jan": 2331,
+    "dec": 2407,
+    "dec_wins": true
+   },
+   {
+    "year": 2014,
+    "jan": 2407,
+    "dec": 2458,
+    "dec_wins": true
+   },
+   {
+    "year": 2015,
+    "jan": 2458,
+    "dec": 2468,
+    "dec_wins": true
+   },
+   {
+    "year": 2016,
+    "jan": 2468,
+    "dec": 2337,
+    "dec_wins": false
+   },
+   {
+    "year": 2017,
+    "jan": 2337,
+    "dec": 1909,
+    "dec_wins": false
+   },
+   {
+    "year": 2018,
+    "jan": 1909,
+    "dec": 2356,
+    "dec_wins": true
+   },
+   {
+    "year": 2019,
+    "jan": 2356,
+    "dec": 2177,
+    "dec_wins": false
+   },
+   {
+    "year": 2020,
+    "jan": 2177,
+    "dec": 1608,
+    "dec_wins": false
+   },
+   {
+    "year": 2021,
+    "jan": 1608,
+    "dec": 1584,
+    "dec_wins": false
+   },
+   {
+    "year": 2022,
+    "jan": 1584,
+    "dec": 2127,
+    "dec_wins": true
+   },
+   {
+    "year": 2023,
+    "jan": 2127,
+    "dec": 1773,
+    "dec_wins": false
+   },
+   {
+    "year": 2024,
+    "jan": 1773,
+    "dec": 1974,
+    "dec_wins": true
+   },
+   {
+    "year": 2025,
+    "jan": 1974,
+    "dec": 1099,
+    "dec_wins": false
+   }
+  ]
+ },
+ "deposit": 23353,
+ "worst": {
+  "us": [
+   [
+    773,
+    2008
+   ],
+   [
+    774,
+    2022
+   ],
+   [
+    896,
+    2018
+   ]
+  ],
+  "kr": [
+   [
+    546,
+    2008
+   ],
+   [
+    673,
+    2022
+   ],
+   [
+    741,
+    2018
+   ]
+  ]
+ },
+ "refund": {
+  "16.5": 2970.0,
+  "13.2": 2376.0
+ }
+}
