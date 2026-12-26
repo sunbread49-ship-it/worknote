@@ -129,16 +129,16 @@ def make_A():
 
 # ── B · 구어체형(성과급 훅 · v2) ─────────────────────────────
 def make_B():
-    ph = fill("nr_won", focus=(0.6, 0.5), zoom=1.05)
-    im = ImageEnhance.Brightness(ImageEnhance.Color(ph).enhance(0.75)).enhance(0.45)
-    photo_card(im, "nr_memory", (1290, 560), (520, 340), tilt=5)
+    # 12/26 사용자 '뒷배경 촌스럽다' → 밤 사무실 빌딩 실사(nr_office_night) · 메모리 카드 제거
+    ph = fill("nr_office_night", focus=(0.5, 0.5), zoom=1.05)
+    im = ImageEnhance.Brightness(ImageEnhance.Color(ph).enhance(0.9)).enhance(0.55)
     words(im, (60, 40), [("하이닉스 성과급 ", WHT), ("1.5억", YEL)], 182, stroke=12, scol=BLK, maxw=1800)
     rec("B", "하이닉스 성과급 1.5억", 182)
     e = words(im, (60, 300), [("이 정도면 상위", WHT)], 182, stroke=12, scol=BLK)
     rec("B", "이 정도면 상위", 182)
     hide(im, e[2] + 50, 300, "10%", 182, seed=35)
     pen(im, (110, 600), "그럼 나는?", 150, col=YEL, tilt=-6, edge=BLK)
-    credit(im, "성과급: 연봉 1억 가정 · 뉴시스 2026.2.4 · 사진: HeungSoon · cliffsmith23, Pixabay")
+    credit(im, "성과급: 연봉 1억 가정 · 뉴시스 2026.2.4 · 사진: barbaracascao, Pixabay")
     return grain(im, 5)
 
 
