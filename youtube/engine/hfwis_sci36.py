@@ -151,6 +151,7 @@ def t_nwbook(v, th, dur):
     X, Y, Wd = v.get("bx", 300), v.get("by", 170), v.get("bw", 1320)
     rows = v.get("rows", [])
     lh = v.get("lh", 118)
+    w1, w3, mfs = v.get("w1", 300), v.get("w3", 440), v.get("mfs", 40)   # 12/26 v2: 계산식 카드용 열 너비 · 적요 글자
     Hh = 150 + lh * max(4, len(rows))
     body = _veil(v)
     body += (f'<div id="bk" class="abs" style="left:{X}px;top:{Y}px;width:{Wd}px;height:{Hh}px;background:{PAPER};border-radius:10px;'
@@ -159,7 +160,7 @@ def t_nwbook(v, th, dur):
              f'<div class="abs" style="left:40px;top:20px;{H};font-size:46px;color:#fff;white-space:nowrap">{_esc(v.get("title", "보통예금 거래내역"))}</div>'
              f'<div class="abs" style="right:40px;top:30px;{M};font-size:30px;color:rgba(255,255,255,.85);white-space:nowrap">{_esc(v.get("sub", ""))}</div>'
              f'<div class="abs" style="left:40px;right:40px;top:108px;display:flex;{M};font-size:28px;color:#5A6B80">'
-             f'<div style="width:300px">{_esc(v.get("c1", "구분"))}</div><div style="flex:1">{_esc(v.get("c2", "적요"))}</div><div style="width:440px;text-align:right">{_esc(v.get("c3", "금액"))}</div></div>')
+             f'<div style="width:{w1}px">{_esc(v.get("c1", "구분"))}</div><div style="flex:1">{_esc(v.get("c2", "적요"))}</div><div style="width:{w3}px;text-align:right">{_esc(v.get("c3", "금액"))}</div></div>')
     for i in range(max(4, len(rows))):
         yy = 150 + i * lh
         body += f'<div class="abs" style="left:30px;right:30px;top:{yy + lh - 4}px;height:2px;background:rgba(31,78,140,.25)"></div>'
@@ -171,9 +172,9 @@ def t_nwbook(v, th, dur):
         hi = (f'<div class="abs" id="bhi{i}" style="left:{X + 30}px;top:{yy + 18}px;width:{Wd - 60}px;height:{lh - 34}px;background:rgba(242,193,78,.55);'
               f'transform-origin:0 50%;transform:scaleX(0)"></div>') if r.get("hi") else ""
         body += (hi + f'<div id="br{i}" class="abs" style="left:{X + 40}px;top:{yy + 14}px;width:{Wd - 80}px;display:flex;align-items:center;opacity:0">'
-                 f'<div style="width:300px;{M};font-size:40px;color:{INK};white-space:nowrap">{_esc(r.get("d", ""))}</div>'
-                 f'<div style="flex:1;{M};font-size:40px;color:{INK};white-space:nowrap">{_esc(r.get("memo", ""))}</div>'
-                 f'<div style="width:440px;text-align:right;{DN};font-size:{r.get("fs", 66)}px;color:{col};white-space:nowrap">{_esc(r.get("amt", ""))}</div></div>')
+                 f'<div style="width:{w1}px;{M};font-size:{r.get("dfs", 40)}px;color:{_c(r.get("dcol", INK), INK)};white-space:nowrap">{_esc(r.get("d", ""))}</div>'
+                 f'<div style="flex:1;{M};font-size:{mfs}px;color:{INK};white-space:nowrap">{_esc(r.get("memo", ""))}</div>'
+                 f'<div style="width:{w3}px;text-align:right;{DN};font-size:{r.get("fs", 66)}px;color:{col};white-space:nowrap">{_esc(r.get("amt", ""))}</div></div>')
         T = r.get("T", .6 + i * .9)
         js += f'tl.fromTo("#br{i}",{{opacity:0,x:-16}},{{opacity:1,x:0,duration:.28,ease:"steps(4)"}},{T:.3f});\n'
         if r.get("hi"):
