@@ -1,5 +1,5 @@
 """원음 클립 자리표시 + 받을 영상 목록 (12/26 sci34b 삼성 3대 편) → assets/foreign_raw/*.mp4 (1280x720 · 30fps · AAC 48k 스테레오)
-www.youtube.com 은 이 환경에서 막혀 있음 → 사용자가 드라이브로 원본을 올리면 `python3 clip_slots.py <원본 폴더>` 로 다시 자른다.
+사용자가 드라이브로 원본을 올리면(12/26: hoam_XP1Q5coFSB8.webm · apology_20200506_4ht3eR9k1DI.webm 받음) `python3 clip_slots.py <원본 폴더>` 로 다시 자른다.
   재활용(이미 컷 있음 · sci34 clip_slots.py CUTS): sg_clip2(이건희 1993 육성 · Eyt_qTQT8HY) · sg_clip1(KBS 2026.10.8 107조 · HbO3BnCX10Y)
   새로(자리표시만): s3_clip_hoam(이병철 회장 실제 영상 · 육성 10~15초 · 1막 · 12/26 2차) · s3_clip_apology(2020.5.6 이재용 대국민 사과 육성)
     s3_clip_hoam 검색어: 「이병철 반도체 1983 도쿄선언 KBS」 · 「호암 이병철 육성」 → 원본 파일 이름에 'hoam' 넣어 올리면 아래 CUTS로 자름
@@ -15,10 +15,14 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 FB = str(ROOT / "assets/fonts/Pretendard-Bold.otf")
 # 이름: (원본 파일 이름에 들어 있을 글자, [(시작 초, 길이 초)], 화면 처리, 자리표시 안내)
-CUTS = {"s3_clip_hoam": ("hoam", [(0.0, 12.0)], "scale=1280:720:flags=lanczos",
-                         "이병철 회장 실제 영상 · 육성 10~15초(1983 반도체 · 도쿄 선언 무렵)"),
-        "s3_clip_apology": ("apology_20200506", [(0.0, 6.0)], "scale=1280:720:flags=lanczos",
-                            "2020.5.6 대국민 사과 · '경영권 물려주지 않을 생각'")}
+CUTS = {"s3_clip_hoam": ("hoam", [(8.8, 12.1)],
+                         # 원본은 세로(1080x1920) 재업로드 영상 → 가운데 그림 칸만(왼쪽 위 KBS 꼬리표 · VREW 표시 · 아래 박힌 자막 제외) · 좌우 여백
+                         "crop=905:700:175:412,scale=-2:720:flags=lanczos,pad=1280:720:(ow-iw)/2:0:color=0x101418",
+                         "이병철 회장 인터뷰 육성 · '그게 비즈니스다' (8.8~20.9초)"),
+        "s3_clip_apology": ("apology_20200506", [(28.2, 6.0)],
+                            # 왼쪽 위 YTN 꼭지 제목('건전한 노사문화 정착' · 이 문장과 무관)만 흐림 · 아래 자막띠는 episode.yaml crop_bottom
+                            "split[m][t];[t]crop=150:44:18:12,boxblur=10:2[bl];[m][bl]overlay=18:12,scale=1280:720:flags=lanczos",
+                            "2020.5.6 대국민 사과 · '경영권 물려주지 않을 생각' (28.2~34.2초)")}
 LEN = {k: sum(d for _, d in v[1]) + 0.25 * (len(v[1]) - 1) for k, v in CUTS.items()}
 
 

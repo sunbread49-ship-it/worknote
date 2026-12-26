@@ -55,8 +55,8 @@
 #      · s3_doc_pardon22(법무부 보도자료 PDF 6쪽 · 공공누리 1유형)
 # ── 사진(네이버 이미지 검색 · 원 게시자 저작물): sg_shop(1930년대 삼성상회) · sg_dry2(국수 건조) · sg_lee · sg_dram · s3_kunhee · sg_frank · sg_burn · s3_jaeyong2
 # ── 실사 영상 배경(Pixabay · AI 아님): sg_* · s3_* · st_fab_*(STMicroelectronics CC BY 3.0)
-# ── 원음: Q1 sg_clip1(KBS 2026.10.8 107조 · 기존 컷) · Q호암 s3_clip_hoam(이병철 실제 영상 · 육성 12초 · 자리표시 · 새로) · Q2 sg_clip2(이건희 1993 육성 · 기존 컷)
-#    · Q3 s3_clip_apology(2020.5.6 대국민 사과 · 자리표시) — 목록: clip_slots.py · worknote/morning_1206/0126_삼성_초안/원음클립_목록.txt
+# ── 원음: Q1 sg_clip1(KBS 2026.10.8 107조 · 기존 컷) · Q호암 s3_clip_hoam(이병철 인터뷰 육성 12.1초 · XP1Q5coFSB8) · Q2 sg_clip2(이건희 1993 육성 · 기존 컷)
+#    · Q3 s3_clip_apology(2020.5.6 대국민 사과 6초 · YTN 4ht3eR9k1DI) — 목록: clip_slots.py · worknote/morning_1206/0126_삼성_초안/원음클립_목록.txt
 title: "석 달에 107조, 시작은 국수 가게"
 series_tag: 기업의 민낯
 clip_theme: science
@@ -288,16 +288,23 @@ scenes:
   - {name: '이병철 · 일흔셋', role: '1983년 2월 8일 도쿄에서 반도체 사업 선언', x: 96, y: 600, 'on': 1, offset: 0.6}
   src: '1983.2.8 도쿄 선언(삼성반도체 연혁) / 사진: 1983 삼성 64K D램 개발 축하식(네이버 이미지 검색)'
   narration:
-  - 1983년 2월, 일흔셋의 이병철은 도쿄에서 반도체를 하겠다고 선언합니다. 그 무렵 그의 목소리가 남아 있어요.
-# ── Q호암 원음 자리: 이병철 회장 실제 영상 · 육성 10~15초(사용자 드라이브 예정 · clip_slots.py s3_clip_hoam) ──
+  - 1983년 2월, 일흔셋의 이병철은 도쿄에서 반도체를 하겠다고 선언합니다.
+  - 한 인터뷰에서 그는 반도체는 개발해도 수명이 2, 3년이라며 이렇게 말해요.
+# ── Q호암 원음: 이병철 회장 인터뷰 육성 12.1초 (clip_slots.py s3_clip_hoam · 원본 XP1Q5coFSB8 8.8~20.9초) ──
+#    원본: 유튜브 석거TV_거인의 지혜 「삼성 창업주가 말하는 반도체ㅣ이병철 회장」(화면 출처 표기 '26.3.31. KBS 셀럽병사의 비밀) · 인터뷰 촬영 연도는 원본에 없음 → 연도 안 씀
+#    자막 = faster-whisper small · medium + Google STT + 원본 박힌 자막 대조 · '만들기'만 STT에서 또렷하지 않음(박힌 자막 기준 · 귀로 확인 필요)
 - type: quote
   chapter: 1막 국수 가게 주인
-  file: assets/foreign_raw/s3_clip_hoam.mp4   # 자리표시 12초 · 검색어 「이병철 반도체 1983 도쿄선언 KBS」 「호암 이병철 육성」 · 받은 뒤 STT로 구간 · 자막 확정
+  file: assets/foreign_raw/s3_clip_hoam.mp4
   start: 0.0
-  end: 12.0
-  source: "방송 자료 화면(받은 뒤 확정)"
-  who: "이병철 삼성 회장"
-  subs: []   # 실제 발언만 · 받은 영상 STT로 원문 확인 후 추가(지어낸 문장 없음)
+  end: 12.1
+  source: "KBS '셀럽병사의 비밀' 2026.3.31 화면 · 유튜브 석거TV(XP1Q5coFSB8)"
+  who: "이병철 삼성 창업주 · 인터뷰 육성"
+  subs:
+  - [0.1, 2.9, "그중에서 이익이 많이 나고"]
+  - [3.5, 6.3, "만들기 아주 쉽고 양산할 수 있고"]
+  - [7.1, 9.4, "**잘 팔릴 수 있는 걸** 찾아야 된다."]
+  - [9.4, 11.9, "그게 **비즈니스다**, 이런 얘기입니다."]
   narration: []
 # ── 09 [숫자] 세계 세 번째 → 5년 뒤 1위 ──
 - type: hf
@@ -522,17 +529,19 @@ scenes:
   - {media: '이재용 부회장 대국민 사과', date: '2020년 5월 6일', ko: '저는 제 아이들에게 회사 경영권을 물려주지 않을 생각입니다.', hl: '물려주지 않을 생각', ko_fs: 64, 'on': 1, offset: 2.6}
   src: '2020.5.6 이재용 부회장 입장문(삼성전자 뉴스룸 · 지디넷코리아 전문 2020.5.6) / 사진: 이재용 회장(네이버 이미지 검색)'
   narration:
-  - 재판이 이어지던 2020년 5월, 그는 직접 고개를 숙이며 경영권 승계 문제를 사과했어요.
-# ── Q3 원음 자리: 2020.5.6 대국민 사과 육성(사용자 드라이브 받으면 clip_slots.py로 컷) ──
+  - 재판이 이어지던 2020년 5월, 그는 카메라 앞에 서서 경영권 승계 문제를 사과하고 이렇게 약속했어요.
+# ── Q3 원음: 2020.5.6 대국민 사과 육성 6초 (clip_slots.py s3_clip_apology · 원본 YTN 4ht3eR9k1DI 28.2~34.2초) ──
+#    자막 = faster-whisper STT(28.60~33.58초) + YTN 화면 자막 + 삼성 뉴스룸 입장문 대조 · 원본 아래 YTN 자막띠는 crop_bottom으로 가림
 - type: quote
   chapter: 3막 법정과 반도체
-  file: assets/foreign_raw/s3_clip_apology.mp4   # 자리표시(clip_slots.py) · '저는 제 아이들에게 회사 경영권을 물려주지 않을 생각입니다' 문장 약 6초
+  file: assets/foreign_raw/s3_clip_apology.mp4
   start: 0.0
   end: 6.0
-  source: "대국민 사과 생중계 · 2020.5.6"
-  who: "이재용 삼성전자 부회장 · 2020"
-  subs:   # 확인된 한 문장만(삼성 뉴스룸 입장문) · 시각은 받은 영상 STT로 확정
-  - [0.0, 5.5, "저는 제 아이들에게 **회사 경영권을 물려주지 않을** 생각입니다."]
+  crop_bottom: 0.26
+  source: "YTN · 2020.5.6 (유튜브 4ht3eR9k1DI)"
+  who: "이재용 삼성전자 부회장 · 2020.5.6 대국민 사과"
+  subs:
+  - [0.4, 5.6, "저는 제 아이들에게 **회사 경영권을 물려주지 않을** 생각입니다."]
   narration: []
 # ── 21 [기록부] 합병 · 회계 재판 ──
 - type: hf
