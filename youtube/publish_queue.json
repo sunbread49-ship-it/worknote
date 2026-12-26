@@ -3532,6 +3532,13 @@
   "id": "dxOkuc95sFE",
   "at": "2027-01-26T17:50",
   "note": "sci34_samsung_noodle long · 01/25→01/26(12/25 지식 화목토)",
+  "done": "held 12/26 사용자: 삼성 편 새로 제작(sci34b)으로 교체 · 비공개 보관 · 삭제 금지"
+ },
+ {
+  "channel": "science",
+  "id": "N6APFYUOh48",
+  "at": "2027-01-26T17:50",
+  "note": "sci34b_samsung_3gen long",
   "done": null
  },
  {
@@ -3539,6 +3546,13 @@
   "id": "Gy00CTNBiFU",
   "at": "2027-01-26T18:20",
   "note": "sci34_samsung_noodle 전용쇼츠1 · 01/25→01/26(12/25 지식 화목토)",
+  "done": "held 12/26 사용자: 삼성 편 새로 제작(sci34b)으로 교체 · 비공개 보관 · 삭제 금지"
+ },
+ {
+  "channel": "science",
+  "id": "LhZRkrZtASU",
+  "at": "2027-01-26T18:20",
+  "note": "sci34b_samsung_3gen 전용쇼츠1",
   "done": null
  },
  {
@@ -3546,13 +3560,20 @@
   "id": "bUHNJGahyqU",
   "at": "2027-01-26T21:20",
   "note": "sci34_samsung_noodle 전용쇼츠2 · 01/25→01/26(12/25 지식 화목토)",
-  "done": null
+  "done": "held 12/26 사용자: 삼성 편 새로 제작(sci34b)으로 교체 · 비공개 보관 · 삭제 금지"
  },
  {
   "channel": "science",
   "id": "rq4tiRQmIIA",
   "at": "2027-01-27T12:20",
   "note": "sci34_samsung_noodle 전용쇼츠3 · 01/26→01/27(12/25 지식 화목토)",
+  "done": "held 12/26 사용자: 삼성 편 새로 제작(sci34b)으로 교체 · 비공개 보관 · 삭제 금지"
+ },
+ {
+  "channel": "science",
+  "id": "hL5K5EhOiaY",
+  "at": "2027-01-27T21:20",
+  "note": "sci34b_samsung_3gen 전용쇼츠2",
   "done": null
  },
  {
