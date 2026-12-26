@@ -3215,8 +3215,8 @@
  {
   "channel": "science",
   "id": "x_oBeakiyZ4",
-  "at": "2027-01-07T17:50",
-  "note": "sci28_buldak long",
+  "at": "2027-01-12T17:50",
+  "note": "sci28_buldak long · 01-07→01-12(12/26 사용자: 해외여행 자리와 교체)",
   "done": null
  },
  {
@@ -3229,8 +3229,8 @@
  {
   "channel": "science",
   "id": "SkQrPjDzwgc",
-  "at": "2027-01-07T18:20",
-  "note": "sci28_buldak 전용쇼츠1",
+  "at": "2027-01-12T18:20",
+  "note": "sci28_buldak 전용쇼츠1 · 01-07→01-12(12/26 사용자: 해외여행 자리와 교체)",
   "done": null
  },
  {
@@ -3243,8 +3243,8 @@
  {
   "channel": "science",
   "id": "3aoDB24klX4",
-  "at": "2027-01-07T21:20",
-  "note": "sci28_buldak 전용쇼츠2",
+  "at": "2027-01-12T21:20",
+  "note": "sci28_buldak 전용쇼츠2 · 01-07→01-12(12/26 사용자: 해외여행 자리와 교체)",
   "done": null
  },
  {
@@ -3257,8 +3257,8 @@
  {
   "channel": "science",
   "id": "Aa_b0_1wNT0",
-  "at": "2027-01-08T12:20",
-  "note": "sci28_buldak 전용쇼츠3",
+  "at": "2027-01-13T12:20",
+  "note": "sci28_buldak 전용쇼츠3 · 01-08→01-13(12/26 사용자: 해외여행 자리와 교체)",
   "done": null
  },
  {
@@ -3329,28 +3329,28 @@
   "id": "EbCzlQjn7mQ",
   "at": "2027-01-12T17:50",
   "note": "sci29_travel_ban long · 01/11→01/12(12/25 지식 화목토)",
-  "done": null
+  "done": "deleted 12/26 사용자: 해외여행 편 삭제(롱·쇼츠) → 1/7 자리 정치·제도 새 편"
  },
  {
   "channel": "science",
   "id": "l4pIRT5_JOM",
   "at": "2027-01-12T18:20",
   "note": "sci29_travel_ban 전용쇼츠1 · 01/11→01/12(12/25 지식 화목토)",
-  "done": null
+  "done": "deleted 12/26 사용자: 해외여행 편 삭제(롱·쇼츠) → 1/7 자리 정치·제도 새 편"
  },
  {
   "channel": "science",
   "id": "nnmP_c8Skos",
   "at": "2027-01-12T21:20",
   "note": "sci29_travel_ban 전용쇼츠2 · 01/11→01/12(12/25 지식 화목토)",
-  "done": null
+  "done": "deleted 12/26 사용자: 해외여행 편 삭제(롱·쇼츠) → 1/7 자리 정치·제도 새 편"
  },
  {
   "channel": "science",
   "id": "U5wENZ0SE5w",
   "at": "2027-01-13T12:20",
   "note": "sci29_travel_ban 전용쇼츠3 · 01/12→01/13(12/25 지식 화목토)",
-  "done": null
+  "done": "deleted 12/26 사용자: 해외여행 편 삭제(롱·쇼츠) → 1/7 자리 정치·제도 새 편"
  },
  {
   "channel": "science",
@@ -3378,7 +3378,7 @@
   "id": "DmBZWHiG_O8",
   "at": "2027-01-14T18:20",
   "note": "ep056_novo_minus74 전용쇼츠1 · 12/20 01/28→01/14(주식 월목토)",
-  "done": null
+  "done": "held 12/26 사용자: 노보 당분간 논외(신약 공개 즈음 재논의) · 비공개 보관"
  },
  {
   "channel": "stock",
@@ -3399,7 +3399,7 @@
   "id": "a22rv1BBYzs",
   "at": "2027-01-14T21:20",
   "note": "ep056_novo_minus74 전용쇼츠2 · 12/20 01/28→01/14(주식 월목토)",
-  "done": null
+  "done": "held 12/26 사용자: 노보 당분간 논외(신약 공개 즈음 재논의) · 비공개 보관"
  },
  {
   "channel": "stock",
@@ -3420,7 +3420,7 @@
   "id": "WTYDOxMl4Gg",
   "at": "2027-01-15T12:20",
   "note": "ep056_novo_minus74 전용쇼츠3 · 12/20 01/29→01/15(주식 월목토)",
-  "done": null
+  "done": "held 12/26 사용자: 노보 당분간 논외(신약 공개 즈음 재논의) · 비공개 보관"
  },
  {
   "channel": "science",
