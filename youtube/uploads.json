@@ -1409,6 +1409,18 @@
       "id": "tvx3D-lGZWQ",
       "title": "콩코드의 쾅, NASA X-59는 쿵? #비행기 #대권항로 #지도 #생활과학 #shorts",
       "publish_at": "2027-01-29T12:20"
+    },
+    "sci36_networth_rank_s30_1": {
+      "id": "TcOlN6yAnls",
+      "title": "평균 5억? 10집 중 7집은 그 아래, 진짜 중간은 얼마일까 #순자산 #상위몇퍼센트 #가계금융복지조사 #은밀한상식 #shorts",
+      "publish_at": "2027-01-05T18:20",
+      "long_id": "twdZhf8I6ys"
+    },
+    "sci36_networth_rank_s30_2": {
+      "id": "xd6v0g9bRo0",
+      "title": "부자는 극소수? 부자라고 말하는 사람이 극소수였다 #순자산 #상위몇퍼센트 #가계금융복지조사 #은밀한상식 #shorts",
+      "publish_at": "2027-01-06T21:20",
+      "long_id": "twdZhf8I6ys"
     }
   },
   "ep010_korea_us": {
@@ -3633,6 +3645,14 @@
       "publish_at": "2026-12-26T17:50:00+09:00",
       "title_old": "AI 꼴찌라던 애플, 시총 1위 다음은? 끝났다는 말과 앞으로의 갈림길",
       "title_changed": "2026-12-25 API로 제목만 변경(새 썸네일 A·B·C 12/25 · API 썸네일 등록은 403 → 스튜디오에서 직접)"
+    }
+  },
+  "sci36_networth_rank": {
+    "long": {
+      "id": "twdZhf8I6ys",
+      "title": "평균 5억은 가짜 중간이었다, 내 나이에 이 정도면 상위 몇 %?",
+      "at": "2026-12-26T14:53:35.664006+09:00",
+      "publish_at": "2027-01-05T17:50:00+09:00"
     }
   }
 }

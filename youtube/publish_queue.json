@@ -3193,10 +3193,24 @@
  },
  {
   "channel": "science",
+  "id": "twdZhf8I6ys",
+  "at": "2027-01-05T17:50",
+  "note": "sci36_networth_rank long",
+  "done": null
+ },
+ {
+  "channel": "science",
   "id": "UI2bv87B5gg",
   "at": "2027-01-05T18:20",
   "note": "sci27_lost_newyear 전용쇼츠1 · 01/04→01/05(12/25 지식 화목토)",
   "done": "held 12/26 사용자: 신정 편 1/5 자리 대체(순자산 편) · 비공개 보관 · 삭제 금지"
+ },
+ {
+  "channel": "science",
+  "id": "TcOlN6yAnls",
+  "at": "2027-01-05T18:20",
+  "note": "sci36_networth_rank 전용쇼츠1",
+  "done": null
  },
  {
   "channel": "science",
@@ -3211,6 +3225,13 @@
   "at": "2027-01-06T12:20",
   "note": "sci27_lost_newyear 전용쇼츠3 · 01/05→01/06(12/25 지식 화목토)",
   "done": "held 12/26 사용자: 신정 편 1/5 자리 대체(순자산 편) · 비공개 보관 · 삭제 금지"
+ },
+ {
+  "channel": "science",
+  "id": "xd6v0g9bRo0",
+  "at": "2027-01-06T21:20",
+  "note": "sci36_networth_rank 전용쇼츠2",
+  "done": null
  },
  {
   "channel": "science",
