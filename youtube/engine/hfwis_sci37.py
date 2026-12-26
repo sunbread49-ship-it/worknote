@@ -23,7 +23,7 @@ from . import hfwis_sci35 as F
 from . import hfwis_sci36 as N
 
 FONTS37 = dict(F.FONTS35)
-P37 = ("pedoc", "pepart", "pebook", "pebars", "peslip", "pestairs", "peline", "pebill")
+P37 = ("pedoc", "pepart", "pebook", "pebars", "peslip", "pestairs", "peline", "pebill", "pepaper", "pedocket", "pescale", "pegen")
 NAVY, PAPER, TEAL, RED, GOLD, GRAY, MINT, INK = "#0B1118", "#F6F2E8", "#1F4A5A", "#E2483D", "#F2C14E", "#8A97A6", "#5EE6C1", "#1B2A3A"
 COL = {"red": RED, "gold": GOLD, "gray": GRAY, "mint": MINT, "ink": INK, "wht": "#FFFFFF", "blu": "#5AA9FF", "teal": TEAL}
 SH, M, H, DN = F.SH35, F.M35, F.H35, F.D
@@ -67,8 +67,9 @@ def t_peslip(v, th, dur):
     옛 금액(old)은 회색 → strike_T(기본 T + .5)에 빨간 줄 · 새 금액(val)은 진하게 · chip = 오른쪽 꼬리표(+10,000 / 동결)"""
     X, Y, Wd = v.get("bx", 360), v.get("by", 150), v.get("bw", 1200)
     rows = v.get("rows", [])
-    lh = v.get("lh", 112)
-    Hh = 300 + lh * len(rows) + (110 if v.get("foot") else 20)
+    lh = v.get("lh", 118)
+    R0 = v.get("r0", 330)   # 12/26 2차: 공제 줄 시작(예전 290 → wis_big 배수에서 지급 줄과 겹침)
+    Hh = R0 + 10 + lh * len(rows) + (130 if v.get("foot") else 20)
     body = _veil(v)
     pay = v.get("pay") or {}
     body += (f'<div id="ps" class="abs" style="left:{X}px;top:{Y}px;width:{Wd}px;height:{Hh}px;background:{PAPER};border-radius:8px;'
@@ -78,33 +79,33 @@ def t_peslip(v, th, dur):
              f'<div class="abs" style="right:44px;top:32px;{M};font-size:30px;color:rgba(255,255,255,.85);white-space:nowrap">{_esc(v.get("sub", ""))}</div>'
              # 지급 줄
              f'<div class="abs" style="left:44px;right:44px;top:122px;display:flex;align-items:baseline;border-bottom:3px solid {INK};padding-bottom:16px">'
-             f'<div style="{M};font-size:34px;color:#5A6B80;width:160px">지급</div>'
+             f'<div style="{M};font-size:30px;color:#5A6B80;width:120px">지급</div>'
              f'<div style="flex:1;{M};font-size:42px;color:{INK};white-space:nowrap">{_esc(pay.get("k", "월급"))}</div>'
              f'<div style="{DN};font-size:62px;color:{INK};white-space:nowrap">{_esc(pay.get("val", ""))}</div></div>'
-             f'<div class="abs" style="left:44px;top:236px;{M};font-size:34px;color:#5A6B80">공제</div>')
+             f'<div class="abs" style="left:44px;top:{R0 - 62}px;{M};font-size:30px;color:#5A6B80">공제</div>')
     for i in range(len(rows)):
-        yy = 290 + i * lh
+        yy = R0 + i * lh
         body += f'<div class="abs" style="left:34px;right:34px;top:{yy + lh - 6}px;height:2px;background:rgba(31,74,90,.18)"></div>'
     ft = v.get("foot")
     if ft:
-        yy = 290 + len(rows) * lh + 14
+        yy = R0 + len(rows) * lh + 14
         body += (f'<div id="pft" class="abs" style="left:44px;right:44px;top:{yy}px;display:flex;align-items:baseline;opacity:0;border-top:3px solid {INK};padding-top:14px">'
                  f'<div style="flex:1;{H};font-size:44px;color:{INK};white-space:nowrap">{_esc(ft.get("k", ""))}</div>'
                  f'<div style="{DN};font-size:{ft.get("fs", 64)}px;color:{_c(ft.get("col", "red"))};white-space:nowrap">{_esc(ft.get("val", ""))}</div></div>')
     body += '</div>'
     js = 'tl.fromTo("#ps",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"power3.out"},' + f'{v.get("card_T", .1):.3f});\n'
     for i, r in enumerate(rows):
-        yy = Y + 290 + i * lh
+        yy = Y + R0 + i * lh
         x1 = X + 44
-        old = (f'<span id="po{i}" style="position:relative;display:inline-block;{DN};font-size:44px;color:#8A8F98;margin-right:26px;white-space:nowrap">{_esc(r["old"])}'
+        old = (f'<span id="po{i}" style="position:relative;display:inline-block;{DN};font-size:40px;color:#8A8F98;margin-right:20px;white-space:nowrap">{_esc(r["old"])}'
                f'<i id="pk{i}" style="position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:{RED};transform-origin:0 50%;transform:scaleX(0)"></i></span>') if r.get("old") else ""
-        chip = (f'<span id="pc{i}" style="display:inline-block;margin-left:22px;padding:4px 16px 6px;border-radius:8px;background:{_c(r.get("chip_col", "red"))};'
-                f'{H};font-size:34px;color:#fff;white-space:nowrap;opacity:0">{_esc(r["chip"])}</span>') if r.get("chip") else ""
+        chip = (f'<span id="pc{i}" style="display:inline-block;margin-left:18px;padding:4px 14px 6px;border-radius:8px;background:{_c(r.get("chip_col", "red"))};'
+                f'{H};font-size:30px;color:#fff;white-space:nowrap;opacity:0">{_esc(r["chip"])}</span>') if r.get("chip") else ""
         hi = r.get("hi")
         body += (f'<div id="pr{i}" class="abs" style="left:{x1}px;top:{yy + 10}px;width:{Wd - 88}px;height:{lh - 20}px;display:flex;align-items:center;opacity:0;'
                  + (f'background:rgba(242,193,78,.28);border-radius:6px;' if hi else "") + '">'
                  f'<div style="flex:1;{M};font-size:42px;color:{INK};white-space:nowrap;padding-left:{12 if hi else 0}px">{_esc(r.get("k", ""))}</div>'
-                 f'{old}<span style="{DN};font-size:{r.get("fs", 58)}px;color:{_c(r.get("col", "ink"), INK)};white-space:nowrap">{_esc(r.get("val", ""))}</span>{chip}</div>')
+                 f'{old}<span style="{DN};font-size:{r.get("fs", 54)}px;color:{_c(r.get("col", "ink"), INK)};white-space:nowrap">{_esc(r.get("val", ""))}</span>{chip}</div>')
         T = r.get("T", .7 + i * .8)
         js += f'tl.fromTo("#pr{i}",{{opacity:0,x:-16}},{{opacity:1,x:0,duration:.28,ease:"steps(4)"}},{T:.3f});\n'
         if r.get("old"):
@@ -247,8 +248,66 @@ def t_pebill(v, th, dur):
     return F._wrap(dict(v, doc=True), body, "", js)
 
 
+# ── 12/26 2차 (사용자 '단조롭다' · '근거 있는 실제 이미지') ─────────────────────
+#   pepaper  실제 정부 문서 클로즈업: 정책브리핑 보도자료 PDF 쪽을 오려 낸 종이 한 장(살짝 기울임) + 형광펜이 왼쪽부터 칠해짐 + 빨간 손 네모
+#   pedocket = sci34b s3docket(기록부 표) · pescale = s3scale(저울 두 접시) · pegen = s3gen(연표 띠) — 이름만 pe* 로 (on/offset 변환이 P37에서 걸리도록)
+def _img_ar(name):
+    try:
+        from PIL import Image
+        from .hfscene import ROOT
+        w, h = Image.open(ROOT / "assets/photos" / name).size
+        return h / w
+    except Exception:
+        return .4
+
+
+def t_pepaper(v, th, dur):
+    """papers: [{img, x, y, w, rot, T, X, label, hls: [{x, y, w, h, T, kind: hl | box, col}]}] — hls 좌표는 사진 안 비율(0~1)
+    kind hl = 노란 형광펜(곱하기 섞기) · box = 빨간 손 네모(살짝 기울임)"""
+    body, js = _veil(v), ""
+    for i, p in enumerate(v.get("papers", [])):
+        W = p.get("w", 1320)
+        Hh = W * _img_ar(p["img"])
+        x, y = p.get("x", (1920 - W) / 2), p.get("y", 200)
+        pad = p.get("pad", 22)
+        marks = ""
+        for k, h in enumerate(p.get("hls", [])):
+            hx, hy, hw, hh = h["x"] * W, h["y"] * Hh, h["w"] * W, h["h"] * Hh
+            if h.get("kind", "hl") == "box":
+                marks += (f'<div id="pm{i}_{k}" class="abs" style="left:{hx - 8:.0f}px;top:{hy - 6:.0f}px;width:{hw + 16:.0f}px;height:{hh + 12:.0f}px;'
+                          f'border:6px solid {_c(h.get("col", "red"))};border-radius:14px 10px 16px 9px;transform:rotate({h.get("rot", -1.2)}deg);opacity:0"></div>')
+                js += f'tl.fromTo("#pm{i}_{k}",{{opacity:0,scale:1.15}},{{opacity:1,scale:1,duration:.25,ease:"power2.out"}},{h.get("T", 1.0):.3f});\n'
+            else:
+                marks += (f'<div id="pm{i}_{k}" class="abs" style="left:{hx:.0f}px;top:{hy:.0f}px;width:{hw:.0f}px;height:{hh:.0f}px;'
+                          f'background:{h.get("col", "rgba(255,214,0,.55)")};mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div>')
+                js += f'tl.to("#pm{i}_{k}",{{scaleX:1,duration:{h.get("d", .6)},ease:"power1.inOut"}},{h.get("T", 1.0):.3f});\n'
+        lab = (f'<div class="abs" style="left:0;top:{-pad - 58}px;{M};font-size:30px;color:#fff;white-space:nowrap;{SH}">'
+               f'<span style="display:inline-block;width:6px;height:30px;background:{GOLD};margin-right:14px;vertical-align:-4px"></span>{_esc(p["label"])}</div>') if p.get("label") else ""
+        body += (f'<div id="pp{i}" class="abs" style="left:{x:.0f}px;top:{y:.0f}px;width:{W:.0f}px;height:{Hh:.0f}px;opacity:0;transform:rotate({p.get("rot", -1.0)}deg)">'
+                 f'{lab}<div class="abs" style="left:{-pad}px;top:{-pad}px;right:{-pad}px;bottom:{-pad}px;background:#FDFCF8;border-radius:4px;box-shadow:0 34px 70px rgba(0,0,0,.6)"></div>'
+                 f'<img src="assets/{p["img"]}" class="abs" style="left:0;top:0;width:{W:.0f}px;height:{Hh:.0f}px">{marks}</div>')
+        js += f'tl.fromTo("#pp{i}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{p.get("T", .1):.3f});\n'
+        if p.get("X") is not None:
+            js += f'tl.to("#pp{i}",{{opacity:0,duration:.35}},{p["X"]:.3f});\n'
+    body, js = _extras(v, body, js)
+    return F._wrap(dict(v, doc=True), body, "", js)
+
+
+def t_pedocket(v, th, dur):
+    return TEMPLATES["s3docket"](v, th, dur)
+
+
+def t_pescale(v, th, dur):
+    return TEMPLATES["s3scale"](v, th, dur)
+
+
+def t_pegen(v, th, dur):
+    return TEMPLATES["s3gen"](v, th, dur)
+
+
 TEMPLATES.update({"pedoc": t_pedoc, "pepart": t_pepart, "pebook": t_pebook, "pebars": t_pebars,
-                  "peslip": t_peslip, "pestairs": t_pestairs, "peline": t_peline, "pebill": t_pebill})
+                  "peslip": t_peslip, "pestairs": t_pestairs, "peline": t_peline, "pebill": t_pebill,
+                  "pepaper": t_pepaper, "pedocket": t_pedocket, "pescale": t_pescale, "pegen": t_pegen})
 SFX.update({k: [] for k in P37})
 
 from .hfscene import HFScene as _HF  # noqa: E402
@@ -285,8 +344,12 @@ if not getattr(_HF, "_sci37", False):
                 v[key] = [conv(d) for d in val]
                 if key == "groups":
                     v[key] = [dict(conv(gp), rows=[conv(r) for r in gp.get("rows", [])]) for gp in val]
+                if key == "papers":
+                    v[key] = [dict(conv(pp), hls=[conv(h) for h in pp.get("hls", [])]) for pp in val]
             elif isinstance(val, dict) and "on" in val:
                 v[key] = conv(val)
+            if key in ("left", "right") and isinstance(val, dict):   # pescale 접시 안 카드
+                v[key] = dict(conv(val) if "on" in val else val, items=[conv(it) for it in val.get("items", [])])
         return v
 
     _HF._vars = _vars_f37
