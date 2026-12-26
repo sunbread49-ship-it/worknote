@@ -74,7 +74,7 @@ def hide(im, x, y, val, size, qsize=None, col=YEL, seed=31, on_paper=False):
 # ── A · 장면형 (12/26 2차: 감정 포인트 '27년 미룬 청구서' · 배경 = 국회의사당 실사 · 네이버 출처 사옥 사진 뺌) ──
 def make_A():
     ph = fill("na_10", focus=(0.55, 0.5), zoom=1.12)
-    im = red_box(gray(ph, 0.0, 0.62), ph, (1060, 300, 1780, 760))
+    im = gray(ph, 0.0, 0.62)   # 12/26 사용자: 빨간 박스 의도 불분명 → 제거(흑백 국회만)
     label(im, (52, 40), [("국민연금 ", YEL), ("9% → 13%", WHT)], 92, bg=BLK, pad=(24, 12))
     band(im, (52, 230), [("27년 ", YEL), ("미룬 청구서", WHT)], 180, 2.0)
     rec("A", "27년 미룬 청구서", 180)
@@ -105,9 +105,9 @@ def make_C():
     im = paper_bg()
     words(im, (180, 26), [("월급 ", INK), ("400만", PEN_BLUE), ("이면", INK)], 178)
     rec("C", "월급 400만이면", 178)
-    e = words(im, (180, 236), [("2033년 월", INK)], 184)
-    rec("C", "2033년 월", 184)
-    hide(im, e[2] + 50, 236, "26만", 184, qsize=170, col=PEN_RED, seed=37, on_paper=True)
+    e = words(im, (180, 236), [("2027년 월", INK)], 184)   # 12/26 사용자: 2033 → 2027
+    rec("C", "2027년 월", 184)
+    hide(im, e[2] + 50, 236, "20만", 184, qsize=170, col=PEN_RED, seed=37, on_paper=True)
     # 손그림 계단 9칸: 2025 9% → 2033 13% (높이 = 보험료율 − 6)
     x0, base, cw, gap, k = 230, 1010, 150, 22, 62
     for i in range(9):
@@ -121,11 +121,11 @@ def make_C():
         hrect(im, box, INK, 7, seed=70 + i)
         if i in (0, 2, 8):
             lab = f"{2025 + i}"
-            words(im, (x + cw / 2, top - 150), [(f"{r:g}%", INK)], 62, anchor="c", stroke=5, scol=(251, 249, 242))
+            words(im, (x + cw / 2, top - 150), [("?", PEN_RED)], 72, anchor="c", stroke=5, scol=(251, 249, 242))
             words(im, (x + cw / 2, top - 58), [(lab, PEN_BLUE if i == 2 else INK)], 46, anchor="c")
     hline(im, [(x0 - 40, base), (x0 + 9 * (cw + gap) + 20, base + 2)], INK, 9, seed=91)
     pen_light(im, (160, 450), "27년 만에", 110, col=PEN_RED, tilt=-6)
-    credit(im, "보험료율 ’26 9.5% → ’27 10% → ’33 13%(보건복지부) · 근로자 본인분 6.5% × 400만 원")
+    credit(im, "보험료율 · 근로자 본인분: 보건복지부 보도자료(2025.12.29)")
     return im
 
 
