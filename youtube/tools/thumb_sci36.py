@@ -129,16 +129,17 @@ def make_A():
 
 # ── B · 구어체형(성과급 훅 · v2) ─────────────────────────────
 def make_B():
-    # 12/26 사용자 '뒷배경 촌스럽다' → 밤 사무실 빌딩 실사(nr_office_night) · 메모리 카드 제거
-    ph = fill("nr_office_night", focus=(0.5, 0.5), zoom=1.05)
-    im = ImageEnhance.Brightness(ImageEnhance.Color(ph).enhance(0.9)).enhance(0.55)
-    words(im, (60, 40), [("하이닉스 성과급 ", WHT), ("1.5억", YEL)], 182, stroke=12, scol=BLK, maxw=1800)
+    # 12/26 사용자: 배경 너무 진함 · 하이닉스 로고 보이게 → 정문 실사(밝게 흐림 배경 + 선명한 사진 카드)
+    ph = fill("fx_hynix", focus=(0.5, 0.4), zoom=1.0).filter(ImageFilter.GaussianBlur(14))
+    im = ImageEnhance.Brightness(ph).enhance(0.92)
+    photo_card(im, "fx_hynix", (1170, 520), (680, 478), tilt=4)
+    words(im, (60, 40), [("하이닉스 성과급 ", WHT), ("1.5억", YEL)], 182, stroke=14, scol=BLK, maxw=1800)
     rec("B", "하이닉스 성과급 1.5억", 182)
-    e = words(im, (60, 300), [("이 정도면 상위", WHT)], 182, stroke=12, scol=BLK)
+    e = words(im, (60, 300), [("이 정도면 상위", WHT)], 182, stroke=14, scol=BLK)
     rec("B", "이 정도면 상위", 182)
     hide(im, e[2] + 50, 300, "10%", 182, seed=35)
-    pen(im, (110, 600), "그럼 나는?", 150, col=YEL, tilt=-6, edge=BLK)
-    credit(im, "성과급: 연봉 1억 가정 · 뉴시스 2026.2.4 · 사진: barbaracascao, Pixabay")
+    pen(im, (110, 620), "그럼 나는?", 150, col=YEL, tilt=-6, edge=BLK)
+    credit(im, "성과급: 연봉 1억 가정 · 뉴시스 2026.2.4 · 사진: SK하이닉스 이천 본사 정문")
     return grain(im, 5)
 
 
