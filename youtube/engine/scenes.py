@@ -239,7 +239,7 @@ def _logo(name):
     k = ("logo", name)
     if k not in _cache2:
         from .character import logo_badge
-        b = logo_badge(110, profile="profile_circle_science.png" if "지식" in name else ("profile_circle_v2.png" if S.WIS_BIG else "profile_circle.png"))   # 12/25 새 편(WIS_BIG) = 종이접기 새 로고
+        b = logo_badge(110, profile="profile_circle_secret.png" if "은밀한" in name else "profile_circle_science.png" if "지식" in name else ("profile_circle_v2.png" if S.WIS_BIG else "profile_circle.png"))   # 12/25 새 편(WIS_BIG) = 종이접기 새 로고
         t = G.text_img(name, "Black", 24, (255, 255, 255), stroke=3, stroke_fill=(10, 12, 20))
         im = Image.new("RGBA", (max(b.width, t.width) + 4, b.height + t.height + 4), (0, 0, 0, 0))
         im.alpha_composite(b, ((im.width - b.width) // 2, 0))

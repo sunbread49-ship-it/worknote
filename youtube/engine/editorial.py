@@ -227,8 +227,9 @@ def _mascot_img(channel, hh):
     """2026-11-22 사용자: 지식채널 영상에는 지식 악어새(학사모) 프로필을 쓴다"""
     from pathlib import Path as _P
     base = _P(__file__).resolve().parents[1] / "assets/media"
-    if "지식" in (channel or {}).get("name", ""):
-        src = Image.open(base / "profile_circle_science.png").convert("RGBA")
+    _nm = (channel or {}).get("name", "")
+    if "지식" in _nm or "은밀한" in _nm:   # 12/26 새 지식 채널명 '은밀한 상식' = 열쇠구멍 로고
+        src = Image.open(base / ("profile_circle_secret.png" if "은밀한" in _nm else "profile_circle_science.png")).convert("RGBA")
         d = hh
         im = Image.new("RGBA", (d, d), (0, 0, 0, 0))
         ImageDraw.Draw(im).ellipse((0, 0, d - 1, d - 1), fill=(255, 255, 255, 255))

@@ -44,10 +44,10 @@ clip_theme: science
 style: wisdom
 wis_big: true
 channel:
-  name: 악어새 지식창고
+  name: 은밀한 상식
   disclaimer_corner: ''
   outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
-  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  signature: 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
   tone: ivory
 tts:
   rate: 1.17
@@ -481,8 +481,8 @@ scenes:
   heading: '나는 상위 몇 %?'
   highlight: 상위 몇 %
   sub: '연령대와 %만 댓글로!'
-  signature: 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  signature: 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
   signature_on: 2
   narration:
   - 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 이야기도 놓치지 않아요.
-  - 세상의 지식, 악어새가 쏙쏙 골라 드릴게요.
+  - 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
