@@ -581,6 +581,54 @@ def draft_sheets(c, out, only=None):
     if pages:
         pages[0].save(out / "draft.pdf", save_all=True, append_images=pages[1:], resolution=96)
     print(f"초안 슬라이드 {len(pages)}장 →", dr, "·", out / "draft.pdf")
+    scene_sheets(c, out, only)
+
+
+def scene_sheets(c, out, only=None):
+    """12/26 사용자: 초안 PDF = 장면마다 한 장(장면 끝 무렵 큰 스틸 + 문장별 작은 스틸 + 장면 번호 · 막 + 대본 전체) → draft_scenes.pdf
+    (지난 삼성 초안 PDF가 --scenes 일부만 들어가 3장이었던 문제 → 페이지 수 = 장면 수를 마지막에 출력)"""
+    pages, n = [], 0
+    fh, fb, fs = S.font("Bold", 30), S.font("SemiBold", 32), S.font("SemiBold", 22)
+    for sc in c.scenes:
+        if only and not (only[0] <= sc.idx <= only[1]):
+            continue
+        n += 1
+        lines = sc.lines or [(0.0, sc.dur)]
+        big = frame_at(c, sc.start + max(0.0, sc.dur - 0.6)).convert("RGB").resize((1280, 720), Image.LANCZOS)
+        page = Image.new("RGB", (1440, 1720), (250, 248, 242))
+        d = ImageDraw.Draw(page)
+        typ = sc.spec.get("type")
+        tpl = sc.spec.get("template", "")
+        head = f"장면 {sc.idx:02d} / {len(c.scenes)}  ·  {sc.spec.get('chapter', '')}  ·  {typ}{(' · ' + tpl) if tpl else ''}  ·  {sc.dur:.1f}초"
+        d.text((40, 24), head, fill=(120, 110, 90), font=fh)
+        page.paste(big, (80, 76))
+        y = 812
+        if len(lines) > 1 and typ != "quote":   # 문장별 작은 스틸(그 문장이 말해지는 동안)
+            tw_ = min(400, (1360 - 20 * (len(lines) - 1)) // len(lines))
+            th_ = tw_ * 9 // 16
+            for k, (a0, a1) in enumerate(lines):
+                t = sc.start + min(sc.dur - 0.05, a0 + max(0.8, (a1 - a0) * 0.7))
+                page.paste(frame_at(c, t).convert("RGB").resize((tw_, th_), Image.LANCZOS), (40 + k * (tw_ + 20), y))
+                d.text((40 + k * (tw_ + 20), y + th_ + 4), f"문장 {k + 1}", fill=(120, 110, 90), font=fs)
+            y += th_ + 44
+        nar = [t.replace("!!", "").replace("**", "").replace(" | ", " ").replace("|", "") for t in sc.narration]
+        if typ == "quote":
+            subs = sc.spec.get("subs") or []
+            nar = [f"[원음 클립 · {sc.spec.get('who', '')} · {sc.spec.get('source', '')} · {sc.spec.get('file', '').split('/')[-1]}]"] + \
+                  [f"  자막: {s[2].replace('**', '')}" for s in subs]
+        for k, t in enumerate(nar):
+            txt = (f"{k + 1}. " if typ != "quote" else "") + t
+            wrapped = G.wrap(txt, fb, 1360) if hasattr(G, "wrap") else [txt]
+            for ln in wrapped:
+                if y > 1680:
+                    break
+                d.text((40, y), ln, fill=(20, 22, 30), font=fb)
+                y += 44
+            y += 8
+        pages.append(page)
+    if pages:
+        pages[0].save(out / "draft_scenes.pdf", save_all=True, append_images=pages[1:], resolution=110)
+    print(f"장면별 초안 PDF {len(pages)}쪽 (장면 {n}개) →", out / "draft_scenes.pdf")
 
 
 if __name__ == "__main__":
