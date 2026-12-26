@@ -219,3 +219,5 @@ if not getattr(_HF, "_sci34b", False):
 
     _HF._vars = _vars_f34b
     _HF._sci34b = True
+
+from . import hfwis_sci37  # noqa: E402,F401  12/26 sci37 국민연금 2027 인상(급여명세서 · 보험료율 계단 · 연금 안내문 pe*)
