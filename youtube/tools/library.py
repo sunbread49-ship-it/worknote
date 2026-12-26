@@ -236,11 +236,18 @@ EPS = [(f"{e}@1226", "주식", t, {f"{k} · 12/26 구어체 3종 (주식)": str(
        for e, kw, t, line in CASUAL] + EPS
 # ★ 12/25 사용자: "자료실에 예전 버전 썸네일은 다 없애줘. 헷갈린다. 최종적으로 내가 스튜디오에 넣을 것만 남겨줘."
 #   → 12/26 최종본(주식 구어체 9편 · 지식 장면형 10편)만 표시. 엘리베이터는 사용자 확정 A · B1 · C만. 옛 묶음 데이터는 위에 남아 있음(FINAL_ONLY=False로 복원).
+# 12/26 sci36 새 편(1/5(화) 17:50 슬롯 · 신정 편 sci27 보류 자리) — 초안 · 썸네일 A 장면형 · B 성과급 훅 구어체 · C 손그림 (tools/thumb_sci36.py)
+EPS = [("sci36_networth_rank@1226", "지식", "평균 5억은 가짜 중간이었다, 내 나이에 이 정도면 상위 몇 %?",
+        {f"{k} · 12/26 초안 (지식) · {n}": f"out/sci36_networth_rank/thumbs/{k}.png" for k, n in (("A", "장면형"), ("B", "구어체형 · 성과급 훅"), ("C", "손그림형"))},
+        "★ 12/26 새 편 초안 — 1/5(화) 17:50 공개 슬롯(신정 편 보류 자리) · 롱폼 TTS · 렌더 · 업로드는 사용자 OK 뒤 · "
+        "2026 가계금융복지조사(가구 · 2026.3말) 평균 순자산 4억 9,799만 vs 중앙값 2억 4,260만 · 10억+ 12.7% vs 스스로 상층 3.8%(2025 사회조사) · "
+        "A '순자산 3억이면 = 상위 ?%'(44%) / B '하이닉스 1.5억 · 진짜 중간은 ?'(2.4억) / C '50대 한가운데 집 얼마?'(3억 2,320만) · "
+        "비교표 0105_초안/썸네일/비교표.jpg · 쇼츠 2편 대본 시트만(shorts30/sci36.py)")] + EPS
 FINAL_ONLY = True
 if FINAL_ONLY:
     EPS = [(e, c, t, ({k: v for k, v in th.items() if k.split(" ")[0] in ("A", "B1", "C")} if e.startswith("sci33_elevator_fall@") else th),
             (m.replace("A 기본 + B1 · B2 · B3 중 고르기 · C", "A 기본 + B1 · C (사용자 확정)") if e.startswith("sci33_elevator_fall@") else m))
-           for (e, c, t, th, m) in EPS if e.endswith("@1226")]
+           for (e, c, t, th, m) in EPS if e.endswith("@1226") and e != "sci27_lost_newyear@1226"]  # 12/26 신정 편 보류 → 목록에서 뺌
 EXTRA = [  # (표시 이름, 경로)
     ("업로드 일정표 12/12~12/31", f"{M}/업로드일정_1212_1231.png"),
     ("업로드 일정표 12/9~12/21 (지난 판)", f"{M}/업로드일정_1209_1221.png"),

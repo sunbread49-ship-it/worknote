@@ -619,3 +619,5 @@ if not getattr(_HF, "_sci35", False):
 
     _HF._vars = _vars_f35
     _HF._sci35 = True
+
+from . import hfwis_sci36  # noqa: E402,F401  12/26 sci36 순자산 상위 몇 %(100집 줄 세우기 · 통장 nw*)
