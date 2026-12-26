@@ -77,7 +77,8 @@ def t_nwline(v, th, dur):
     for k, rg in enumerate(v.get("ranges", [])):
         T = rg.get("T", 1.0)
         js += (f'tl.set(".rg36_{k}",{{opacity:{rg.get("op", 1)}}},0);\n' if T < 0.05 else
-               f'tl.to(".rg36_{k}",{{opacity:{rg.get("op", 1)},duration:.18,stagger:{rg.get("stagger", .006)}}},{T:.3f});\n')
+               (f'tl.to(".rg36_{k}",{{opacity:{rg.get("op", 1)},duration:.25,stagger:{{each:{rg.get("stagger", .006)},from:"{rg["from"]}"}}}},{T:.3f});\n' if rg.get("from") else
+                f'tl.to(".rg36_{k}",{{opacity:{rg.get("op", 1)},duration:.18,stagger:{rg.get("stagger", .006)}}},{T:.3f});\n'))  # 12/26 v3 from:'center' = 가운데부터 불 켜짐
         if rg.get("X") is not None:
             js += f'tl.to(".rg36_{k}",{{opacity:0,duration:.3}},{rg["X"]:.3f});\n'
     for k, fl in enumerate(v.get("flags", [])):
