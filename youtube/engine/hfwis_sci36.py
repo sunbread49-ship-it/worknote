@@ -231,3 +231,5 @@ if not getattr(_HF, "_sci36", False):
 
     _HF._vars = _vars_f36
     _HF._sci36 = True
+
+from . import hfwis_sci34b  # noqa: E402,F401  12/26 sci34b 삼성 3대(연표 · 판결 기록부 · 저울 s3*)
