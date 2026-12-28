@@ -1,7 +1,7 @@
 """ep059 QLD 하루 폭락 날 산 ○번, 1년 뒤 · 3년 뒤 (1/16(토)) — 썸네일 A · B · C (드래프트 전 · 썸네일 먼저)
 숫자 출처 = episodes/ep059_qld_crash_day/data/result.json (calc.py · 네이버 해외 차트 API 일봉 2010-07-09 ~ 2026-12-24)
   A 증거형   : 어두운 바탕 · 표 2행 × 2열 · '1년 뒤 플러스' 칸 가림(실제 값 9번 — 1년이 지난 폭락일 9번 중) · 빨간 손그림 '?'
-  B 한 방 공개: 나스닥 마켓사이트 실사 꽉 채움 · 거대한 '−24%'(2020-03-16 QLD 하루 −24.3% · 공개) · 글자 최소
+  B 한 방 공개: 나스닥 마켓사이트 실사 꽉 채움 · 'QLD 하루에 −24%'(2020-03-16 QLD 하루 −24.3% · 공개) + 아래 거대한 '이날 샀다면?' (12/28 수정)
   C 밝은 손그림: 흰 모눈종이 · 거대한 빨강 'QLD' · 2020.1 ~ 2020.3.16 QLD 실제 모양 손그림 + 폭락일 점 4개 · 그 뒤 1년은 빈칸 + 빨간 동그라미 '?'
   python3 tools/thumb_ep059.py [--out 폴더]  → 썸네일_A/B/C.jpg · 썸네일_비교.jpg
 """
@@ -44,14 +44,13 @@ def B():
     num = f"−{round(-worst['QLD_day'])}%"
     im = photo("wf_nasdaq_site", focus=(0.30, 1.0), dark=0.18, sat=0.85, zoom=1.45)
     darken_rect(im, (0, 0, W, 470), 0.72)
-    words(im, (60, 22), [("QLD", YEL), (" 하루에", WHT)], 230, stroke=6, scol=BLK)
-    label(im, (1290, 70), [("나스닥 2배", WHT)], 58, bg=SR, tilt=3)
-    f = font(F_BIG, 420)
+    words(im, (50, 40), [("QLD", YEL), (" 하루에 ", WHT), (num, (255, 64, 56))], 200, stroke=6, scol=BLK, maxw=W - 100)
+    # 12/28 사용자: '나스닥 2배' 박스 삭제 · −24%는 '하루에' 옆으로 · 아래 큰 자리에 '이날 샀다면?'
+    f = font(F_BIG, 250)
     asc, desc = f.getmetrics()
-    y = H - asc - desc + 10
-    darken_rect(im, (0, y - 10, W, H), 0.5)
-    words(im, (W / 2, y), [(num, (255, 64, 56))], 420, stroke=8, scol=BLK, anchor="c")
-    pen(im, (1180, 330), "이날 샀다면?", 140, col=YEL, tilt=-6, edge=BLK)
+    y = H - asc - desc - 30
+    darken_rect(im, (0, y - 20, W, H), 0.5)
+    words(im, (W / 2, y), [("이날 샀다면?", WHT)], 250, stroke=8, scol=BLK, anchor="c", maxw=W - 80)
     credit(im, "사진: NASA/Emma Howells, Public domain", (W - 12, H - 12))
     return grain(im, 5)
 
