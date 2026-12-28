@@ -111,16 +111,16 @@ def label(im, xy, parts, size, bg=BLK, pad=(26, 14), tilt=0.0, fnt=F_BIG):
     return (xy[0], xy[1], xy[0] + lay.width, xy[1] + lay.height)
 
 
-def pen(im, xy, s, size, col=PEN_RED, tilt=-3.0, anchor="l", edge=None):
+def pen(im, xy, s, size, col=PEN_RED, tilt=-3.0, anchor="l", edge=None, sw=None, edge_w=5):
     """펜 손글씨 메모(살짝 기울임 · 굵은 펜 · edge=사진 위에서 읽히게 얇은 어두운 테두리)"""
     f = font(F_PEN, size)
     w_, h_, b = tw(s, f)
     lay = Image.new("RGBA", (w_ + 60, int(size * 1.5)), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    sw = max(2, int(size / 34))
+    sw = max(2, int(size / 34)) if sw is None else sw
     pos = (30 - b[0], int(size * 0.2) - b[1] + 6)
     if edge:
-        d.text(pos, s, font=f, fill=edge + (255,), stroke_width=sw + 5, stroke_fill=edge + (255,))
+        d.text(pos, s, font=f, fill=edge + (255,), stroke_width=sw + edge_w, stroke_fill=edge + (255,))
     d.text(pos, s, font=f, fill=col + (255,), stroke_width=sw, stroke_fill=col + (255,))
     lay = lay.rotate(tilt, expand=True, resample=Image.BICUBIC)
     x, y = xy
