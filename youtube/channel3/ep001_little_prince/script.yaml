@@ -3,6 +3,11 @@
 #   Britannica "Antoine de Saint-Exupéry"; 『어린 왕자』 1943년 4월 뉴욕 Reynal & Hitchcock 초판; 1944-07-31 코르시카에서 P-38 정찰 비행 중 실종,
 #   1998 마르세유 앞바다 어부 그물에 이름 새긴 은팔찌, 2004 기체 잔해 공식 확인(Britannica · 프랑스 문화부 발표 보도).
 # 원작 문장 직접 인용 없음(우리 말로 풀어 씀). 원작 삽화 사용 · 모사 없음.
+tts:
+  voice: Algieba   # Gemini TTS
+  atempo: 1.17     # 3채널은 사용자 지정 1.17(기존 롱폼 atempo≤1.05 규칙 예외)
+  style: "따뜻하고 낮은 30~40대 남성 내레이터가, 잠들기 전 듣는 오디오북처럼 차분하고 다정하게… 방송 톤 없이"
+  pron_rule: "'저 정도'가 '처정도'로 들림 → 문장을 바꾸거나 pron 힌트"
 title: "어린왕자 줄거리, 중학생 때 놓친 진짜 결말 10분 만에 다시 읽기"
 characters: {prince: "small boy ~8, messy pale golden hair, long dark-teal coat, short mustard scarf, brown boots",
   pilot: "1930s aviator 30s, brown leather flight jacket, leather cap with goggles, light stubble",
@@ -11,7 +16,7 @@ cuts:
 # ── 0:00~0:45 훅 (책 얘기 없음)
 - {t: "새로운 사람을 만나면, 제일 먼저 뭘 물어보세요?", img: "me at a casual dinner table across from a new acquaintance, polite smile"}
 - {t: "몇 살이세요? 어디 사세요? 무슨 일 하세요?", img: "close-up of me talking, three small floating icons: calendar, apartment building, briefcase"}
-- {t: "그리고 속으로 계산이 끝나죠. 연봉은 이 정도, 집은 저 정도.", img: "me's head with tiny gears and number-like shapes spinning above, no readable digits"}
+- {t: "그리고 속으로 계산이 끝나죠. 연봉은 이 정도, 집은 저만큼.", pron: "저만큼을 또박또박 [저만큼] — '처'로 읽지 말 것", img: "me's head with tiny gears and number-like shapes spinning above, no readable digits"}
 - {t: "그런데 그 사람 목소리가 어떤지, 뭘 할 때 웃는지는 묻지 않습니다.", img: "the acquaintance laughing warmly, me not noticing, looking at phone"}
 - {t: "언제부터였을까요? 우리가 사람을 숫자로 재기 시작한 게.", img: "me alone on subway at night, reflection in dark window"}
 - {t: "어릴 땐 분명 안 그랬거든요.", img: "small child version of me drawing with crayons on the floor, happy"}

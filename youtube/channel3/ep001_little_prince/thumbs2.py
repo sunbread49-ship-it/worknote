@@ -22,8 +22,9 @@ ctext(dr,'줄거리 · 결말 · 해석',95,700,'#1d1d1d',cx,sw=0)
 im.save(OUT+'썸네일_B.jpg',quality=90)
 # C 얼굴 클로즈업 + 한 줄
 im=base('img/t2C.png'); dr=ImageDraw.Draw(im); cx=500
-ctext(dr,'어린왕자',230,290,'white',cx,sw=14)
-ctext(dr,'어른이 돼야 보이는 결말',80,580,'#FFE9A8',cx,sw=7)
+ctext(dr,'어린왕자',230,200,'white',cx,sw=14)
+ctext(dr,'어른이 돼야',125,500,'#FFE14D',cx,sw=11)
+ctext(dr,'보이는 결말',125,660,'#FFE14D',cx,sw=11)
 im.save(OUT+'썸네일_C.jpg',quality=90)
 cmp=Image.new('RGB',(3*640+80,360+80+220),'#f3efe6'); d=ImageDraw.Draw(cmp)
 d.text((20,20),'어린왕자 썸네일 v2  A 약속형 · B 요약형 · C 얼굴 클로즈업 (위 640 · 아래 휴대폰 320x180)',font=ImageFont.truetype(F_CELL,32),fill='#222')
