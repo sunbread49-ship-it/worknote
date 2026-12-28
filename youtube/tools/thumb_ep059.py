@@ -23,16 +23,23 @@ SR = (200, 20, 26)
 HL = (255, 236, 60)   # 노란 형광펜
 
 
+def mul_now():
+    """하루 −10% 날마다 같은 금액씩 물탔다면 → 마지막 종가 기준 몇 배(달러 수익률 · 환율 · 세금 · 수수료 제외)"""
+    import csv as _csv
+    rows = list(_csv.DictReader(open(EPD / "data/QLD.csv")))
+    c = [(r["date"], float(r["close"])) for r in rows]
+    days = [c[i] for i in range(1, len(c)) if c[i][1] / c[i - 1][1] - 1 <= -0.10]
+    now = c[-1][1]
+    return days, sum(now / v for _, v in days) / len(days)
+
+
 def A():
-    """증거형(12/28 v3): 'QLD −10% 때마다 물탔다면' · 100만 원씩 9번 = 900만 원 → 1년 뒤 ?(실제 각 매수 1년 뒤 값 합 ≈ 1,849만 · 가림)
-    사용자: 엑셀 양식 아니어도 됨 → 직관적인 비교 카드형 · 오른쪽 장식 사진 없음 · '나스닥 2배' 박스 없음"""
-    v = [r for r in RES["rows"] if r.get("QLD_1y") is not None]
-    inv = 100 * len(v)
-    val = round(sum(100 * (1 + r["QLD_1y"] / 100) for r in v))
+    """증거형(12/28 v4): 'QLD 폭락할 때마다 물탄 사람, 지금 얼마?' · 표 '물탄 횟수 11번 | 지금 ?배'(실제 ≈10.3배 · 가림)
+    사용자: 시드(1천만 원 등)는 사람마다 달라서 빼고 배수로"""
+    days, mul = mul_now()
     im = Image.new("RGB", (W, H), (22, 22, 24))
-    words(im, (W / 2, 40), [("QLD", YEL), (" −10% 때마다", WHT)], 175, anchor="c", maxw=W - 160)
-    words(im, (W / 2, 245), [("물탔다면?", WHT)], 175, anchor="c")
-    # 12/28 사용자: 박스 4개는 이상함 → 한 장짜리 표(머리줄 '넣은 돈 | 1년 뒤' + 값 한 줄)
+    words(im, (W / 2, 40), [("QLD", YEL), (" 폭락할 때마다", WHT)], 170, anchor="c", maxw=W - 160)
+    words(im, (W / 2, 240), [("물탄 사람, 지금 얼마?", WHT)], 170, anchor="c", maxw=W - 160)
     d = ImageDraw.Draw(im)
     x0, x1, y0, hh, rh = 200, W - 200, 470, 120, 280
     mid = (x0 + x1) / 2
@@ -40,14 +47,14 @@ def A():
     d.rounded_rectangle((x0, y0, x1, y0 + hh), 28, fill=(222, 222, 218))
     d.rectangle((x0, y0 + hh - 30, x1, y0 + hh), fill=(222, 222, 218))
     d.line((mid, y0 + 18, mid, y0 + hh + rh - 18), fill=(190, 190, 186), width=4)
-    fh, fv = font(F_CELL, 78), font(F_CELL, 160)
-    d.text(((x0 + mid) / 2, y0 + hh / 2), f"100만 원씩 {len(v)}번", font=fh, fill=(70, 70, 74), anchor="mm")
-    d.text(((mid + x1) / 2, y0 + hh / 2), "1년 뒤", font=fh, fill=(70, 70, 74), anchor="mm")
-    d.text(((x0 + mid) / 2, y0 + hh + rh / 2), f"{inv}만 원", font=fv, fill=(30, 30, 32), anchor="mm")
+    fh, fv = font(F_CELL, 78), font(F_CELL, 170)
+    d.text(((x0 + mid) / 2, y0 + hh / 2), "하루 −10%마다 물탄 횟수", font=font(F_CELL, 62), fill=(70, 70, 74), anchor="mm")
+    d.text(((mid + x1) / 2, y0 + hh / 2), "지금", font=fh, fill=(70, 70, 74), anchor="mm")
+    d.text(((x0 + mid) / 2, y0 + hh + rh / 2), f"{len(days)}번", font=fv, fill=(30, 30, 32), anchor="mm")
     bx = (mid + 30, y0 + hh + 28, x1 - 30, y0 + hh + rh - 28)
     d.rounded_rectangle(bx, 18, fill=HL)
     cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
-    d.text((cx, cy), f"{val:,}만 원", font=font(F_CELL, 110), fill=(30, 30, 32), anchor="mm")  # 칸 안에 들어가게 작게 → 모자이크 밖으로 새지 않음
+    d.text((cx, cy), f"{mul:.1f}배", font=font(F_CELL, 120), fill=(30, 30, 32), anchor="mm")
     mosaic(im, (bx[0] + 4, bx[1] + 4, bx[2] - 4, bx[3] - 4), block=44)
     words(im, (cx, bx[1] - 20), [("?", PEN_RED)], 230, anchor="c", stroke=7, scol=WHT)
     circle(im, (bx[0] - 45, bx[1] - 22, bx[2] + 40, bx[3] + 36), seed=29, width=15)
@@ -93,39 +100,41 @@ def grid_bg():
 
 
 def C():
-    """밝은 손그림형(최소형): 모눈종이 + 거대 빨강 QLD + 2020.1~2020.3.16 실제 QLD 손그림 · 폭락일 점 4개 · 1년 뒤 = 빈칸 '?'"""
+    """밝은 손그림형(12/28 v2): 모눈종이 · 'QLD' + 형광펜 '폭락할 때마다 물탔다면' · 2010.7~2026.12 QLD 실제 모양(로그) 손그림
+    · 하루 −10% 날 빨간 점 11개 · 끝(지금)에 빨간 동그라미 '?배' · 화살표 없음 · '나스닥 2배' 박스 없음"""
+    days, _ = mul_now()
     im = grid_bg()
-    words(im, (50, -10), [("QLD", PEN_RED)], 330)
-    label(im, (760, 70), [("나스닥 2배", WHT)], 58, bg=INK, tilt=-2)
-    # 형광펜 + 검정 글씨
-    f = font(F_BIG, 118)
-    t = "폭락한 날 샀다면"
-    tw_ = f.getlength(t)
     d = ImageDraw.Draw(im)
-    d.polygon([(70, 400), (70 + tw_ + 40, 392), (70 + tw_ + 46, 520), (66, 528)], fill=HL)
-    words(im, (90, 388), [(t, INK)], 118)
-    qld = EPD / "data/QLD.csv"
-    s = load_close(qld, "2020-01-02", "2020-03-16")
-    box = (110, 600, 900, 900)
-    lo, hi = min(v for _, v in s) * 0.92, max(v for _, v in s) * 1.04
-    hand_axes(im, (box[0] - 20, box[1] - 60, 1800, box[3] + 40))
-    pts = hand_path(s, box, lo, hi, n=60, smooth=1, seed=4, amp=3, keep=("2020-02-19", "2020-03-16"))
-    marker_line(im, pts, INK, 18)
-    dates = [d_ for d_, _ in s]
-    for r in RES["rows"]:
-        if r["date"] in dates:
-            j = dates.index(r["date"])
-            x, y = pts[round(j * (len(pts) - 1) / (len(s) - 1))]
-            d.ellipse((x - 19, y - 19, x + 19, y + 19), fill=PEN_RED)
+    words(im, (70, -10), [("QLD", PEN_RED)], 300)
+    f = font(F_BIG, 112)
+    t = "폭락할 때마다 물탔다면"
+    tw_ = f.getlength(t)
+    d.polygon([(80, 345), (80 + tw_ + 40, 337), (80 + tw_ + 46, 465), (76, 473)], fill=HL)
+    words(im, (100, 333), [(t, INK)], 112)
+    s = load_close(EPD / "data/QLD.csv", "2010-07-01", "2026-12-31")
+    box = (130, 560, 1500, 960)
+    vals = [v for _, v in s]
+    lo, hi = min(vals) * 0.85, max(vals) * 1.15
+    hand_axes(im, (box[0] - 30, box[1] - 40, 1560, box[3] + 30))
+    keep = tuple(x for x, _ in days)
+    pts = hand_path(s, box, lo, hi, n=160, smooth=1, seed=4, amp=3, log=True, keep=keep)
+    marker_line(im, pts, INK, 14)
+    import math
+    dates = [x for x, _ in s]
+    m = len(s)
+    for x_, v in days:
+        j = dates.index(x_)
+        x = box[0] + j / (m - 1) * (box[2] - box[0])
+        y = box[3] - (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo)) * (box[3] - box[1])
+        d.ellipse((x - 17, y - 17, x + 17, y + 17), fill=PEN_RED)
+    pen(im, (box[0] - 20, box[3] + 35), "2010년", 64, col=(90, 90, 96), tilt=0)
     ex, ey = pts[-1]
-    arrow(im, (ex + 40, ey - 10), (1385, ey - 60), col=(120, 120, 128), width=9, bend=0.0, seed=12)
-    dashed(im, ex + 40, ex + 40, ey - 10, col=(130, 130, 138), width=7)
-    pen(im, (box[0] - 10, box[3] + 50), "2020년", 70, col=(90, 90, 96), tilt=0)
-    pen(im, (1480, box[3] + 50), "1년 뒤", 84, col=PEN_BLUE, tilt=-2)
-    cx, cy = 1560, ey - 90
-    words(im, (cx, cy - 190), [("?", PEN_RED)], 300, anchor="c", stroke=8, scol=(253, 253, 250))
-    circle(im, (cx - 150, cy - 165, cx + 150, cy + 150), seed=65, width=17)
-    pen(im, (1160, 360), "(직접 다 돌려봄)", 96, col=PEN_BLUE, tilt=-4)
+    cx, cy = 1720, max(330, ey)
+    words(im, (cx, cy - 95), [("?배", PEN_RED)], 170, anchor="c", stroke=8, scol=(253, 253, 250))
+    circle(im, (cx - 175, cy - 125, cx + 175, cy + 145), seed=65, width=17)
+    pen(im, (cx, cy + 165), "지금", 96, col=PEN_BLUE, tilt=-3, anchor="c")
+    bx2 = pen(im, (W - 50, 120), "백테스트 다 돌려봄", 90, col=PEN_BLUE, tilt=-3, anchor="r", sw=0, edge_w=0)
+    pen(im, (bx2[0] + 20, 80), "16년치", 130, col=PEN_BLUE, tilt=-3, anchor="r", sw=4, edge_w=0)
     return im
 
 
