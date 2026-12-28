@@ -94,11 +94,11 @@ def banner(kind,prof):
     # 심벌(원형 아님, 투명하게 얹기 위해 프로필 재사용 후 마스크로 배경 제거)
     sym=SYM.resize((300,300),Image.LANCZOS); m=sym
     f1=ImageFont.truetype(FD+'GowunBatang-Bold.ttf',150); f2=ImageFont.truetype(FD+'Pretendard-Regular.otf',56)
-    t1='책장 넘기는 밤'; t2='잠들기 전, 고전 · 역사 · 전쟁 이야기 한 권'
-    w1=d.textlength(t1,font=f1); tot=300+60+w1; x0=(2560-tot)/2
+    t1='책 속의 밤'; t2='잠들기 전, 고전 · 역사 · 전쟁 이야기 한 권'
+    w1=d.textlength(t1,font=f1); w2=d.textlength(t2,font=f2); wb=max(w1,w2); tot=300+60+wb; x0=(2560-tot)/2
     im.paste(sym,(int(x0),sy+20),m)
-    d.text((x0+360,sy+70),t1,font=f1,fill=GOLD)
-    w2=d.textlength(t2,font=f2); d.text((x0+360+(w1-w2)/2 if w2<w1 else x0+360,sy+260),t2,font=f2,fill=CREAM)
+    d.text((x0+360+(wb-w1)/2,sy+70),t1,font=f1,fill=GOLD)
+    d.text((x0+360+(wb-w2)/2,sy+260),t2,font=f2,fill=CREAM)
     im.save(OUT+f'배너_{kind}.png'); return im
 
 sheet=Image.new('RGB',(2600,520),(235,232,225)); sd=ImageDraw.Draw(sheet); fl=ImageFont.truetype(FD+'Pretendard-Bold.otf',48)
