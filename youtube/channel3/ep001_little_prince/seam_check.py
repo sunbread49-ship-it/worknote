@@ -2,7 +2,8 @@
 import sys,json,subprocess,numpy as np,difflib
 sys.path.insert(0,'.'); sys.path.insert(0,'../../tools')
 import tts_build as TB, voice_check as VC, tts_v3 as TV
-x=np.frombuffer(subprocess.run(["ffmpeg","-loglevel","error","-i","_render3/voice.wav","-ac","1","-ar","24000","-f","f32le","-"],capture_output=True).stdout,np.float32)
+R=sys.argv[1] if len(sys.argv)>1 else "_render3"; REP=sys.argv[2] if len(sys.argv)>2 else "seam_report_v3.json"   # v4: python3 seam_check.py _render4 seam_report_v4.json
+x=np.frombuffer(subprocess.run(["ffmpeg","-loglevel","error","-i",f"{R}/voice.wav","-ac","1","-ar","24000","-f","f32le","-"],capture_output=True).stdout,np.float32)
 W=TB.stt_words(x)
 hc=[];ht=[]
 for w,s0,e0 in W:
@@ -16,6 +17,6 @@ for op,i1,i2,j1,j2 in m.get_opcodes():
     if len(ins)>=2 or len(dele)>=3:
         rep= ins and (ins in sc[max(0,i1-len(ins)-2):i1+2])
         out.append({"t":f"{int(t//60)}:{t%60:04.1f}","op":op,"대본":dele,"들림":ins,"반복의심":bool(rep)})
-json.dump(out,open("seam_report_v3.json","w"),ensure_ascii=False,indent=1)
+json.dump(out,open(REP,"w"),ensure_ascii=False,indent=1)
 print("차이",len(out),"반복의심",sum(o["반복의심"] for o in out),"일치율",round(m.ratio(),3))
 for o in out: print(o)
