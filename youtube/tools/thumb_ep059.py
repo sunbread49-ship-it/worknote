@@ -24,17 +24,15 @@ HL = (255, 236, 60)   # 노란 형광펜
 
 
 def A():
-    """증거형: 1년이 지난 QLD −10% 폭락일 9번 → 1년 뒤 플러스 ?번(실제 9번 · 가림)"""
+    """증거형: 1년이 지난 QLD −10% 폭락일 9번 → 1년 뒤 플러스 ?번(실제 9번 · 가림)
+    12/28 사용자: 오른쪽 장식 사진은 의미 없음 → 삭제, 왼쪽 내용을 화면 가득 크게(B와 같이 '나스닥 2배' 박스도 뺌)"""
     s = RES["sum"]["QLD"]["1y"]
     im = Image.new("RGB", (W, H), (22, 22, 24))
-    im.paste(photo("crash_screen", 720, H, focus=(0.35, 0.5), dark=0.25), (W - 720, 0))
-    words(im, (60, 20), [("QLD", YEL)], 260)
-    label(im, (650, 120), [("나스닥 2배", WHT)], 60, bg=SR, tilt=3)
-    words(im, (62, 320), [("−10% 폭락한 날", WHT)], 128, maxw=1120)
+    words(im, (90, 40), [("QLD", YEL), (" −10% 폭락한 날", WHT)], 190, maxw=W - 180)
     rows = [["그날 산 횟수", f"{s['n']}번"], ["1년 뒤 플러스", f"{s['plus']}번"]]
-    tbl_hide(im, (70, 560), rows, [620, 400], 1, row_h=160, seed=29)
-    pen(im, (1180, 790), "직접 다 돌려봄", 112, col=YEL, tilt=-5, edge=BLK)
-    credit(im, "사진: Maxim Hopman, Unsplash")
+    tbl_hide(im, (150, 330), rows, [900, 620], 1, row_h=215, seed=29, size=120)
+    bx = pen(im, (W - 60, 880), "백테스트 다 돌려봄", 110, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
+    pen(im, (bx[0] + 25, 835), "16년치", 160, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
     return grain(im)
 
 

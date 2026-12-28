@@ -359,12 +359,12 @@ def tbl(rows, col_w, row_h=150, size=84, hi=(), red=(), blue=(), bold=()):
                  bold_rows=bold, letters=True, align=["l", "r"])
 
 
-def tbl_hide(im, xy, rows, col_w, r, row_h=150, tilt=0.0, seed=91, q="?"):
+def tbl_hide(im, xy, rows, col_w, r, row_h=150, tilt=0.0, seed=91, q="?", size=84):
     """표 붙이고 (r, 1) 칸 = 실제 값을 가운데에 쓴 뒤 칸 전체 모자이크 + 가운데 큰 빨간 '?' + 동그라미"""
     val = rows[r][1]
     rows = [list(x) for x in rows]
     rows[r][1] = ""
-    p = tbl(rows, col_w, row_h=row_h, hi={(r, 1)}, bold={r})
+    p = tbl(rows, col_w, row_h=row_h, size=size, hi={(r, 1)}, bold={r})
     paste_panel(im, p, xy, tilt=0)
     bx = cell_box(xy, len(rows), col_w, r, 1, row_h=row_h)
     cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
