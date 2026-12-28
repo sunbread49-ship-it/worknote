@@ -3101,10 +3101,24 @@
   "done": null
  },
  {
+  "channel": "science",
+  "id": "6qoV4bYouKA",
+  "at": "2027-01-02T17:50",
+  "note": "sci38_apply_or_zero long",
+  "done": null
+ },
+ {
   "channel": "stock",
   "id": "JODuiCrg9CI",
   "at": "2027-01-02T18:20",
   "note": "ep046_sector_first_last 전용쇼츠1 · 12/20 12/28→12/26(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "N_LvOhfSKHo",
+  "at": "2027-01-02T18:20",
+  "note": "sci38_apply_or_zero 전용쇼츠1",
   "done": null
  },
  {
@@ -3119,6 +3133,13 @@
   "id": "4V_O8zhZdck",
   "at": "2027-01-03T12:20",
   "note": "ep046_sector_first_last 전용쇼츠3 · 12/20 12/29→12/27(주식 월목토)",
+  "done": null
+ },
+ {
+  "channel": "science",
+  "id": "1yuIJ9koww4",
+  "at": "2027-01-03T21:20",
+  "note": "sci38_apply_or_zero 전용쇼츠2",
   "done": null
  },
  {

@@ -138,7 +138,7 @@ SPECS = {
         note="▶ 짧게 보는 쇼츠\n석 달에 107조 번 삼성, 88년 전 첫 상품은 뭐였을까: https://youtube.com/shorts/LhZRkrZtASU\n33년 지킨 D램 1위를 내준 삼성, 그 뒤는?: https://youtube.com/shorts/hL5K5EhOiaY",
         tags="#삼성 #삼성전자 #이병철 #이건희 #이재용 #은밀한상식",
         pin=None),
-    "sci38_apply_or_zero": dict(ch="science", id="",   # 12/28 사용자 승인 · 본 녹음 끝 · 렌더 일시정지(어린왕자 우선) · 업로드 후 id · SHORTS_NOTE 채우기
+    "sci38_apply_or_zero": dict(ch="science", id="6qoV4bYouKA",   # 12/28 사용자 승인 · 본 렌더 · 업로드(비공개 · 2027-01-02(토) 17:50 공개 대기열)
         hook="새해 첫 월급부터 국민연금은 알아서 더 빠져나갑니다. 그런데 새로 생긴 받을 돈은, 신청하기 전까지 통장에 0원이에요.\n"
              "30대부터 70대까지, 2027년에는 나이마다 새로 생기거나 커진 돈이 하나씩은 있습니다. 흔한 3대 가족(예시 · 실제 인물 아님)의 새해 첫 식탁을 따라가며 자리마다 놓친 돈을 찾고, 우리 집 몫을 직접 확인하는 법까지 정리했습니다.",
         bullets=["월세 세액공제 한도 1,000만 → 1,400만 원(2027.1.1 이후 지급 월세부터 · 무주택 · 총급여 8,000만 원 이하 · 최대 238만 원) → 2028년 초 연말정산 때 · 계약서 · 이체 내역 챙기기",
@@ -157,7 +157,7 @@ SPECS = {
              "영상 배경 · 사진: Pixabay(Coverr-Free-Footage · ghasoub · Dantegráfico · Train_Video · Natures_Embrace · fernando_Batista35 · u_97ubuhmwi1 · KIMDAEJEUNG · u_1p3mkvqzd2 · stchois · zafroy · Chronomarchie)\n"
              "※ 예시 가족은 이해를 돕기 위한 가상의 가족입니다. 실제 지원 여부 · 금액은 소득 · 재산 · 가구 형태에 따라 다르니 공식 기관에서 확인하세요. 특정 정당 · 정책에 대한 평가가 아닙니다.\n"
              "※ 내레이션은 AI 음성입니다."),
-        note="▶ 짧게 보는 쇼츠\nSHORTS_NOTE",
+        note="▶ 짧게 보는 쇼츠\n성인이라면 끝까지, 2027년 새로 생긴 돈 신청 안 하면 0원: https://youtube.com/shorts/N_LvOhfSKHo\n월세 공제 1,400만 원으로, 그런데 올해는 0원?: https://youtube.com/shorts/1yuIJ9koww4",
         tags="#2027년달라지는것 #신청안하면0원 #정부지원금 #기초연금 #은밀한상식",
         pin=None),
     "sci37_pension_2027": dict(ch="science", id="REe32r14l-g",   # 12/26 사용자 승인 · 본 렌더 · 업로드(비공개 · 2027-01-07(목) 17:50 공개 대기열)
