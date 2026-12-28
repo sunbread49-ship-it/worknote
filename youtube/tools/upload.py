@@ -6,9 +6,10 @@
   python tools/upload.py episodes/ep004_templeton_vix --long --shorts 1,2,3 \\
         --publish-at 2026-11-10T18:00 --shorts-every 1d                         # 예약 공개 (롱폼 18시, 쇼츠는 다음 날부터 하루 1개)
   python tools/upload.py --check                                                # 인증·채널 확인
+  python tools/upload.py channel3/ep001_little_prince --long --queue --dry-run  # 3채널 '책 속의 밤'(롱폼만 · upload_meta.json 기준)
 
 필요한 환경 변수 (클라우드 환경 설정 → 환경 변수):
-  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (+ _SCIENCE 지식 · _BOOK 책 속의 밤)
 
 업로드 내용
   롱폼: out/<ep>/video.mp4 + 제목·설명(설명란.txt 기준, 챕터 포함) + 태그 + 대표 썸네일 + 한국어 자막(captions.srt)
@@ -40,7 +41,9 @@ API = "https://www.googleapis.com"
 
 
 # ── 인증 ─────────────────────────────────────────────────────────
-CHANNEL = os.environ.get("YT_CHANNEL", "")  # "" = 주식 악어새, "SCIENCE" = 악어새 지식창고 (--channel science)
+CHANNEL = os.environ.get("YT_CHANNEL", "")  # "" = 주식 악어새, "SCIENCE" = 악어새 지식창고 (--channel science), "BOOK" = 책 속의 밤 (--channel book)
+QUEUE_NAME = {"": "stock", "SCIENCE": "science", "BOOK": "book"}            # publish_queue.json 채널 이름
+PLAYLIST_FILE = {"": "stock_playlists.json", "SCIENCE": "science_playlists.json", "BOOK": "book_playlists.json"}
 
 
 def access_token():
@@ -80,7 +83,7 @@ def call(method, url, token, data=None, headers=None, raw=False):
 
 # ── 업로드 동작 ───────────────────────────────────────────────────
 # AI 표시(변경·합성 콘텐츠) · 채널별 (2026-11-22 사용자: AI 음성 사용 표시)
-AI_LABEL = {"": True, "SCIENCE": True}
+AI_LABEL = {"": True, "SCIENCE": True, "BOOK": True}   # 12/28 3채널: AI 이미지 · AI 음성
 
 
 def upload_video(token, path, title, desc, tags, publish_at=None, category="27"):
@@ -120,7 +123,30 @@ def add_to_playlist(token, vid, playlist_id):
 
 
 # ── 에피소드 → 업로드 목록 ─────────────────────────────────────────
+def plan_book(ep_dir, want_long, want_shorts, publish_at):
+    """3채널(책 속의 밤): channel3/<ep>/upload_meta.json 하나로 롱폼만. 쇼츠 없음. 파일 경로는 meta 기준(절대 또는 ep 폴더 기준)."""
+    if want_shorts:
+        raise SystemExit("책 속의 밤 채널은 쇼츠가 없습니다(롱폼만)")
+    m = json.loads((ep_dir / "upload_meta.json").read_text(encoding="utf-8"))
+    P = lambda x: (Path(x) if Path(x).is_absolute() else ep_dir / x) if x else None
+    if publish_at is None and m.get("publish_at"):
+        publish_at = dt.datetime.fromisoformat(m["publish_at"]).astimezone(KST)
+    items = []
+    if want_long:
+        items.append({"key": "long", "file": P(m["file"]), "title": m["title"], "desc": m["description"].replace("<", "〈").replace(">", "〉"),
+                      "tags": m.get("tags", []), "thumb": P(m.get("thumbnail")), "srt": P(m.get("captions")),
+                      "publish_at": publish_at, "playlist": m.get("playlist"), "category": str(m.get("category", "27"))})
+    return items, ep_dir
+
+
+def log_key(ep_dir):
+    """uploads.json 키: 3채널은 'book_<ep>' (주식 ep001_… 등과 겹치지 않게)"""
+    return ("book_" + ep_dir.name) if CHANNEL == "BOOK" else ep_dir.name
+
+
 def plan(ep_dir, want_long, want_shorts, publish_at, shorts_every):
+    if CHANNEL == "BOOK":
+        return plan_book(ep_dir, want_long, want_shorts, publish_at)
     import render
     ep, channel = render.load(ep_dir)
     out = ROOT / "out" / ep_dir.name
@@ -180,6 +206,43 @@ def next_slot(log, now=None):
     return cand
 
 
+BOOK_SLOT = (2, 20)   # 책 속의 밤: 매주 수요일 20:00 KST (12/28 사용자)
+
+
+def next_book_slot(log, now=None):
+    now = now or dt.datetime.now(KST)
+    taken = {v.get("publish_at", "")[:16] for k, ep in log.items() if k.startswith("book_") for v in ep.values() if isinstance(v, dict) and v.get("publish_at")}
+    cand = (now + dt.timedelta(hours=3)).replace(minute=0, second=0, microsecond=0)
+    cand = cand.replace(hour=BOOK_SLOT[1]) if cand.hour <= BOOK_SLOT[1] else (cand + dt.timedelta(days=1)).replace(hour=BOOK_SLOT[1])
+    while cand.weekday() != BOOK_SLOT[0] or cand.isoformat()[:16] in taken or cand < now + dt.timedelta(hours=3):
+        cand += dt.timedelta(days=1)
+    return cand
+
+
+def book_check(items):
+    """3채널 업로드 전 점검(--dry-run에서도): 파일 · 썸네일 2MB · 자막 · 설명 5000자 · 태그 500자 · 재생목록 ID"""
+    bad = []
+    pm_path = ROOT / PLAYLIST_FILE["BOOK"]
+    pm = json.loads(pm_path.read_text()) if pm_path.exists() else {}
+    for it in items:
+        if not it["file"] or not it["file"].exists():
+            bad.append(f"영상 없음 {it['file']}")
+        if it["thumb"] and (not it["thumb"].exists() or it["thumb"].stat().st_size > 2_000_000):
+            bad.append(f"썸네일 없음 또는 2MB 넘음 {it['thumb']}")
+        if it["srt"] and not it["srt"].exists():
+            bad.append(f"자막 없음 {it['srt']}")
+        if len(it["title"]) > 100 or len(it["desc"]) > 5000:
+            bad.append(f"제목 {len(it['title'])}자 / 설명 {len(it['desc'])}자 (한도 100 / 5000)")
+        tl = sum(len(t) + (2 if " " in t else 0) for t in it["tags"]) + max(0, len(it["tags"]) - 1)
+        if tl > 500:
+            bad.append(f"태그 {tl}자 (한도 500)")
+        pl = it.get("playlist")
+        print(f"    점검: 영상 {it['file'].stat().st_size / 1e6:.0f}MB · 설명 {len(it['desc'])}자 · 태그 {len(it['tags'])}개 {tl}자 · 카테고리 {it.get('category')}"
+              f" · 재생목록 {pl or '-'}{' → ' + pm[pl] if pl in pm else (' (ID 없음 — tools/book_setup.py 먼저)' if pl else '')}")
+    if bad:
+        raise SystemExit("업로드 전 점검 실패: " + " · ".join(bad))
+
+
 def parse_every(s):
     s = s.strip().lower()
     n, unit = int(s[:-1]), s[-1]
@@ -196,7 +259,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="이미 올린 것도 다시 올리기")
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--channel", default="", help="science = 악어새 지식창고 (환경 변수 YT_REFRESH_TOKEN_SCIENCE)")
+    ap.add_argument("--channel", default="", help="science = 악어새 지식창고 (환경 변수 YT_REFRESH_TOKEN_SCIENCE) · book = 책 속의 밤 (YT_REFRESH_TOKEN_BOOK)")
     ap.add_argument("--file", help="단일 영상 업로드(지식창고 쇼츠 등)")
     ap.add_argument("--queue", action="store_true", help="예약 대신 비공개로 올리고 publish_queue.json 시각에 공개 전환")
     ap.add_argument("--title")
@@ -204,6 +267,10 @@ def main():
     a = ap.parse_args()
     global CHANNEL
     CHANNEL = a.channel.upper()
+    if not CHANNEL and a.episode and "channel3" in Path(a.episode).resolve().parts:   # 12/28 3채널 에피소드는 channel3/ 아래(episode.yaml 없음)
+        CHANNEL = "BOOK"; print("  채널 자동 선택: 책 속의 밤 (channel3/)")
+    if CHANNEL == "BOOK" and a.episode and "channel3" not in Path(a.episode).resolve().parts:
+        raise SystemExit("책 속의 밤(book) 채널에는 channel3/ 아래 에피소드만 올립니다")
     if not CHANNEL and a.episode:   # 12/4: 지식창고 편을 --channel 없이 올려 주식 채널에 올라간 사고 → yaml 채널 이름으로 자동 선택
         import yaml as _y
         _ep = Path(a.episode); _ep = _ep if _ep.is_dir() else Path("episodes") / a.episode
@@ -229,12 +296,14 @@ def main():
     ep_dir = Path(a.episode).resolve()
     shorts = [int(x) for x in a.shorts.split(",") if x.strip()]
     all_log = load_log()
-    if a.publish_at == "next":
+    if a.publish_at == "next" and CHANNEL == "BOOK":
+        when = next_book_slot(all_log)
+    elif a.publish_at == "next":
         when = next_slot(all_log)
     else:
         when = dt.datetime.fromisoformat(a.publish_at).replace(tzinfo=KST) if a.publish_at else None
     items, out = plan(ep_dir, a.long, shorts, when, parse_every(a.shorts_every))
-    log = all_log.setdefault(ep_dir.name, {})
+    log = all_log.setdefault(log_key(ep_dir), {})
     for it in items:  # 12/6: 빈 제목('unknown') · 빈 설명 업로드 방지
         if not it["title"].strip() or (it["key"] == "long" and len(it["desc"].strip()) < 200):
             raise SystemExit(f"[{it['key']}] 제목 또는 설명란이 비어 있습니다 → out/<ep>/설명란.txt 먼저 채우기 (tools/fill_desc.py)")
@@ -242,16 +311,18 @@ def main():
         print(f"[{it['key']}] {it['title']}{mark}")
         print(f"    파일 {it['file'].name} · 공개 {it['publish_at'].strftime('%m/%d %H:%M KST') if it['publish_at'] else '비공개(수동 공개)'}"
               f"{' · 썸네일 ' + it['thumb'].name if it['thumb'] else ''}{' · 자막' if it['srt'] else ''}")
+    if CHANNEL == "BOOK":
+        book_check(items)
     if a.dry_run:
         return
     tok = access_token()
     for it in items:
         if it["key"] in log and not a.force:
             continue
-        vid, privacy = upload_video(tok, it["file"], it["title"], it["desc"], it["tags"], None if a.queue else it["publish_at"])
+        vid, privacy = upload_video(tok, it["file"], it["title"], it["desc"], it["tags"], None if a.queue else it["publish_at"], it.get("category", "27"))
         if a.queue and it["publish_at"]:
             import publish_queue as PQ
-            PQ.add("science" if CHANNEL == "SCIENCE" else "stock", vid, it["publish_at"].strftime("%Y-%m-%dT%H:%M"), f"{ep_dir.name} {it['key']}")
+            PQ.add(QUEUE_NAME.get(CHANNEL, "stock"), vid, it["publish_at"].strftime("%Y-%m-%dT%H:%M"), f"{log_key(ep_dir)} {it['key']}")
         print(f"  ✔ {it['key']} 업로드 → https://youtu.be/{vid} ({privacy})")
         if it["thumb"] and it["thumb"].exists():
             try:
@@ -267,7 +338,7 @@ def main():
                 print("    자막 실패:", e)
         if it.get("playlist"):   # 12/6: yaml엔 이름 → *_playlists.json 으로 ID 찾기 · 실패해도 업로드 기록은 남김(중복 업로드 방지)
             try:
-                pm = json.loads((ROOT / ("science_playlists.json" if CHANNEL == "SCIENCE" else "stock_playlists.json")).read_text())
+                pm = json.loads((ROOT / PLAYLIST_FILE.get(CHANNEL, "stock_playlists.json")).read_text())
                 add_to_playlist(tok, vid, pm.get(it["playlist"], it["playlist"]))
             except Exception as e:
                 print("    재생목록 실패:", str(e)[:120])

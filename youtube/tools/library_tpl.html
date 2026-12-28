@@ -9,7 +9,7 @@
    COLOUR stone 바탕, 검정 잉크, brick 강조(예약·변경), 흰 패널
    TYPE Schibsted Grotesk(숫자·날짜) + IBM Plex Sans KR
    LAYOUT 노트북: 제목줄 → 편성표 전체폭 → 편별 파일; 폰: 편성표 칸이 세로로 쌓임 */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--mut:light-dark(#5d5952,#a7a198);--pan:light-dark(#ffffff,#211f1c);--rule:light-dark(#c9c4bc,#3a3632);--acc:light-dark(#c8371e,#ef6a4e);--st:light-dark(#1f4e8c,#7fb0ef);--sci:light-dark(#2f7a4d,#78c99a)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--mut:light-dark(#5d5952,#a7a198);--pan:light-dark(#ffffff,#211f1c);--rule:light-dark(#c9c4bc,#3a3632);--acc:light-dark(#c8371e,#ef6a4e);--st:light-dark(#1f4e8c,#7fb0ef);--sci:light-dark(#2f7a4d,#78c99a);--book:light-dark(#6a3f8f,#c3a0e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -26,7 +26,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .btn.on{background:var(--ink);color:var(--bg)}
 .btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
 .grid{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
 .row.head{font-size:13px;color:var(--mut);border-bottom:1px solid var(--ink)}
 .row.head>div{padding:8px 12px}
 .day{padding:14px 12px 14px 0}
@@ -39,7 +39,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .cm{font-size:13px;color:var(--mut);margin-top:4px}
 .empty{padding:12px;border-left:1px solid var(--rule);color:var(--mut);font-size:14px;display:flex;align-items:center}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;color:#fff;border-radius:2px;margin-right:6px;vertical-align:2px}
-.tag.주식{background:var(--st)}.tag.지식{background:var(--sci)}
+.tag.주식{background:var(--st)}.tag.지식{background:var(--sci)}.tag.책{background:var(--book)}
 .warn{color:var(--acc);font-weight:500}
 h2{font-size:24px;letter-spacing:-.01em;margin:0 0 16px;line-height:1.2}
 .ep{background:var(--pan);border:1px solid var(--rule);padding:20px;margin-bottom:16px;scroll-margin-top:16px}
@@ -66,7 +66,7 @@ h2{font-size:24px;letter-spacing:-.01em;margin:0 0 16px;line-height:1.2}
 @media(max-width:600px){.sv{gap:6px}}
 .note{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-top:8px}
 footer{font-size:14px;color:var(--mut)}
-@media(max-width:820px){.cell{grid-template-columns:110px minmax(0,1fr)}.row{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr)}.day b{font-size:24px}}
+@media(max-width:820px){.cell{grid-template-columns:110px minmax(0,1fr)}.row{grid-template-columns:84px repeat(3,minmax(0,1fr))}.day b{font-size:24px}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row.head{display:none}.day{padding:14px 0 6px;display:flex;gap:10px;align-items:baseline}.cell,.empty{border-left:0;padding:8px 0}.empty{display:none}.abc{gap:6px}.ep{padding:14px}}
 .th{position:relative}
 .pv{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
@@ -83,12 +83,13 @@ footer{font-size:14px;color:var(--mut)}
 <header class="band"><div class="wrap">
   <div>
     <h1>악어새 자료실</h1>
-    <p class="sub">썸네일 A/B/C · 드래프트 · 쇼츠 시트를 편별로 모아 둔 곳 · <span class="num" id="upd"></span> 업데이트</p>
+    <p class="sub">썸네일 A/B/C · 드래프트 · 쇼츠 시트를 편별로 모아 둔 곳 · 주식 · 지식 · 책 속의 밤 · <span class="num" id="upd"></span> 업데이트</p>
   </div>
   <div class="tools">
     <button class="btn on" data-f="전체">전체</button>
     <button class="btn" data-f="주식">주식</button>
     <button class="btn" data-f="지식">지식</button>
+    <button class="btn" data-f="책">책</button>
     <button class="btn solid" id="allzip">썸네일 전체 ZIP</button>
   </div>
 </div></header>
@@ -128,14 +129,14 @@ function draw(){
   const S=(D.sched||[]).filter(x=>F==='전체'||x.ch===F);
   const days=[...new Set(S.map(x=>dayKey(x.at)))].sort();
   const cell=(e)=>e?`<a class="cell" href="#${esc(e.ep)}"><img src="${esc(e.thumbs.A||Object.values(e.thumbs||{})[0]||'')}" alt=""><div><div class="ct">${esc(e.title)}</div><div class="cm"><span class="tag ${esc(e.ch)}">${esc(e.ch)}</span><span class="num">${esc(e.at.slice(11))} 공개 · ${esc(e.ep.split('_')[0])}</span></div>${e.memo?`<div class="cm warn">${esc(e.memo)}</div>`:''}</div></a>`:'<div class="empty">비어 있음</div>';
-  const scell=(x)=>{if(!x)return '<div class="empty"></div>';const e=up.find(v=>v.id===x.id&&x.id);if(e)return cell(e);
+  const scell=(x)=>{if(!x)return '<div class="empty"></div>';const e=up.find(v=>v.id===x.id&&x.id)||(x.ch==='책'&&x.ep?up.find(v=>v.ep===x.ep):null);if(e)return cell(e);
     if(x.empty)return `<div class="empty">비어 있음${x.title?' · '+esc(x.title):''}</div>`;
     return `<a class="cell" style="grid-template-columns:minmax(0,1fr)" href="${watch(x.id)}" target="_blank"><div><div class="ct">${esc(x.title)}</div><div class="cm"><span class="tag ${esc(x.ch)}">${esc(x.ch)}</span><span class="num">${esc(x.at.slice(11))} 공개 · 비공개 예약됨</span></div></div></a>`};
-  let g='<div class="row head"><div>공개일</div><div>주식 악어새</div><div>은밀한 상식(지식)</div></div>';
+  let g='<div class="row head"><div>공개일</div><div>주식 악어새</div><div>은밀한 상식(지식)</div><div>책 속의 밤(책 · 매주 수 20:00)</div></div>';
   for(const d of days){
     const [y,m,dd]=d.split('-').map(Number);
-    const st=S.find(x=>dayKey(x.at)===d&&x.ch==='주식'),sc=S.find(x=>dayKey(x.at)===d&&x.ch==='지식');
-    g+=`<div class="row"><div class="day"><b class="num">${m}/${dd}</b><span>${WD[new Date(y,m-1,dd).getDay()]}요일</span></div>${F!=='지식'?scell(st):'<div class="empty"></div>'}${F!=='주식'?scell(sc):'<div class="empty"></div>'}</div>`;
+    const st=S.find(x=>dayKey(x.at)===d&&x.ch==='주식'),sc=S.find(x=>dayKey(x.at)===d&&x.ch==='지식'),bk=S.find(x=>dayKey(x.at)===d&&x.ch==='책');
+    g+=`<div class="row"><div class="day"><b class="num">${m}/${dd}</b><span>${WD[new Date(y,m-1,dd).getDay()]}요일</span></div>${F==='전체'||F==='주식'?scell(st):'<div class="empty"></div>'}${F==='전체'||F==='지식'?scell(sc):'<div class="empty"></div>'}${F==='전체'||F==='책'?scell(bk):'<div class="empty"></div>'}</div>`;
   }
   document.getElementById('grid').innerHTML=g||'<p class="meta">예약된 편이 없어요.</p>';
   const order=[...up].sort((a,b)=>a.at<b.at?-1:1).concat(vis.filter(e=>!e.at));

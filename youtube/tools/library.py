@@ -308,6 +308,40 @@ PLAN = {  # 빈 슬롯에 들어갈 예정(롱폼 기준)
 }
 
 
+# 12/28 3채널 '책 속의 밤' (매주 수 20:00 · 롱폼만 · 썸네일 A 기본 / B · C 스튜디오 테스트)
+BOOK_SLOT = (2, "20:00")
+BOOK = [  # (ep 폴더 · channel3/ 아래, 메모)
+    ("ep001_little_prince", "첫 영상 · 8:34 · 사용자 최종 합격(v4: 2:17 '작거든요' · 4:41 '됩니다' 끝 잘림 수정) · 썸네일 A(이 영상 하나면 다 읽은 사람) 업로드 기본 / "
+     "B(8분 완독) · C(어른이 돼야 보이는 결말)는 스튜디오 '테스트 및 비교'에 직접 등록 · 재생목록 고전 문학 · 고정 댓글 = 다음 편 예고 + 재생목록 링크 · "
+     "엔딩 멘트는 다음 편부터 '책 속의 밤이었습니다'"),
+]
+BOOK_PLAN = {}  # (날짜, ) → 예정 한 줄
+
+
+def book_eps(F, U, now):
+    """책 채널 카드 + 편성표 줄 (주식 · 지식 로직과 따로)"""
+    eps, sched = [], []
+    for name, memo in BOOK:
+        m = json.loads((ROOT / "channel3" / name / "upload_meta.json").read_text(encoding="utf-8"))
+        key = "book_" + name
+        q = next((x for x in Q if x.get("channel") == "book" and (x.get("note") or "").startswith(key + " long")), None)
+        rec = (U.get(key) or {}).get("long") or {}
+        vid = (q or {}).get("id") or rec.get("id") or ""
+        at = (q or {}).get("at") or m["publish_at"][:16]
+        th = {}
+        for i, (k, src) in enumerate(zip("ABC", [m["thumbnail"]] + m.get("thumbnail_tests", []))):
+            if Path(src).exists():
+                n = f"{key.split('_')[0]}_{name.split('_')[0]}_{k}.jpg"   # book_ep001_A.jpg (주식 ep001과 안 겹치게)
+                jpg(Path(src), F / n)
+                th[k + (" · 기본" if i == 0 else " · 테스트")] = "files/" + n
+        status = (f"✅ 비공개 업로드 {vid} · " if vid else "⏳ 업로드 대기(책 채널 토큰 필요) · ")
+        eps.append({"ep": key, "ch": "책", "title": rec.get("title") or m["title"], "memo": status + f"공개 {at[5:7].lstrip('0')}/{at[8:10].lstrip('0')}(수) {at[11:16]} · " + memo,
+                    "id": vid, "at": at, "shorts": [], "thumbs": th, "sheets": [], "pdf": None})
+        if not (q or {}).get("done") and at[:10] >= now.strftime("%Y-%m-%d"):
+            sched.append({"at": at, "ch": "책", "title": eps[-1]["title"], "ep": key, "id": vid})
+    return eps, sched
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -361,6 +395,8 @@ def main():
             d["pdf"] = f"files/{short}_draft.pdf"
         eps.append(d)
     z.close()
+    beps, bsched = book_eps(F, json.load(open(ROOT / "uploads.json")), now)
+    eps += beps
     extra = []
     for name, p in EXTRA:
         if Path(p).exists():
@@ -372,7 +408,7 @@ def main():
     sched, today = [], now.strftime("%Y-%m-%d")
     for q in Q:
         n = q.get("note") or ""
-        if " long" not in n or q.get("done") or q["at"][:10] < today or q["at"] >= "2099":
+        if " long" not in n or q.get("done") or q["at"][:10] < today or q["at"] >= "2099" or q["channel"] == "book":   # 책 채널은 book_eps()
             continue
         ep = n.split(" ")[0]
         ttl = (U2.get(ep, {}).get("long", {}) or {}).get("title") or ep
@@ -384,6 +420,12 @@ def main():
             for ch in ("주식", "지식"):
                 if not any(x["at"][:10] == d0.isoformat() and x["ch"] == ch for x in sched):
                     sched.append({"at": d0.isoformat() + "T17:50", "ch": ch, "title": PLAN.get((d0.isoformat(), ch), ""), "ep": "", "id": "", "empty": True})
+        d0 += datetime.timedelta(days=1)
+    sched += bsched
+    d0 = datetime.date.fromisoformat(today)
+    while d0.isoformat() <= last:   # 책 속의 밤: 매주 수 20:00 빈 슬롯
+        if d0.weekday() == BOOK_SLOT[0] and not any(x["at"][:10] == d0.isoformat() and x["ch"] == "책" for x in sched):
+            sched.append({"at": f"{d0.isoformat()}T{BOOK_SLOT[1]}", "ch": "책", "title": BOOK_PLAN.get(d0.isoformat(), ""), "ep": "", "id": "", "empty": True})
         d0 += datetime.timedelta(days=1)
     sched.sort(key=lambda x: x["at"])
     data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "eps": eps, "extra": extra, "sched": sched}

@@ -1,5 +1,5 @@
 """비공개로 올려 둔 영상을 정해진 시각에 '공개'로 전환 (예약 업로드 대신 · 사용자 11/22)
-  python3 tools/publish_queue.py add <channel(stock|science)> <video_id> "2026-11-23T15:50" [메모]
+  python3 tools/publish_queue.py add <channel(stock|science|book)> <video_id> "2026-11-23T15:50" [메모]
   python3 tools/publish_queue.py list
   python3 tools/publish_queue.py due        # 시각이 지난 항목을 공개로 전환 (예약 작업이 30분마다 실행)
 기록: publish_queue.json · 공개 전환은 videos.update(part=status) 50유닛
@@ -49,7 +49,7 @@ def due():
     now = dt.datetime.now(KST)
     todo = [x for x in q if not x["done"] and dt.datetime.fromisoformat(x["at"]).replace(tzinfo=KST) <= now + dt.timedelta(minutes=2)]
     for ch in sorted({x["channel"] for x in todo}):
-        U.CHANNEL = "SCIENCE" if ch == "science" else ""
+        U.CHANNEL = {"science": "SCIENCE", "book": "BOOK"}.get(ch, "")   # 12/28 책 속의 밤(book) 추가
         tok = U.access_token()
         for x in [y for y in todo if y["channel"] == ch]:
             try:

@@ -73,3 +73,8 @@ python tools/upload.py episodes/ep005_xxx --long --shorts 1,2,3 --publish-at nex
   · 주식 쇼츠: 롱폼 링크 댓글 `python tools/link_shorts.py`
   · 지식 쇼츠: 키워드 질문 댓글 `python tools/seo_boost.py --channel science` (SCIENCE_COMMENTS)
 - 예약 업로드할 때마다 **공개 시각 +5분**에 위 명령을 돌리는 예약 메시지(send_later)를 같이 만든다 — 비공개 · 예약 상태에선 댓글이 안 달리므로
+
+## 3채널 '책 속의 밤' (12/28)
+- 토큰: 4단계를 '책 속의 밤' 채널로 다시 진행 → 환경 변수 `YT_REFRESH_TOKEN_BOOK` (클라이언트 ID · 시크릿은 같은 것).
+- `python3 tools/book_setup.py` (재생목록 고전 문학 · 역사 속 한 장면 · 전쟁 이야기 + 채널 설명 · 키워드, 멱등 · 토큰 채널 이름에 '책 속의 밤' 없으면 멈춤) → `book_playlists.json`
+- `python3 tools/upload.py channel3/<ep> --long --queue` (롱폼만 · 메타는 channel3/<ep>/upload_meta.json · 큐 채널명 book · uploads.json 키 book_<ep>)
