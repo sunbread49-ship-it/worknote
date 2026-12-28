@@ -1,7 +1,7 @@
 # imgB → imgB_fix: 흰 여백/액자 자동 제거 후 16:9 · 1920x1080
 from PIL import Image; import numpy as np, glob, os
-os.makedirs('imgB_fix',exist_ok=True)
-for f in sorted(glob.glob('imgB/i*.png')):
+import sys; SRC,DST=(sys.argv[1:3]+['imgB','imgB_fix'][len(sys.argv[1:3]):]); os.makedirs(DST,exist_ok=True)
+for f in sorted(glob.glob(SRC+'/*.png')):
     im=Image.open(f).convert('RGB'); a=np.asarray(im).astype(float); H,W,_=a.shape
     def paper(v): return v.mean()>205 and v.std()<28
     t=0
@@ -16,4 +16,4 @@ for f in sorted(glob.glob('imgB/i*.png')):
     w,h=r-l,b-t
     if w/h>16/9: nw=int(h*16/9); l+=(w-nw)//2; r=l+nw
     else: nh=int(w*9/16); t+=(h-nh)//2; b=t+nh
-    im.crop((l,t,r,b)).resize((1920,1080),Image.LANCZOS).save('imgB_fix/'+os.path.basename(f))
+    im.crop((l,t,r,b)).resize((1920,1080),Image.LANCZOS).save(DST+'/'+os.path.basename(f))

@@ -1,7 +1,7 @@
 # B 모델 이미지 생성 + cost_log.json 기록
 import json,sys,base64,urllib.request,urllib.error,time,yaml,os
 from pathlib import Path
-MODEL="gemini-2.5-flash-image"; D=Path(__file__).parent; OUT=D/"imgB"; OUT.mkdir(exist_ok=True)
+MODEL="gemini-2.5-flash-image"; D=Path(__file__).parent; OUT=D/os.environ.get("OUTDIR","imgB"); OUT.mkdir(exist_ok=True)
 STYLE=("Full-bleed 16:9 illustration filling the entire canvas edge to edge: no border, no frame, no panels, no white margins. "
 "Hand-drawn Korean webtoon / picture-book style, clean ink outlines, flat muted warm colors (dusty sand, faded teal, soft ochre, muted terracotta, deep navy at night), subtle paper grain, calm cinematic composition, not glossy, not 3D, not photoreal. "
 "ABSOLUTELY NO text, letters, numbers, captions or speech bubbles. Do not imitate Saint-Exupery's original watercolor illustrations. ")
@@ -29,7 +29,7 @@ def gen(iid,spec,note="first"):
     except urllib.error.HTTPError as e:
         log({"id":iid,"model":MODEL,"ok":False,"note":note,"err":f"{e.code} {e.read()[:300]}"}); return False
 if __name__=="__main__":
-    S=yaml.safe_load(open(D/"images.yaml")); ids=sys.argv[1:] or list(S)
+    S=yaml.safe_load(open(D/os.environ.get("IMGS","images.yaml"))); ids=sys.argv[1:] or list(S)
     note=os.environ.get("NOTE","first")
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as ex: res=list(ex.map(lambda i:(i,gen(i,S[i],note)),ids))
