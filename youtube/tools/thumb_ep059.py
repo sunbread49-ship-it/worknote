@@ -100,7 +100,7 @@ def grid_bg():
 
 
 def C():
-    """밝은 손그림형(12/28 v2): 모눈종이 · 'QLD' + 형광펜 '폭락할 때마다 물탔다면' · 2010.7~2026.12 QLD 실제 모양(로그) 손그림
+    """밝은 손그림형(12/28 v2): 모눈종이 · 'QLD' + 형광펜 '폭락할 때마다 물탔다면' · 2010.7~2026.12 QLD 실제 모양(선형 눈금) 손그림
     · 하루 −10% 날 빨간 점 11개 · 끝(지금)에 빨간 동그라미 '?배' · 화살표 없음 · '나스닥 2배' 박스 없음"""
     days, _ = mul_now()
     im = grid_bg()
@@ -112,20 +112,22 @@ def C():
     d.polygon([(80, 345), (80 + tw_ + 40, 337), (80 + tw_ + 46, 465), (76, 473)], fill=HL)
     words(im, (100, 333), [(t, INK)], 112)
     s = load_close(EPD / "data/QLD.csv", "2010-07-01", "2026-12-31")
-    box = (130, 560, 1500, 960)
+    box = (130, 520, 1500, 980)
     vals = [v for _, v in s]
-    lo, hi = min(vals) * 0.85, max(vals) * 1.15
+    lo, hi = 0, max(vals) * 1.05  # 일반 주가 차트처럼 선형 눈금(로그는 굴곡이 눌려 보임)
     hand_axes(im, (box[0] - 30, box[1] - 40, 1560, box[3] + 30))
-    keep = tuple(x for x, _ in days)
-    pts = hand_path(s, box, lo, hi, n=160, smooth=1, seed=4, amp=3, log=True, keep=keep)
-    marker_line(im, pts, INK, 14)
+    # 12/28 사용자: '실제 굴곡이 더 클 텐데' → 표본을 촘촘히(600점) · 다듬기 없음 · 꼭대기 · 바닥 날짜 고정(실제 낙폭 2020 −52% · 2022 −64% · 2025 −42%)
+    keep = tuple(x for x, _ in days) + ("2015-07-20", "2016-02-11", "2018-10-01", "2018-12-24", "2020-02-19", "2020-03-20",
+                                         "2021-11-19", "2022-12-28", "2024-07-10", "2024-08-05", "2025-02-18", "2025-04-08")
+    pts = hand_path(s, box, lo, hi, n=600, smooth=0, seed=4, amp=1.5, log=False, keep=keep)
+    marker_line(im, pts, INK, 11)
     import math
     dates = [x for x, _ in s]
     m = len(s)
     for x_, v in days:
         j = dates.index(x_)
         x = box[0] + j / (m - 1) * (box[2] - box[0])
-        y = box[3] - (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo)) * (box[3] - box[1])
+        y = box[3] - (v - lo) / (hi - lo) * (box[3] - box[1])
         d.ellipse((x - 17, y - 17, x + 17, y + 17), fill=PEN_RED)
     pen(im, (box[0] - 20, box[3] + 35), "2010년", 64, col=(90, 90, 96), tilt=0)
     ex, ey = pts[-1]
