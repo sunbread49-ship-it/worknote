@@ -124,13 +124,18 @@ const watch=id=>`https://youtu.be/${id}`;
 function draw(){
   const vis=D.eps.filter(e=>F==='전체'||e.ch===F);
   const up=vis.filter(e=>e.at);
-  const days=[...new Set(up.map(e=>dayKey(e.at)))].sort();
+  // 12/28: 편성표 = 롱폼 기준 전체 일정(D.sched) · 자료실 카드 있는 편은 썸네일 카드, 없으면 제목 한 줄, 빈 슬롯은 '비어 있음 · 예정'
+  const S=(D.sched||[]).filter(x=>F==='전체'||x.ch===F);
+  const days=[...new Set(S.map(x=>dayKey(x.at)))].sort();
   const cell=(e)=>e?`<a class="cell" href="#${esc(e.ep)}"><img src="${esc(e.thumbs.A||Object.values(e.thumbs||{})[0]||'')}" alt=""><div><div class="ct">${esc(e.title)}</div><div class="cm"><span class="tag ${esc(e.ch)}">${esc(e.ch)}</span><span class="num">${esc(e.at.slice(11))} 공개 · ${esc(e.ep.split('_')[0])}</span></div>${e.memo?`<div class="cm warn">${esc(e.memo)}</div>`:''}</div></a>`:'<div class="empty">비어 있음</div>';
-  let g='<div class="row head"><div>공개일</div><div>주식 악어새</div><div>악어새 지식창고</div></div>';
+  const scell=(x)=>{if(!x)return '<div class="empty"></div>';const e=up.find(v=>v.id===x.id&&x.id);if(e)return cell(e);
+    if(x.empty)return `<div class="empty">비어 있음${x.title?' · '+esc(x.title):''}</div>`;
+    return `<a class="cell" style="grid-template-columns:minmax(0,1fr)" href="${watch(x.id)}" target="_blank"><div><div class="ct">${esc(x.title)}</div><div class="cm"><span class="tag ${esc(x.ch)}">${esc(x.ch)}</span><span class="num">${esc(x.at.slice(11))} 공개 · 비공개 예약됨</span></div></div></a>`};
+  let g='<div class="row head"><div>공개일</div><div>주식 악어새</div><div>은밀한 상식(지식)</div></div>';
   for(const d of days){
     const [y,m,dd]=d.split('-').map(Number);
-    const st=up.find(e=>dayKey(e.at)===d&&e.ch==='주식'),sc=up.find(e=>dayKey(e.at)===d&&e.ch==='지식');
-    g+=`<div class="row"><div class="day"><b class="num">${m}/${dd}</b><span>${WD[new Date(y,m-1,dd).getDay()]}요일</span></div>${F!=='지식'?cell(st):'<div class="empty"></div>'}${F!=='주식'?cell(sc):'<div class="empty"></div>'}</div>`;
+    const st=S.find(x=>dayKey(x.at)===d&&x.ch==='주식'),sc=S.find(x=>dayKey(x.at)===d&&x.ch==='지식');
+    g+=`<div class="row"><div class="day"><b class="num">${m}/${dd}</b><span>${WD[new Date(y,m-1,dd).getDay()]}요일</span></div>${F!=='지식'?scell(st):'<div class="empty"></div>'}${F!=='주식'?scell(sc):'<div class="empty"></div>'}</div>`;
   }
   document.getElementById('grid').innerHTML=g||'<p class="meta">예약된 편이 없어요.</p>';
   const order=[...up].sort((a,b)=>a.at<b.at?-1:1).concat(vis.filter(e=>!e.at));
