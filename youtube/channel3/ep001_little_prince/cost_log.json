@@ -2958,5 +2958,26 @@
   "ok": true,
   "chars": 32,
   "take": 0
+ },
+ {
+  "kind": "tts_v3",
+  "model": "gemini-2.5-flash-preview-tts",
+  "ok": true,
+  "chars": 30,
+  "take": 0
+ },
+ {
+  "kind": "tts_v3",
+  "model": "gemini-2.5-flash-preview-tts",
+  "ok": true,
+  "chars": 30,
+  "take": 1
+ },
+ {
+  "kind": "tts_v3",
+  "model": "gemini-2.5-flash-preview-tts",
+  "ok": true,
+  "chars": 30,
+  "take": 2
  }
 ]

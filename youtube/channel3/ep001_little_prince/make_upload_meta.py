@@ -1,6 +1,6 @@
 # 3채널 ep001 업로드 메타 만들기: upload_meta.json(제목 · 설명 · 챕터 · 태그 · 예약) + captions.srt(한 줄 자막, 화면 자막과 같은 나누기)
 #   python3 channel3/ep001_little_prince/make_upload_meta.py
-# 챕터 · 자막 시각 = voice_map_v4_timing.json (최종 v4 렌더 기준)
+# 챕터 · 자막 시각 = voice_map_v5_timing.json (최종 v5 렌더 기준 · v5 = v4에서 엔딩 컷만 "책 속의 밤이었습니다"로 재녹음)
 import json, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +9,7 @@ sys.path.insert(0, str(D.parents[1] / "tools"))
 from thumb_v3_rescue import F_CELL  # noqa: E402  (render_v4.py와 같은 글꼴 · 같은 폭 기준)
 
 W = "/home/user/worknote/morning_1206/3채널_어린왕자"
-TM = json.load(open(D / "voice_map_v4_timing.json"))
+TM = json.load(open(D / "voice_map_v5_timing.json"))
 SH = {s["id"]: s for s in TM["shots"]}
 
 TITLE = "어린왕자 줄거리 · 결말 8분 정리, 어른이 돼서 다시 읽으면 다르게 보인다"
@@ -108,7 +108,7 @@ PIN = f"""🌙 책 속의 밤 첫 번째 이야기, 『어린 왕자』였습니
 
 meta = {
     "channel": "book", "title": TITLE, "description": DESC, "tags": TAGS, "category": 27, "language": "ko",
-    "file": f"{W}/어린왕자_본편_v4.mp4",   # render_v4.py 출력 = 원본(crf 23 · AAC 128k) — 따로 고화질본 없음
+    "file": f"{W}/어린왕자_본편_v5.mp4",   # render_v5.py 출력 = 원본(crf 23 · AAC 128k) — 따로 고화질본 없음
     "thumbnail": f"{W}/썸네일_A.jpg", "thumbnail_tests": [f"{W}/썸네일_B.jpg", f"{W}/썸네일_C.jpg"],
     "captions": "captions.srt", "publish_at": "2026-12-30T20:00:00+09:00", "playlist": "고전 문학",
     "made_for_kids": False, "synthetic_media": True,
