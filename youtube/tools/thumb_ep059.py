@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thumb_v3_rescue import (W, H, YEL, WHT, BLK, PEN_RED, INK, PEN_BLUE, F_BIG, F_CELL_R, font, photo, grain,  # noqa: E402
                              words, label, pen, tbl_hide, credit, save, circle, arrow, hand_path, marker_line,
                              hand_axes, dashed, load_close, underline, darken_rect)
-from PIL import Image, ImageDraw  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EPD = ROOT / "episodes/ep059_qld_crash_day"
@@ -42,9 +42,10 @@ def B():
     """한 방 공개형: QLD 하루 −24%(2020-03-16 · −24.3%) — 공개. 결말(1년 뒤)은 문구로만 묻는다"""
     worst = min(RES["rows"], key=lambda r: r["QLD_day"])
     num = f"−{round(-worst['QLD_day'])}%"
-    im = photo("wf_nasdaq_site", focus=(0.30, 1.0), dark=0.08, sat=0.9, zoom=1.45)
+    im = photo("wf_nasdaq_site", focus=(0.30, 1.0), dark=0.30, sat=0.35, zoom=1.45)
+    im = im.filter(ImageFilter.GaussianBlur(4))  # 12/28 사용자: 배경 사진이 화려 · 진해서 글씨가 안 튐 → 채도 · 선명도 낮춤
     TOPH = 470
-    darken_rect(im, (0, 0, W, TOPH), 0.5)
+    darken_rect(im, (0, 0, W, TOPH), 0.72)
     ft = font(F_BIG, 200)
     ta, td = ft.getmetrics()
     words(im, (W / 2, (TOPH - ta - td) / 2), [("QLD", YEL), (" 하루에 ", WHT), (num, (255, 64, 56))], 200, stroke=6, scol=BLK, maxw=W - 100, anchor="c")
@@ -52,7 +53,7 @@ def B():
     f = font(F_BIG, 250)
     asc, desc = f.getmetrics()
     y = H - asc - desc - 30
-    darken_rect(im, (0, y - 20, W, H), 0.32)
+    darken_rect(im, (0, y - 20, W, H), 0.5)
     words(im, (W / 2, y), [("이날 샀다면?", WHT)], 250, stroke=8, scol=BLK, anchor="c", maxw=W - 80)
     credit(im, "사진: NASA/Emma Howells, Public domain", (W - 12, H - 12))
     return grain(im, 5)
