@@ -54,6 +54,10 @@ cuts:
 - {t: "떠나는 날, 장미는 처음으로 솔직하게 말합니다. 사실은 너를 좋아했다고.", img: "rose bowing slightly, morning light, prince turning back"}
 - {t: "아이는 그때 몰랐습니다. 말이 아니라 행동을 봤어야 했다는 걸.", img: "prince's tear drifting in space as he leaves"}
 # ── 여섯 별 어른들
+# ── 중반 훅(약 35% 지점 · 12/28 사용자 원칙: 초중반에 훅 한 번 더)
+- {t: "잠깐, 여기서부터가 이 책의 진짜 본론입니다.", img: "me pausing the book, looking straight at viewer, lamp light"}
+- {t: "지금부터 어른 여섯 명이 나오는데요, 그중 한 명은 분명 지금 이 영상을 보는 당신과 닮았습니다.", img: "six silhouettes in a row on tiny planets, one of them faintly resembling me"}
+- {t: "어느 쪽인지, 끝까지 세어 보세요.", img: "me counting on fingers, slight nervous smile"}
 - {t: "지구에 오기 전, 아이는 여섯 개의 별에 들릅니다.", img: "six small planets in a row, each with a lone figure"}
 - {t: "첫 번째 별엔 왕이 있었습니다. 신하가 한 명도 없는데 계속 명령만 하는 왕.", img: "king in huge robe on tiny planet, alone, pointing commandingly"}
 - {t: "두 번째 별엔 칭찬받고 싶어서 안달 난 남자.", img: "man in fancy hat bowing, waiting for applause, nobody there"}
