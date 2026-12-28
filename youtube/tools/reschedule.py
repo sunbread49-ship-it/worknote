@@ -37,6 +37,14 @@ MOVES_SCIENCE = {
 CH = "science" if "--science" in sys.argv else "stock"
 MOVES = MOVES_SCIENCE if CH == "science" else MOVES_STOCK
 TAG = "12/25 지식 화목토" if CH == "science" else "주식 월목토"
+# 12/28 사용자: 주식도 화 · 목 · 토(지식과 같은 요일 · 같은 시각) → 12/28 이후 월요일 편만 화요일로 하루씩
+MOVES_STOCK_1228 = {
+    "ep048_wallst_forecast_nasdaq": ("2026-12-28", "2026-12-29"),
+    "ep051_netflix_minus50": ("2027-01-04", "2027-01-05"),
+    "ep055_intel_minus58": ("2027-01-11", "2027-01-12"),
+}
+if "--1228" in sys.argv:
+    CH, MOVES, TAG = "stock", MOVES_STOCK_1228, "12/28 주식 화목토"
 if CH == "science":
     U.CHANNEL = "SCIENCE"
 
