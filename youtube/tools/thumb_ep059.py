@@ -42,14 +42,17 @@ def B():
     """한 방 공개형: QLD 하루 −24%(2020-03-16 · −24.3%) — 공개. 결말(1년 뒤)은 문구로만 묻는다"""
     worst = min(RES["rows"], key=lambda r: r["QLD_day"])
     num = f"−{round(-worst['QLD_day'])}%"
-    im = photo("wf_nasdaq_site", focus=(0.30, 1.0), dark=0.18, sat=0.85, zoom=1.45)
-    darken_rect(im, (0, 0, W, 470), 0.72)
-    words(im, (50, 40), [("QLD", YEL), (" 하루에 ", WHT), (num, (255, 64, 56))], 200, stroke=6, scol=BLK, maxw=W - 100)
+    im = photo("wf_nasdaq_site", focus=(0.30, 1.0), dark=0.08, sat=0.9, zoom=1.45)
+    TOPH = 470
+    darken_rect(im, (0, 0, W, TOPH), 0.5)
+    ft = font(F_BIG, 200)
+    ta, td = ft.getmetrics()
+    words(im, (W / 2, (TOPH - ta - td) / 2), [("QLD", YEL), (" 하루에 ", WHT), (num, (255, 64, 56))], 200, stroke=6, scol=BLK, maxw=W - 100, anchor="c")
     # 12/28 사용자: '나스닥 2배' 박스 삭제 · −24%는 '하루에' 옆으로 · 아래 큰 자리에 '이날 샀다면?'
     f = font(F_BIG, 250)
     asc, desc = f.getmetrics()
     y = H - asc - desc - 30
-    darken_rect(im, (0, y - 20, W, H), 0.5)
+    darken_rect(im, (0, y - 20, W, H), 0.32)
     words(im, (W / 2, y), [("이날 샀다면?", WHT)], 250, stroke=8, scol=BLK, anchor="c", maxw=W - 80)
     credit(im, "사진: NASA/Emma Howells, Public domain", (W - 12, H - 12))
     return grain(im, 5)
