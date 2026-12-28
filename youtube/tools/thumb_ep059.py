@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thumb_v3_rescue import (W, H, YEL, WHT, BLK, PEN_RED, INK, PEN_BLUE, F_BIG, F_CELL_R, font, photo, grain,  # noqa: E402
-                             words, label, pen, tbl_hide, credit, save, circle, arrow, hand_path, marker_line,
+                             words, label, pen, tbl_hide, mosaic, F_CELL, credit, save, circle, arrow, hand_path, marker_line,
                              hand_axes, dashed, load_close, underline, darken_rect)
 from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
@@ -24,15 +24,32 @@ HL = (255, 236, 60)   # 노란 형광펜
 
 
 def A():
-    """증거형: 1년이 지난 QLD −10% 폭락일 9번 → 1년 뒤 플러스 ?번(실제 9번 · 가림)
-    12/28 사용자: 오른쪽 장식 사진은 의미 없음 → 삭제, 왼쪽 내용을 화면 가득 크게(B와 같이 '나스닥 2배' 박스도 뺌)"""
-    s = RES["sum"]["QLD"]["1y"]
+    """증거형(12/28 v3): 'QLD −10% 때마다 물탔다면' · 100만 원씩 9번 = 900만 원 → 1년 뒤 ?(실제 각 매수 1년 뒤 값 합 ≈ 1,849만 · 가림)
+    사용자: 엑셀 양식 아니어도 됨 → 직관적인 비교 카드형 · 오른쪽 장식 사진 없음 · '나스닥 2배' 박스 없음"""
+    v = [r for r in RES["rows"] if r.get("QLD_1y") is not None]
+    inv = 100 * len(v)
+    val = round(sum(100 * (1 + r["QLD_1y"] / 100) for r in v))
     im = Image.new("RGB", (W, H), (22, 22, 24))
-    words(im, (90, 40), [("QLD", YEL), (" −10% 폭락한 날", WHT)], 190, maxw=W - 180)
-    rows = [["그날 산 횟수", f"{s['n']}번"], ["1년 뒤 플러스", f"{s['plus']}번"]]
-    tbl_hide(im, (150, 330), rows, [900, 620], 1, row_h=215, seed=29, size=120)
-    bx = pen(im, (W - 60, 880), "백테스트 다 돌려봄", 110, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
-    pen(im, (bx[0] + 25, 835), "16년치", 160, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
+    words(im, (W / 2, 40), [("QLD", YEL), (" −10% 때마다", WHT)], 175, anchor="c", maxw=W - 160)
+    words(im, (W / 2, 245), [("물탔다면?", WHT)], 175, anchor="c")
+    d = ImageDraw.Draw(im)
+    x0, x1, y0, rh, gap, split = 170, W - 170, 455, 180, 22, 1010
+    rows = [(f"100만 원씩 {len(v)}번", f"{inv}만 원"), ("1년 뒤", f"{val:,}만 원")]
+    fl, fv = font(F_CELL, 108), font(F_CELL, 120)
+    for k, (lab, num) in enumerate(rows):
+        y = y0 + k * (rh + gap)
+        d.rounded_rectangle((x0, y, split - 12, y + rh), 26, fill=(245, 245, 242))
+        d.rounded_rectangle((split + 12, y, x1, y + rh), 26, fill=HL if k == 1 else (245, 245, 242))
+        d.text((x0 + 50, y + rh / 2), lab, font=fl, fill=(30, 30, 32), anchor="lm")
+        d.text(((split + 12 + x1) / 2, y + rh / 2), num, font=fv, fill=(30, 30, 32), anchor="mm")
+    by = y0 + rh + gap
+    bx = (split + 12, by, x1, by + rh)
+    mosaic(im, (bx[0] + 10, bx[1] + 10, bx[2] - 10, bx[3] - 10), block=34)
+    cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
+    words(im, (cx, by - rh * 0.25), [("?", PEN_RED)], rh * 1.2, anchor="c", stroke=7, scol=WHT)
+    circle(im, (bx[0] - 30, bx[1] - 34, bx[2] + 40, bx[3] + 30), seed=29, width=15)
+    bx2 = pen(im, (W - 60, 915), "백테스트 다 돌려봄", 105, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
+    pen(im, (bx2[0] + 25, 870), "16년치", 150, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
     return grain(im)
 
 
