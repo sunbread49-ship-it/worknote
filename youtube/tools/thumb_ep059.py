@@ -56,8 +56,9 @@ def B():
     darken_rect(im, (0, y - 20, W, H), 0.5)
     words(im, (W / 2, y), [("이날 샀다면?", WHT)], 250, stroke=8, scol=BLK, anchor="c", maxw=W - 80)
     # 12/28 사용자: '샀다면'에 꼬리 화살표 + 실제 백테스트 기간(네이버 일봉 2010-07 ~ 2026-12 = 16년)
-    pen(im, (1900, 545), "16년치 백테스트 다 돌려봄", 140, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
-    arrow(im, (1010, 700), (900, 800), col=YEL, width=12, bend=-0.3, head=40)
+    # 12/28 사용자: 화살표 삭제 · '16년치'만 크고 두껍게
+    bx = pen(im, (1900, 560), "백테스트 다 돌려봄", 140, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
+    pen(im, (bx[0] + 30, 495), "16년치", 200, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
     credit(im, "사진: NASA/Emma Howells, Public domain", (W - 12, H - 12))
     return grain(im, 5)
 
