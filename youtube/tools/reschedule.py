@@ -43,6 +43,10 @@ MOVES_STOCK_1228 = {
     "ep051_netflix_minus50": ("2027-01-04", "2027-01-05"),
     "ep055_intel_minus58": ("2027-01-11", "2027-01-12"),
 }
+# 12/28 사용자: QLD ↔ 넷플릭스 자리 바꿈 → 넷플릭스 1/5 → 1/16(토), QLD는 1/5(화)에 새로 제작
+MOVES_STOCK_SWAP = {"ep051_netflix_minus50": ("2027-01-05", "2027-01-16")}
+if "--swap0105" in sys.argv:
+    CH, MOVES, TAG = "stock", MOVES_STOCK_SWAP, "12/28 QLD와 자리 바꿈"
 if "--1228" in sys.argv:
     CH, MOVES, TAG = "stock", MOVES_STOCK_1228, "12/28 주식 화목토"
 if CH == "science":

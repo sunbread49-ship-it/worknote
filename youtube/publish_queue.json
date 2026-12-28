@@ -3157,13 +3157,6 @@
   "done": null
  },
  {
-  "channel": "stock",
-  "id": "Avv9br6Uz3g",
-  "at": "2027-01-05T17:50",
-  "note": "ep051_netflix_minus50 long · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토)",
-  "done": null
- },
- {
   "channel": "science",
   "id": "-XnCrgnWVTA",
   "at": "2027-01-05T17:50",
@@ -3175,13 +3168,6 @@
   "id": "twdZhf8I6ys",
   "at": "2027-01-05T17:50",
   "note": "sci36_networth_rank long",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "X4OzLcp6m_Y",
-  "at": "2027-01-05T18:20",
-  "note": "ep051_netflix_minus50 전용쇼츠1 · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토)",
   "done": null
  },
  {
@@ -3199,25 +3185,11 @@
   "done": null
  },
  {
-  "channel": "stock",
-  "id": "xaN68be1T5w",
-  "at": "2027-01-05T21:20",
-  "note": "ep051_netflix_minus50 전용쇼츠2 · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토)",
-  "done": null
- },
- {
   "channel": "science",
   "id": "ecagKeNEWxg",
   "at": "2027-01-05T21:20",
   "note": "sci27_lost_newyear 전용쇼츠2 · 01/04→01/05(12/25 지식 화목토)",
   "done": "held 12/26 사용자: 신정 편 1/5 자리 대체(순자산 편) · 비공개 보관 · 삭제 금지"
- },
- {
-  "channel": "stock",
-  "id": "DdkoE-e3Xk0",
-  "at": "2027-01-06T12:20",
-  "note": "ep051_netflix_minus50 전용쇼츠3 · 12/20 01/12→01/05(주식 월목토) · 01/05→01/06(12/28 주식 화목토)",
-  "done": null
  },
  {
   "channel": "science",
@@ -3463,6 +3435,34 @@
   "at": "2027-01-15T12:20",
   "note": "ep056_novo_minus74 전용쇼츠3 · 12/20 01/29→01/15(주식 월목토)",
   "done": "held 12/26 사용자: 노보 당분간 논외(신약 공개 즈음 재논의) · 비공개 보관"
+ },
+ {
+  "channel": "stock",
+  "id": "Avv9br6Uz3g",
+  "at": "2027-01-16T17:50",
+  "note": "ep051_netflix_minus50 long · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토) · 01/05→01/16(12/28 QLD와 자리 바꿈)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "X4OzLcp6m_Y",
+  "at": "2027-01-16T18:20",
+  "note": "ep051_netflix_minus50 전용쇼츠1 · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토) · 01/05→01/16(12/28 QLD와 자리 바꿈)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "xaN68be1T5w",
+  "at": "2027-01-16T21:20",
+  "note": "ep051_netflix_minus50 전용쇼츠2 · 12/20 01/11→01/04(주식 월목토) · 01/04→01/05(12/28 주식 화목토) · 01/05→01/16(12/28 QLD와 자리 바꿈)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "DdkoE-e3Xk0",
+  "at": "2027-01-17T12:20",
+  "note": "ep051_netflix_minus50 전용쇼츠3 · 12/20 01/12→01/05(주식 월목토) · 01/05→01/06(12/28 주식 화목토) · 01/06→01/17(12/28 QLD와 자리 바꿈)",
+  "done": null
  },
  {
   "channel": "science",
