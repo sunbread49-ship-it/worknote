@@ -13,10 +13,10 @@ ctext(dr,'이 영상 하나면',115,420,'white',cx)
 ctext(dr,'다 읽은 사람',150,580,'white',cx)
 fp=ImageFont.truetype(F_PEN,110); t="'척' 말고 진짜로"; dr.text((cx-dr.textlength(t,font=fp)/2,800),t,font=fp,fill='#FFD34D',stroke_width=4,stroke_fill='black')
 im.save(OUT+'썸네일_A.jpg',quality=90)
-# B 요약형: 공책 + 10분 완독
+# B 요약형: 공책 + 8분 완독
 im=base('img/t2B.png'); dr=ImageDraw.Draw(im); cx=1290
 ctext(dr,'어린왕자',230,90,'#1d1d1d',cx,sw=0)
-f=ImageFont.truetype(F_BIG,190); t='10분 완독'; w=dr.textlength(t,font=f)
+f=ImageFont.truetype(F_BIG,190); t='8분 완독'; w=dr.textlength(t,font=f)
 dr.rectangle((cx-w/2-30,400,cx+w/2+30,630),fill='#E8483B'); dr.text((cx-w/2,410),t,font=f,fill='white')
 ctext(dr,'줄거리 · 결말 · 해석',95,700,'#1d1d1d',cx,sw=0)
 im.save(OUT+'썸네일_B.jpg',quality=90)
