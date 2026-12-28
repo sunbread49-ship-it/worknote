@@ -32,22 +32,25 @@ def A():
     im = Image.new("RGB", (W, H), (22, 22, 24))
     words(im, (W / 2, 40), [("QLD", YEL), (" −10% 때마다", WHT)], 175, anchor="c", maxw=W - 160)
     words(im, (W / 2, 245), [("물탔다면?", WHT)], 175, anchor="c")
+    # 12/28 사용자: 박스 4개는 이상함 → 한 장짜리 표(머리줄 '넣은 돈 | 1년 뒤' + 값 한 줄)
     d = ImageDraw.Draw(im)
-    x0, x1, y0, rh, gap, split = 170, W - 170, 455, 180, 22, 1010
-    rows = [(f"100만 원씩 {len(v)}번", f"{inv}만 원"), ("1년 뒤", f"{val:,}만 원")]
-    fl, fv = font(F_CELL, 108), font(F_CELL, 120)
-    for k, (lab, num) in enumerate(rows):
-        y = y0 + k * (rh + gap)
-        d.rounded_rectangle((x0, y, split - 12, y + rh), 26, fill=(245, 245, 242))
-        d.rounded_rectangle((split + 12, y, x1, y + rh), 26, fill=HL if k == 1 else (245, 245, 242))
-        d.text((x0 + 50, y + rh / 2), lab, font=fl, fill=(30, 30, 32), anchor="lm")
-        d.text(((split + 12 + x1) / 2, y + rh / 2), num, font=fv, fill=(30, 30, 32), anchor="mm")
-    by = y0 + rh + gap
-    bx = (split + 12, by, x1, by + rh)
-    mosaic(im, (bx[0] + 10, bx[1] + 10, bx[2] - 10, bx[3] - 10), block=34)
+    x0, x1, y0, hh, rh = 200, W - 200, 470, 120, 280
+    mid = (x0 + x1) / 2
+    d.rounded_rectangle((x0, y0, x1, y0 + hh + rh), 28, fill=(247, 247, 244))
+    d.rounded_rectangle((x0, y0, x1, y0 + hh), 28, fill=(222, 222, 218))
+    d.rectangle((x0, y0 + hh - 30, x1, y0 + hh), fill=(222, 222, 218))
+    d.line((mid, y0 + 18, mid, y0 + hh + rh - 18), fill=(190, 190, 186), width=4)
+    fh, fv = font(F_CELL, 78), font(F_CELL, 160)
+    d.text(((x0 + mid) / 2, y0 + hh / 2), f"100만 원씩 {len(v)}번", font=fh, fill=(70, 70, 74), anchor="mm")
+    d.text(((mid + x1) / 2, y0 + hh / 2), "1년 뒤", font=fh, fill=(70, 70, 74), anchor="mm")
+    d.text(((x0 + mid) / 2, y0 + hh + rh / 2), f"{inv}만 원", font=fv, fill=(30, 30, 32), anchor="mm")
+    bx = (mid + 30, y0 + hh + 28, x1 - 30, y0 + hh + rh - 28)
+    d.rounded_rectangle(bx, 18, fill=HL)
     cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
-    words(im, (cx, by - rh * 0.25), [("?", PEN_RED)], rh * 1.2, anchor="c", stroke=7, scol=WHT)
-    circle(im, (bx[0] - 30, bx[1] - 34, bx[2] + 40, bx[3] + 30), seed=29, width=15)
+    d.text((cx, cy), f"{val:,}만 원", font=font(F_CELL, 110), fill=(30, 30, 32), anchor="mm")  # 칸 안에 들어가게 작게 → 모자이크 밖으로 새지 않음
+    mosaic(im, (bx[0] + 4, bx[1] + 4, bx[2] - 4, bx[3] - 4), block=44)
+    words(im, (cx, bx[1] - 20), [("?", PEN_RED)], 230, anchor="c", stroke=7, scol=WHT)
+    circle(im, (bx[0] - 45, bx[1] - 22, bx[2] + 40, bx[3] + 36), seed=29, width=15)
     bx2 = pen(im, (W - 60, 915), "백테스트 다 돌려봄", 105, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
     pen(im, (bx2[0] + 25, 870), "16년치", 150, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
     return grain(im)
