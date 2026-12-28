@@ -1,7 +1,7 @@
 """sci38 '신청 안 하면 0원' 2027년 새로 생긴 돈 (1/2(토) 17:50 · 지식) — 썸네일 A · B · C (12/28 초안)
 12/28 THUMB_PATTERNS 교훈: 장식 사진 X · 핵심 크게 · 가운데 정렬 · 단순 1카드 2열 표 · 모자이크 값은 셀보다 작게 · 사진 배경은 옅게(채도 0.35 · 블러 4)
 숫자는 대본에 나오는 값만: 175만 명(국민연금연구원 추정 · 2024년 기준 · 선정기준액 이하 830만 명 중 미수급)
-  A 증거형   : 어두운 바탕 · '신청 안 하면 0원' · 1카드 2열 '자격 되는 노인 830만 명 | 안 받은 사람 ?(175만 명 가림)'
+  A 증거형   : 어두운 바탕 · '신청 안 하면 0원' · 1카드 2열 '새로 생긴 돈 30대~70대 나이마다 다 있음 | 우리 집 몫 ?개'(12/28 2차 · 전 연령용)
   B 한 방 공개: 편지 읽는 노부부 실사(옅게) · 위 '2027년 새로 생긴 돈' · 아래 거대한 '신청 안 하면 0원'(답 공개)
   C 밝은 손그림: 모눈종이 · 손그림 식탁 + 다섯 자리 '?' · '우리 집은 몇 개?' 빨간 동그라미
   python3 tools/thumb_sci38.py [--out 폴더]  → 썸네일_A/B/C.jpg · 썸네일_비교.jpg
@@ -20,10 +20,10 @@ HL = (255, 236, 60)
 RED = (255, 64, 56)
 
 
-def A():
+def A():   # 12/28 2차: 전 연령용(노인 특정 문구 뺌) · 1카드 2열 '2027년 새로 생긴 돈 30대~70대 다 있음 | 우리 집 몫 ?개'
     im = Image.new("RGB", (W, H), (22, 22, 24))
     words(im, (W / 2, 30), [("신청 안 하면 ", WHT), ("0원", RED)], 200, anchor="c", maxw=W - 160)
-    words(im, (W / 2, 270), [("기초연금 ", YEL), ("자격 되는데 안 받은 노인", WHT)], 96, anchor="c", maxw=W - 160)
+    words(im, (W / 2, 270), [("2027년 ", YEL), ("새로 생긴 돈, 우리 집은?", WHT)], 96, anchor="c", maxw=W - 160)
     d = ImageDraw.Draw(im)
     x0, x1, y0, hh, rh = 200, W - 200, 450, 120, 290
     mid = (x0 + x1) / 2
@@ -31,19 +31,18 @@ def A():
     d.rounded_rectangle((x0, y0, x1, y0 + hh), 28, fill=(222, 222, 218))
     d.rectangle((x0, y0 + hh - 30, x1, y0 + hh), fill=(222, 222, 218))
     d.line((mid, y0 + 18, mid, y0 + hh + rh - 18), fill=(190, 190, 186), width=4)
-    d.text(((x0 + mid) / 2, y0 + hh / 2), "기준상 해당되는 노인", font=font(F_CELL, 66), fill=(70, 70, 74), anchor="mm")
-    d.text(((mid + x1) / 2, y0 + hh / 2), "안 받은 사람", font=font(F_CELL, 66), fill=(70, 70, 74), anchor="mm")
-    d.text(((x0 + mid) / 2, y0 + hh + rh / 2), "830만 명", font=font(F_CELL, 150), fill=(30, 30, 32), anchor="mm")
-    bx = (mid + 30, y0 + hh + 28, x1 - 30, y0 + hh + rh - 28)
+    d.text(((x0 + mid) / 2, y0 + hh / 2), "새로 생긴 돈", font=font(F_CELL, 66), fill=(70, 70, 74), anchor="mm")
+    d.text(((mid + x1) / 2, y0 + hh / 2), "우리 집 몫", font=font(F_CELL, 66), fill=(70, 70, 74), anchor="mm")
+    d.text(((x0 + mid) / 2, y0 + hh + rh / 2 - 50), "30대~70대", font=font(F_CELL, 120), fill=(30, 30, 32), anchor="mm")
+    d.text(((x0 + mid) / 2, y0 + hh + rh / 2 + 80), "나이마다 다 있음", font=font(F_CELL, 80), fill=(200, 40, 36), anchor="mm")
+    bx = (mid + 90, y0 + hh + 40, x1 - 90, y0 + hh + rh - 40)
     d.rounded_rectangle(bx, 18, fill=HL)
     cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
-    d.text((cx, cy), "175만 명", font=font(F_CELL, 104), fill=(30, 30, 32), anchor="mm")   # 셀보다 작게 → 모자이크 밖으로 안 샘
+    d.text((cx, cy), "5개", font=font(F_CELL, 120), fill=(30, 30, 32), anchor="mm")   # 셀보다 작게 → 모자이크 밖으로 안 샘
     mosaic(im, (bx[0] + 4, bx[1] + 4, bx[2] - 4, bx[3] - 4), block=44)
-    words(im, (cx, bx[1] - 20), [("?", PEN_RED)], 230, anchor="c", stroke=7, scol=WHT)
-    circle(im, (bx[0] - 45, bx[1] - 22, bx[2] + 40, bx[3] + 36), seed=29, width=15)
-    bx2 = pen(im, (W - 60, 905), "새로 생긴 돈까지 다 찾아봄", 80, col=YEL, tilt=-3, edge=BLK, anchor="r", sw=0, edge_w=3)
-    pen(im, (bx2[0] + 20, 870), "2027년", 120, col=YEL, tilt=-3, edge=BLK, anchor="r", sw=5, edge_w=4)
-    credit(im, "국민연금연구원 추정(2024년 기준) · 직역연금 등 제도상 제외 포함", (700, H - 12))
+    words(im, (cx, bx[1] - 10), [("?개", PEN_RED)], 190, anchor="c", stroke=7, scol=WHT)
+    circle(im, (bx[0] - 60, bx[1] - 30, bx[2] + 55, bx[3] + 40), seed=29, width=15)
+    pen(im, (W / 2, 880), "성인이면 무조건 끝까지!", 130, col=YEL, tilt=-3, edge=BLK, anchor="c", sw=0, edge_w=3)
     return grain(im)
 
 
@@ -124,7 +123,7 @@ def C():
     return im
 
 
-NAMES = ["A · 증거형(175만 명 가림)", "B · 한 방 공개형(신청 안 하면 0원)", "C · 밝은 손그림형(새해 식탁 · 몇 개?)"]
+NAMES = ["A · 증거형(우리 집 몫 ?개)", "B · 한 방 공개형(신청 안 하면 0원)", "C · 밝은 손그림형(새해 식탁 · 몇 개?)"]
 
 
 def compare_sheet(paths, out):
