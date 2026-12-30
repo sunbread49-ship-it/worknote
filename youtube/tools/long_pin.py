@@ -194,7 +194,14 @@ def _has_pin(t, vid):
     return None
 
 
+def ep_ch(ep):
+    """편 이름 → 채널. 12/30: book_ 편이 주식으로 분류돼 주식 악어새 계정이 책 채널 영상에 댓글을 단 사고"""
+    return "book" if ep.startswith("book_") else "science" if ep.startswith("sci") else "stock"
+
+
 def main(dry=False):
+    if U.CHANNEL == "BOOK":   # 책 채널 고정 댓글은 upload_meta.json pinned_comment 로 따로
+        return
     ch = "science" if U.CHANNEL == "SCIENCE" else "stock"
     log = json.loads(LOG.read_text()) if LOG.exists() else {}
     try:
@@ -206,7 +213,7 @@ def main(dry=False):
     cand = {}
     for ep, v in json.loads((ROOT / "uploads.json").read_text()).items():
         lid = (v.get("long") or {}).get("id")
-        if lid and "replaced" not in ep and ("science" if ep.startswith("sci") else "stock") == ch:
+        if lid and "replaced" not in ep and ep_ch(ep) == ch:
             cand[lid] = ep
     for e in json.loads((ROOT / "publish_queue.json").read_text()):
         if e.get("channel") == ch and " long" in e.get("note", "") and not str(e.get("done") or "").startswith(("replaced", "deleted")):
@@ -248,7 +255,7 @@ def edit_all(dry=False):
     n = 0
     for vid, v in log.items():
         ep = v["ep"]
-        if ("science" if ep.startswith("sci") else "stock") != ch or v.get("v") == pin_ver(ep):
+        if ep_ch(ep) != ch or v.get("v") == pin_ver(ep):
             continue
         text = pin_text(ep, ch)
         if dry:
