@@ -1,0 +1,492 @@
+{
+ "S01": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0006,
+  "post": 0.335,
+  "heard_tail": "일 하세요 어디 사세요"
+ },
+ "S02": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0008,
+  "post": 0.304,
+  "heard_tail": "은이 정도 집은 저만큼"
+ },
+ "S03": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0277,
+  "post": 0.103,
+  "heard_tail": "는 끝내 묻지 않습니다"
+ },
+ "S04": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0019,
+  "post": 0.338,
+  "heard_tail": "마의 그림에서 시작해요"
+ },
+ "S05": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.001,
+  "post": 0.305,
+  "heard_tail": "죠 이거 무섭지 않아요"
+ },
+ "S06": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0037,
+  "post": 0.211,
+  "heard_tail": "어요 모자가 왜 무섭니"
+ },
+ "S07": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0005,
+  "post": 0.311,
+  "heard_tail": "통째로 삼킨 모습이었죠"
+ },
+ "S08": {
+  "tail_ok": true,
+  "ratio": 0.958,
+  "end150": 0.0004,
+  "post": 0.305,
+  "heard_tail": "시 그렸습니다 이렇게요"
+ },
+ "S09": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0011,
+  "post": 0.252,
+  "heard_tail": "만 그리고 공부나 하렴"
+ },
+ "S10": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0038,
+  "post": 0.573,
+  "heard_tail": "걸 그때 알아버렸거든요"
+ },
+ "S11": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0034,
+  "post": 0.19,
+  "heard_tail": "가운데 떨어지고 맙니다"
+ },
+ "S12": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0009,
+  "post": 0.314,
+  "heard_tail": "면 살아나갈 수 없었죠"
+ },
+ "S13": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0006,
+  "post": 0.304,
+  "heard_tail": "에서 지쳐 잠이 듭니다"
+ },
+ "S14": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0054,
+  "post": 0.151,
+  "heard_tail": " 한 마리만 그려줄래요"
+ },
+ "S15": {
+  "tail_ok": true,
+  "ratio": 0.974,
+  "end150": 0.0021,
+  "post": 0.311,
+  "heard_tail": "갑자기 나타난 아이가요"
+ },
+ "S16": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0026,
+  "post": 0.319,
+  "heard_tail": " 모자 그림을 그려줬죠"
+ },
+ "S17": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0021,
+  "post": 0.229,
+  "heard_tail": "요 나는 양이 필요해요"
+ },
+ "S18": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0051,
+  "post": 0.609,
+  "heard_tail": "은 평생 처음이었거든요"
+ },
+ "S19": {
+  "tail_ok": true,
+  "ratio": 0.958,
+  "end150": 0.004,
+  "post": 0.322,
+  "heard_tail": " 보여요 너무 늙었어요"
+ },
+ "S20": {
+  "tail_ok": true,
+  "ratio": 0.97,
+  "end150": 0.0064,
+  "post": 0.143,
+  "heard_tail": "하는 양은이 안에 있어"
+ },
+ "S21": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0023,
+  "post": 0.308,
+  "heard_tail": "리 집은 아주 작거든요"
+ },
+ "S22": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0053,
+  "post": 0.182,
+  "heard_tail": "사막까지 혼자 왔을까요"
+ },
+ "S23": {
+  "tail_ok": true,
+  "ratio": 0.949,
+  "end150": 0.0007,
+  "post": 0.307,
+  "heard_tail": "후를 44번이나 봤대요"
+ },
+ "S24": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0008,
+  "post": 0.179,
+  "heard_tail": "는 단 한 사람이었어요"
+ },
+ "S25": {
+  "tail_ok": true,
+  "ratio": 0.946,
+  "end150": 0.001,
+  "post": 0.306,
+  "heard_tail": " 싫어 바람막이 가져와"
+ },
+ "S26": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0027,
+  "post": 0.215,
+  "heard_tail": " 아이를 쩔쩔매게 했죠"
+ },
+ "S27": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0015,
+  "post": 0.235,
+  "heard_tail": "했고 점점 지쳐갔습니다"
+ },
+ "S28": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0032,
+  "post": 0.354,
+  "heard_tail": "어요  됐어 필요 없어"
+ },
+ "S29": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0045,
+  "post": 0.187,
+  "heard_tail": "은 좋아서 부린 거였어"
+ },
+ "S30": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0007,
+  "post": 0.304,
+  "heard_tail": " 그렇게 별을 떠났어요"
+ },
+ "S31": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0007,
+  "post": 0.306,
+  "heard_tail": "리고만 싶은 어른이었죠"
+ },
+ "S32": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0005,
+  "post": 0.304,
+  "heard_tail": " 듣고 싶은 어른이었죠"
+ },
+ "S33": {
+  "tail_ok": true,
+  "ratio": 0.978,
+  "end150": 0.0003,
+  "post": 0.313,
+  "heard_tail": "기만 하는 어른이었어요"
+ },
+ "S34": {
+  "tail_ok": true,
+  "ratio": 0.964,
+  "end150": 0.0004,
+  "post": 0.269,
+  "heard_tail": "세기만 하는 어른이었죠"
+ },
+ "S35": {
+  "tail_ok": true,
+  "ratio": 0.965,
+  "end150": 0.0005,
+  "post": 0.306,
+  "heard_tail": "남을 위해 일했으니까요"
+ },
+ "S36": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0004,
+  "post": 0.226,
+  "heard_tail": "니까 기록하지 않는단다"
+ },
+ "S37": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0011,
+  "post": 0.304,
+  "heard_tail": "온 장미가 떠올랐거든요"
+ },
+ "S38": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0016,
+  "post": 0.198,
+  "heard_tail": "노란 뱀 한 마리였어요"
+ },
+ "S39": {
+  "tail_ok": true,
+  "ratio": 0.966,
+  "end150": 0.001,
+  "post": 0.304,
+  "heard_tail": "한참 뒤에 알게 됩니다"
+ },
+ "S40": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0032,
+  "post": 0.228,
+  "heard_tail": " 그 자리에 멈춰섭니다"
+ },
+ "S41": {
+  "tail_ok": true,
+  "ratio": 0.975,
+  "end150": 0.0008,
+  "post": 0.276,
+  "heard_tail": "송이나 피어 있었습니다"
+ },
+ "S42": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0013,
+  "post": 0.305,
+  "heard_tail": "봤다면 얼마나 속상할까"
+ },
+ "S43": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.002,
+  "post": 0.307,
+  "heard_tail": " 그냥 흔한 장미였구나"
+ },
+ "S44": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0023,
+  "post": 0.199,
+  "heard_tail": "자 나 지금 너무 슬퍼"
+ },
+ "S45": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0003,
+  "post": 0.306,
+  "heard_tail": "직 길들여지지 않았거든"
+ },
+ "S46": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0005,
+  "post": 0.308,
+  "heard_tail": " 서로 정이 드는 거야"
+ },
+ "S47": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0006,
+  "post": 0.307,
+  "heard_tail": " 하나뿐인 존재가 되지"
+ },
+ "S48": {
+  "tail_ok": true,
+  "ratio": 0.912,
+  "end150": 0.0011,
+  "post": 0.304,
+  "heard_tail": "터 설레기 시작할 거야"
+ },
+ "S49": {
+  "tail_ok": true,
+  "ratio": 0.973,
+  "end150": 0.0019,
+  "post": 0.313,
+  "heard_tail": "머리카락이 생각날 거야"
+ },
+ "S50": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0987,
+  "post": 0.04,
+  "heard_tail": "요 아 나 울 것 같아"
+ },
+ "S51": {
+  "tail_ok": true,
+  "ratio": 0.976,
+  "end150": 0.0014,
+  "post": 0.34,
+  "heard_tail": " 아무 사이도 아니구나"
+ },
+ "S52": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0027,
+  "post": 0.211,
+  "heard_tail": "은 내 장미 하나뿐이야"
+ },
+ "S53": {
+  "tail_ok": true,
+  "ratio": 0.987,
+  "end150": 0.0006,
+  "post": 0.314,
+  "heard_tail": "아 마음으로 봐야 보여"
+ },
+ "S54": {
+  "tail_ok": true,
+  "ratio": 0.921,
+  "end150": 0.0375,
+  "post": 0.11,
+  "heard_tail": "건 끝까지 책임져야 해"
+ },
+ "S55": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0005,
+  "post": 0.309,
+  "heard_tail": " 방울까지 떨어졌습니다"
+ },
+ "S56": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0005,
+  "post": 0.303,
+  "heard_tail": " 둘은 밤새 걸었습니다"
+ },
+ "S57": {
+  "tail_ok": false,
+  "ratio": 0.912,
+  "end150": 0.0029,
+  "post": 0.166,
+  "heard_tail": "을 숨기고 있어서 해요"
+ },
+ "S58": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0017,
+  "post": 0.345,
+  "heard_tail": "서 찾은 물이었으니까요"
+ },
+ "S59": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0473,
+  "post": 0.089,
+  "heard_tail": " 이야기하고 있었습니다"
+ },
+ "S60": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.001,
+  "post": 0.304,
+  "heard_tail": "다는게 무슨 뜻이었는지"
+ },
+ "S61": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0012,
+  "post": 0.181,
+  "heard_tail": " 무거워서 못 가져가요"
+ },
+ "S62": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0012,
+  "post": 0.307,
+  "heard_tail": " 웃는 별이 될 거예요"
+ },
+ "S63": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0014,
+  "post": 0.305,
+  "heard_tail": " 소리 없이 쓰러졌어요"
+ },
+ "S64": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0894,
+  "post": 0.05,
+  "heard_tail": "아이의 몸은 없었습니다"
+ },
+ "S65": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0012,
+  "post": 0.316,
+  "heard_tail": "마음을 알게 됐으니까요"
+ },
+ "S66": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0016,
+  "post": 0.234,
+  "heard_tail": "이 웃기도 울기도 하죠"
+ },
+ "S67": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0044,
+  "post": 0.553,
+  "heard_tail": "미 하나를 알아본 아이"
+ },
+ "S68": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0025,
+  "post": 0.275,
+  "heard_tail": "머를 보는 이야기입니다"
+ },
+ "S69": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0033,
+  "post": 0.224,
+  "heard_tail": "장미는 지금 누구인가요"
+ },
+ "S70": {
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end150": 0.0018,
+  "post": 0.27,
+  "heard_tail": "니다 편안한 밤 되세요"
+ }
+}

@@ -1,0 +1,154 @@
+i01:
+  refs:
+  - me
+  p: Modern Korean restaurant at night. The office worker man sits at a table across from a friendly new acquaintance (woman in her 30s, seen partly from behind), polite smile, side dishes on the table.
+i02:
+  refs:
+  - me
+  p: Close-up of the office worker man's face, eyes slightly narrowed as if calculating; faint abstract icons of a tall apartment building and a stack of coins floating beside his head (no numbers).
+i03:
+  refs:
+  - me
+  p: The office worker man alone in a subway car at night, his reflection in the dark window, city lights streaking.
+i04:
+  refs: []
+  p: A small Korean boy of 7 in a 1990s bedroom drawing happily with crayons on the floor; a bookshelf behind him with one thin pale-blue book glowing softly.
+i05:
+  refs:
+  - me
+  p: The office worker man in a half-packed apartment during a move, kneeling by a cardboard box, holding a thin pale-blue book he just found, nostalgic face.
+i06:
+  refs: []
+  p: A thin pale-blue book lying on a wooden desk beside an old leather aviator cap and goggles, warm desk lamp light, night. No title text on the book.
+i07:
+  refs: []
+  p: Silhouette of a 1940s twin-boom fighter plane flying over a dark sea at dusk, one star above. Mysterious mood.
+i08:
+  refs:
+  - pilot
+  p: Vast Sahara desert at dawn, a small broken 1930s single-engine propeller plane, the aviator kneeling at the open engine with tools, an almost empty water canteen in the sand. Wide shot.
+i09:
+  refs:
+  - prince
+  - pilot
+  p: Desert at sunrise. The small golden-haired boy stands looking up calmly at the aviator, who sits on the sand by his plane, startled. Only these two.
+i10:
+  refs:
+  - prince
+  - pilot
+  p: The aviator hands the boy a sheet of paper with a simple drawing of a box with small air holes; the boy beams with joy holding it. Desert background.
+i11:
+  refs:
+  - prince
+  p: A tiny round planet barely bigger than a house floating in a deep starry sky, a small chair on it, sunset glow on the horizon of the tiny planet; the boy sits on the chair watching the sunset.
+i12:
+  refs: []
+  p: 'Split scene in one image, left half: an astronomer in traditional Turkish robes presenting at a 1900s scientific lecture while men in suits laugh; right half: the same astronomer in a western suit presenting while the same audience applauds. No text.'
+i13:
+  refs:
+  - prince
+  p: On the tiny planet, a single proud red rose under a glass dome; the boy gently waters it with a small watering can, a folding screen nearby.
+i14:
+  refs:
+  - prince
+  p: The boy floating up into space holding onto a line of migrating birds, looking back sadly at the tiny planet with the red rose, a tear drifting.
+i15:
+  refs: []
+  p: Six tiny planets in a row across a starry sky, each with a lone small silhouette figure on it; one silhouette faintly looks like a modern office worker. Mysterious, inviting.
+i16:
+  refs:
+  - prince
+  p: A tiny planet almost entirely covered by a king's enormous ermine robe; the old king on a throne pointing commandingly at nobody; the boy stands puzzled.
+i17:
+  refs:
+  - prince
+  p: A tiny planet with a vain man in a tall fancy hat bowing deeply, waiting for applause; the boy claps politely, bored.
+i18:
+  refs:
+  - prince
+  p: A tiny dim planet, a drunkard sitting at a small table covered with bottles, head hung in shame; the boy watches sadly.
+i19:
+  refs:
+  - prince
+  p: A tiny planet with a cluttered desk; a stout middle-aged businessman in a gray three-piece suit and round glasses counts on papers with a pen, never looking up; beautiful stars behind; the boy watches, puzzled.
+i20:
+  refs:
+  - prince
+  p: Night sky filling the whole frame edge to edge with stars. A tiny fast-spinning planet large in the center with one street lamp; an exhausted lamplighter lights the lamp; the boy sits beside him kindly. The background is dark starry space everywhere, no white or paper areas.
+i21:
+  refs:
+  - prince
+  p: A tiny planet with a huge desk covered in maps and books; an old geographer with spectacles waves his hand dismissively; the boy looks shocked, thinking of a red rose.
+i22:
+  refs:
+  - me
+  p: The office worker man in a modern office at night, six faint ghostly figures of the king, vain man, drunkard, businessman, lamplighter and geographer reflected in his dark monitor behind him.
+i23:
+  refs:
+  - prince
+  p: An endless rose garden with thousands of red roses along an old stone wall; the boy stands tiny in front of it, shocked.
+i24:
+  refs:
+  - prince
+  p: The boy lying face-down in green grass crying, small and alone, soft afternoon light.
+i25:
+  refs:
+  - prince
+  p: An orange fox sitting under an apple tree at a cautious distance; the boy reaches out a hand gently. Meadow.
+i26:
+  refs:
+  - prince
+  p: The boy and the orange fox sitting closer together on a grassy hill, the sun at the same afternoon position, peaceful.
+i27:
+  refs:
+  - prince
+  p: Golden wheat field at sunset, the boy and the orange fox sitting side by side looking at each other, wheat the same color as the boy's hair.
+i28:
+  refs:
+  - prince
+  p: Wide grassy hill at starry dusk filling the entire frame, no vignette, no white edges. The orange fox sits with eyes gently closed, the boy beside it with a soft warm glow around his chest.
+i29:
+  refs:
+  - prince
+  - pilot
+  p: An old stone well in the desert at dawn; the aviator and the boy drink from a wooden bucket, smiling, rope and pulley.
+i30:
+  refs:
+  - prince
+  p: The boy sitting on a crumbling stone wall at dusk in the desert, serious, a thin yellow snake coiled at the base of the wall in shadow.
+i31:
+  refs:
+  - prince
+  - pilot
+  p: Night desert under a sky full of twinkling stars; the aviator and the boy sit side by side looking up, the aviator with a teary smile.
+i32:
+  refs: []
+  p: Empty desert sand beside a crumbling wall at sunrise, only small footprints leading to the wall and stopping; a faint star still visible. Quiet, gentle, no body.
+i33:
+  refs: []
+  p: An empty desert landscape at night with one star shining brighter than the rest above a dune. Calm, melancholic.
+i34:
+  refs:
+  - pilot
+  p: A 1930s airfield with mail bags and a propeller plane; the aviator stands proudly in front of it, sepia-tinted warm tone.
+i35:
+  refs:
+  - pilot
+  p: Two exhausted 1930s aviators (the reference man plus a mustached navigator) walking through scorching desert with a shimmering mirage, a Bedouin on a camel appearing on the horizon.
+i36:
+  refs: []
+  p: A 1940s New York apartment at night, a writer's desk with a typewriter and watercolor paints, a window showing the city, a folded newspaper (no readable text) on a chair.
+i37:
+  refs: []
+  p: A twin-boom P-38 style reconnaissance plane flying alone over the blue Mediterranean on a bright summer morning, island coastline below.
+i38:
+  refs: []
+  p: A fisherman on a small boat at dawn near Marseille holding up a tarnished silver bracelet tangled in a fishing net (no legible engraving).
+i39:
+  refs:
+  - me
+  p: The office worker man standing at a bedroom doorway at night, quietly watching his small child sleep, phone in his hand lowered.
+i40:
+  refs:
+  - me
+  p: The office worker man on an apartment balcony at night looking up at the stars, a small red rose in a pot on the balcony table, a faint smiling golden-haired boy silhouette among the stars.

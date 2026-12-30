@@ -1,0 +1,538 @@
+# EP050 · 오라클 -70%, 지금 사면? 과거 2번의 결말 (12/14 초안 v1 · 2027-01-07(목) 17:50 공개 예정 · 주식 · 미국 종목)
+# ※ 초안 단계: 사용자 승인 전 — 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만)
+# ※ 주제 선정(12/13 '터진 공식' = 유명 미국 종목 + 큰 마이너스 + 지금 사면? + 과거 N번): 후보 ① 오라클 −70.4%(추천) ② 마이크로소프트 −20.9%(약세장 진입 · 과거 −20% 14번) ③ 스트래티지(MSTR) −86.8%
+#   겹침 확인: 나스닥 −20%(ep023) · SOXL(ep018 · ep030) · TQQQ(ep002 · ep031) · 테슬라 −10%(ep041) · 엔비디아(ep009 · ep039) · 구글 −34%(ep024) · 시스코(ep027) · 코인(ep037) → 오라클은 처음
+# ※ 주인공 = 래리 엘리슨(오라클 창업자)과 '−70% 날 5천만 원을 넣은 사람' · 두 번 세계 1위 부자가 된 직후(2000.4 · 2025.9) 두 번 다 70% 넘게 빠짐
+# ※ 반전(장면 07 · 약 33%): 같은 −70% 날 5천만 원 → 1990년은 5년 뒤 8억 1,000만 · 2001년은 5년 뒤 5,239만
+# ※ 질문 사슬: ① 인트로 '지금 5천만 원 넣으면?'(→ 15 엔딩에서 닫음 · 판결 아닌 '이유' 기준) ② 02 '하루에 얼마나?' → 같은 장면 +35.9% ③ 03 '뭘 발표했길래?' → 4,550억 달러
+#   ④ 04 '70% 넘게 빠진 적은?' → 2번 ⑤ 05~06 '1990년 그날 산 5천만 원은?' → 바닥 3,308만 → 5년 8억 1,000만 ⑥ 07 '그럼 2001년도?' → 반전 5,239만
+#   ⑦ 08 '2000년엔 무슨 일?' → 엘리슨 세계 1위(콜백) ⑧ 10 '왜 갈렸을까?' → 회사만 아팠나 vs 시장 전체 ⑨ 10 끝 '지금은?' → 나스닥 −14.5% · 그런데 이유가 한 고객 → 11~13
+#   ⑩ 14 '끝까지 버틴 사람은?' → 44.9배 ⑪ 15 엔딩 콜백(처음 본 엘리슨) + 경험 질문
+# ※ 리텐션(12/13 STRATEGY): 첫 화면 = 썸네일 A(엘리슨 백악관 사진 + 깊이 자 −70.4%) · 첫 문장 = 제목 / 20초 안에 맥락(세계 1위 부자 만든 주식 −70.4%) · 판돈(5천만 → 1,480만 · 그날 5천만 원) · 공백(정반대 결말 · 미공개)
+#   30초 안 첫 답(02 하루 +35.9%) → 다음 질문 / 인풋 편향 = 04 '1986년부터 40년 · 1만 거래일 전부' + 세 번의 꼭대기를 겹친 선 / 대비(서브 스토리) = 03 블룸버그 · 11 올트먼 원음 · 08 2000년 게이츠와 순위 바뀜
+#   에너지 = 원음 · 반전 · 큰 금액(고) ↔ 그래프 설명(저) / 마지막 20%(14~15) = 느린 톤([낮게]) · 44.9배 희망 → 콜백 → 경험 질문
+# ※ 이번 편 시각 콘셉트: '측량 노트 — 꼭대기에서 잰 깊이' (engine/hfwis_ep050.py) · 모든 그림이 위쪽 꼭대기 선(0%)에 매달려 아래로 · 왼쪽 세로 깊이 자 · 노란 측량 추 · 빨간 깊이
+#   전환 = 위에서 아래로 펼침(clip-path) / 도안 8종: ordive · orrank · orline · orghost · orfork · ordepth · orclock · orend
+#   직전 편과 겹치지 않음: 월가 전망(흑백+빨간 사선 인물 · 타자 인용 · 폴라로이드 · 라인업 · 달력 · 폰 알림) · 새해 첫 주(5칸 성적표 · 76칸 격자 · 주간 막대 · 뉴스 띠 · 페이드업)
+#   빨간 사선 = 0개(12/13 규칙: 패널 경계와 정확히 안 맞으면 뺀다)
+#   일부러 뺀 도구: 퀴즈(정답률 50% 미만 확신 없음 — '1990 vs 2001 어느 쪽?'은 반반이라 퀴즈 대신 질문 한 줄) · 찬반 엔딩 · 가상 인물 · 예고 멘트 · 번호 라운드
+#   쓴 도구: 질문 사슬 · 원음 4곳 · 겹쳐 보기 · 갈림길 · 콜백 엔딩 · 반전 1회
+#
+# ── 데이터 (calc.py → data/result.json · 숫자는 전부 여기서) ──
+# 오라클(ORCL) 일봉: github.com/alm0421/alm0421 data/prices/ORCL.csv (Yahoo 일봉 · 1986-03-12 ~ 2026-12-11 · close = 분할 반영 · 배당 제외 / adj_close = 배당 재투자)
+#   2026-12-11 종가 $97.18 = 네이버 해외주식 차트 API(ORCL.K) 같은 값 · 나스닥 종합 = FRED NASDAQCOM https://fred.stlouisfed.org/series/NASDAQCOM (~2026-12-11)
+# 지금: 꼭대기 2025-09-10 $328.33(전날 $241.51 → 하루 +35.9%) → 2026-12-11 $97.18 = −70.4% · 최저 12/7 $94.80(−71.1%) · −70% 처음 닿은 날 2026-12-04(그날 −9.4%)
+#   꼭대기 5천만 원 → 1,480만 · 2026년 들어 −50.1% · 스타게이트 발표일(2025-01-21) $172.57 → 꼭대기 +90.3%
+# 과거 −70%(그때까지 최고 종가 대비 · 처음 닿은 날 종가 매수 · 배당 제외):
+#   1990: 꼭대기 1990-03-19 → −70% 1990-09-07 → 바닥 1990-10-29(꼭대기 대비 −80.9% · 산 날 대비 −33.8% → 3,308만) → 산 값 회복 1990-12-03(약 3개월)
+#         5천만 원 → 1년 6,615만 · 3년 3억 1,385만 · 5년 8억 1,000만 · 10년 113억 6,339만 · 꼭대기 회복 1992-12-29(2.8년)
+#   2001: 꼭대기 2000-09-01 $46.31 → −70% 2001-04-03 $13.16 → 바닥 2002-06-03 $7.32(−84.2% · 산 날 대비 −44.4% → 2,781만) → 산 값 회복 2003-05-28(2.1년 · 그 뒤 다시 밑)
+#         5천만 원 → 1년 4,742만 · 3년 4,852만 · 5년 5,239만 · 10년 1억 2,971만 · 꼭대기 회복 2017-06-21(16.8년 · 배당 넣으면 2014-12-18 · 14.3년)
+#   (참고 −50% 기준 과거 5번: 1986 · 1987 · 1990 · 1998 · 2000 — 1년 뒤 2억 · 9,552만 · 3,472만 · 1억 1,385만 · 3,229만)
+# 2002-06-03 바닥 5천만 원 → 2025-09-10 꼭대기 22억 4,269만(44.9배) → 지금 6억 6,380만
+# 나스닥 종합 꼭대기 대비 최저: 1990년 안 −30.7% · 2000~2002 −77.9% · 지금 2026-10-06 꼭대기 대비 12/11 −14.5%
+# 엘리슨 세계 1위 부자: 2000-04-24 오라클 지분 521억 달러 > 게이츠 MS 지분 514억 달러(BetaNews 2000.4.25 · Wired) → 그날 $36.22 → 2002 바닥 −79.8%
+#   2025-09-10 블룸버그 억만장자 지수 장중 엘리슨 3,930억 달러 > 머스크 3,850억 달러(Bloomberg · NBC · Al Jazeera 2025.9.10) → 지금 −70.4%
+# ※ 1/7 공개라 '지금' 숫자(12/11 종가)는 본 렌더 직전 종가로 calc.py 다시 돌려 바꿀 것
+# ── 사실 (원문 · 날짜 · 출처) — ※ = 공개 전 원문 대조 ──
+# 1990-09-17 UPI 'Oracle lays off 400': 첫 분기 적자(주당 약 20센트 예상) · 국내 인력 약 10% 감원 · 이전 3개 분기 실적 정정 · 3/19 $28.125 → 9월 $6.875(분할 전 가격) https://www.upi.com/Archives/1990/09/17/Oracle-lays-off-400/5632653544000/
+# 2025-09-09 실적: 남은 계약(RPO) 4,550억 달러 · 1년 전보다 359% 증가 · 클라우드 인프라 매출 4년 뒤 1,440억 달러 전망 → 9/10 +35.9% · 1992년 12월 이후 최대 상승(siliconangle 2025.9.9 · Yahoo · Fortune 2025.9.11)
+# 2025-01-21 백악관 스타게이트 발표(트럼프 · 엘리슨 · 올트먼 · 손정의 · 최대 5,000억 달러) · 엘리슨 '텍사스에 데이터센터 10동 건설 중 · 한 동 50만 제곱피트'(NBC · CBS 2025.1.21) ※ 원음 STT로 확정
+# 2025-10-31 BG2(브래드 거스너) 올트먼 · 나델라 대담 — 거스너: 매출 약 130억 달러 회사가 1.4조 달러 약정? / 올트먼: "Brad, if you want to sell your shares, I'll find you a buyer… Enough." ※ 원음 STT로 확정
+# 2026-07-09 S&P 글로벌 신용등급 BBB → BBB−(투자 등급 맨 아래) · 'RPO 6,380억 달러 중 약 절반이 오픈AI · 핵심 신용 위험'(Motley Fool 2026.7.13 · the-decoder · thenextweb)
+# 2026-12-03 저녁 WSJ 보도: 오픈AI 11월 말 연 환산 매출 약 500억 달러 · 내부 4분기 목표보다 약 20% 낮음 → 12/4 오라클 −9.4%(Motley Fool 2026.12.4 · Morningstar Data Talk 12/4)
+# ── 사진 (Wikimedia Commons · 자유 라이선스 · assets/photos/or_*.json) ──
+#   or_ellison_wh(The White House · 2025.1.21 · Public domain) · or_ellison_stage · or_ellison_face(Oracle PR · CC BY 2.0) · or_ellison_2010(Ilan Costica · CC BY-SA 3.0)
+#   or_hq(Håkan Dahlström · CC BY 2.0) · or_altman(TechCrunch · CC BY 2.0) · 기존 musk · server_rack · nyse_floor · ev_wallst
+#   or_gates(Kees de Vos · 2004 · CC BY-SA 2.0)
+# ── 원음 클립 (12/14 사용자 드라이브 원본 → assets/foreign_raw/or/*.webm · whisper small 단어 시각으로 잘라 or_raw_*.mp4 · 1280x720 30fps) ──
+#   ① Bloomberg 'Oracle Shares Skyrocket on a Strong Cloud Outlook' https://www.youtube.com/watch?v=gXH504LFmXc (2025.9.10)
+#   ② 'Trump, Larry Ellison unveil AI project that'll get start in Texas' https://www.youtube.com/watch?v=6A6ugvydgXQ (2025.1.21 · WFAA 34초 리포트 — 엘리슨 육성 없음 → 안 씀)
+#      → 대신 Forbes Breaking News 'President Trump Announces Project Stargate' 전체 중계(사용자 드라이브 예비본) 4:54~5:07 엘리슨 육성
+#   ③ BG2 'All things AI w @altcap @sama & @satyanadella' https://www.youtube.com/watch?v=Gnl833wXRz0 (2025.10.31 · 'Enough' 구간)
+#   ④ CNBC 'Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report' https://www.youtube.com/watch?v=Ikv7TeaEgJY (2026.10.9 Squawk on the Street — 12월 아님 · 화면 속 시세로 확인 · 12/14)
+#   ⑤ (예비) FRANCE 24 'Oracle co-founder Ellison briefly overtakes Musk as world's richest man' https://www.youtube.com/watch?v=ymYI57iljJE (2025.9.10)
+# 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 인물 발언은 확인된 원문만 · 인물이 채널을 지지하는 듯한 연출 없음 · 오픈AI · 오라클 재무는 보도 · 신용평가사 문서 표현 그대로
+title: "오라클 -70%, 지금 사면? 과거 2번의 결말"
+series_tag: 폭락 그 후 · 오라클
+theme: 08
+style: wisdom
+pace: punchy
+clip_theme: stock
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  lock_takes: 1
+  chunk: 2
+  f0_ref: 106
+  say:
+    1990년: 천구백구십 년
+    2000년: 이천 년
+    2001년: 이천일 년
+    2002년: 이천이 년
+    2017년: 이천십칠 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    1986년: 천구백팔십육 년
+    1,480만: 천사백팔십만
+    3,308만: 삼천삼백팔만
+    6,615만: 육천육백십오만
+    3억 1,385만: 삼억 천삼백팔십오만
+    8억 1,000만: 팔억 천만
+    2,781만: 이천칠백팔십일만
+    4,742만: 사천칠백사십이만
+    4,852만: 사천팔백오십이만
+    5,239만: 오천이백삼십구만
+    22억 4,269만: 이십이억 사천이백육십구만
+    6억 6,380만: 육억 육천삼백팔십만
+    4,550억: 사천오백오십억
+    3,930억: 삼천구백삼십억
+    3,850억: 삼천팔백오십억
+    6,380억: 육천삼백팔십억
+    521억: 오백이십일억
+    514억: 오백십사억
+    BBB-: 트리플 비 마이너스
+    S&P: 에스앤피
+    44.9배: 사십사 점 구 배
+youtube:
+  title: "오라클 -70%, 지금 사면? 과거 2번의 결말"
+  tags: [오라클, ORCL, 오라클주가, 래리엘리슨, 오픈AI, 스타게이트, AI주, 미국주식, 서학개미, 폭락, 백테스트, 주식악어새]
+  playlist: "🔁 그때 샀다면? 결말 시리즈"
+chapter_titles:
+  인트로: 오라클 -70%, 지금 사면?
+  세계 1위 부자: 하루 +35.9%의 날
+  겹쳐 보기: 70% 넘게 빠진 적, 2번
+  1990 첫 적자: 1990년 첫 적자 · 400명 해고
+  갈림길: 같은 -70%, 5년 뒤
+  2000 세계 1위: 또 한 번의 세계 1위 부자
+  왜 갈렸나: 회사만 아팠나, 시장 전체가 아팠나
+  지금: 고객 한 곳 · 빚 · 12월 4일
+  결론: 끝까지 버틴 사람 · 여러분의 -70%는?
+scenes:
+# ── 01 인트로 (20초 안: 맥락 · 판돈 · 공백) · 첫 화면 = 썸네일 A(엘리슨 백악관 사진 + 깊이 자 −70.4%) · 첫 문장 = 제목 ──
+- type: hf
+  template: ordive
+  chapter: 인트로
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 우리 계산 · 배당 제외 / 사진: The White House(Public domain) · Oracle PR(CC BY 2.0) · Wikimedia Commons'
+  peak_label: '꼭대기 = 0%'
+  shots:
+  - {img: or_ellison_wh.png, pos: '50% 0%', zoom: 1.22, kick: '오라클 · 지금', label: '2025.9.10 꼭대기 → 2026.12.11', pct: -70.4, cap: '래리 엘리슨 · 2025.1.21 백악관', 'on': 1, offset: 0.0, drop: 1.6}
+  - {img: or_hq.jpg, pos: '50% 50%', kick: '1990년', label: '첫 적자 · 꼭대기 대비 가장 깊이', pct: -80.9, tag: '그날 5천만 원 → ?', cap: '오라클 본사 · 레드우드 쇼어스', 'on': 3, offset: 2.6, drop: 0.9, tag_at: 1.0}
+  - {img: server_rack.jpg, pos: '50% 50%', kick: '2001년', label: '닷컴 거품 · 꼭대기 대비 가장 깊이', pct: -84.2, tag: '그날 5천만 원 → ?', cap: '서버실', 'on': 3, offset: 4.3, drop: 0.9, tag_at: 1.0}
+  assets: [or_ellison_wh.png, or_hq.jpg, server_rack.jpg]
+  # 12/14 사용자(멈춘 화면 0:02~0:20 17.5초): 문장 시각에 맞춰 날짜 태그 → 주가 선 → 금액 카드를 차례로 (기존 꼬리표 '5천만 → 1,480만'은 금액 카드로 옮김)
+  at_i1: [2, 1.4]
+  at_i2: [2, 5.8]
+  at_i3: [2, 8.5]
+  at_i9: [3, 2.55]
+  adds:
+  - {kind: tag, at: i1, out: i9, text: '2025.9.10 · 하루 만에 세계 1위 부자', key: '세계 1위 부자', col: amb, fs: 30, x: 168, 'y': 228}
+  - {kind: spark, at: i2, out: i9, file: episodes/ep050_oracle_minus70/data/ORCL.csv, start: '2025-09-10', end: '2026-12-11', kick: '1년 3개월 · ORCL 주가', d0: '2025.9.10', d1: '2026.12.11', x: 168, 'y': 600, w: 484, h: 110, draw: 1.6}
+  - {kind: card, at: i3, out: i9, kick: '꼭대기에서 넣은 5천만 원', num: '→ 지금 1,480만', col: red, fs: 60, x: 1180, 'y': 735}
+  narration:
+  - 오라클 -70%, 지금 사면 어떻게 될까요?
+  - 2025년 9월, 래리 엘리슨을 하루 만에 세계 1위 부자로 만든 이 주식이, 1년 3개월 만에 70.4% 빠졌어요. 꼭대기에서 넣은 5천만 원은 지금 1,480만 원이죠.
+  - 그런데 오라클이 70% 넘게 빠진 건 처음이 아니에요. 1990년, 그리고 2001년. 그날 5천만 원을 넣은 사람들의 결말은 정반대였어요.
+# ── 02 세계 1위 부자 · 순위 두 줄 (30초 안 첫 답: 하루 +35.9%) ──
+- type: hf
+  template: orrank
+  chapter: 세계 1위 부자
+  src_tr: '자료: 블룸버그 억만장자 지수(장중) · NBC · Al Jazeera 2025.9.10 / 주가: ORCL(Yahoo) / 사진: Debbie Rowe(CC BY-SA 3.0) · Oracle PR(CC BY 2.0)'
+  top: 200
+  panels:
+  - year: '2025.9.10'
+    label: '오라클 하루 +35.9% · 1992년 12월 이후 최대'
+    src: '블룸버그 억만장자 지수 · 장중'
+    a: {name: '일론 머스크', img: musk.jpg, val: 385, txt: '3,850억 달러'}
+    b: {name: '래리 엘리슨', img: or_ellison_face.png, val: 393, txt: '3,930억 달러'}
+    swap_at: 11.2   # 12/14: 자리 바뀜을 '머스크를 넘어' 말할 때로(전 3.4초 → 0:33~0:45 멈춘 화면)
+    'on': 1
+    offset: 0.1
+  assets: [musk.jpg, or_ellison_face.png]
+  at_k1: [1, 5.6]
+  at_k2: [2, 5.8]
+  adds:
+  - {kind: card, at: k1, kick: '2025.9.10 오라클 하루', num: '+35.9%', col: grn, fs: 80, x: 1250, 'y': 170}
+  - {kind: tag, at: k2, text: '그럼 대체 뭘 발표했길래?', key: '뭘 발표', col: amb, fs: 40, x: 170, 'y': 790}
+  narration:
+  - 그날 하루에 얼마나 올랐길래요? 2025년 9월 10일, 오라클은 하루 만에 35.9% 뛰었어요.
+  - 엘리슨의 재산은 3,930억 달러. 장중 한때 머스크를 넘어 세계 1위 부자가 됐죠. 그럼 대체 뭘 발표했길래요?
+# ── 03 원음 ① 블룸버그 2025.9.10 (환기 · 실제 보도 소리) ──
+- type: quote
+  chapter: 세계 1위 부자
+  file: assets/foreign_raw/or_raw_bloomberg.mp4
+  start: 0.0
+  end: 10.45
+  source: "Bloomberg Tech · 2025.9.10"
+  who: "블룸버그 테크 · 오라클 급등 보도"
+  # 12/14 원본 1:30.45~1:40.95 · "There is the backlog, right, of business, the order book. It's like $450 billion. Then there's the outlook for cloud this year, and then there's the trajectory through to the end of the decade."
+  subs:
+  - [0.0, 5.1, "수주 잔고, 그러니까 주문 장부가 있고요. **4,500억 달러**쯤 됩니다."]
+  - [5.2, 10.4, "올해 클라우드 전망, 그리고 2020년대 끝까지 이어지는 성장 경로도 나왔죠."]
+  narration:
+  - 앞으로 받기로 한 계약이 4,550억 달러. 1년 만에 4.6배로 불었다는 발표였어요.
+# ── 04 겹쳐 보기 · 70% 넘게 빠진 적 2번 (인풋 편향: 40년 전부) ──
+- type: hf
+  template: orghost
+  chapter: 겹쳐 보기
+  src_tr: '주가: ORCL 일간 종가(Yahoo) 1986~2026 · 주마다 한 점 · 꼭대기 = 0% · 우리 계산'
+  src: episodes/ep050_oracle_minus70/data/result.json
+  title: '오라클 꼭대기에서 잰 깊이 · 1986년부터 40년 전부'
+  title_top: 150
+  lines:
+  - {key: '1990', label: '1990', sub: '최저 −80.9%', col: wht, 'on': 2, offset: 0.3, draw: 1.8}
+  - {key: '2000', label: '2000', sub: '최저 −84.2%', col: wht, 'on': 2, offset: 3.0, draw: 1.8}
+  - {key: '2025', label: '지금', sub: '−70.4%', col: red, label_at: end, 'on': 3, offset: 0.2, draw: 1.8}
+  at_m: [3, 2.4]
+  notes:
+  - {kick: '꼭대기 대비 −70% 넘게', num: '2번', col: red, x: 1560, 'y': 300, 'on': 2, offset: 5.2}
+  - {kick: '그리고 지금', num: '3번째', col: amb, x: 1560, 'y': 470, 'on': 3, offset: 2.8}
+  narration:
+  - 그런데 이 하락, 오라클한테 처음일까요?
+  - 1986년 상장 뒤 40년, 1만 거래일을 전부 꺼내 꼭대기에 맞춰 겹쳐 봤어요. 70% 넘게 빠진 적은 딱 두 번, 1990년과 2000년이었죠.
+  - 그리고 지금이 세 번째예요.
+# ── 05 1990 · 첫 적자 (선 + 핀) ──
+- type: hf
+  template: orline
+  chapter: 1990 첫 적자
+  src_tr: '주가: ORCL 일간 종가(Yahoo · 분할 반영) / 보도: UPI 1990.9.17 "Oracle lays off 400"'
+  bg: or_hq.jpg
+  bw: true
+  file: episodes/ep050_oracle_minus70/data/ORCL.csv
+  start: '1990-01-02'
+  end: '1991-03-29'
+  title: '1990년 오라클 · 꼭대기 선에서 아래로'
+  yt: []
+  d0: '1990.1'
+  d1: '1991.3'
+  marks:
+  - {date: '1990-03-19', d: '1990.3.19', text: '꼭대기', col: amb, dy: 30, dx: 16, 'on': 1, offset: 0.2}
+  - {date: '1990-09-07', d: '1990.9', text: '실적 정정 · 첫 분기 적자', key: '첫 분기 적자', col: red, dy: -130, dx: -200, 'on': 2, offset: 1.0}
+  - {date: '1990-10-29', d: '1990.10.29', text: '바닥 −80.9%', key: '−80.9%', col: red, dy: 40, dx: -60, 'on': 3, offset: 0.4}
+  at_a: [1, 0.4]
+  # 12/14 사용자(멈춘 화면 1:27 10초): '직원 400명' · '70% 넘게 빠졌어요' 문장 시각에 카드 · 꼬리표
+  at_u1: [2, 5.2]
+  at_u2: [2, 7.3]
+  adds:
+  - {kind: card, at: u1, kick: '1990.9 · UPI 보도', num: '직원 400명 해고', col: red, fs: 56, x: 1250, 'y': 290}
+  - {kind: tag, at: u2, text: '꼭대기 대비 −70% 넘게', key: '−70%', col: red, fs: 36, x: 1250, 'y': 450}
+  draw: 4.5
+  narration:
+  - 1990년 봄, 오라클은 한 해 매출이 66%씩 크던 잘나가는 회사였어요.
+  - 그런데 9월, 앞선 실적을 고쳐 발표하더니 창사 첫 분기 적자를 냈고, 직원 400명을 내보냈죠. 주가는 꼭대기에서 70% 넘게 빠졌어요.
+  - 10월 말엔 −80.9%까지 내려갔고요.
+# ── 06 갈림길 위쪽 · 1990년 −70% 날 5천만 원 ──
+- type: hf
+  template: orfork
+  chapter: 갈림길
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 꼭대기 대비 −70% 처음 닿은 날 종가 매수 · 배당 · 세금 · 수수료 제외 · 우리 계산'
+  node_kick: '꼭대기 대비 −70% 날'
+  node: '5,000만'
+  t_node: 0.2
+  rows:
+  - year: '1990.9.7'
+    sub: '첫 적자 직후'
+    col: grn
+    step: 1.0
+    'on': 1
+    offset: 1.2
+    cells:
+    - {k: '한 달 반 뒤 바닥', val: 3308, at: b1}
+    - {k: '1년 뒤', val: 6615, at: b2}
+    - {k: '3년 뒤', val: 31385, at: b3}
+    - {k: '5년 뒤', val: 81000, at: b4, fs: 48}
+  at_b1: [2, 0.3]
+  at_b2: [3, 0.2]
+  at_b3: [3, 2.4]
+  at_b4: [4, 0.6]
+  at_b5: [2, 3.8]   # 12/14 사용자(멈춘 화면 1:46 8.5초): '33.8% 더 빠졌어요' 꼬리표
+  adds:
+  - {kind: tag, at: b5, text: '−70% 날보다 33.8% 더 하락', key: '33.8%', col: red, fs: 30, x: 660, 'y': 392}
+  narration:
+  - 그 1990년, 꼭대기 대비 −70%가 된 날 5천만 원을 넣었다면요?
+  - 한 달 반 뒤 바닥에선 3,308만 원. 33.8% 더 빠졌어요. −70%도 바닥이 아니었던 거죠.
+  - 그런데 석 달 만에 원금을 찾았고, 1년 뒤엔 6,615만 원, 3년 뒤엔 3억 1,385만 원.
+  - 5년 뒤엔 8억 1,000만 원이 됐어요. 여기까지 보면 −70%는 기회처럼 보이죠.
+# ── 07 반전 · 갈림길 아래쪽 · 2001년 같은 −70% (약 33% 지점) ──
+- type: hf
+  template: orfork
+  chapter: 갈림길
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 꼭대기 대비 −70% 처음 닿은 날 종가 매수 · 배당 · 세금 · 수수료 제외 · 우리 계산'
+  node_kick: '꼭대기 대비 −70% 날'
+  node: '5,000만'
+  t_node: 0.1
+  rows:
+  - year: '1990.9.7'
+    sub: '첫 적자 직후'
+    col: grn
+    step: 0.12
+    'on': 1
+    offset: 0.1
+    cells:
+    - {k: '한 달 반 뒤 바닥', val: 3308}
+    - {k: '1년 뒤', val: 6615}
+    - {k: '3년 뒤', val: 31385}
+    - {k: '5년 뒤', val: 81000, fs: 48}
+  - year: '2001.4.3'
+    sub: '닷컴 거품이 꺼지던 해'
+    col: red
+    step: 1.0
+    'on': 1
+    offset: 1.6
+    cells:
+    - {k: '1년 2개월 뒤 바닥', val: 2781, at: c1}
+    - {k: '1년 뒤', val: 4742, at: c2}
+    - {k: '3년 뒤', val: 4852, at: c3}
+    - {k: '5년 뒤', val: 5239, at: c4}
+  at_c1: [2, 0.4]
+  at_c2: [3, 0.2]
+  at_c3: [3, 1.6]
+  at_c4: [3, 3.2]
+  concl: '같은 −70%, 5년 뒤 8억 vs 5,239만'
+  concl_key: '5,239만'
+  concl_top: 860
+  at_n: [4, 0.3]
+  narration:
+  - 그런데 여기서 반전이 있어요. 2001년 4월, 오라클이 다시 −70%가 된 날 똑같이 5천만 원을 넣었다면?
+  - 바닥은 1년 2개월 뒤 2,781만 원. 44.4% 더 빠졌어요.
+  - 1년 뒤 4,742만, 3년 뒤 4,852만, 5년이 지나도 5,239만 원이었죠.
+  - 같은 −70%, 5년 뒤 결과는 8억과 5,239만. 무엇이 갈랐을까요?
+# ── 08 2000 · 또 한 번의 세계 1위 부자 (콜백 · 서브 스토리) ──
+- type: hf
+  template: orrank
+  chapter: 2000 세계 1위
+  src_tr: '자료: BetaNews · Wired 2000.4.25(보유 지분 가치 비교) / 주가: ORCL(Yahoo) / 사진: Oracle PR(CC BY 2.0) · Kees de Vos(CC BY-SA 2.0)'
+  top: 200
+  panels:
+  - year: '2000.4'
+    label: '나스닥 급락 날 · 보유 지분 가치 비교'
+    src: 'BetaNews 2000.4.25 · 오라클 지분 vs 마이크로소프트 지분'
+    a: {name: '빌 게이츠', img: or_gates.jpg, pos: '50% 25%', val: 514, txt: '514억 달러'}
+    b: {name: '래리 엘리슨', img: or_ellison_face.png, val: 521, txt: '521억 달러'}
+    swap_at: 3.0
+    'on': 1
+    offset: 0.1
+  - year: '2025.9.10'   # 12/14 사용자(멈춘 화면 2:45 12.5초): '2025년 9월에도 그랬어요' → 2장면의 그날 판을 다시(콜백)
+    label: '또 한 번 · 세계 1위 부자'
+    src: '블룸버그 억만장자 지수 · 장중'
+    a: {name: '일론 머스크', img: musk.jpg, val: 385, txt: '3,850억 달러'}
+    b: {name: '래리 엘리슨', img: or_ellison_face.png, val: 393, txt: '3,930억 달러'}
+    swap_at: 2.0
+    'on': 2
+    offset: 1.0
+  assets: [or_gates.jpg, or_ellison_face.png, musk.jpg]
+  at_w1: [2, 5.3]
+  adds:
+  - {kind: tag, at: w1, text: '두 번 다, 그 직후 70% 넘게 하락', key: '70% 넘게 하락', col: red, fs: 40, x: 170, 'y': 790}
+  narration:
+  - 힌트는 2000년에 있어요. 그해 4월, 엘리슨은 빌 게이츠를 넘어 처음으로 세계 1위 부자가 됐거든요.
+  - 기억나시죠? 2025년 9월에도 그랬어요. 세계 1위 부자가 된 직후, 두 번 다 오라클은 70% 넘게 빠졌어요.
+# ── 09 꼭대기에서 산 사람 · 원금까지 걸린 해 ──
+- type: hf
+  template: orclock
+  chapter: 2000 세계 1위
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 꼭대기 종가를 다시 넘은 날까지 · 배당 제외(배당 넣으면 2000년 14.3년) · 우리 계산'
+  title: '꼭대기에서 산 사람, 원금까지 걸린 시간'
+  title_top: 170
+  top: 300
+  gap: 210
+  n_cells: 18
+  rows:
+  - {name: '1990', sub: '1990.3.19 꼭대기', years: 2.8, col: grn, txt: '2.8년', step: 0.15, 'on': 1, offset: 0.3}
+  - {name: '2000', sub: '2000.9.1 꼭대기', years: 16.8, col: red, txt: '16.8년', step: 0.16, 'on': 2, offset: 0.2}
+  - {name: '지금', sub: '2025.9.10 꼭대기', years: 0, col: amb, txt: '?', step: 0.1, 'on': 3, offset: 0.4}
+  narration:
+  - 꼭대기에서 산 사람은 더 차이가 커요. 1990년 꼭대기는 2년 10개월 만에 되찾았는데,
+  - 2000년 꼭대기에서 산 사람은 원금까지 16.8년, 2017년 6월까지 기다려야 했어요.
+  - 그리고 2025년 9월 꼭대기에서 산 사람은, 아직 그 칸이 비어 있죠.
+# ── 10 왜 갈렸나 · 매달린 깊이 막대 짝(오라클 vs 나스닥) ──
+- type: hf
+  template: ordepth
+  chapter: 왜 갈렸나
+  src_tr: '주가: ORCL(Yahoo) · 나스닥 종합(FRED NASDAQCOM) · 같은 기간 꼭대기 대비 최저(지금은 12/11 종가) · 우리 계산'
+  title: '오라클만 아팠나, 시장 전체가 아팠나'
+  title_key: '시장 전체'
+  title_top: 160
+  top: 300
+  h: 420
+  groups: ['1990년', '2000~2002년', '지금']
+  bars:
+  - {grp: 0, name: 오라클, pct: -80.9, col: red, 'on': 2, offset: 0.2}
+  - {grp: 0, name: 나스닥, pct: -30.7, col: '#8E9199', 'on': 2, offset: 1.4}
+  - {grp: 1, name: 오라클, pct: -84.2, col: red, 'on': 3, offset: 0.2}
+  - {grp: 1, name: 나스닥, pct: -77.9, col: '#8E9199', 'on': 3, offset: 1.4}
+  - {grp: 2, name: 오라클, pct: -70.4, col: red, 'on': 4, offset: 0.2}
+  - {grp: 2, name: 나스닥, pct: -14.5, col: '#8E9199', 'on': 4, offset: 1.4}
+  narration:
+  - 왜 갈렸을까요? 같은 시기 나스닥을 옆에 매달아 보면 보여요.
+  - 1990년엔 오라클이 80.9% 빠질 때 나스닥은 30.7%. 아픈 건 회사였고, 회사가 고치면 됐죠.
+  - 2000년엔 나스닥도 77.9% 빠졌어요. 시장 전체의 거품이 꺼진 거라, 회사 혼자선 빠져나올 수 없었어요.
+  - 그럼 지금은요? 오라클 70.4%, 나스닥은 14.5%. 숫자만 보면 1990년 쪽이에요. 그런데 이번엔 이유가 좀 달라요.
+# ── 11 원음 ② 스타게이트 2025.1.21 (엘리슨 실제 발언) ──
+- type: quote
+  chapter: 지금
+  file: assets/foreign_raw/or_raw_stargate.mp4
+  start: 0.0
+  end: 12.5
+  source: "Forbes Breaking News · 백악관 2025.1.21"
+  who: "래리 엘리슨 · 오라클 회장"
+  who_early: 4.6   # 12/14 사용자(멈춘 화면 3:42 10초): 도입 내레이션 도중 이름표를 미리(기존 기능)
+  # 12/14 원본(Forbes 'President Trump Announces Project Stargate') 4:54.4~5:06.95 · "We've actually been working with OpenAI for a while and with Masa for a while. The data centers are actually under construction. The first of them are under construction in Texas. Each building's a half a million square feet."
+  subs:
+  - [0.0, 5.0, "오픈AI와는 한동안 함께 일해 왔고, 마사(손정의)와도 그렇습니다."]
+  - [5.4, 9.95, "데이터센터는 실제로 짓고 있어요. 그 첫 번째가 텍사스에서 지어지고 있죠."]
+  - [10.2, 12.5, "건물 하나가 **50만 제곱피트**(약 1만 4천 평)입니다."]
+  narration:
+  - 이야기는 2025년 1월 백악관에서 시작됐어요. 오픈AI, 소프트뱅크와 함께 최대 5,000억 달러짜리 '스타게이트'를 발표한 날이죠.
+# ── 12 원음 ③ BG2 올트먼 (서브 스토리 · 의심의 시작) ──
+- type: quote
+  chapter: 지금
+  file: assets/foreign_raw/or_raw_bg2.mp4
+  start: 0.0
+  end: 24.65
+  source: "BG2 · 2025.10.31"
+  who: "브래드 거스너 · 알티미터 / 샘 올트먼 · 오픈AI CEO"
+  # 12/14 원본 12:17.95~12:42.65 · Gerstner: "So I think the single biggest question I've heard all week and hanging over the market is, how can the company with $13 billion in revenues make $1.4 trillion of spend commitments? And you've heard the criticism, Sam."
+  #   Altman: "First of all, we're doing well more revenue than that. Second of all, Brad, if you want to sell your shares, I'll find you a buyer. I just— enough."
+  subs:
+  - [0.0, 5.5, "거스너: 이번 주 내내 들은, 시장을 짓누르는 가장 큰 질문은"]
+  - [5.6, 13.3, "매출 **130억 달러** 회사가 어떻게 **1조 4,000억 달러**를 쓰겠다고 약속하느냐는 거예요."]
+  - [14.3, 16.4, "비판 들으셨죠, 샘."]
+  - [16.5, 18.35, "올트먼: 우선, 매출은 그보다 훨씬 많아요."]
+  - [18.45, 21.7, "둘째로, 브래드, 주식 팔고 싶으시면 살 사람 찾아 드릴게요."]
+  - [22.4, 24.6, "그냥… **그만하죠.**"]
+  narration:
+  - 그런데 2025년 가을, 오라클의 가장 큰 고객 오픈AI의 사장이 이런 질문을 받았어요.
+# ── 13 지금 · 2025~2026 선 + 사건 핀 ──
+- type: hf
+  template: orline
+  chapter: 지금
+  src_tr: '주가: ORCL 일간 종가(Yahoo · 네이버 해외주식 대조) / 자료: S&P 글로벌 2026.7.9 · WSJ 보도(2026.12.3) · Motley Fool 2026.12.4'
+  file: episodes/ep050_oracle_minus70/data/ORCL.csv
+  start: '2025-01-02'
+  end: '2026-12-11'
+  lo: 80
+  tts_take: 1   # 12/14 사용자: '지난달 4일 …9.4% 급락' 줄이 느려서 이 묶음(13+14)만 다시 녹음(이전 take는 tts_cache/bak_slow_*)
+  yt: [100, 200, 300]
+  d0: '2025.1'
+  d1: '2026.12.11'
+  marks:
+  - {date: '2025-01-21', d: '2025.1.21', text: '스타게이트 발표', col: amb, dy: -110, dx: -40, 'on': 1, offset: 0.3}
+  - {date: '2025-09-10', d: '2025.9.10', text: '하루 +35.9% · 꼭대기', key: '+35.9%', col: amb, dy: -10, dx: 24, 'on': 1, offset: 2.6}
+  - {date: '2026-07-09', d: '2026.7.9', text: '신용등급 BBB− · 투자 등급 맨 아래', key: 'BBB−', col: red, dy: -150, dx: -260, 'on': 2, offset: 0.4}
+  - {date: '2026-12-04', d: '2026.12.4', text: '하루 −9.4% · −70% 선 넘음', key: '−9.4%', col: red, dy: -70, dx: -600, 'on': 3, offset: 5.3}
+  end_text: '−70.4%'
+  # 12/14 사용자(멈춘 화면 4:42 9초 · 4:52 11초): 6,380억 중 절반 = 오픈AI 카드 · 올트먼 사진 · 매출 보도 카드 (−9.4% 핀은 '9.4% 급락' 말할 때로)
+  at_n1: [2, 4.6]
+  at_n2: [2, 6.7]
+  at_n3: [3, 1.9]
+  adds:
+  - {kind: card, at: n1, kick: '남은 계약 6,380억 달러 중', num: '절반쯤 = 오픈AI', key: '오픈AI', col: wht, fs: 54, x: 980, 'y': 110}
+  - {kind: photo, at: n2, img: or_altman.jpg, pos: '50% 25%', w: 190, h: 150, cap: '샘 올트먼 · 오픈AI', cfs: 20, x: 1600, 'y': 175}
+  - {kind: card, at: n3, kick: '보도 · 2026.12.3', num: '오픈AI 매출, 목표보다 20%쯤 낮다', key: '20%쯤', col: wht, fs: 40, x: 200, 'y': 120}
+  assets: [or_altman.jpg]
+  at_e: [4, 0.4]
+  at_a: [1, 0.2]
+  draw: 4.0
+  narration:
+  - 오라클 주가는 그 기대로 꼭대기까지 갔어요.
+  - 작년 7월, 신용평가사 S&P는 오라클 등급을 BBB-로 내렸어요. 남은 계약 6,380억 달러 중 절반쯤이 오픈AI 한 곳이라는 이유였죠.
+  - 그리고 지난달 4일, 오픈AI 매출이 목표보다 20%쯤 낮다는 보도가 나오자 하루 9.4% 급락. 그날 −70% 선을 넘었어요.
+  - 1990년처럼 회사 안의 문제이긴 한데, 그 열쇠를 다른 회사가 쥐고 있는 거예요.
+# ── 14 원음 ④ CNBC 2026.10.9 (AI주 급락 다음 날 보도) ──
+- type: quote
+  chapter: 지금
+  file: assets/foreign_raw/or_raw_cnbc.mp4
+  start: 0.0
+  end: 12.6
+  source: "CNBC Squawk on the Street · 2026.10.9"
+  who: "CNBC · 오픈AI 매출 보도 다음 날"
+  # 12/14 원본(세로 쇼츠 1080x1920 · 영어 자막 박힘 → 가운데 방송 화면만 잘라 씀 crop 1080x608+0+752) 1:16.83~1:29.50
+  #   "The knee-jerk reaction from the market yesterday was a reminder, guys, of how dependent this entire AI trade is right now on the growth of private AI companies. So any breadcrumb that revenue isn't keeping up tends to add to the bear case."
+  #   날짜: 화면 속 오라클 $141.88(+4.95%) · 2일 차트 'THU' · 'Stocks bounce back after sell-off' · FT '9월 말 연 환산 매출 약 500억 달러(알려진 700억 달러 대비)' 보도 → 2026.10.9(금) 방송 · 전날 10/8 오라클 −5.5%(ORCL.csv)
+  subs:
+  - [0.0, 3.45, "어제 시장의 반사적인 반응이 다시 일깨워 줬죠."]
+  - [3.5, 8.6, "지금 AI 투자 전체가 비상장 AI 회사들의 성장에 얼마나 기대고 있는지를요."]
+  - [8.8, 12.6, "매출이 못 따라간다는 작은 낌새만 보여도 비관론에 힘이 실려요."]
+  narration:
+  - 작년 10월에도 오픈AI 매출 보도 하나에 AI 주식이 줄줄이 빠졌는데, 다음 날 미국 방송은 이렇게 짚었어요.
+# ── 15 희망 · 끝까지 버틴 사람 (마지막 20% · 느리게) ──
+- type: hf
+  template: orline
+  chapter: 결론
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 2002.6.3 바닥 종가 매수 → 2025.9.10 꼭대기 · 배당 제외 · 우리 계산'
+  bg: or_ellison_stage.jpg
+  bw: true
+  file: episodes/ep050_oracle_minus70/data/ORCL.csv
+  start: '2002-06-03'
+  end: '2025-09-10'
+  yt: [50, 100, 200, 300]
+  title: '2002년 바닥에서 5천만 원을 넣었다면'
+  tts_speed: '낮고 차분한 톤은 유지하되, 말 속도는 앞부분과 같은 빠르기로 또박또박 이어서. 느리게 끌거나 길게 쉬지 말고.'   # 12/14 사용자: 5:28~ 너무 느림(초당 4~5음절) → 다시 녹음
+  tts_atempo: 1.22   # 12/14: 다시 녹음해도 초당 5.1음절(평소 6.25의 82%) → atempo로만 맞춤(음높이 가공 없음)
+  d0: '2002.6.3 바닥'
+  d1: '2025.9.10 꼭대기'
+  marks:
+  - {date: '2017-06-21', d: '2017.6', text: '2000년 꼭대기 회복', col: amb, dy: -100, dx: -140, 'on': 1, offset: 2.4}
+  end_text: '22억 4,269만'
+  at_e: [2, 0.4]
+  at_a: [1, 0.2]
+  draw: 4.2
+  # 12/14 사용자(멈춘 화면 5:38 13초): '2002년 바닥 · 5천만 원' → '44.9배' → '지금도 6억 6,380만' 카드를 문장 시각에
+  at_h1: [1, 3.4]
+  at_h2: [2, 4.2]
+  at_h3: [2, 6.5]
+  adds:
+  - {kind: card, at: h1, kick: '2002.6.3 바닥에서', num: '5,000만', col: wht, fs: 60, x: 230, 'y': 320}
+  - {kind: card, at: h2, kick: '2025.9.10 꼭대기', num: '44.9배', col: amb, fs: 72, x: 230, 'y': 500}
+  - {kind: card, at: h3, kick: '70% 빠진 지금도', num: '6억 6,380만', col: wht, fs: 60, x: 620, 'y': 320}
+  narration:
+  - '[낮게] 그런데 2000년의 사람들에게도 끝은 있었어요. 2002년 바닥에서 버틴 사람, 그때 5천만 원을 넣은 사람은요,'
+  - '[낮게] 2025년 9월 꼭대기에서 22억 4,269만 원. 44.9배였어요. 70% 빠진 지금도 6억 6,380만 원이죠.'
+# ── 16 엔딩 · 깊이 자 셋 · 콜백 + 큰 결론 ──
+- type: hf
+  template: orend
+  chapter: 결론
+  src_tr: '주가: ORCL 일간 종가(Yahoo) · 꼭대기 대비 −70% 처음 닿은 날 5천만 원 → 5년 뒤 · 배당 · 세금 제외 · 우리 계산'
+  top: 300
+  h: 300
+  cols:
+  - {year: '1990', sub: '회사만 아팠다', pct: -80.9, col: red, res: '8억 1,000만', res_col: grn, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 2.4, res_at: r1}
+  - {year: '2001', sub: '시장 전체가 아팠다', pct: -84.2, col: red, res: '5,239만', res_col: red, res_label: '−70% 날 5천만 원 → 5년 뒤', 'on': 1, offset: 3.2, res_at: r2}
+  - {year: '지금', sub: '고객 한 곳 · 빚', pct: -70.4, col: red, res: '?', res_col: amb, res_label: '−70% 날 5천만 원 → 5년 뒤(2031)', 'on': 2, offset: 0.4}
+  concl: '결말을 정한 건 −70%가 아니라, 왜 빠졌는가'
+  concl_key: '왜 빠졌는가'
+  concl_top: 860
+  # 12/14 사용자(멈춘 화면 5:55 10초): '처음에 본 엘리슨' 사진 → 1990 · 2001 깊이 → '8억과 5,239만' 결과를 문장 시각에 · 결론 줄은 '결말을 정한 건' 말할 때
+  at_r1: [1, 7.4]
+  at_r2: [1, 8.4]
+  at_p0: [1, 0.2]
+  at_p9: [2, 0.05]
+  adds:
+  - {kind: photo, at: p0, out: p9, img: or_ellison_wh.png, pos: '50% 0%', zoom: 1.25, w: 440, h: 330, cap: '처음에 본 래리 엘리슨 · 2025.1.21 백악관', x: 1280, 'y': 150}
+  assets: [or_ellison_wh.png]
+  tts_speed: '낮고 차분한 톤은 유지하되, 말 속도는 앞부분과 같은 빠르기로 또박또박 이어서. 느리게 끌거나 길게 쉬지 말고.'   # 12/14 사용자: 엔딩 너무 느림 → 다시 녹음
+  at_n: [3, 2.6]
+  narration:
+  - '[낮게] 처음에 본 엘리슨, 기억나시죠? 세계 1위 부자가 된 직후, 오라클은 두 번 70% 넘게 빠졌고, 결말은 5년 뒤 8억과 5,239만으로 갈렸어요.'
+  - '[낮게] 이번 −70%는 아직 빈칸이에요.'
+  - '[낮게] 40년 기록이 말해 주는 건 하나예요. 결말을 정한 건 −70%라는 숫자가 아니라, 왜 빠졌는가였어요.'
+- type: outro
+  chapter: 결론
+  heading: '70% 빠진 종목, 들고 버텨 본 적 있으세요?'
+  highlight: 버텨 본 적
+  sub: '그때 판 이유, 버틴 이유와 결말을 댓글로 들려주세요'
+  signature: 오늘도 감 말고, 숫자로 투자하세요.
+  signature_on: 3
+  sub_on: [1, 3.6]   # 12/14 사용자(멈춘 화면 6:19 10초): 아랫줄 · 면책 문구를 문장 시각에 맞춰 차례로
+  disclaimer_on: [2, 0.0]
+  disclaimer: '본 영상은 과거 주가로 계산한 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 인물 발언은 원문 출처를 화면에 표기했고, 영상에 나온 인물 · 회사는 이 채널과 관계가 없습니다.
+
+    주가 = ORCL 일간 종가(Yahoo · 분할 반영 · 배당 제외) · 나스닥 종합(FRED NASDAQCOM) · 세금 · 수수료 제외 · 2026년 12월 11일 기준.'
+  narration:
+  - 여러분은 70% 빠진 종목, 끝까지 들고 버텨 본 적 있으세요? 그때 판 이유, 버틴 이유와 결말을 댓글로 들려주세요.
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정 부탁드려요.
+  - 오늘도 감 말고, 숫자로 투자하세요.

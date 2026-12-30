@@ -1,0 +1,143 @@
+title: 운용사가 망하면 내 S&P500 ETF는? | ETF 1주를 해부했습니다
+theme: 08
+pace: punchy
+clip_theme: stock
+tts:
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  chunk: 5
+  lock_takes: 4
+  pron:
+    퀴즈: '''퀴즈''는 끝소리 ''즈''를 또렷하게 [퀴즈]로 읽어 줘 (퀴스 X, 퀴사 X).'
+  f0_ref: 106
+  say:
+    S&P500: 에스앤피 오백
+    ETF: 이티에프
+    ETN: 이티엔
+    NAV: 내브
+    LP: 엘피
+    AP: 에이피
+    503개: 오백세 개
+    1주: 한 주
+    100만: 백만
+    7만 8천: 칠만 팔천
+    6만 9천: 육만 구천
+    5만 6천: 오만 육천
+    39만: 삼십구만
+    0.0068%: 영 점 영영육팔 퍼센트
+    0.2%: 영 점 이 퍼센트
+    0.01%: 영 점 영일 퍼센트
+    1.5%: 일 점 오 퍼센트
+    10억: 십억
+    9억 5천만: 구억 오천만
+    6억 6천만: 육억 육천만
+    9시 5분: 아홉 시 오 분
+    3시 20분: 세 시 이십 분
+    548원: 오백사십팔 원
+    1억: 일억
+series_tag: 디오라마 스타일
+scenes:
+- type: hf
+  template: dio_zoom
+  chapter: ① 지금 · 클레이 다큐
+  theme: navy
+  img: etf_hook
+  cam: &id001
+  - 1.0
+  - 1.06
+  fx: 45
+  fy: 45
+  marks: &id002
+  - kind: push
+    x: 45
+    y: 52
+    s: 1.45
+    'on': 1
+    offset: 1.2
+  - kind: count
+    x: 80
+    y: 50
+    from: 0
+    to: 503
+    suffix: 개
+    label: S&P500 ETF 1주 안의 회사
+    'on': 1
+    offset: 2.4
+    roll: 1.8
+  - kind: chip
+    x: 20
+    y: 40
+    kicker: 그런데
+    text: 운용사가 망하면?
+    hl: 망하면
+    col: red
+    'on': 3
+    offset: 0.2
+  narration:
+  - ① 지금 · 클레이 다큐 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+- type: hf
+  template: dio_zoom
+  chapter: ② 누아르 · 밤 영화
+  theme: navy
+  img: etfs_noir
+  cam: *id001
+  fx: 45
+  fy: 45
+  marks: *id002
+  narration:
+  - ② 누아르 · 밤 영화 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+- type: hf
+  template: dio_zoom
+  chapter: ③ 유리 · 테크 키노트
+  theme: navy
+  img: etfs_glass
+  cam: *id001
+  fx: 45
+  fy: 45
+  marks: *id002
+  narration:
+  - ③ 유리 · 테크 키노트 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+- type: hf
+  template: dio_zoom
+  chapter: ④ 종이 공예
+  theme: navy
+  img: etfs_paper
+  cam: *id001
+  fx: 45
+  fy: 45
+  marks: *id002
+  narration:
+  - ④ 종이 공예 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+  skin: light
+- type: hf
+  template: dio_zoom
+  chapter: ⑤ 장난감 · 팝
+  theme: navy
+  img: etfs_toy
+  cam: *id001
+  fx: 45
+  fy: 45
+  marks: *id002
+  narration:
+  - ⑤ 장난감 · 팝 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+  skin: light
+- type: hf
+  template: dio_zoom
+  chapter: ⑥ 과슈 · 동화
+  theme: navy
+  img: etfs_gouache
+  cam: *id001
+  fx: 45
+  fy: 45
+  marks: *id002
+  narration:
+  - ⑥ 과슈 · 동화 스타일 샘플이에요.
+  - 정답은 503개. 엔비디아, 애플, 마이크로소프트까지, 미국 대표 회사들이 한 상자에 담겨 있어요.
+  skin: light

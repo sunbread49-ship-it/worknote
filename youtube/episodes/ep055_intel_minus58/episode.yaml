@@ -1,0 +1,630 @@
+# EP055 · 인텔 −58% — 지금 사면? 반토막 4번의 결말 (12/19 아침 작업 · 12/19 v2 재구성 · 2027-01-25(월) 17:50 공개 후보 · 주식 · 폭락 그 후 + 지금 · 앞으로)
+# ※ 초안 단계: 사용자 승인 전 — 롱폼 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 전용 쇼츠 3개는 이미 업로드(건드리지 않음)
+# ★ v2(12/19 사용자 '현재 · 미래 비중'): 과거 약 35~40% · 현재 약 30% · 미래 약 30% — 과거는 '지금을 이해하는 열쇠'로만 압축 · 과거 장면 끝마다 '그래서 지금은?' 다리
+#   과거 = 01b 반도체의 왕좌(→ 지금으로 치면 AI 칩의 엔비디아) · 02 주인공 26년(계산 1) · 03 왜 26년(→ 지금의 숙제 셋 + 큰 질문 '왕좌로 갈 길 3가지') · 04 반전 7.8배 · [Q2 트럼프] · 05 정부 · 엔비디아(→ 지금도 2.5~2.9배) · 12 −58%에서 산 4번(과거 데이터 → 교훈)
+#   현재 = 01 썸네일 · [Q1 10/30 폭락 뉴스] · 06 최악의 하루 · [Q3 립부 탄 3분기] · 07 지금 성적표 · 08 경쟁 구도 · 09c 길 ③ 지킨 땅으로 버티기(지금 숫자로 답)
+#   미래 = 09 길 ① 큰 고객(테슬라 14A · 18A) · [Q4 머스크] · 09b 길 ② TSMC 따라잡기(수율 70% · 14A 2027/2028) · [Q5 립부 탄] · 10 잘될 것인가(되면 / 안 되면) · 11 이정표 4개 · 13 엔딩 질문(노트북 스티커)
+#   12/19 참고 영상(특이점 노트 '계층 사다리') 원리 반영: 2분 안에 큰 질문 1개('왕좌로 돌아갈 길 3가지 · 세 번째가 가장 현실적') → 미래에서 하나씩 회수 · 과거마다 '지금으로 치면 / 그래서 지금은?' · 핵심어 '본전 · 왕좌' 처음 · 중간 · 끝 반복 · 구독 요청은 길 ③ 직전(엔딩 구독 문구도 유지)
+# 선정 근거: ① '터진 공식'(유명 미국 종목 + 큰 마이너스 + 지금 사면? + 과거 N번) — 인텔 2026.6.22 사상 최고 140.94달러 → 12.18 58.80달러(−58.3%) · 2026.10.30 하루 −28.6%(보도: 역사상 최악의 하루)
+#   ② 서학개미 단골 · 트럼프(정부 지분) · 머스크(테슬라 14A) · 젠슨 황(엔비디아 50억 달러) = 지금 핫한 인물 ③ 1월 말 인텔 4분기 실적 발표 직전(예상 1/21 · 미확정)
+# 주인공: 2000.8.31 닷컴 꼭대기에 인텔 5천만 원을 넣은 사람(가상 · 계산 예시) — 02 한 장면에 압축(883만 → 26년 → 지금 3,927만 · 나스닥 2억 9,028만)
+# 반전(04 · 약 25~30%): 2025.4.8 바닥 18.13달러 → 14개월 만에 7.8배(2026.6.22 140.94)
+# 5천만 원 계산은 2번만: 02 주인공 계좌 · 12 −58%에서 산 과거 4번(미래 장면의 '교훈'으로)
+# 질문 사슬(도구 · 같은 도구 2연속 금지 · 3~4장면 중 1개는 질문 없음):
+#   01 썸네일 A 그림 · 단정 → [Q1] → 02 ⑦ 단정 + 판돈(주인공) → 03 ③ 왜였을까요(→ 그래서 지금은?) → 04 ④ 만약에 + 반전 → [Q2] → 05 질문 없이(→ 그래서 지금은?)
+#   → 06 ⑦ 단정(최악의 하루) → [Q3] → 07 ② 맞혀 보세요(지금 성적표) → 08 질문 없이 경쟁 구도 → 09 ③ 희망은 있나 → [Q4] → 10 질문 없이 되면 / 안 되면 → [Q5]
+#   → 11 ① 여러분이라면(뭘 확인?) 이정표 → 12 ⑥ 마음속으로 골라 보세요(−58%에서 산 4번) → 13 엔딩 생활 질문(노트북 스티커)
+# 엔딩(12/19 사용자 규칙: 억지 찬반 금지 · 시청자가 바로 답하거나 확인해 볼 수 있는 질문): '여러분 노트북 칩은 인텔인가요? · 3년 뒤 인텔은 어디에?' (long_pin.OPINION · fill_desc pin) + 구독 · 좋아요 · 알림 설정
+#
+# ── 시각 콘셉트(engine/hfwis_ep055.py 도안 6종 그대로 · 새 효과 없음): '실리콘 칩 다이 · 회로 기판'
+#   v2 엔진 변경: icphoto 첫 장면 'full_dir: right'(글자 오른쪽 · 그라데이션 방향만 반대) — 12/19 썸네일 A가 '간판 왼쪽 · 문구 오른쪽'으로 바뀐 것에 맞춤
+#
+# ── 원음 클립(type: quote · 내레이션 쉼) 5자리 — www.youtube.com 이 이 환경에서 막혀 영상 열어 보기 · 구간 확인 못 함 → 웹 검색으로 찾은 링크 · 대략 구간(받은 뒤 STT로 컷 확정)
+#   v2: 1997 토끼 옷 광고 · 젠슨 황 공동 발표(과거) 뺌 → 머스크 14A · 립부 탄 TomorrowX(미래) 넣음 · 합계 약 75초
+#   Q1 it_clip1 (01 뒤 · 약 5초에 시작 · 현재) 2026.10.30 인텔 폭락 뉴스 'Intel stock plunges on weak guidance' https://www.youtube.com/watch?v=dQKOCxlB0cU (약 14초 · 앵커 + 차트)
+#       대안: 'Intel's Earnings Crash Triggers a Brutal Big Tech Freefall Friday' https://www.youtube.com/watch?v=6qyaj3IJXoI
+#   Q2 it_clip2 (04 뒤 · 과거) 2025.8.22 트럼프 '인텔이 미국 정부에 지분 10%를 주기로 했다' https://www.youtube.com/watch?v=DAniWPTYZUM (약 12초)
+#       대안: Bloomberg 'US Takes Nearly 10% Stake in Intel' https://www.youtube.com/watch?v=klpTdFd-8Cc
+#   Q3 it_clip3 (06 뒤 · 현재) 2026.10.29 인텔 3분기 실적 발표(립부 탄 · 4분기 전망) https://www.youtube.com/watch?v=Q_jRGB-sWE0 (약 14초)
+#   Q4 it_clip4 (09 뒤 · 미래) 2026.4.22 테슬라 1분기 실적 발표 · 머스크 'Intel 14A' 언급 https://www.youtube.com/watch?v=LvNlwDAfTBA (약 15초 · 긴 원본 → STT로 '14A' 검색 구간만)
+#       대안(짧은 원본): 'Why Elon Musk Brought Intel Inside Terafab' https://www.youtube.com/shorts/uUa5f5f97SQ · 공식 질의응답 https://www.youtube.com/watch?v=qO7T5zgRvXM
+#   Q5 it_clip5 (10 뒤 · 미래) 2026.11.18 TomorrowX Summit 립부 탄 × 개빈 베이커 'Intel CEO Lip-Bu Tan on Saving Intel and Catching TSMC' https://www.youtube.com/watch?v=TMGyj5BFHv0 (약 20초 · 'TSMC와 2027년 말 대등' · '18A 첫 외부 고객' 구간)
+#
+# ── 사실 근거 · 출처 (본 렌더 전 원문 한 번 더) ──
+#   주가: INTC 종가(분할 반영 · 배당 제외) = assets/data/intc_daily.csv(1980.3.17~2026.11.13) + 네이버 해외주식 차트 API(2026.11.16~12.18) → data/INTC.csv · 나스닥 종합 = FRED NASDAQCOM
+#     세금 · 수수료 · 환율 · 배당 제외 · 계산 episodes/ep055_intel_minus58/calc.py → data/result.json
+#   주인공: 2000.8.31 74.875 → 2002.10.8 13.22(−82.3% · 5천만 → 883만) → 2026.4.24 본전(25년 8개월) → 2026.6.22 140.94(9,412만) → 2026.12.18 58.80(3,927만) · 나스닥 4,206.35 → 24,420.18(2026.12.17) = 2억 9,028만
+#   하루 낙폭: 2026.10.30 −28.6% · 2024.8.2 −26.1% · 2000.9.22 −22.0% · 1987.10.19 −19.2%
+#   −58.3%에서 산 5천만 원: 2000.12.28 → 1년 뒤 5,211만(그 뒤 −57.3% 더) · 2008.10.27 → 6,926만(−15.2%) · 2022.9.21 → 6,085만(−12.5%) · 2024.8.5 → 5,020만(−9.8%)
+#   2025.4.8 18.13 → 2026.6.22 140.94 = 7.8배 · 140.94 ÷ 58.80 = 2.4배 · 2000년식 추가 하락 −57.3% 대입 = 25.1달러 · 정부 20.47 → 58.80 = 2.9배 · 엔비디아 23.28 → 2.5배
+#   과거 사실: 2007 아이폰 칩 거절(폴 오텔리니 · The Atlantic 2013.5) · 2017 2분기 삼성 반도체 매출 1위(Reuters 2017.7) · 2024.8.1 배당 중단 · 감원 15%(Reuters 2024.8)
+#     2025.8.22 미국 정부 지분 약 9.9% · 주당 20.47달러(Reuters · Bloomberg) · 2025.9.18 엔비디아 50억 달러 · 주당 23.28달러(NVIDIA · Intel 보도자료)
+#   ── 현재(2026.12 기준 · 웹 검색) ──
+#   2026.10.29 3분기 실적: 매출 165억 달러(+21%) · GAAP EPS 0.60 · 데이터센터 · AI 73억 달러(+78%) · PC(CCG) 81억 달러(−5%) · 파운드리 매출 67억 달러(+58%) · 파운드리 영업손실 약 18.5억 달러(1년 전 23.2억)
+#     4분기 전망 매출 150억~160억 달러 · 조정 EPS 0.25달러(기대 약 0.43) → 10.30 −28.6% · CFO 'PC 둔화 최소 내년 상반기까지'
+#     https://finviz.com/news/412059/intel-reports-third-quarter-2026-financial-results · https://wccftech.com/intel-q3-2026-earnings-data-center-nearly-matches-pc-business/
+#     https://www.verdict.co.uk/intel-q3-2026-results/ · https://www.techpowerup.com/354291/intel-reports-third-quarter-2026-financial-results
+#   2026.8 상장(1971) 뒤 첫 공모 증자 · 2억 1,052만 주 × 95달러 ≈ 200억 달러(처음 150억 → 증액) · 파운드리 · 공장 투자
+#     https://thenextweb.com/news/intel-15bn-share-sale-turnaround · https://finviz.com/news/380337/intel-raises-20-billion-in-upsized-share-sale-to-support-chip-manufacturing-expansion
+#   2026.4.22 테슬라 1분기 실적 발표: 머스크 '테라팹에 인텔 14A' → 인텔 확인(14A 첫 대형 외부 고객 · 금액 · 일정 비공개)
+#     https://www.trendforce.com/news/2026/04/23/news-intel-tapped-as-tesla-wins-first-14a-customer-spot-in-terafab-push/ · https://www.theregister.com/2026/04/23/musk_bets_teslas_ai_future/
+#   2026.11.18 TomorrowX Summit(오스틴): 립부 탄 '18A 첫 외부 고객'(이름 비공개 · CTO가 18A-P라고 밝힘) · '18A 수율 70%'(기준 미공개) · 14A 첫 제품 2027 · 대량 생산 2028 · 같은 날 MS EMIB 패키징 고객
+#     https://www.techpowerup.com/355094/intel-lands-an-unnamed-external-customer-for-its-18a-p-node · https://www.datacenterdynamics.com/en/news/intel-secures-first-external-customer-for-18a-p-process-node/
+#     https://thenextweb.com/news/intel-ceo-lip-bu-tan-says-intel-has-signed-its-first-outside-18a-customer · 'TSMC와 2027년 말 대등': https://dealroom.co/news/talk-TMGyj5BFHv0-intels-own-chips-will-be-on-par-with-tsmcs-leading-process-by-late-2027/
+#   경쟁: TSMC 2026 3분기 파운드리 점유율 74%(TrendForce 2026.12.10 · 삼성 5.4%) https://www.trendforce.com/presscenter/news/20261210-13349.html
+#     Mercury Research 2026 3분기: AMD 서버 CPU 35.5%(1년 새 +7.7%p) · 인텔 데스크톱 출하 점유율 70.1%(65.1%에서 회복)
+#     https://hothardware.com/news/amd-snipes-more-server-cpu-share-intel-rallies-desktop-market · https://www.guru3d.com/story/intel-rebounds-in-desktop-cpu-shipments-as-the-pc-market-contracts/
+#   엔비디아 2026.10.6 239.24 → 12.18 141.22(−41.0%) — 네이버 해외주식 차트 · 인텔 올해 첫 종가 2025.12.31 36.90 → 58.80(+59%)
+#   4분기 실적 발표일: 인텔 공지 전 · 추정 2027.1.21(목) https://www.wallstreethorizon.com/intel-earnings-calendar (확정 아님 → 화면 '1월 말 예상')
+# ── 사진 (assets/photos/it_*.json · 네이버 이미지 검색 · 원 게시자 저작물 · 로고를 새로 그리지 않음) ──
+#   it_hq(첫 장면 · 썸네일 · 엔딩) · it_fab · it_trump · it_lutnick · bt_jensen · it_tan · it_tsmc · lisa_su · it_laptop · it_tanmusk(v2 새로)
+title: "인텔 -58%, 반도체 왕좌는 정말 끝났을까? 다시 돌아갈 길 3가지"
+series_tag: 폭락 그 후 · 인텔
+theme: 08
+style: wisdom
+pace: punchy
+clip_theme: stock
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  lock_takes: 1
+  chunk: 2
+  f0_ref: 106
+  say:
+    2000년: 이천 년
+    2007년: 이천칠 년
+    2008년: 이천팔 년
+    2017년: 이천십칠 년
+    2022년: 이천이십이 년
+    2024년: 이천이십사 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    2027년: 이천이십칠 년
+    2028년: 이천이십팔 년
+    5천만 원: 오천만 원
+    18.13달러: 십팔 점 일삼 달러
+    20.47달러: 이십 점 사칠 달러
+    883만: 팔백팔십삼만
+    3,927만: 삼천구백이십칠만
+    2억 9,028만: 이억 구천이십팔만
+    5,211만: 오천이백십일만
+    6,926만: 육천구백이십육만
+    6,085만: 육천팔십오만
+    5,020만: 오천이십만
+    165억: 백육십오억
+    18억 5천만: 십팔억 오천만
+    200억: 이백억
+    58%: 오십팔 퍼센트
+    28.6%: 이십팔 점 육 퍼센트
+    35.5%: 삼십오 점 오 퍼센트
+    74%: 칠십사 퍼센트
+    78%: 칠십팔 퍼센트
+    70%: 칠십 퍼센트
+    21%: 이십일 퍼센트
+    57%: 오십칠 퍼센트
+    7.8배: 칠 점 팔 배
+    2.4배: 이 점 사 배
+    2.5배: 이 점 오 배
+    2.9배: 이 점 구 배
+    18A: 십팔에이
+    14A: 십사에이
+    AI: 에이아이
+    TSMC: 티에스엠씨
+    AMD: 에이엠디
+    CEO: 씨이오
+youtube:
+  title: "인텔 -58%, 반도체 왕좌는 정말 끝났을까? 다시 돌아갈 길 3가지"
+  tags: [인텔, 인텔주가, INTC, 미국주식, 반도체주, 폭락, 지금사면, 파운드리, 18A, 14A, 트럼프, 머스크, 서학개미, 폭락그후, 주식악어새]
+  playlist: "🔁 그때 샀다면? 결말 시리즈"
+chapter_titles:
+  인트로: 26년 만의 본전, 반년 만의 −58%
+  반도체의 왕좌: 첫 마이크로프로세서 · 인텔 인사이드
+  주인공: 2000년 꼭대기의 5천만 원
+  왜 26년이나?: 지금의 숙제 셋 · 왕좌로 갈 길 3가지
+  반전: 14개월 만에 7.8배
+  최악의 하루: 매출 +21%인데 −28.6%
+  지금 성적표: 파운드리 적자 · 55년 만의 증자
+  경쟁 구도: TSMC · AMD · 엔비디아
+  길 ① 큰 고객: 테슬라 14A · 18A 첫 외부 고객
+  길 ② TSMC 따라잡기: 수율 70% · 14A 2027
+  길 ③ 버티기: AI 서버 +78% · PC 70%
+  잘될 것인가: 되면 · 안 되면
+  이정표: 앞으로 확인할 4가지
+  우리가 얻을 것: −58%에서 산 과거 4번
+  결론: 여러분 노트북 칩은?
+scenes:
+# ── 01 [현재] 인트로 (0~약 5초) · 첫 화면 = 12/19 썸네일 A — 인텔 본사 간판 왼쪽 + 오른쪽 '26년 기다려 찾은 본전' / '인텔'(노랑) '반년 만에' / '−58%' / '지금 사면?' (tools/thumb_ep055.py A()) ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 인트로
+  tts_speed: '템포 아주 빠르고 경쾌하게, 쇼츠처럼 쉼 없이 몰아치듯. 문장 사이 쉼은 아주 짧게.'   # 12/19 본 녹음: 앞부분 시험 첫 장면 초당 5.1자(take 0 + atempo 1.05) → 말 빠르기 지시로 다시 녹음(묶음 01 · 01b)
+  tts_atempo: 1.05   # 12/19 빠르기 지시 take도 초당 5.37자 → atempo 1.05(사용자 상한)로 5.6자
+  full: it_hq.jpg
+  full_dir: right
+  pos: '35% 100%'
+  src: '사진: 인텔 본사(미국 산타클라라) · 네이버 이미지 검색'
+  items_x: 1035
+  items:
+  - {kick: '26년 기다려 찾은 본전', kick_fill: true, kick_fs: 54, text: '인텔', size: 190, color: gold, y: 150, T: 0.0}
+  - {text: '반년 만에', size: 110, color: txt, x: 1450, y: 285, T: 0.0}
+  - {text: '−58%', size: 250, color: red, x: 1025, y: 430, T: 0.0}
+  - {text: '지금 사면?', size: 130, color: txt, x: 1035, y: 730, T: 0.0}
+  narration:
+  - 26년을 기다려 겨우 본전을 찾은 주식이 있어요. 그런데 반년 만에 58%가 사라졌죠. 인텔이에요.
+# ── Q1 [현재] 원음(약 5초~): 2026.10.30 인텔 폭락 뉴스 (dQKOCxlB0cU · 구간은 받은 뒤 STT) ──
+- type: quote
+  chapter: 인트로
+  file: assets/foreign_raw/it_clip1.mp4   # 12/19 실제 컷(clip_slots.py CUTS 1) · dQKO는 받아 보니 10/30 폭락 뉴스가 아니라 2026.1 뉴스 → 09 뒤로 옮김 · 인트로는 트럼프 회견 '인텔은 세계 최대 칩 회사였다'
+  start: 0.0
+  end: 12.9
+  source: "CNBC-TV18 · 2025.8.22 백악관"
+  who: "도널드 트럼프 미국 대통령"
+  subs:   # faster-whisper small + medium 일치 · Intel was the biggest, most powerful chip company in the world. And then they started leaving… foreign countries, in particular, Taiwan.
+  - [0.1, 5.2, "인텔은 세계에서 **가장 크고 강한** 칩 회사였어요."]
+  - [5.3, 12.9, "그런데 떠나기 시작했죠. 외국으로, **특히 대만으로요.**"]
+  narration: []
+# ── 01b [과거 → 지금으로 치면] 질문 없이 · 반도체의 왕좌(핵심어 '왕좌' 처음) · 인텔 인사이드 스티커(엔딩 노트북 스티커 질문의 복선) ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 반도체의 왕좌
+  bgv:   # 12/19 실사 영상 배경(시험 · 사용자 '적재적소'): 이야기 장면이라 카드 아래에 어둡게 · 1문장 CPU 끼우기 → 2~3문장 CPU 핀 접사(0.64배 슬로)
+  - {file: it_cpu_socket_v, at: 0, until: [2, 0.4], credit: '영상: ronbd, Pixabay'}
+  - {file: it_cpu_pins_v, at: [2, 0.0], rate: 0.64, credit: '영상: Danil_Shostak, Pixabay'}
+  img: it_grove.jpg
+  box: [130, 210, 820, 520]
+  pos: '50% 35%'
+  img2: it_pentium.jpg
+  box2: [1160, 600, 520, 300]
+  img2_T: 4.0
+  chips:
+  - {text: '지금으로 치면 = AI 칩의 엔비디아', x: 1160, y: 440, color: gold, size: 40, 'on': 3, offset: 0.4}
+  src: '1968 창업 · 1971 세계 첫 상용 마이크로프로세서 4004 · 1991 Intel Inside: Intel 연혁 · Britannica / 사진: 앤디 그로브 전 CEO · 인텔 인사이드 로고(네이버 이미지 검색)'
+  items_x: 1160
+  items_top: 220
+  items:
+  - {kick: '1971년 · 세계 첫 마이크로프로세서', text: '반도체의 왕좌', size: 64, color: gold, 'on': 3, offset: 0.2}
+  narration:
+  - 인텔은 1971년, 손톱만 한 칩 하나에 컴퓨터의 두뇌를 통째로 넣은 회사예요. 세계 첫 마이크로프로세서죠.
+  - 90년대엔 컴퓨터마다 인텔 인사이드 스티커가 붙었어요.
+  - 지금으로 치면 AI 칩의 엔비디아 자리, 반도체의 왕좌였죠.
+# ── 02 [과거] ⑦ 단정 + 판돈 · 주인공 26년(계산 1 · 한 장면에 압축) ──
+- type: hf
+  template: icline
+  credit: ' '
+  chapter: 주인공
+  d0: '1995-01-01'
+  y0: 330
+  y1: 900
+  stages:
+  - {to: '2002-10-08', 'on': 1, offset: 0.2, d: 1.6}
+  - {to: '2026-12-18', 'on': 3, offset: 0.2, d: 2.2}
+  base_lab: '본전선 $74.88'
+  base_at: [1, 1.6]
+  under_at: [2, 1.0]
+  marks:
+  - {date: '2000-08-31', val: 74.875, lab: '5천만 원', sub: '2000.8.31 꼭대기', col: gold, dx: -120, dy: -190, 'on': 1, offset: 1.5}
+  - {date: '2002-10-08', val: 13.22, lab: '883만 원', sub: '2002.10 바닥', col: red, dx: 10, dy: -190, 'on': 2, offset: 0.3}
+  - {date: '2026-12-18', val: 58.8, lab: '3,927만 원', sub: '지금 $58.80', col: red, dx: -331, dy: -231, 'on': 3, offset: 2.2}
+  chips:
+  - {text: '같은 날 나스닥 전체 = 2억 9,028만 원', x: 900, y: 170, color: grn, size: 38, 'on': 3, offset: 3.4}
+  src: '인텔(INTC) 종가 · 분할 반영 · 배당 제외 · 1995.1~2026.12.18 · 나스닥 종합 FRED NASDAQCOM · 세금 · 환율 제외 / 주인공 = 계산 예시(가상) · 계산: calc.py'
+  items_x: 160
+  items_top: 120
+  items:
+  - {kick: '주인공 · 2000년 8월 31일', text: '인텔에 5천만 원', size: 60, 'on': 1, offset: 0.1}
+  narration:
+  - 주인공은 그 왕좌의 꼭대기, 2000년 8월 31일에 인텔에 5천만 원을 넣은 사람이에요. 이 금색 점선이 그 사람의 본전이죠.
+  - 2년 뒤 계좌는 883만 원. 그 선을 다시 넘는 데 26년이 걸렸어요.
+  - 그리고 지금은 3,927만 원. 같은 날 나스닥 전체를 샀다면 2억 9,028만 원이었어요.
+# ── 03 [과거 → 지금] ③ 왜였을까요 · 26년의 이유 → 지금의 숙제 셋 ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 왜 26년이나?
+  bgv:   # 12/19 실사 영상 배경(시험): 과거 이야기(1~2문장)만 영상 → '그래서 지금은?'(3~4문장)부터 기존 바탕으로 돌아와 숫자 · 질문을 읽게
+  - {file: it_phone_tap_v, at: 0, until: [2, 0.4], credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: st_fab_wafer_v, at: [2, 0.0], until: [3, 0.0], rate: 0.5, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}
+  img: it_fab.jpg
+  box: [130, 220, 820, 520]
+  pos: '50% 50%'
+  gray: true
+  chips:
+  - {text: '① 2007 아이폰 칩 거절', x: 1050, y: 300, color: red, size: 42, 'on': 1, offset: 1.6}
+  - {text: '② 공정 지연 · 2017 1위 내줌', x: 1050, y: 410, color: red, size: 42, 'on': 2, offset: 0.2}
+  - {text: '③ 2024 배당 중단 · 반토막 4번', x: 1050, y: 520, color: red, size: 42, 'on': 2, offset: 2.6}
+  - {text: '지금의 숙제 = 공정 · 고객 · 돈', x: 1050, y: 650, color: gold, size: 46, 'on': 3, offset: 1.2}
+  - {text: '왕좌로 돌아갈 길 3가지', x: 1050, y: 760, color: grn, size: 46, 'on': 4, offset: 0.3}
+  src: '아이폰 칩: 폴 오텔리니 전 CEO 인터뷰(The Atlantic 2013.5) / 2017 2분기 삼성 반도체 매출 1위: Reuters 2017.7 / 2024.8.1 배당 중단 · 감원 15%: Reuters 2024.8 / 반토막 4번: calc.py / 사진: 반도체 클린룸(네이버 이미지 검색)'
+  items_x: 1050
+  items_top: 130
+  items:
+  - {kick: '왜였을까요?', text: '26년이 걸린 이유', size: 60, 'on': 1, offset: 0.1}
+  narration:
+  - 왜 그렇게 오래 걸렸을까요? 2007년엔 애플의 아이폰 칩 제안을 거절했고, 더 작은 칩을 만드는 공정은 몇 년씩 늦어졌어요.
+  - 2017년엔 반도체 매출 1위를 삼성에 내줬고, 2024년엔 배당까지 끊었죠. 그사이 반토막만 네 번이었어요.
+  - 그래서 지금은요? 그 숙제 셋, 공정과 고객과 돈이 지금 인텔의 시험 문제 그대로예요.
+  - 그래서 인텔이 다시 왕좌로 돌아갈 길도 세 가지예요. 세 번째가 가장 현실적이죠. 하나씩 답해 볼게요.
+# ── 04 [과거] ④ 만약에 + 반전(약 25~30%) ──
+- type: hf
+  template: icnum
+  credit: ' '
+  chapter: 반전
+  nums:
+  - {kick: '2025.4.8 바닥', show: '$18.13', x: 170, y: 420, col: red, fs: 120, 'on': 1, offset: 2.6}
+  - {kick: '2026.6.22 꼭대기', show: '$140.94', x: 1020, y: 420, col: grn, fs: 120, 'on': 3, offset: 0.4}
+  arrows:
+  - {x: 820, y: 460, 'on': 3, offset: 0.2}
+  chips:
+  - {text: '14개월 만에 7.8배', x: 1050, y: 740, color: grn, size: 48, 'on': 3, offset: 1.0}
+  img: it_trump.jpg
+  box: [170, 700, 420, 236]
+  img_T: 12.0
+  src: '인텔 종가 2025.4.8 18.13 → 2026.6.22 140.94 = 7.77배 · 계산: calc.py / 사진: 트럼프 대통령 · 인텔 로고(이뉴스투데이 · 네이버 이미지 검색)'
+  items_x: 170
+  items_top: 130
+  items:
+  - {kick: '만약에?', text: '2025년 봄에 포기했다면', size: 60, 'on': 1, offset: 0.1}
+  - {kick: '그런데 여기서 반전', text: '저주가 풀렸다', size: 60, color: grn, 'on': 2, offset: 0.1, X: 0}
+  narration:
+  - 만약 이 사람이 2025년 봄에 포기했다면 어땠을까요? 그때 인텔은 18.13달러. 지금으로 치면 오늘 가격의 3분의 1도 안 되는 값이었어요.
+  - 그런데 여기서 반전이 일어나요.
+  - 그 뒤 14개월 동안 인텔은 7.8배가 올랐어요. 시작은 미국 대통령이었죠.
+# ── Q2 [과거] 원음: 2025.8.22 트럼프 '정부 지분 10%' (DAniWPTYZUM · 약 12초) ──
+- type: quote
+  chapter: 반전
+  file: assets/foreign_raw/it_clip2.mp4   # clip_slots.py CUTS 2 · 같은 회견 1:42.7~1:59.9(클립 1과 40초 떨어진 구간)
+  start: 0.0
+  end: 17.2
+  source: "CNBC-TV18 · 2025.8.22 백악관"
+  who: "도널드 트럼프 미국 대통령"
+  subs:   # small 'pay us' · medium 'pass'(뜻 안 통함) → 'pay us' · 6.5~11.4초(small · medium 다름 'for the kid I don't get it…')는 자막 뺌
+  - [0.3, 3.0, "회사 지분 **10%**를 우리에게 내라고 했죠."]   # I think you should pay us 10% of your company,
+  - [3.7, 6.5, "그랬더니 좋다더군요. **100억 달러**쯤 되죠."]   # and they said yes. That's about $10 billion
+  - [11.4, 14.3, "미국을 파트너로 두면 좋을 거라고 했죠."]   # I think it would be good having the United States as your partner.
+  - [14.3, 17.2, "그는 동의했어요. 그쪽에도 **아주 좋은 거래**예요."]   # He agreed… I think it's a great deal for them.
+  narration: []
+# ── 05 [과거 → 지금] 질문 없이 · 정부 · 엔비디아 → 지금도 2.5~2.9배 이익 ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 반전
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 이야기 문장 1~2 사람들(정부 · 투자자) · 3 회로 기판(지금 이익) — 국회의사당 · 케이블 컷은 움직임이 작아 static_check에 걸려 바꿈
+  - {file: it_crowd_v, at: 0, until: [3, 0.0], rate: 0.9, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  - {file: it_pcb_v, at: [3, 0.0], credit: '영상: nanoslavic, Pixabay'}
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
+  img: it_lutnick.jpg
+  box: [130, 210, 820, 570]
+  pos: '50% 40%'
+  img2: bt_jensen.jpg
+  box2: [1100, 560, 560, 330]
+  pos2: '60% 30%'
+  img2_T: 4.0
+  chips:
+  - {text: '정부 약 10% · 주당 $20.47', x: 1100, y: 270, color: blu, size: 40, 'on': 1, offset: 0.6}
+  - {text: '엔비디아 50억 달러 · 주당 $23.28', x: 1100, y: 370, color: grn, size: 40, 'on': 1, offset: 3.4}
+  - {text: '지금도 2.5~2.9배 이익', x: 1100, y: 470, color: gold, size: 40, 'on': 3, offset: 0.6}
+  src: '정부 지분: Reuters · Bloomberg 2025.8.22 / 엔비디아: NVIDIA · Intel 보도자료 2025.9.18 / 2026.4.24 본전선 돌파(+23.6%): calc.py / 58.80 ÷ 20.47 = 2.9배 · ÷ 23.28 = 2.5배 / 사진: 러트닉 상무장관 · 립부 탄 CEO · 젠슨 황(네이버 이미지 검색)'
+  items_x: 1100
+  items_top: 150
+  items: []
+  narration:
+  - 정부는 인텔 지분 약 10%를 주당 20.47달러에 샀고, 한 달 뒤엔 젠슨 황의 엔비디아가 50억 달러를 넣었죠.
+  - 올해 4월 24일, 주인공의 금색 본전선도 26년 만에 넘었어요.
+  - 그래서 지금은요? 정부와 엔비디아는 지금도 2.5배에서 2.9배 이익이에요. 같은 주식도 언제 샀느냐가 전부였던 거죠.
+# ── 06 [현재] ⑦ 단정 · 최악의 하루 — 매출 +21%인데 −28.6% ──
+- type: hf
+  template: icdays
+  credit: ' '
+  chapter: 최악의 하루
+  bgv:   # 12/19 차트 장면이지만 설명 3문장(4분기 전망 · PC)에서 화면이 8초 넘게 멈춰 static_check에 걸림 → 그 문장만 노트북 키보드 실사(어둡게)
+  - {file: it_keyboard_v, at: [3, 0.0], credit: '영상: PhotoDhaba, Pixabay'}
+  bw: 230
+  gap: 80
+  base: 420
+  scale: 15
+  bars:
+  - {date: '2026.10.30', sub: '4분기 전망 실망', val: -28.6, 'on': 2, offset: 0.4, hi_at: [3, 0.2]}
+  - {date: '2024.8.2', sub: '배당 중단 · 감원', val: -26.1, col: '#B8474A', 'on': 2, offset: 2.4}
+  - {date: '2000.9.22', sub: '매출 경고', val: -22.0, col: '#B8474A', 'on': 2, offset: 3.0}
+  - {date: '1987.10.19', sub: '블랙 먼데이', val: -19.2, col: '#8E5355', 'on': 2, offset: 3.6}
+  chips:
+  - {text: '3분기 매출 +21% · AI 서버 칩 +78%', x: 1060, y: 150, color: grn, size: 36, 'on': 1, offset: 0.6}
+  src: '인텔 하루 낙폭(종가 · 1980~) / 2026.10.29 3분기 매출 165억 달러(+21%) · 데이터센터 · AI 73억 달러(+78%) · 4분기 매출 전망 150억~160억 달러 · 조정 EPS 0.25달러(기대 약 0.43): Intel 보도자료 · Wccftech · TechPowerUp 2026.10.29~30'
+  items_x: 150
+  items_top: 120
+  items:
+  - {kick: '실적은 좋았는데', text: '인텔 최악의 하루', size: 60, 'on': 2, offset: 0.1}
+  narration:
+  - 10월 29일 실적 발표. 매출은 1년 전보다 21% 늘었고, AI 서버용 칩은 78%나 더 팔렸어요.
+  - 그런데 다음 날 주가는 28.6% 빠졌어요. 배당을 끊었던 날보다, 닷컴 때보다 더 큰 하락이에요.
+  - 4분기 전망이 기대에 한참 못 미쳤거든요. PC는 덜 팔리고, 공장에 들어갈 돈은 계속 늘고 있었죠.
+# ── Q3 [현재] 원음: 2026.10.29 인텔 3분기 실적 발표 · 립부 탄 (Q_jRGB-sWE0) ──
+- type: quote
+  chapter: 최악의 하루
+  file: assets/foreign_raw/it_clip3.mp4   # clip_slots.py CUTS 3 · 실적 발표 콜 17:13.4~17:23.8(10.4초 · 핵심 한 문장) · 전화 음성 + 정지 화면(정적) → 원음 + 실사 배경(서버실) + 이름표 · 원본 화면은 처음 1.5초 → 작은 창
+  start: 0.0
+  end: 10.4
+  source: "인텔 3분기 실적 발표 콜 · 2026.10.29"
+  who: "립부 탄 인텔 CEO"
+  who_dur: 10.0
+  bgv: {file: st_fab_cleanroom_v, rate: 0.6, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}   # 서버실 컷은 움직임이 작아 static_check에 걸림 → 클린룸
+  subs:   # small + medium 일치 · In recent weeks, our customers began signaling a PC slowdown based on the memory prices and availability.
+  - [0.3, 6.6, "최근 몇 주 새 고객사들이 **PC 둔화** 신호를 보내기 시작했어요."]
+  - [6.6, 10.3, "메모리 값과 물량 때문이죠."]
+  narration: []
+# ── 07 [현재] ② 맞혀 보세요 · 지금 인텔 성적표 — 파운드리 적자 · 55년 만의 증자 ──
+- type: hf
+  template: icnum
+  credit: ' '
+  chapter: 지금 성적표
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 숫자 문장 1~2는 기존 바탕 · 3문장(증자 · 공장 지을 돈)만 공사 현장
+  - {file: it_build_v, at: [3, 0.0], credit: '영상: bellergy, Pixabay'}
+  nums:
+  - {kick: '3분기 매출 · 1년 새 +21%', show: '165억 달러', x: 170, y: 400, col: grn, fs: 96, 'on': 1, offset: 2.2}
+  - {kick: '파운드리 한 분기 적자', show: '−18.5억 달러', x: 1010, y: 400, col: red, fs: 96, 'on': 2, offset: 1.6}
+  chips:
+  - {text: '2026.8 상장 55년 만의 첫 증자 · 약 200억 달러', x: 170, y: 760, color: gold, size: 40, 'on': 3, offset: 0.6}
+  img: it_tan.jpg
+  box: [1380, 700, 380, 250]
+  pos: '50% 30%'
+  img_T: 0.4
+  src: '2026.10.29 Intel 3분기 실적: 매출 165억 달러 · 파운드리 매출 67억 달러(+58%) · 파운드리 영업손실 약 18.5억 달러(1년 전 23.2억): Intel 보도자료 · Wccftech / 2026.8 공모 증자 2억 1,052만 주 × 95달러: The Next Web · Finviz / 사진: 립부 탄 CEO(네이버 이미지 검색)'
+  items_x: 170
+  items_top: 130
+  items:
+  - {kick: '맞혀 보세요', text: '지금 인텔, 돈을 벌까요?', size: 60, 'on': 1, offset: 0.1}
+  narration:
+  - 그럼 지금 인텔은 돈을 벌까요, 잃을까요? 3분기 매출은 165억 달러. 회사 전체로는 다시 이익을 내고 있어요.
+  - 문제는 남의 칩을 만들어 주는 파운드리예요. 매출은 58% 늘었는데, 아직 한 분기에 18억 5천만 달러씩 적자죠.
+  - 공장 지을 돈이 모자라, 지난 8월엔 상장 55년 만에 처음으로 새 주식을 팔아 200억 달러를 모았어요.
+# ── 08 [현재] 질문 없이 · 경쟁 구도 — TSMC · AMD · 엔비디아 · 인텔이 지킨 땅 ──
+- type: hf
+  template: icgrid
+  credit: ' '
+  chapter: 경쟁 구도
+  tw: 360
+  gap: 34
+  th: 470
+  ty: 300
+  tiles:
+  - {when: 'TSMC', name: '남의 칩 만들어 주기 1위', dd: '74%', buy: '파운드리 점유율', img: it_tsmc.jpg, 'on': 1, offset: 1.4}
+  - {when: 'AMD', name: '서버 칩 추격', dd: '35.5%', buy: '서버 CPU · 1년 새 +7.7%p', img: lisa_su.jpg, pos: '50% 25%', 'on': 2, offset: 0.4}
+  - {when: '엔비디아', name: 'AI 칩 왕', dd: '−41%', buy: '10월 꼭대기 대비 주가', img: bt_jensen.jpg, pos: '60% 30%', 'on': 2, offset: 2.4}
+  - {when: '인텔', name: '지킨 땅', dd: '70.1%', buy: '데스크톱 PC 칩 점유율', img: it_laptop.jpg, col: grn, 'on': 3, offset: 0.6, hi_at: [3, 1.6]}
+  src: 'TSMC 2026 3분기 파운드리 점유율 74%: TrendForce 2026.12.10 / AMD 서버 35.5% · 인텔 데스크톱 출하 70.1%: Mercury Research 2026 3분기(HotHardware · Guru3D) / 엔비디아 2026.10.6 → 12.18 −41.0%: 네이버 해외주식 / 사진: 네이버 이미지 검색'
+  items_x: 150
+  items_top: 120
+  items:
+  - {kick: '경쟁자는 어디까지?', text: '지금 반도체 판', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 경쟁자는 어디까지 와 있을까요? 남의 칩을 만들어 주는 시장은 대만 TSMC가 74%를 쥐고 있어요.
+  - 서버 칩에선 AMD가 35.5%까지 따라왔고, AI 칩의 왕 엔비디아도 AI 거품 걱정에 40% 넘게 빠졌죠.
+  - 대신 인텔은 데스크톱 PC 칩에서 70%를 되찾았어요. 지킬 땅은 아직 남아 있는 거예요.
+# ── 09 [미래] ③ 희망은 있나 · 길 ① 남의 칩 만들어 주기 — 큰 고객(12/19 본 렌더: 머스크 원음 클립을 못 받아(영상 볼 수 없음) 장면을 둘로 나눔 → 사이에 Yahoo Finance '투자자는 고객 이름을 기다린다' 원음) ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 길 ① 큰 고객
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): '희망은 있을까요?' 한 문장 장면 → 해돋이
+  - {file: it_sunrise_v, at: 0, credit: '영상: Life-Of-Vids, Pixabay'}
+  img: it_tanmusk.jpg
+  box: [130, 210, 820, 560]
+  pos: '50% 35%'
+  src: '사진: 립부 탄 · 일론 머스크(네이버 이미지 검색)'
+  items_x: 1050
+  items_top: 140
+  items:
+  - {kick: '그럼 희망은? · 길 ①', text: '큰 고객이 왔다', size: 64, color: grn, 'on': 1, offset: 0.1}
+  narration:
+  - 그럼 희망은 있을까요? 첫 번째 길은 남의 칩을 만들어 주는 파운드리, 큰 고객이에요.
+# ── Q4 [현재 → 미래] 원음: Yahoo Finance 2026.1 '파운드리 · 투자자는 고객을 기다린다' (dQKOCxlB0cU · 원래 Q1 자리 '10/30 폭락 뉴스'였으나 실제 내용은 2026.1 '1분기 전망 실망' 뉴스 → 날짜가 맞는 이 자리로) ──
+- type: quote
+  chapter: 길 ① 큰 고객
+  file: assets/foreign_raw/it_clip4.mp4   # clip_slots.py CUTS 4 · 1:08.2~1:19.1 · 스튜디오 대담(정적) → 원음 + 실사 배경 + 이름표(원본 화면은 처음 1.5초 → 작은 창)
+  start: 0.0
+  end: 10.9
+  source: "Yahoo Finance · 2026.1"
+  who: "Yahoo Finance 진행자 · 인텔 4분기 실적 발표 다음 날"
+  who_dur: 10.0
+  bgv: {file: it_build_v, rate: 0.8, ss: 2, credit: '영상: bellergy, Pixabay'}
+  subs:   # small + medium 일치 · That's the thing the prior CEO bet on. That's the thing Lip-Bu is now trying to build out. And investors are waiting for more information on customers and who those customers are going to be.
+  - [0.2, 2.2, "전임 CEO가 승부를 건 게 이 파운드리고,"]
+  - [2.3, 4.9, "지금 립부 탄이 키우려는 것도 이거예요."]
+  - [5.1, 10.8, "투자자들은 **고객이 누가 될지** 더 많은 정보를 기다리고 있어요."]
+  narration: []
+# ── 09m [미래] 길 ① 이어서 — 테슬라 14A(머스크 원음 대신 실사 배경 + 기사 인용 카드) · 18A 첫 외부 고객 ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 길 ① 큰 고객
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 머스크 원음 대신 기사 인용 카드 뒤 고속도로(테슬라 · 차) 실사
+  - {file: it_highway_v, at: 0, credit: '영상: VariousPhotography, Pixabay'}
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
+  chips:
+  - {text: '“We plan to use Intel’s 14A process, which is state-of-the-art', x: 150, y: 330, color: txt, size: 38, 'on': 1, offset: 0.8, hide_at: [2, 0.0]}
+  - {text: 'and in fact not yet totally complete.”', x: 150, y: 400, color: txt, size: 38, 'on': 1, offset: 0.8, hide_at: [2, 0.0]}
+  - {text: '“인텔 14A 공정을 쓸 계획입니다. 최첨단이고, 사실 아직 다 완성되지도 않았죠.”', x: 150, y: 500, color: gold, size: 44, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {text: '일론 머스크 · 테슬라 1분기 실적 발표 2026.4.22 — 보도: Tom’s Hardware · PC Gamer · Wccftech 2026.4.23', x: 150, y: 600, color: blu, size: 26, 'on': 1, offset: 1.4, hide_at: [2, 0.0]}
+  - {text: '2026.11 18A 첫 외부 고객(이름 비공개)', x: 150, y: 420, color: grn, size: 46, 'on': 2, offset: 0.4}
+  src: '테슬라 14A: 머스크 2026.4.22 테슬라 1분기 실적 발표 · 인텔 확인(TrendForce · Tom''s Hardware · PC Gamer · Wccftech 2026.4.23 · 금액 · 일정 비공개) / 18A 첫 외부 고객(이름 비공개 · 18A-P): 립부 탄 2026.11.18 TomorrowX Summit(TechPowerUp · DCD)'
+  items_x: 150
+  items_top: 150
+  items:
+  - {kick: '보도 · 2026.4', text: '머스크 “인텔 14A로”', size: 60, color: grn, 'on': 1, offset: 0.1, hide_at: [2, 0.0]}
+  narration:
+  - 그리고 지난 4월, 일론 머스크가 테슬라의 칩을 인텔의 다음 공정, 14A로 만들겠다고 했죠.
+  - 11월엔 18A 공정에 처음으로 바깥 고객이 생겼다고 발표했어요. 아직 이름은 비밀이에요.
+# ── 09b [미래] 질문 없이 · 길 ② 기술로 TSMC 따라잡기 — 수율 70% · 14A 2027/2028 ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 길 ② TSMC 따라잡기
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 기술 이야기 1문장 클린룸 · 2문장 회로 기판
+  - {file: st_fab_cleanroom_v, at: 0, until: [2, 0.0], rate: 0.9, credit: '영상: STMicroelectronics(CC BY 3.0), 위키미디어 공용'}
+  - {file: it_pcb_v, at: [2, 0.0], credit: '영상: nanoslavic, Pixabay'}
+  img: it_wafer2.jpg
+  box: [130, 210, 820, 560]
+  pos: '50% 40%'
+  img2: it_tsmc.jpg
+  box2: [1160, 640, 420, 250]
+  img2_T: 5.0
+  chips:
+  - {text: '18A 수율 70%(CEO 발언)', x: 1050, y: 300, color: gold, size: 42, 'on': 1, offset: 2.4}
+  - {text: '14A 첫 제품 2027 · 대량 생산 2028', x: 1050, y: 410, color: grn, size: 42, 'on': 2, offset: 0.4}
+  - {text: 'CEO: 2027년 말 TSMC와 대등', x: 1050, y: 520, color: blu, size: 42, 'on': 2, offset: 3.4}
+  src: '18A 수율 70%(기준 미공개) · 14A 첫 제품 2027 · 대량 생산 2028: 립부 탄 2026.11.18 TomorrowX Summit(TechPowerUp · Tom''s Hardware) / TSMC 대등: Dealroom 요약 / 사진: 웨이퍼를 든 인텔 CEO · TSMC(네이버 이미지 검색)'
+  items_x: 1050
+  items_top: 140
+  items:
+  - {kick: '길 ②', text: '기술로 따라잡기', size: 64, 'on': 1, offset: 0.1}
+  narration:
+  - 두 번째 길은 기술이에요. 멀쩡하게 나오는 칩 비율, 18A 수율이 70%까지 올라왔다고 해요.
+  - 다음 공정 14A는 2027년 첫 제품, 2028년 대량 생산이 목표예요. 립부 탄 CEO는 2027년 말이면 TSMC와 어깨를 나란히 한다고 말하죠.
+# ── Q5 [미래] 원음: 2026.11.18 TomorrowX Summit · 립부 탄 (TMGyj5BFHv0 · 약 15초) ──
+- type: quote
+  chapter: 길 ② TSMC 따라잡기
+  file: assets/foreign_raw/it_clip5.mp4   # clip_slots.py CUTS 5 · 4:47.6~4:59.4 · 앉은 대담(정적 · 원본에 영어 자막 박힘) → 원음 + 실사 배경 + 이름표 + 우리 한국어 자막
+  start: 0.0
+  end: 11.8
+  source: "TomorrowX Summit · 2026.11.18"
+  who: "립부 탄 인텔 CEO"
+  who_dur: 11.0
+  bgv: {file: it_server_v, rate: 0.6, ss: 4, credit: '영상: mignic, Pixabay'}
+  subs:   # small + medium 일치(‘volume production’ · ‘first … outside customer beside our internal customer’) · 앞 ‘I mean/I'm in’은 자막에 안 넣음
+  - [0.1, 2.4, "그리고 18A는 **양산**에 들어갔고,"]
+  - [3.2, 11.7, "내부 고객 말고 18A의 **첫 외부 고객**과 막 계약했어요."]
+  narration: []
+# ── 09c [현재 → 미래] 길 ③(가장 현실적) 지킨 땅으로 버티기 · 구독 요청은 마지막 갈래 직전(참고 영상 원리) ──
+- type: hf
+  template: icnum
+  credit: ' '
+  chapter: 길 ③ 버티기
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 구독 요청 문장 공사 현장 · 숫자 2문장은 기존 바탕 · 3문장(버틸 돈) 국회의사당
+  - {file: it_build_v, at: 0, until: [2, 0.3], ss: 7, credit: '영상: bellergy, Pixabay'}
+  - {file: it_highway_v, at: [3, 0.0], credit: '영상: VariousPhotography, Pixabay'}
+  nums:
+  - {kick: 'AI 서버 칩 매출 · 1년 새', show: '+78%', x: 170, y: 400, col: grn, fs: 120, 'on': 2, offset: 2.6}
+  - {kick: '데스크톱 PC 칩 점유율', show: '70.1%', x: 1010, y: 400, col: grn, fs: 120, 'on': 2, offset: 5.0}
+  chips:
+  - {text: '버틸 돈 = 정부 · 엔비디아 · 증자 200억 달러', x: 170, y: 760, color: gold, size: 40, 'on': 3, offset: 0.4}
+  src: 'AI 서버(데이터센터 · AI) 73억 달러 +78%: Intel 2026.10.29 / 데스크톱 출하 점유율 70.1%: Mercury Research 2026 3분기(Guru3D) / 증자: 2026.8'
+  items_x: 170
+  items_top: 130
+  items:
+  - {kick: '길 ③ · 가장 현실적', text: '지킨 땅으로 버티기', size: 60, 'on': 2, offset: 0.1}
+  narration:
+  - 세 번째 길로 가기 전에, 영상이 도움이 됐다면 구독 한 번 눌러 주세요.
+  - 세 번째가 가장 현실적이에요. 이미 가진 땅으로 버티는 거죠. AI 서버 칩은 1년 새 78% 더 팔렸고, 아까 본 데스크톱 PC 칩은 70%를 되찾았어요.
+  - 정부와 엔비디아, 그리고 증자로 모은 돈이 버틸 시간을 벌어 줘요. 그사이 첫째, 둘째 길이 익기를 기다리는 거예요.
+# ── 10 [미래] 질문 없이 · 그래서 잘될 것인가 — 되면 / 안 되면 ──
+- type: hf
+  template: icfork
+  credit: ' '
+  chapter: 잘될 것인가
+  tts_take: 1   # 12/19 본 녹음 음높이(남성 음역 다시 잼) 중앙값 대비 ±17% 넘음 → 다시 녹음
+  now: '지금 $58.80'
+  up: {kick: '되면 · 파운드리 흑자 · 큰 고객 확정', text: '6월 꼭대기까지 2.4배', subs: ['$140.94까지'], x: 1250, y: 330, 'on': 1, offset: 1.6}
+  down: {kick: '안 되면 · 적자 계속 · 또 증자', text: '25달러 근처', subs: ['2000년처럼 57% 더 빠지면'], x: 1250, y: 830, 'on': 2, offset: 0.4}
+  src: '되면 = 2026.6.22 종가 140.94 ÷ 58.80 = 2.4배 / 안 되면 = 2000년 구간 추가 하락 −57.3%를 지금 값에 대입(25.1달러) · 과거가 미래를 보장하지 않음'
+  items_x: 150
+  items_top: 120
+  items:
+  - {kick: '그래서 잘될 것인가?', text: '되면 · 안 되면', size: 60, 'on': 2, offset: 0.1}
+  narration:
+  - 그래서 잘될 것인가. 파운드리가 흑자로 돌아서고 큰 고객 이름이 하나씩 확정되면, 6월 꼭대기까지 2.4배 거리예요.
+  - 안 되면 적자가 이어지고, 또 주식을 찍어 돈을 모아야 하죠. 2000년처럼 더 빠지면 25달러 근처예요.
+# ── 11 [미래] ① 여러분이라면 · 앞으로 확인할 이정표 4개 ──
+- type: hf
+  template: icgrid
+  credit: ' '
+  chapter: 이정표
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 질문 문장(제목만 뜰 때)만 휴대폰으로 뉴스 보는 손 · 이정표 타일부터 기존 바탕
+  - {file: it_phone_tap_v, at: 0, until: [2, 0.3], credit: '영상: Coverr-Free-Footage, Pixabay'}
+  tw: 360
+  gap: 34
+  th: 400
+  ty: 330
+  tiles:
+  - {when: '1월 말', name: '4분기 실적(예상)', dd: '$150억~160억', buy: '전망을 지켰나', 'on': 2, offset: 0.4}
+  - {when: '2027', name: '18A 외부 고객', dd: '이름 공개?', buy: '주문이 숫자로 찍히나', 'on': 2, offset: 3.4}
+  - {when: '2027', name: '14A 첫 제품', dd: '제때 나오나', buy: '테슬라 칩 일정', 'on': 3, offset: 0.4}
+  - {when: '2028', name: '14A 대량 생산', dd: '파운드리 흑자?', buy: '적자 18.5억 달러가 줄어드나', col: grn, 'on': 3, offset: 1.8}
+  src: '4분기 실적 발표일 = 인텔 공지 전(추정 2027.1.21 · Wall Street Horizon) · 4분기 전망: Intel 2026.10.29 / 14A 첫 제품 2027 · 대량 생산 2028: 립부 탄 2026.11.18 / 투자 권유가 아닌 확인 목록'
+  items_x: 150
+  items_top: 120
+  items:
+  - {kick: '여러분이라면 뭘 확인할까요?', text: '앞으로의 이정표 4개', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 여러분이라면 뭘 확인하시겠어요? 이정표는 네 개예요.
+  - 1월 말로 예상되는 4분기 실적이 전망 150억에서 160억 달러를 지켰는지, 18A 바깥 고객의 이름이 나오는지.
+  - 그리고 14A가 2027년, 2028년 약속을 지키는지. 이 신호가 하나씩 켜지는지만 봐도 인텔 뉴스가 다르게 들려요.
+# ── 12 [과거 데이터 → 미래 교훈] ⑥ 마음속으로 골라 보세요 · −58%에서 산 과거 4번(계산 2) ──
+- type: hf
+  template: icgrid
+  credit: ' '
+  chapter: 우리가 얻을 것
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 타일 · 숫자 문장 1~3은 기존 바탕 · 교훈 4문장만 사람들
+  - {file: it_crowd_v, at: [4, 0.0], ss: 8, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  tw: 360
+  gap: 34
+  th: 470
+  ty: 320
+  tiles:
+  - {when: '2000.12', name: '닷컴 버블', dd: '−58%에서 삼', buy: '1년 뒤', val: 5211, more: '산 뒤 −57.3% 더', 'on': 1, offset: 2.4, rev_at: [2, 0.4]}
+  - {when: '2008.10', name: '금융 위기', dd: '−58%에서 삼', buy: '1년 뒤', val: 6926, more: '산 뒤 −15.2% 더', 'on': 1, offset: 3.0, rev_at: [2, 2.6], hi_at: [2, 3.0]}
+  - {when: '2022.9', name: '공정 지연', dd: '−58%에서 삼', buy: '1년 뒤', val: 6085, more: '산 뒤 −12.5% 더', 'on': 1, offset: 3.6, rev_at: [2, 4.4]}
+  - {when: '2024.8', name: '배당 중단', dd: '−58%에서 삼', buy: '1년 뒤', val: 5020, more: '산 뒤 −9.8% 더', 'on': 1, offset: 4.2, rev_at: [2, 6.0]}
+  chips:
+  - {text: '4번 모두 원금은 지켰다', x: 150, y: 820, color: grn, size: 42, 'on': 3, offset: 0.2}
+  - {text: '하지만 산 뒤 10~57% 더 빠졌다', x: 880, y: 820, color: red, size: 42, 'on': 3, offset: 2.4}
+  src: '꼭대기 대비 −58.3%(지금과 같은 자리)에 처음 닿은 날 종가로 5천만 원 → 1년 뒤 종가 · 더 빠진 폭 = 그 구간 바닥까지 · 배당 · 세금 · 환율 제외 · 계산: calc.py · 과거가 미래를 보장하지 않음'
+  items_x: 150
+  items_top: 120
+  items:
+  - {kick: '우리가 얻을 것은?', text: '−58%에서 산 4번, 1년 뒤', size: 58, 'on': 1, offset: 0.1}
+  narration:
+  - 그럼 우리가 얻을 건 뭘까요? 인텔이 지금처럼 꼭대기에서 58% 빠졌을 때 산 과거 네 번을 돌려 봤어요. 마음속으로 가장 잘된 때를 골라 보세요.
+  - 2000년 12월은 1년 뒤 5,211만 원, 2008년 10월은 6,926만 원으로 가장 좋았고, 2022년 9월은 6,085만 원, 2024년 8월은 5,020만 원.
+  - 네 번 모두 1년 뒤 원금은 지켰어요. 하지만 산 뒤에도 10%에서 57%까지 더 떨어지는 날을 버텨야 했죠.
+  - 싼 가격보다 먼저 볼 건, 그 하락을 버틸 수 있는 돈인가였던 거예요.
+# ── 13 [미래] 엔딩 · 첫 장면 콜백 + 생활 질문(노트북 칩) ──
+- type: hf
+  template: icphoto
+  credit: ' '
+  chapter: 결론
+  bgv:   # 12/19 실사 영상 배경(under · 최소 1/3): 엔딩 1문장 CPU 끼우기(첫 장면 되부르기) · 2문장 노트북 키보드(스티커 질문) — 해돋이는 움직임이 작아 static_check에 걸려 바꿈
+  - {file: it_cpu_socket_v, at: 0, until: [2, 0.0], credit: '영상: ronbd, Pixabay'}
+  - {file: it_keyboard_v, at: [2, 0.0], credit: '영상: PhotoDhaba, Pixabay'}
+  img: it_hq.jpg
+  box: [110, 190, 800, 520]
+  pos: '35% 60%'
+  img2: it_laptop.jpg
+  box2: [1060, 520, 640, 360]
+  pos2: '50% 50%'
+  img2_T: 5.0
+  src: '사진: 인텔 본사(미국 산타클라라) · 인텔 코어 칩이 들어간 노트북(네이버 이미지 검색)'
+  items_x: 1060
+  items_top: 200
+  items:
+  - {kick: '여러분 노트북 칩은?', text: '인텔 · AMD · 애플?', size: 64, color: gold, 'on': 2, offset: 0.3}
+  narration:
+  - 처음 본 인텔 간판, 그리고 26년을 기다린 그 사람의 본전. 인텔이 왕좌로 돌아갈지는 앞으로 3년, 공장과 고객이 정해요.
+  - 90년대 컴퓨터엔 인텔 인사이드 스티커가 붙어 있었죠. 지금 여러분 노트북 스티커는 인텔인가요, AMD인가요, 아니면 애플인가요? 3년 뒤 인텔은 어디 있을지도 댓글로 남겨 주세요.
+- type: outro
+  chapter: 결론
+  heading: '여러분 노트북 칩은 인텔인가요?'
+  highlight: 인텔
+  sub: '스티커 확인하고 댓글로 · 3년 뒤 인텔 예상도'
+  signature: 오늘도 감 말고, 숫자로 투자하세요.
+  signature_on: 2
+  disclaimer: '본 영상은 과거 주가로 계산한 교육용 결과이며, 특정 종목의 매수 · 매도 추천이 아닙니다. 주인공은 계산 예시(가상)입니다.
+
+    인텔(INTC) 종가(분할 반영 · 배당 제외) · 나스닥 = FRED NASDAQCOM · 세금 · 수수료 · 환율 제외 · 2026년 12월 18일 기준.'
+  narration:
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정 부탁드려요.
+  - 오늘도 감 말고, 숫자로 투자하세요.

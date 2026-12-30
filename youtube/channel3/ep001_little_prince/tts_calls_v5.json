@@ -1,0 +1,61 @@
+[
+ {
+  "heard": "오늘 밤도 책 속에 밤이었습니다 편안한 밤 되세요",
+  "has_title": false,
+  "tail_ok": true,
+  "ratio": 0.95,
+  "end": 0.88,
+  "qr": 0.0015,
+  "hf": 8.1,
+  "post": 0.222,
+  "f0": 119.4,
+  "rms": 0.1982,
+  "dur": 5.03,
+  "take": 2,
+  "file": "g_9e716beb007adbfa.wav",
+  "gain": 1.468,
+  "f0_semitone_diff": 0.13,
+  "why": [
+   "'책 속의 밤' 안 들림",
+   "끝 여유 0.222"
+  ]
+ },
+ {
+  "heard": "오늘 밤도 책 속에 밤이었습니다 편안한 밤 되세요",
+  "has_title": false,
+  "tail_ok": true,
+  "ratio": 0.95,
+  "end": 0.71,
+  "qr": 0.0007,
+  "hf": 1.4,
+  "post": 0.3,
+  "f0": 115.9,
+  "rms": 0.2001,
+  "dur": 5.17,
+  "take": 0,
+  "file": "g_246a3ab80c45b43a.wav",
+  "gain": 1.201,
+  "f0_semitone_diff": 0.38,
+  "why": [
+   "'책 속의 밤' 안 들림"
+  ]
+ },
+ {
+  "heard": "오늘 밤도 책 속의 밤이었습니다 편안한 밤 되세요",
+  "has_title": true,
+  "tail_ok": true,
+  "ratio": 1.0,
+  "end": 1.23,
+  "qr": 0.002,
+  "hf": 17.3,
+  "post": 0.3,
+  "f0": 127.0,
+  "rms": 0.1993,
+  "dur": 4.66,
+  "take": 1,
+  "file": "g_360add949532e715.wav",
+  "gain": 1.228,
+  "f0_semitone_diff": 1.2,
+  "why": []
+ }
+]
