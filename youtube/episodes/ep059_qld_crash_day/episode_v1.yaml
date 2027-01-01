@@ -1,0 +1,507 @@
+# ※ 1/1 1차 드랩(심전도 모니터 · 공포 인용 · 원음 5개 · 심리학 위로) 보관본 — 1/1 사용자 피드백으로 데이터 중심 v2(episode.yaml)로 교체. 렌더에 쓰지 않음
+# EP059 · QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배? (2027-01-01 초안 · 2027-01-05(화) 17:50 공개 · 주식 · 레버리지 · 상록형 + 시의성(2026.11 폭락 두 번))
+# ※ 초안 단계: 사용자 승인 전 — 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft 만)
+# ※ 큰 틀(12/26): 비관(공포) → 팩트 → 위로/희망 · 훅 2개(12/28): 0~10초 썸네일 A 숫자 + 시청자 상황(2026.11 두 번 · 꼭대기 대비 −27%) / 약 30% 지점 '합성 1985~2010 반전'
+# ※ 구성: 01 썸네일 A → 02 지금(2026.11 두 번 · 물린 사람) → 03 공포 문구(SEC · FINRA 2009 경고 제목) → PART 1 공포의 11일(선 + 빨간 점 11개 · Q1 2020.3 서킷브레이커)
+#   → 06 1년 뒤 9번 중 9번 → 07 '그런데 함정'(2010년 전이 빠져 있다) → Q2 닷컴 → PART 2 닷컴의 QLD(합성 점 띠 58개 · 진짜 QLD 낙폭 막대) → Q3 2022 CPI
+#   → 11 처음 질문으로 → 12 답 9.7배 공개 + 2011 한 번이 64% → Q4 2011 강등 → 13 시간이 만든 돈 → PART 3 그래서 지금(되면 / 안 되면 · 확인할 숫자)
+#   → 16 안도 통계 → Q5 카너먼 → 17 손실 회피(연구 1줄) → 18 첫 질문 콜백 + 경험형 질문 → 아웃로(구독, 좋아요, 그리고 알림 설정)
+# ※ 숫자 장면 4곳(연속 2개까지): ① 05 QLD 선 + 폭락일 11점 ② 09 합성 점 띠 ③ 10 진짜 QLD 낙폭 막대(②와 연속 · 2개) ④ 12 물타기 배수 막대
+# ※ 시각 콘셉트 '응급실 심전도 모니터'(engine/hfwis_ep059.py qd*) · 실사 배경 = Pixabay 실사(AI 아님 · assets/video/*.json) · 숫자 장면도 under로 어둡게 깖
+# ※ 원음 클립 5개 = 자리표시(clip_slots.py · googlevideo 막혀 못 받음) — 링크 · 구간 후보는 NOTES.md · 실제 발언 자막은 받은 뒤 받아쓰기로만(지어낸 자막 금지)
+#
+# ── 숫자 (우리 계산 · calc.py → data/result.json · 2027-01-01 재계산) ──
+# 데이터: 네이버 해외 차트 API(api.stock.naver.com · fetch.py) QLD · QQQ.O · TQQQ.O · .NDX 일봉(분할 반영 종가) 2010-07-09 ~ 2026-12-31(미국 마감)
+#   합성(1985-10-01 ~ 2010-07-08): assets/data/ndx_daily.csv 나스닥100 지수 일간 수익률 × 2(운용 보수 · 차입 비용 무시 → 실제 레버리지보다 좋게 나옴)
+# 기준: QLD 종가 하루 −10% 이하 = 11번(12/24 계산과 같음 · 12/24 이후 새 폭락일 없음 · 12/31 종가 73.58달러)
+#   2011-08-08 −11.7 · 2020-02-27 −10.0 · 2020-03-09 −13.8 · 2020-03-12 −18.5 · 2020-03-16 −24.3(최대) · 2020-09-03 −10.3 · 2022-09-13 −11.0 · 2025-04-03 −10.7 · 2025-04-04 −12.2 · 2026-11-05 −12.7 · 2026-11-20 −10.9 (%)
+#   폭락장(30일 안 묶음) 6번: 2011.8 · 2020.2~3(4번) · 2020.9 · 2022.9 · 2025.4(2번) · 2026.11(2번)
+# 그날 종가에 사서 1년 뒤(+365일 뒤 첫 거래일): 9번 중 9번 플러스 · 평균 +105.5% · 중간값 +76.4% · 최저 +46.2%(2022-09-13) · 최고 +223.7%(2020-03-16)
+#   3년 뒤: 7번 중 7번 플러스 · 평균 +118.0% · 1년 안 최대 평가손 −35.4%(2020-02-27 산 날 → 2020-03-16)
+# 같은 금액씩 물타기(11번 · 12/31 종가 기준 · 달러 수익률 · 환율 · 세금 · 수수료 · 배당 제외): 평균 9.73배 ≈ 9.7배(12/24 종가 기준 10.3배 → 12/31 9.7배)
+#   2011-08-08 한 번 68.18배 = 합계의 63.7% · 1천만 원 → 약 6억 8천만 원(12/24 7.2억) · 2011 빼면 3.88배 ≈ 3.9배(12/24 4.1배) · 2026-11-05 1.02배 · 2026-11-20 1.16배
+# 진짜 QLD 꼭대기(그때까지 최고 종가) → 바닥: 2020 −51.7%(2.19→3.20) · 2022 −63.8%(2021.11.19→2022.12.28) · 2025 −42.3%(2024.12.16→2025.4.8 · 2.18 고점 기준이면 −41.8%)
+#   2026 −37.0%(10.6→11.20) · 지금(12/31) 꼭대기 100.77달러(10.6) 대비 −27.0% · QQQ 꼭대기 대비 −12.8%
+# 합성 QLD(1985-10 ~ 2010-07) 하루 −10% 날 58번: 1년 뒤 플러스 25번 · 마이너스 33번 · 중간값 −34.1% · 최저 −92.0%(2000-04-03) · 2000 · 2001년에 31번
+# ── 공포 문구(따옴표 + 출처) ──
+#   SEC · FINRA 투자자 경고(2009-08-18) 제목 "Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors" — sec.gov/investor/pubs/leveragedetfs-alert.htm (본 렌더 전 원문 대조)
+# ── 연구 ──
+#   손실 회피: Kahneman & Tversky(1979) 'Prospect Theory' Econometrica 47(2) · Tversky & Kahneman(1992) 'Advances in Prospect Theory' 손실 회피 계수 약 2.25
+# 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 실존 인물 사진 옆 권유 문구 없음 · 2026.11 폭락 원인은 확인 전이라 말하지 않음
+title: "QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배?"
+series_tag: 이벤트 백테스트 · 레버리지 폭락일
+theme: 08
+style: wisdom
+wis_big: true
+pace: punchy
+clip_theme: stock
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  voice_lock: true
+  lock_takes: 1
+  chunk: 2
+  f0_ref: 106
+  say:
+    QLD: 큐엘디
+    QQQ: 큐큐큐
+    ETF: 이티에프
+    SEC: 에스이씨
+    2006년: 이천육 년
+    2009년: 이천구 년
+    2010년: 이천십 년
+    2011년: 이천십일 년
+    2020년: 이천이십 년
+    2022년: 이천이십이 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    2027년: 이천이십칠 년
+    1985년: 천구백팔십오 년
+    2000년: 이천 년
+    2001년: 이천일 년
+    11번: 열한 번
+    9번 중 9번: 아홉 번 중 아홉 번
+    7번 중 7번: 일곱 번 중 일곱 번
+    58번: 쉰여덟 번
+    25번: 스물다섯 번
+    33번: 서른세 번
+    31번: 서른한 번
+    16년: 십육 년
+    15년: 십오 년
+    12.7%: 십이 점 칠 퍼센트
+    10.9%: 십 점 구 퍼센트
+    24.3%: 이십사 점 삼 퍼센트
+    223.7%: 이백이십삼 점 칠 퍼센트
+    105.5%: 백오 점 오 퍼센트
+    34.1%: 삼십사 점 일 퍼센트
+    92%: 구십이 퍼센트
+    51.7%: 오십일 점 칠 퍼센트
+    63.8%: 육십삼 점 팔 퍼센트
+    42.3%: 사십이 점 삼 퍼센트
+    46.2%: 사십육 점 이 퍼센트
+    35.4%: 삼십오 점 사 퍼센트
+    12.8%: 십이 점 팔 퍼센트
+    27%: 이십칠 퍼센트
+    20%: 이십 퍼센트
+    64%: 육십사 퍼센트
+    2%: 이 퍼센트
+    16%: 십육 퍼센트
+    9.7배: 구 점 칠 배
+    3.9배: 삼 점 구 배
+    68배: 육십팔 배
+    1천만 원: 천만 원
+    6억 8천만 원: 육억 팔천만 원
+youtube:
+  title: "QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배? (16년 직접 돌려봄)"
+  title_alt:
+  - "QLD 물타기, 16년 동안 폭락할 때마다 샀다면 결과는?"
+  - "무서울 때마다 QLD 샀다면, 16년 뒤 결과는? (11번 직접 돌려봄)"
+  - "QLD 폭락 날 산 사람들, 닷컴 때였다면? 11번 vs 58번 (직접 돌려봄)"
+  description: |-
+    QLD(나스닥100 2배)가 하루에 10% 넘게 빠진 날은 2010년 7월 이후 딱 11번. 그날마다 같은 돈으로 물을 탔다면 지금 몇 배일까요? 2026년 11월 두 번까지 넣어 16년치를 직접 돌려봤습니다.
+
+    ▶ 숫자 출처 · 계산
+    · 주가: 네이버 증권 해외 차트(QLD · QQQ · 나스닥100 일봉 · 분할 반영 종가) 2010.7.9 ~ 2026.12.31(미국 종가)
+    · 1985~2010 '합성 QLD' = 나스닥100 지수 하루 수익률 × 2(운용 보수 · 차입 비용 미반영 → 실제보다 유리하게 계산됨 · 참고용)
+    · 달러 가격 수익률만 계산 — 환율 · 세금 · 수수료 · 배당 제외 · 1천만 원은 예시
+    · SEC · FINRA 투자자 경고 'Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors'(2009.8.18)
+    · 손실 회피: Kahneman & Tversky(1979) · Tversky & Kahneman(1992)
+    본 영상은 교육용이며 특정 상품의 매수 · 매도 추천이 아닙니다. 레버리지 ETF는 원금 손실 위험이 큽니다.
+  tags: [QLD, 레버리지ETF, 나스닥2배, 나스닥100, QQQ, TQQQ, 물타기, 폭락, 나스닥폭락, 레버리지장기투자, 미국주식, 주식백테스트, 닷컴버블, 서학개미, 주식악어새]
+  playlist: "🔁 그때 샀다면? 결말 시리즈"
+chapter_titles:
+  인트로: QLD 하루 −10% 11번, 지금 몇 배?
+  1부 공포의 11일: 2011 · 2020 · 2022 · 2025 · 2026
+  2부 닷컴의 QLD: 합성 1985~2010 58번 · 진짜 낙폭
+  정답: 약 9.7배 · 2011 한 번이 64%
+  3부 그래서 지금: 되면 vs 안 되면 · 확인할 숫자
+  결론: 폭락 날, 사셨나요?
+scenes:
+# ══════════ 인트로 [현재] ══════════
+# ── 01 첫 화면 = 썸네일 A 그대로(0~10초 훅: 썸네일 숫자 11번 · 가린 ?배) ──
+- type: hf
+  template: qddoc
+  era: present
+  credit: ' '
+  chapter: 인트로
+  shots:
+  - {img: qd_thumbA.jpg, fit: true, box: [400, 140, 1120, 630], T: 0.0}
+  narration:
+  - QLD가 하루에 10% 넘게 빠진 날, 16년 동안 딱 11번 있었어요. 그날마다 같은 돈으로 물을 탔다면, 지금 몇 배가 됐을까요?
+# ── 02 시청자 상황(2026.11 두 번 · 꼭대기 대비 −27%) ──
+- type: hf
+  template: qddoc
+  era: present
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qd_phone_trade_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: Peterroyce, Pixabay'}
+  tags:
+  - {text: '2026.11.5 · QLD 하루 −12.7%', 'on': 1, offset: 1.6, y: 700, hide_at: [2, 0.0]}
+  - {text: '2026.11.20 · QLD 하루 −10.9%', 'on': 1, offset: 3.6, y: 790, hide_at: [2, 0.0]}
+  - {text: '2026.12.31 종가 · 10월 꼭대기 대비 −27.0%', 'on': 2, offset: 0.4, y: 790}
+  src: 'QLD 종가(네이버 증권 해외 차트): 2026.11.5 −12.7% · 11.20 −10.9% · 꼭대기 2026.10.6 100.77달러 → 12.31 73.58달러 −27.0%(calc.py)'
+  narration:
+  - 그리고 그 11번 중 두 번은 바로 지난 11월이었어요. 11월 5일 하루 12.7%, 20일 10.9%.
+  - 10월 꼭대기에 산 분이라면 지금도 27% 물려 있죠. 지금 더 사야 할까요, 손을 떼야 할까요?
+  - 그 답을 16년치 진짜 기록으로 직접 돌려봤어요. 끝까지 보시면, 숫자 하나가 생각을 바꿔 놓을 거예요.
+# ── 03 공포 문구(따옴표 + 출처) ──
+- type: hf
+  template: qddoc
+  era: past
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qd_lightning_v, at: 0, rate: 0.6, dark: 0.3, credit: '영상: Vimeo-Free-Videos, Pixabay'}
+  cites:
+  - {media: '미국 SEC · FINRA 투자자 경고', date: '2009.8.18', en: 'Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors', ko: '레버리지 ETF, 오래 들고 가는 투자자에겐 특별한 위험', hl: '특별한 위험', y: 250, en_fs: 48, 'on': 1, offset: 0.8}
+  src: 'SEC · FINRA Investor Alert 2009.8.18 제목 원문(sec.gov) · 우리말은 우리 요약 번역'
+  narration:
+  - 레버리지 ETF에는 늘 따라붙는 경고가 있어요. 2009년 미국 증권 당국이 낸 투자자 경고의 제목이죠.
+  - 오래 들고 가는 투자자에겐 특별한 위험이 있다. 그럼 폭락한 날 QLD를 산 사람들은, 정말 다 망했을까요?
+# ══════════ 1부 공포의 11일 [과거] ══════════
+- type: hf
+  template: qdpart
+  era: past
+  credit: ' '
+  chapter: 1부 공포의 11일
+  part: {no: 'PART 1', title: '공포의 11일'}
+  bgv:
+  - {file: ap_nycnight_v, at: 0, rate: 0.7, dark: 0.2, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  narration:
+  - 먼저, 그 11일이 언제였는지부터 볼게요.
+# ── 05 [숫자 ①] QLD 선 하나 + 하루 −10% 날 빨간 점 11개(로그 눈금) ──
+- type: hf
+  template: qdtrace
+  era: past
+  credit: ' '
+  chapter: 1부 공포의 11일
+  bgv:
+  - {file: ap_trading_v, at: 0, rate: 0.5, dark: 0.78, credit: '영상: gofurxp, Pixabay'}
+  title: 'QLD 주가(달러 · 로그 눈금) · 빨간 점 = 하루 −10% 이하'
+  d0: '2010-07-09'
+  d1: '2026-12-31'
+  log: true
+  lo: 0.6
+  hi: 130
+  y0: 300
+  y1: 800
+  x1: 1640
+  years: [2011, 2014, 2017, 2020, 2023, 2026]
+  series:
+  - {tk: QLD, col: '#38F29A', T: 0.2, d: 3.0}
+  crash_dots: {'on': 1, offset: 0.6, step: 0.5}
+  marks:
+  - {date: '2011-08-08', lab: '2011.8', sub: '미국 신용등급 강등', col: red, dx: -40, dy: -150, fs: 54, 'on': 1, offset: 0.8}
+  - {date: '2020-03-16', lab: '하루 −24.3%', sub: '2020.3.16', col: red, dx: 60, dy: 90, fs: 66, 'on': 3, offset: 0.3}
+  src: 'QLD 종가 2010.7.9 ~ 2026.12.31(네이버 증권 해외 차트) · 하루 −10% 이하 11번: 2011.8.8 · 2020.2.27 · 3.9 · 3.12 · 3.16 · 9.3 · 2022.9.13 · 2025.4.3 · 4.4 · 2026.11.5 · 11.20(calc.py)'
+  narration:
+  - 2011년 미국 신용등급 강등, 2020년 코로나 때는 3주 사이에 네 번.
+  - 같은 해 9월, 2022년 물가 충격, 2025년 4월 관세 발표, 그리고 2026년 11월 두 번이에요.
+  - 가장 컸던 날은 2020년 3월 16일. 하루에 24.3%가 사라졌어요.
+# ── Q1 원음: 2020.3 서킷브레이커(자리표시) ──
+- type: quote
+  era: past
+  chapter: 1부 공포의 11일
+  file: assets/foreign_raw/qd_clip1.mp4
+  start: 0.0
+  end: 18.0
+  source: "CNBC Television · 2020년 3월(날짜 확인 중)"
+  who: "뉴욕 증시 개장 직후 거래 정지"
+  width: 0.94
+  subs: []
+  narration: []
+# ── 06 그날 산 사람 → 1년 뒤 9번 중 9번(실사 + 태그 · 숫자 장면 아님) ──
+- type: hf
+  template: qddoc
+  era: past
+  credit: ' '
+  chapter: 1부 공포의 11일
+  bgv:
+  - {file: qd_mask_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: Engin_Akyurt, Pixabay'}
+  tags:
+  - {text: '2020.3.16 종가에 산 QLD · 1년 뒤 +223.7%', 'on': 1, offset: 1.0, y: 790, hide_at: [2, 0.0]}
+  - {text: '1년이 지난 폭락일 9번 · 1년 뒤 플러스 9번 · 평균 +105.5%', 'on': 2, offset: 0.6, y: 700}
+  - {text: '3년 뒤도 7번 중 7번 플러스', 'on': 3, offset: 0.2, y: 790}
+  src: '그날 종가 → 365일 뒤 첫 거래일 종가 · 가격 수익률(배당 · 세금 · 환율 · 수수료 제외) · 2025.4 이후 폭락일은 1년 또는 3년이 안 지나 제외(calc.py)'
+  narration:
+  - 그날 종가에 QLD를 산 사람은 어떻게 됐을까요? 1년 뒤, 223.7% 올라 있었어요.
+  - 1년이 지난 폭락일 9번을 다 세어 보면, 1년 뒤 플러스는 9번 중 9번. 평균 105.5%였죠.
+  - 3년 뒤도 7번 중 7번 플러스였어요.
+# ── 07 변호 후 반박: '그런데 함정' ──
+- type: hf
+  template: qddoc
+  era: past
+  credit: ' '
+  chapter: 1부 공포의 11일
+  bgv:
+  - {file: clock_anxiety_v, at: 0, rate: 0.7, dark: 0.35, credit: '영상: kostkarubika005, Pixabay'}
+  tags:
+  - {text: '우리가 받은 QLD 일봉 · 2010년 7월부터', 'on': 2, offset: 0.3, y: 790}
+  src: 'QLD 상장 2006.6 · 네이버 해외 차트 일봉은 2010.7.9부터 / 그 전은 나스닥100 지수(assets/data/ndx_daily.csv)로 합성'
+  narration:
+  - 여기까지만 보면 결론은 쉬워요. 폭락한 날엔 무조건 사라. 그런데 이 16년엔 함정이 하나 있어요.
+  - 우리가 받은 QLD 기록은 2010년 7월부터라, 나스닥이 진짜로 무너졌던 시절이 빠져 있다는 거죠.
+  - 그래서 1985년부터 나스닥100을 하루하루 두 배로 움직이게 해서, 가짜 QLD를 만들어 돌려봤어요.
+# ── Q2 원음: 2000.4 닷컴 폭락 보도(자리표시) ──
+- type: quote
+  era: past
+  chapter: 2부 닷컴의 QLD
+  file: assets/foreign_raw/qd_clip2.mp4
+  start: 0.0
+  end: 18.0
+  source: "Channel 10 'On this day' · 2000년 4월"
+  who: "월가 폭락 보도"
+  width: 0.94
+  subs: []
+  narration: []
+# ══════════ 2부 닷컴의 QLD [과거 · 두 번째 훅] ══════════
+- type: hf
+  template: qdpart
+  era: past
+  credit: ' '
+  chapter: 2부 닷컴의 QLD
+  part: {no: 'PART 2', title: '닷컴 시절의 QLD'}
+  bgv:
+  - {file: qd_rain_window_v, at: 0, rate: 0.7, dark: 0.25, credit: '영상: Iconikmg, Pixabay'}
+  narration:
+  - 결과는, 정반대였어요.
+# ── 09 [숫자 ②] 합성 QLD 폭락일 58개 점 띠(1년 뒤 수익률) ──
+- type: hf
+  template: qddots
+  era: past
+  credit: ' '
+  chapter: 2부 닷컴의 QLD
+  bgv:
+  - {file: qd_rain_window_v, at: 0, rate: 0.5, ss: 12, dark: 0.8, credit: '영상: Iconikmg, Pixabay'}
+  rows: synthetic
+  key: QLD_1y
+  lo: -100
+  hi: 300
+  'y': 800
+  dots: {'on': 1, offset: 0.3}
+  step: 0.07
+  hl:
+  - {date: '2000-04-03', lab: '−92.0%', sub: '최악 · 2000.4.3 산 날 → 1년 뒤', dx: 420, dy: -330, fs: 62, 'on': 3, offset: 0.3}
+  bigs:
+  - {text: '58번 중 25번', kick: '합성 QLD 1985~2010 · 하루 −10% 날 산 뒤 1년', sub: '1년 뒤 플러스', fs: 120, align: left, x: 170, 'y': 170, col: amb, 'on': 1, offset: 4.5}
+  src: '합성 QLD = 나스닥100 지수 하루 수익률 × 2(1985.10 ~ 2010.7 · 운용 보수 · 차입 비용 미반영) · 하루 −10% 이하 58번 · 1년 뒤 플러스 25 · 마이너스 33 · 중간값 −34.1% · 2000 · 2001년 31번(calc.py)'
+  narration:
+  - 1985년부터 2010년까지 가짜 QLD가 하루 10% 넘게 빠진 날은 58번. 1년 뒤 플러스는 25번뿐이었어요.
+  - 33번은 1년 뒤에도 마이너스였고, 가운데 값은 마이너스 34.1%였죠.
+  - 최악은 2000년 4월 3일. 그날 산 돈은 1년 뒤 92%가 사라졌어요. 58번 중 31번이, 닷컴이 무너진 2000년과 2001년에 몰려 있었어요.
+# ── 10 [숫자 ③] 진짜 QLD 꼭대기 → 바닥(연속 숫자 2개째) ──
+- type: hf
+  template: qdbars
+  era: past
+  credit: ' '
+  chapter: 2부 닷컴의 QLD
+  bgv:
+  - {file: qd_droptower_v, at: 0, rate: 0.6, dark: 0.7, credit: '영상: urban24, Pixabay'}
+  title: '진짜 QLD · 꼭대기에서 바닥까지'
+  subtitle: '그때까지 최고 종가 대비 가장 낮은 종가'
+  x0: 1300
+  left_lim: 560
+  right: 1700
+  top: 360
+  gap: 120
+  bh: 64
+  bars_T: 0.6
+  bars:
+  - {name: '2020년', val: -51.7, lab: '−51.7%', 'on': 1, offset: 1.4}
+  - {name: '2022년', val: -63.8, lab: '−63.8%', hl: true, 'on': 1, offset: 3.2}
+  - {name: '2025년', val: -42.3, lab: '−42.3%', 'on': 1, offset: 5.0}
+  - {name: '지금', val: -27.0, lab: '−27.0%', 'on': 2, offset: 0.2}
+  src: 'QLD 종가 · 꼭대기 → 바닥: 2020.2.19 → 3.20 · 2021.11.19 → 2022.12.28 · 2024.12.16 → 2025.4.8 · 지금 = 2026.10.6 꼭대기 → 12.31(calc.py drawdown)'
+  narration:
+  - 진짜 QLD도 쉬운 적은 없었어요. 2020년엔 꼭대기에서 51.7%, 2022년엔 63.8%, 2025년엔 42.3%까지 빠졌죠.
+  - 지금은 10월 꼭대기에서 27% 아래예요. 폭락한 날 산다는 건, 이 낙폭을 견딘다는 뜻이에요.
+# ── Q3 원음: 2022.9.13 CPI 충격(자리표시) ──
+- type: quote
+  era: past
+  chapter: 2부 닷컴의 QLD
+  file: assets/foreign_raw/qd_clip3.mp4
+  start: 0.0
+  end: 16.0
+  source: "CNBC Television · 2022년 9월 13일"
+  who: "예상보다 높은 물가 발표, 증시 급락"
+  width: 0.94
+  subs: []
+  narration: []
+# ══════════ 정답 [과거 → 현재] ══════════
+# ── 11 처음 질문으로 ──
+- type: hf
+  template: qddoc
+  era: present
+  credit: ' '
+  chapter: 정답
+  bgv:
+  - {file: ap_typing_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: Natures_Embrace, Pixabay'}
+  tags:
+  - {text: '2011.8 ~ 2026.11 · 하루 −10% 날마다 같은 금액', 'on': 1, offset: 1.5, y: 790}
+  narration:
+  - 이제 처음 질문으로 돌아갈게요. 16년 동안 11번, 폭락한 날마다 같은 돈을 넣었다면 지금 몇 배일까요?
+# ── 12 [숫자 ④] 물타기 배수 막대 11개 · 답 공개 ──
+- type: hf
+  template: qdbars
+  era: present
+  credit: ' '
+  chapter: 정답
+  bgv:
+  - {file: ap_trading_v, at: 0, rate: 0.5, ss: 6, dark: 0.8, credit: '영상: gofurxp, Pixabay'}
+  title: '그날 산 돈 → 2026.12.31 종가'
+  subtitle: '달러 수익률 · 환율 · 세금 · 수수료 제외'
+  title_y: 170
+  x0: 760
+  right: 1560
+  top: 330
+  gap: 50
+  bh: 30
+  name_fs: 32
+  lab_fs: 34
+  lab_fs_hl: 52
+  bars_T: 0.4
+  step: 0.18
+  bars:
+  - {name: '2011.8.8', val: 68.18, lab: '68.2배', hl: true}
+  - {name: '2020.2.27', val: 5.23, lab: '5.2배'}
+  - {name: '2020.3.9', val: 5.97, lab: '6.0배'}
+  - {name: '2020.3.12', val: 7.25, lab: '7.3배'}
+  - {name: '2020.3.16', val: 8.04, lab: '8.0배'}
+  - {name: '2020.9.3', val: 2.99, lab: '3.0배'}
+  - {name: '2022.9.13', val: 3.32, lab: '3.3배'}
+  - {name: '2025.4.3', val: 1.80, lab: '1.8배'}
+  - {name: '2025.4.4', val: 2.05, lab: '2.1배'}
+  - {name: '2026.11.5', val: 1.02, lab: '1.0배'}
+  - {name: '2026.11.20', val: 1.16, lab: '1.2배'}
+  bigs:
+  - {text: '평균 약 9.7배', fs: 96, align: left, x: 1120, 'y': 560, col: amb, 'on': 1, offset: 2.6}
+  src: 'QLD 그날 종가 → 2026.12.31 종가 73.58달러 · 11번 같은 금액 · 평균 9.73배 · 2011 한 번이 합계의 63.7% · 2011 빼면 3.88배 · 1천만 원 × 68.18 = 약 6억 8천만 원(calc.py dca)'
+  narration:
+  - 정답은 약 9.7배예요. 2026년 12월 31일 종가 기준이고, 환율, 세금, 수수료는 뺀 숫자예요.
+  - 그런데 맨 위 막대를 보세요. 2011년 8월 8일 한 번이 68배, 전체의 64%를 혼자 만들었어요. 그날 1천만 원은 지금 6억 8천만 원이에요.
+  - 2011년을 빼면요? 약 3.9배로 확 줄어들죠.
+# ── Q4 원음: 2011.8 미국 신용등급 강등(자리표시) ──
+- type: quote
+  era: past
+  chapter: 정답
+  file: assets/foreign_raw/qd_clip4.mp4
+  start: 0.0
+  end: 16.0
+  source: "CBS News · 2011년 8월"
+  who: "S&P, 미국 신용등급 강등"
+  width: 0.94
+  subs: []
+  narration: []
+# ── 13 시간이 만든 돈 ──
+- type: hf
+  template: qddoc
+  era: present
+  credit: ' '
+  chapter: 정답
+  bgv:
+  - {file: ap0_apt_aerial_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: Train_Video, Pixabay'}
+  tags:
+  - {text: '2011.8.8 산 날부터 15년 · 68.2배', 'on': 1, offset: 1.0, y: 700}
+  - {text: '2026.11.5 · 11.20 산 날 · 지금 +2% · +16%', 'on': 2, offset: 0.6, y: 790}
+  src: 'QLD 2011.8.8 1.079달러 → 2026.12.31 73.58달러 · 2026.11.5 72.27 → +1.8% · 11.20 63.52 → +15.8%(calc.py dca)'
+  narration:
+  - 2011년 그날이 특별했던 건, 폭락이 커서가 아니에요. 그 뒤로 15년을 버텼기 때문이죠.
+  - 반대로 2026년 11월에 산 두 번은 지금 2%, 16% 올라 있어요. 아직 시간이 쌓이지 않았을 뿐이에요.
+# ══════════ 3부 그래서 지금 [미래] ══════════
+- type: hf
+  template: qdpart
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 지금
+  part: {no: 'PART 3', title: '그래서, 지금은'}
+  bgv:
+  - {file: qd_sunset_sky_v, at: 0, rate: 0.7, dark: 0.25, credit: '영상: MagicTV, Pixabay'}
+  narration:
+  - 그럼 2026년 11월의 폭락은, 어느 쪽 이야기가 될까요?
+# ── 15 되면 / 안 되면 + 확인할 숫자 ──
+- type: hf
+  template: qdfork
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 지금
+  bgv:
+  - {file: qd_sunset_sky_v, at: 0, rate: 0.5, ss: 4, dark: 0.7, credit: '영상: MagicTV, Pixabay'}
+  now: '2026.12.31'
+  sy: 520
+  up: {kick: '되면 · 2010년 이후처럼 · 1년 뒤', text: '9번 중 9번 플러스', subs: ['확인할 날: 2027.11.5 · 11.20(산 날부터 1년)'], 'on': 1, offset: 0.6, fs: 60, 'y': 290}
+  down: {kick: '안 되면 · 2000년 닷컴처럼 · 1년 뒤', text: '가운데 값 −34.1%', subs: ['확인할 숫자: QQQ 꼭대기 대비 −20%(지금 −12.8%)'], 'on': 1, offset: 4.0, fs: 60, 'y': 680}
+  src: '되면 = 실제 QLD 2010~2026 폭락일 1년 뒤 · 안 되면 = 합성 QLD 1985~2010 폭락일 1년 뒤 중간값 / QQQ 꼭대기 2026.10.6 대비 12.31 −12.8%(calc.py) · 전망 아님'
+  narration:
+  - 되면, 2010년 이후처럼 1년 뒤 9번 중 9번 플러스. 안 되면 2000년처럼, 1년 뒤 가운데 값이 마이너스 34.1%예요.
+  - 갈림길을 보여 줄 숫자는 두 개예요. QQQ가 꼭대기에서 20%를 넘게 빠지느냐, 지금은 12.8%예요. 그리고 11월에 산 날부터 1년, 2027년 11월이요.
+# ── 16 안도 통계(위로 ①) ──
+- type: hf
+  template: qddoc
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 지금
+  bgv:
+  - {file: ap0_hangang_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: stchois, Pixabay'}
+  tags:
+  - {text: '2010~2026 폭락일 산 날 · 1년 뒤 가장 나빴던 날도 +46.2%', 'on': 1, offset: 1.4, y: 700}
+  - {text: '그 1년 안에 한때 −35.4%까지', 'on': 2, offset: 0.4, y: 790}
+  src: '1년 뒤 최저 2022.9.13 +46.2% · 1년 안 최대 평가손 2020.2.27 산 날 −35.4%(calc.py)'
+  narration:
+  - 안도가 될 숫자도 있어요. 16년 동안 폭락한 날 산 사람 중, 1년 뒤 가장 나빴던 사람도 46.2% 벌었어요.
+  - 다만 그 1년 안에 한때 35.4%까지 물린 사람도 있었죠. 결과는 좋았어도, 과정은 전혀 쉽지 않았다는 뜻이에요.
+# ── Q5 원음: 카너먼(자리표시) ──
+- type: quote
+  era: future
+  chapter: 3부 그래서 지금
+  file: assets/foreign_raw/qd_clip5.mp4
+  start: 0.0
+  end: 18.0
+  source: "Big Think"
+  who: "대니얼 카너먼 · 노벨경제학상 수상 심리학자"
+  width: 0.94
+  subs: []
+  narration: []
+# ── 17 손실 회피(과학 근거 1줄 · 위로 ②) ──
+- type: hf
+  template: qddoc
+  era: future
+  credit: ' '
+  chapter: 3부 그래서 지금
+  bgv:
+  - {file: qd_rain_window_v, at: 0, rate: 0.6, ss: 20, dark: 0.35, credit: '영상: Iconikmg, Pixabay'}
+  tags:
+  - {text: 'Kahneman & Tversky 1979 · Tversky & Kahneman 1992 · 손실 회피 약 2.25배', 'on': 1, offset: 1.2, y: 790, fs: 32}
+  src: 'Kahneman, D. & Tversky, A.(1979) Prospect Theory, Econometrica 47(2) · Tversky, A. & Kahneman, D.(1992) Advances in Prospect Theory, J. of Risk and Uncertainty 5 — 손실 회피 계수 약 2.25'
+  narration:
+  - 카너먼과 트버스키의 연구를 보면, 사람은 같은 돈이라도 잃는 걸 얻는 것보다 두 배 넘게 아프게 느껴요.
+  - 폭락한 날 손이 안 나가는 건, 겁이 많아서가 아니라 사람이라서예요.
+# ── 18 첫 장면 콜백 + 경험형 질문 ──
+- type: hf
+  template: qddoc
+  era: future
+  credit: ' '
+  chapter: 결론
+  bgv:
+  - {file: qd_clouds_gold_v, at: 0, rate: 0.6, dark: 0.3, credit: '영상: D-GM, Pixabay'}
+  tags:
+  - {text: '11번 물탔다면 · 약 9.7배 · 2011 빼면 약 3.9배', 'on': 1, offset: 1.0, y: 790}
+  narration:
+  - 16년 동안 11번 물탔다면 약 9.7배. 하지만 그 절반 넘게는 2011년 한 번과, 그 뒤를 버틴 15년이 만들었어요.
+  - 여러분은 2026년 11월 폭락한 날, 사셨나요, 지켜보셨나요? 댓글로 남겨 주세요.
+- type: outro
+  era: future
+  chapter: 결론
+  heading: '2026년 11월 폭락 날, 사셨나요?'
+  highlight: 사셨나요
+  sub: '확인할 날: 2027년 11월 · QQQ 꼭대기 대비 −20%'
+  signature: 오늘도 감 말고, 숫자로 투자하세요.
+  signature_on: 2
+  disclaimer: '본 영상은 과거 주가로 계산한 교육용 결과이며, 특정 상품의 매수 · 매도 추천이 아닙니다. 1천만 원 계산은 예시(가상)입니다.
+
+    QLD 종가(분할 반영 · 배당 제외) · 달러 기준 · 환율 · 세금 · 수수료 제외 · 2026년 12월 31일(미국 종가) 기준. 1985~2010 합성 QLD는 보수 · 차입 비용 미반영 참고값입니다.'
+  narration:
+  - 영상이 도움이 됐다면 구독, 좋아요, 그리고 알림 설정 부탁드려요.
+  - 오늘도 감 말고, 숫자로 투자하세요.
