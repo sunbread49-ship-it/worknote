@@ -1,10 +1,11 @@
 # EP059 · QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배? (v2 · 2027-01-01 데이터 중심 재구성 · 2027-01-05(화) 17:50 공개 · 주식 · 레버리지 · 상록형 + 시의성(2026.11 폭락 두 번))
 # ※ 초안 단계: 사용자 승인 전 — 음성(TTS) · 렌더 · 업로드 없음 (render.py --draft 만) · 1차 드랩은 episode_v1.yaml 에 보관
 # ※ 1/1 사용자: "QLD는 시뮬레이션 데이터 중심으로. 다큐처럼은 테마이고 내용은 데이터 중심으로" → 뼈대 = '실험 설계 → 결과 공개 → 재실험(닷컴) → 갈림길'
-#   화면 톤(어두운 실사 + 심전도 모니터 격자)은 테마로 유지 · 공포 인용 1개(SEC) · 원음 3개(5 → 3) · 심리 위로는 한 문장
+#   화면 톤(어두운 실사 + 심전도 모니터 격자)은 테마로 유지 · 공포 인용 1개(SEC) · 원음 2개(v5: 버핏 콜드 오픈 + 2020 서킷브레이커) · 심리 위로는 한 문장
 # ※ 큰 틀: 비관(2026.11 폭락 · 물린 사람) → 팩트(같은 돈 네 가지 방법 · 16년 실제 + 닷컴 합성 재실험) → 안도/희망고문(폭락일 산 돈은 덜 물렸다 · 나쁜 시절엔 1등)
 # ※ 훅 ① 0:00 썸네일 A(11번 · ?배) + 2026.11 두 번 · −27% / 훅 ② 약 1:40(≈27%) '결과 공개: 폭락일 물타기가 세 방법 중 꼴찌'(9.7배 < 15.9배 < 85.5배)
 #   → 반전의 반전 약 4:20 '닷컴 꼭대기에서 시작하면 폭락일 물타기가 1등'(54.1배 > 42.2배 > 4.4배)
+# ※ 1/1 v5 사용자: 콜드 오픈(0~15초)에 버핏 원음 → 내레이션 훅 · 원음은 버핏 + 2020 서킷브레이커 두 개만 · 도식 장면(06·07·09·11·14·20·24)은 그대로
 # ※ 1/1 v4 사용자: 장면 14 · 20 · 24도 도식(qdunder 물속 차트 · qdrecover 원금 회복 · qddays 물린 기간 달력 막대) · 이 편은 실사 1/2 · 숫자 연속 2개 규칙 완화(어두운 실사 테마는 유지) · 출처 줄 코드명 삭제 → '직접 계산'
 # ※ 1/1 v3 사용자: 장면 06 · 07 · 09 · 11은 글 대신 도식(engine/hfwis_ep059.py qdyr · qdplan · qdwait · qdshare · 숫자는 result.json에서 바로 읽음) → 숫자 · 도식 장면 12곳(연속 3개 구간 있음 · 사용자 요청 우선)
 # ※ 숫자 장면 8곳(이 편만 완화 · 연속 2개까지 · 한 화면 막대 ≤3개): ①05 선 + 폭락일 11점 ②08 세 방법 결과 막대 ③10 시작 해 15번 큰 숫자 ④11 기준 민감도 막대
@@ -33,7 +34,8 @@
 # ── 지금: QLD 꼭대기 2026-10-06 100.77달러 → 12-31 73.58달러 −27.0% · QQQ 꼭대기 대비 −12.8% ──
 # ── 공포 인용(1개 · 따옴표 + 출처): SEC · FINRA 투자자 경고(2009-08-18) 제목 "Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors"(본 렌더 전 원문 대조)
 # ── 연구(한 문장): Kahneman & Tversky(1979) Prospect Theory · Tversky & Kahneman(1992) 손실 회피 계수 약 2.25
-# ── 원음 3개(자리표시 · clip_slots.py): Q1 CNBC 2020.3 서킷브레이커 HPuN9RYin-M 0:00~0:12 · Q4 CBS 2011.8 강등 _2WjdtclQJI 0:00~0:12 · Q2 Channel 10 2000.4 m2_4UQcThlU 0:00~0:12
+# ── 원음 2개(v5 · 1/1 사용자 승인): ⓪ 워런 버핏 · 버크셔 해서웨이 주주총회 '똑똑한 사람이 곤경에 빠지는 유일한 길은 레버리지' 10.8초(assets/foreign_raw/qd_clip_buffett.mp4)
+#    · Q1 CNBC 2020.3 서킷브레이커 HPuN9RYin-M 0:00~0:12(자리표시 · clip_slots.py) — Q4 CBS 2011.8 · Q2 Channel 10 2000.4 는 v5에서 뺌
 # ── 고정 댓글(tools/long_pin.py ASK 갱신 제안 · NOTES.md): 되면 = 2010년 이후처럼 → 일찍 넣은 돈이 1등 / 안 되면 = 2000년처럼 → 폭락일 물타기가 앞선다(1996~2009 시작 14번 모두 매달 적립보다 위) · 확인할 숫자 QQQ −20%(지금 −12.8%) · 2027.11
 # 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 실존 인물 사진 없음 · 2026.11 폭락 원인은 확인 전이라 말하지 않음
 title: "QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배?"
@@ -137,6 +139,7 @@ youtube:
     · 달러 가격 수익률만 계산 — 환율 · 세금 · 수수료 · 배당 제외 · 1천만 원은 예시
     · SEC · FINRA 투자자 경고 'Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors'(2009.8.18)
     · 손실 회피: Kahneman & Tversky(1979) · Tversky & Kahneman(1992)
+    · 첫 장면 인용: 워런 버핏, 버크셔 해서웨이 주주총회 발언(원음 · 직역 자막) — 빚을 내서 하는 투자 일반에 대한 말이며 QLD나 이 채널과는 관계없습니다
     본 영상은 교육용이며 특정 상품의 매수 · 매도 추천이 아닙니다. 레버리지 ETF는 원금 손실 위험이 큽니다.
   tags: [QLD, 레버리지ETF, 나스닥2배, 나스닥100, QQQ, TQQQ, 물타기, 적립식투자, 폭락, 나스닥폭락, 레버리지장기투자, 미국주식, 주식백테스트, 닷컴버블, 서학개미]
   playlist: "🔁 그때 샀다면? 결말 시리즈"
@@ -148,7 +151,25 @@ chapter_titles:
   결론: 폭락 날, 사셨나요?
 scenes:
 # ══════════ 인트로 [현재] ══════════
-# ── 01 첫 화면 = 썸네일 A 그대로(0~10초 훅: 11번 · ?배) ──
+# ── 00 콜드 오픈 원음(v5): 워런 버핏 · 버크셔 해서웨이 주주총회(찰리 멍거 옆) · 실제 발언 그대로 직역 · 버핏은 '빚 내서 하는 투자'를 말한 것(QLD 언급 아님)
+#    원본: 드라이브 'Warren Buffett: Leverage Is The Biggest Danger To Investors. | BRK 2004 [6pRO8s1RKAc].webm' 87.0~98.6초 잘라냄
+#    (아래 영어 자막 띠 · 'Subbed by YAPSS' 워터마크는 위 560px만 크롭해서 제거 · 1280x720 30fps · 원음 AAC)
+#    Google STT 원문: "[really,] the only way a smart person that's reasonably disciplined in how they look at investments can get in trouble is through leverage."
+#    연도 '2004'는 업로드 제목에만 있고 독립 확인 못 함 → 화면에는 확인된 것(버크셔 해서웨이 주주총회)만 표기 · 클립_구간.txt 참고
+- type: quote
+  era: present
+  chapter: 인트로
+  file: assets/foreign_raw/qd_clip_buffett.mp4
+  start: 0.3
+  end: 11.1
+  source: "워런 버핏 · 버크셔 해서웨이 주주총회"
+  who: "워런 버핏 · 버크셔 해서웨이 회장"
+  width: 0.94
+  subs:
+  - [0.0, 6.4, "투자를 보는 데 어느 정도 절제력이 있는 똑똑한 사람이"]
+  - [6.4, 10.8, "곤경에 빠질 수 있는 유일한 길은, **레버리지**예요."]
+  narration: []
+# ── 01 첫 화면 = 썸네일 A 그대로(0~10초 훅: 11번 · ?배) · v5 버핏 원음 다음 훅 ──
 - type: hf
   template: qddoc
   era: present
@@ -157,7 +178,8 @@ scenes:
   shots:
   - {img: qd_thumbA.jpg, fit: true, box: [400, 140, 1120, 630], T: 0.0}
   narration:
-  - QLD가 하루에 10% 넘게 빠진 날, 16년 동안 딱 11번. 그날마다 같은 돈으로 물을 탔다면, 지금 몇 배일까요?
+  - 버핏이 경고한 건 빚을 내서 하는 투자예요. 그럼 나스닥 하루 움직임을 두 배로 따라가는 레버리지, QLD는 어떨까요?
+  - QLD가 하루에 10% 넘게 빠진 날, 16년 동안 딱 11번. 그날에만 샀다면, 지금 몇 배일까요?
 # ── 02 시청자 상황 + 실험 예고 ──
 - type: hf
   template: qddoc
@@ -308,18 +330,6 @@ scenes:
   narration:
   - 이유는 기다림이에요. 첫 폭락까지 13개월, 두 번째 폭락까지는 8년 반이 걸렸어요.
   - 11조각 중 10조각은 2020년이 돼서야 들어갔죠. 그사이 QLD는 열 배 넘게 올라 버렸고요.
-# ── Q4 원음: 2011.8 미국 신용등급 강등(자리표시 · 12초) ──
-- type: quote
-  era: past
-  chapter: 1부 같은 돈 네 가지 방법
-  file: assets/foreign_raw/qd_clip4.mp4
-  start: 0.0
-  end: 12.0
-  source: "CBS News · 2011년 8월"
-  who: "S&P, 미국 신용등급 강등"
-  width: 0.94
-  subs: []
-  narration: []
 # ── 09b [도식] 11번 산 돈 각각의 지금 배수 막대(2011만 거대) → 도넛 64% → 2011 막대가 사라지며 9.7배 → 3.9배 (v3) ──
 - type: hf
   template: qdshare
@@ -408,18 +418,6 @@ scenes:
   - {file: qd_rain_window_v, at: 0, rate: 0.7, dark: 0.25, credit: '영상: Iconikmg, Pixabay'}
   narration:
   - 그런데 이 16년은, 나스닥이 거의 쉬지 않고 오른 시절이었어요.
-# ── Q2 원음: 2000.4 닷컴 폭락 보도(자리표시 · 12초) ──
-- type: quote
-  era: past
-  chapter: 2부 닷컴으로 다시 돌리면
-  file: assets/foreign_raw/qd_clip2.mp4
-  start: 0.0
-  end: 12.0
-  source: "Channel 10 'On this day' · 2000년 4월"
-  who: "월가 폭락 보도"
-  width: 0.94
-  subs: []
-  narration: []
 # ── 14 [숫자 ⑤] 합성 QLD 폭락일 58개 점 띠(1년 뒤 수익률) ──
 - type: hf
   template: qddots
