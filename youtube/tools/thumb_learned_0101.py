@@ -176,7 +176,7 @@ def QLD_A():
     st = R059["strategy"]["real"]
     im = Image.new("RGB", (W, H), DARK)
     words(im, (W / 2, 40), [("QLD", YEL), (" 누가 더 벌었을까?", WHT)], 170, anchor="c", maxw=W - 140)
-    label(im, (70, 232), [("나스닥 2배", (235, 235, 235))], 48, bg=(60, 60, 64), pad=(16, 8))
+#    label(im, (70, 232), [("나스닥 2배", (235, 235, 235))], 48, bg=(60, 60, 64), pad=(16, 8))
     table2(im, 330, [("매달 산 사람", f"{st['QLD_monthly']['mul']:.1f}배"), ("폭락날만 산 사람", "")],
            f"{st['QLD_crash']['mul']:.1f}배")
     bx = pen(im, (W - 60, 900), "다 돌려봄", 110, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
@@ -197,7 +197,7 @@ def QLD_C():
     each = R059["dca"]["each"]  # [날짜, 종가, 지금 배수] × 11
     im = paper_bg()
     words(im, (170, 0), [("QLD", PEN_RED)], 230)
-    pen(im, (690, 120), "나스닥 2배", 70, col=PEN_BLUE, tilt=-3)
+#    pen(im, (690, 120), "나스닥 2배", 70, col=PEN_BLUE, tilt=-3)
     words(im, (980, 60), [("폭락날 11번", INK)], 130)
     highlight(im, (180, 280), "그중 딱 한 번이 ?배", 125)
     base, top_h = 1000, 500
