@@ -5,6 +5,7 @@
 # ※ 큰 틀: 비관(2026.11 폭락 · 물린 사람) → 팩트(같은 돈 네 가지 방법 · 16년 실제 + 닷컴 합성 재실험) → 안도/희망고문(폭락일 산 돈은 덜 물렸다 · 나쁜 시절엔 1등)
 # ※ 훅 ① 0:00 썸네일 A(11번 · ?배) + 2026.11 두 번 · −27% / 훅 ② 약 1:40(≈27%) '결과 공개: 폭락일 물타기가 세 방법 중 꼴찌'(9.7배 < 15.9배 < 85.5배)
 #   → 반전의 반전 약 4:20 '닷컴 꼭대기에서 시작하면 폭락일 물타기가 1등'(54.1배 > 42.2배 > 4.4배)
+# ※ 1/1 v3 사용자: 장면 06 · 07 · 09 · 11은 글 대신 도식(engine/hfwis_ep059.py qdyr · qdplan · qdwait · qdshare · 숫자는 result.json에서 바로 읽음) → 숫자 · 도식 장면 12곳(연속 3개 구간 있음 · 사용자 요청 우선)
 # ※ 숫자 장면 8곳(이 편만 완화 · 연속 2개까지 · 한 화면 막대 ≤3개): ①05 선 + 폭락일 11점 ②08 세 방법 결과 막대 ③10 시작 해 15번 큰 숫자 ④11 기준 민감도 막대
 #   ⑤14 합성 점 띠 ⑥16 닷컴 10년 막대 ⑦18 닷컴 꼭대기 → 지금 막대 ⑧19 되면 / 안 되면 — 모든 숫자 장면도 어두운 실사(under) 위
 #
@@ -225,33 +226,38 @@ scenes:
   width: 0.94
   subs: []
   narration: []
-# ── 06 그날 산 돈 1년 뒤(쇼츠 ①② 숫자와 같은 사실) ──
+# ── 06 [도식] 폭락일 11번 → 1년 뒤 수익률 막대(초록 9 · 1년 안 된 2개 점선) → 네 사람 아이콘 (v3) ──
 - type: hf
-  template: qddoc
+  template: qdyr
   era: past
   credit: ' '
   chapter: 1부 같은 돈 네 가지 방법
   bgv:
-  - {file: qd_mask_v, at: 0, rate: 0.6, dark: 0.35, credit: '영상: Engin_Akyurt, Pixabay'}
-  tags:
-  - {text: '2020.3.16 종가에 산 QLD · 1년 뒤 +223.7%', 'on': 1, offset: 0.8, y: 700}
-  - {text: '1년 지난 폭락일 9번 · 1년 뒤 플러스 9번', 'on': 1, offset: 4.0, y: 790}
+  - {file: qd_mask_v, at: 0, rate: 0.6, dark: 0.82, credit: '영상: Engin_Akyurt, Pixabay'}
+  hl_date: '2020-03-16'
+  bars: {'on': 1, offset: 0.4}
+  hl: {'on': 1, offset: 2.6}
+  big: {'on': 1, offset: 3.4}
+  people: {'on': 2, offset: 3.0}
   src: '그날 종가 → 365일 뒤 첫 거래일 종가 · 2026.11 두 번은 1년이 안 지나 제외(calc.py)'
   narration:
   - 그날 산 돈은 1년 뒤 223.7% 올라 있었어요. 1년이 지난 폭락일 9번은, 9번 중 9번 플러스였고요.
   - 그럼 폭락일만 기다렸다 산 사람이 제일 많이 벌었을까요? 이걸 확인하려고 네 사람을 세웠어요.
-# ── 07 실험 설계(실사 + 태그) ──
+# ── 07 [도식] 실험 설계: 1천만 원 지갑 → 2010~2026 타임라인 4줄 위 매수 시점(① 11점 · ② 198틱 · ③ 첫날 · ④ QQQ 같은 날) (v3) ──
 - type: hf
-  template: qddoc
+  template: qdplan
   era: past
   credit: ' '
   chapter: 1부 같은 돈 네 가지 방법
   bgv:
-  - {file: accountant_v, at: 0, rate: 0.7, dark: 0.7, credit: '영상: RainMeditateHub, Pixabay'}
-  tags:
-  - {text: '① 폭락일마다 11번 나눠서   ② 매달 같은 금액', 'on': 1, offset: 0.6, y: 610}
-  - {text: '③ 첫날 한 번에   ④ ①과 같은 날, QQQ(1배)로', 'on': 2, offset: 0.4, y: 700}
-  - {text: '1천만 원 · 2010.7.9 → 2026.12.31 · 환율 · 세금 · 수수료 제외', 'on': 3, offset: 0.4, y: 790, fs: 32}
+  - {file: accountant_v, at: 0, rate: 0.7, dark: 0.85, credit: '영상: RainMeditateHub, Pixabay'}
+  wallet: {'on': 1, offset: 0.2}
+  r1: {'on': 1, offset: 0.8}
+  r2: {'on': 1, offset: 3.2}
+  r3: {'on': 2, offset: 0.4}
+  r4: {'on': 2, offset: 3.0}
+  cond: '이자 0 · 환율 · 세금 · 수수료 제외 · 2010.7.9 → 2026.12.31'
+  cond_on: {'on': 3, offset: 0.4}
   src: '실험 규칙: 안 쓴 돈은 현금(이자 0 · 불리한 가정) · ①은 11번인 걸 미리 안다고 치고 11등분(유리한 가정) · ② 매달 첫 거래일 198번(calc.py strategy)'
   narration:
   - 첫 번째는 폭락일마다 11번 나눠 사는 사람, 두 번째는 매달 같은 돈을 넣는 사람이에요.
@@ -285,17 +291,18 @@ scenes:
   - 결과예요. 폭락일마다 물탄 사람은 약 9.7배. 썸네일 질문의 답이죠.
   - 그런데 매달 꼬박꼬박 산 사람은 15.9배, 첫날 한 번에 넣은 사람은 85.5배. 1천만 원이 8억 5천만 원이 됐어요.
   - 폭락일만 기다린 사람이, 세 방법 중 꼴찌였던 거예요.
-# ── 09 왜 꼴찌? 기다린 돈(실사 + 태그) ──
+# ── 09 [도식] 기다림: 아직 못 넣은 돈(회색 계단 면적) · 13개월 / 8년 6개월 괄호 · 2020년 이후 10조각 강조 (v3) ──
 - type: hf
-  template: qddoc
+  template: qdwait
   era: past
   credit: ' '
   chapter: 1부 같은 돈 네 가지 방법
   bgv:
-  - {file: clock_anxiety_v, at: 0, rate: 0.7, dark: 0.35, credit: '영상: kostkarubika005, Pixabay'}
-  tags:
-  - {text: '첫 폭락까지 13개월 · 두 번째까지 8년 6개월', 'on': 1, offset: 0.6, y: 700}
-  - {text: '11조각 중 10조각 = 2020년 이후에 투입', 'on': 2, offset: 0.3, y: 790}
+  - {file: clock_anxiety_v, at: 0, rate: 0.7, dark: 0.85, credit: '영상: kostkarubika005, Pixabay'}
+  area: {'on': 1, offset: 0.2}
+  b1: {'on': 1, offset: 1.4}
+  b2: {'on': 1, offset: 3.2}
+  late: {'on': 2, offset: 0.3}
   src: '2010.7.9 → 2011.8.8 · → 2020.2.27 · 폭락일 돈이 현금으로 기다린 기간 평균 11.3년(calc.py strategy.wait_years)'
   narration:
   - 이유는 기다림이에요. 첫 폭락까지 13개월, 두 번째 폭락까지는 8년 반이 걸렸어요.
@@ -312,17 +319,17 @@ scenes:
   width: 0.94
   subs: []
   narration: []
-# ── 09b 2011 한 번이 64%(실사 + 태그 · 숫자 장면 아님) ──
+# ── 09b [도식] 11번 산 돈 각각의 지금 배수 막대(2011만 거대) → 도넛 64% → 2011 막대가 사라지며 9.7배 → 3.9배 (v3) ──
 - type: hf
-  template: qddoc
+  template: qdshare
   era: past
   credit: ' '
   chapter: 1부 같은 돈 네 가지 방법
   bgv:
-  - {file: ap_typing_v, at: 0, rate: 0.6, dark: 0.45, credit: '영상: Natures_Embrace, Pixabay'}
-  tags:
-  - {text: '2011.8.8 한 번 · 68.2배 · ① 합계의 64%', 'on': 1, offset: 1.0, y: 700}
-  - {text: '2011년 빼면 · 3.9배', 'on': 2, offset: 0.3, y: 790}
+  - {file: ap_typing_v, at: 0, rate: 0.6, dark: 0.85, credit: '영상: Natures_Embrace, Pixabay'}
+  bars: {'on': 1, offset: 0.2}
+  donut: {'on': 1, offset: 3.4}
+  drop: {'on': 2, offset: 0.2}
   src: '2011.8.8 1.079달러 → 73.58달러 = 68.18배 · ① 합계의 63.7% · 2011 빼고 10등분 = 3.88배(calc.py dca · strategy.real.QLD_crash_ex2011)'
   narration:
   - 그나마 9.7배도, 2011년 8월 그날 한 번이 68배를 내며 64%를 혼자 만들었어요.

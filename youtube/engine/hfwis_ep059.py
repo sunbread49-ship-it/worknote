@@ -390,6 +390,250 @@ def t_qddots(v, th, dur):
 
 
 TEMPLATES.update({"qddots": t_qddots, "qdbars": t_qdbars, "qdphoto": t_qdphoto, "qddoc": t_qddoc, "qdpart": t_qdpart, "qdtrace": t_qdtrace, "qdfork": t_qdfork})
+
+
+# ── 1/1 v3 (사용자: 장면 06 · 07 · 09 · 11 '글 말고 데이터화 · 도식화') ─────────────────
+_RES = {}
+
+
+def _res():
+    if not _RES:
+        _RES.update(json.loads((ROOT / "episodes/ep059_qld_crash_day/data/result.json").read_text()))
+    return _RES
+
+
+def _T(v, k, dflt=1.0):
+    d = v.get(k) or {}
+    return d.get("T", dflt) if isinstance(d, dict) else dflt
+
+
+def _short(d):
+    y, m, _ = d.split("-")
+    return f"{y[2:]}.{int(m)}"
+
+
+def _person(x, y, col="#fff", s=1.0, lab=""):
+    """흰 선 사람 아이콘(머리 원 + 어깨 호) — 위즈덤 톤 선화"""
+    r = 30 * s
+    return (f'<g transform="translate({x},{y})" fill="none" stroke="{col}" stroke-width="{5 * s:.1f}" stroke-linecap="round">'
+            f'<circle cx="0" cy="{-r * 2.2:.0f}" r="{r:.0f}"/>'
+            f'<path d="M{-r * 1.9:.0f},{r * 1.6:.0f} C{-r * 1.9:.0f},{-r * .4:.0f} {r * 1.9:.0f},{-r * .4:.0f} {r * 1.9:.0f},{r * 1.6:.0f}"/></g>'
+            + (f'<text x="{x}" y="{y + r * 3.0:.0f}" fill="{col}" font-size="{int(34 * s)}" font-family="Q59M" text-anchor="middle">{_esc(lab)}</text>' if lab else ""))
+
+
+def t_qdyr(v, th, dur):
+    """06 폭락일 11번 → 1년 뒤 수익률 세로 막대(초록 9 · 1년 안 된 2026.11 두 개는 점선 빈칸) → 네 사람 아이콘"""
+    rows = _res()["rows"]
+    X0, X1, BASE, TOP = 200, 1260, 760, 330
+    n = len(rows)
+    bw, gap = 64, (X1 - X0) / n
+    mx = max(r["QLD_1y"] or 0 for r in rows)
+    Tb, Th, Tp = _T(v, "bars", .6), _T(v, "hl", 3.0), _T(v, "people", 8.0)
+    svg, js = "", ""
+    svg += f'<line x1="{X0 - 30}" x2="{X1}" y1="{BASE}" y2="{BASE}" stroke="rgba(238,243,240,.5)" stroke-width="3"/>'
+    svg += f'<text x="{X0 - 30}" y="200" fill="rgba(255,255,255,.8)" font-size="32" font-family="Q59M">폭락일 종가에 산 QLD · 1년 뒤 수익률</text>'
+    for i, r in enumerate(rows):
+        cx = X0 + gap * i + gap / 2
+        val = r["QLD_1y"]
+        lab = _short(r["date"])
+        svg += f'<text x="{cx:.0f}" y="{BASE + 44}" fill="rgba(238,243,240,.75)" font-size="26" font-family="Q59M" text-anchor="middle">{lab}</text>'
+        if val is None:
+            svg += (f'<rect id="yb{i}" x="{cx - bw / 2:.0f}" y="{BASE - 90}" width="{bw}" height="90" fill="none" stroke="rgba(238,243,240,.55)" '
+                    f'stroke-width="3" stroke-dasharray="8 8" opacity="0"/>'
+                    f'<text id="yq{i}" x="{cx:.0f}" y="{BASE - 110}" fill="rgba(238,243,240,.7)" font-size="26" font-family="Q59M" text-anchor="middle" opacity="0">1년 전</text>')
+            js += f'tl.to(["#yb{i}","#yq{i}"],{{opacity:1,duration:.3}},{Tb + i * .22:.3f});\n'
+            continue
+        h = (BASE - TOP) * val / mx
+        hl = r["date"] == v.get("hl_date", "2020-03-16")
+        col = AMB if hl else GRN
+        svg += f'<rect id="yb{i}" x="{cx - bw / 2:.0f}" y="{BASE}" width="{bw}" height="0" rx="4" fill="{col}"/>'
+        js += f'tl.to("#yb{i}",{{attr:{{y:{BASE - h:.1f},height:{h:.1f}}},duration:.45,ease:"power2.out"}},{Tb + i * .22:.3f});\n'
+        if hl:
+            svg += (f'<text id="yl{i}" x="{cx:.0f}" y="{BASE - h - 22:.0f}" fill="{AMB}" font-size="58" font-family="Q59D" text-anchor="middle" opacity="0">'
+                    f'+{val:.1f}%</text>')
+            js += _fade(f"yl{i}", Th, None, .35)
+    plus = sum(1 for r in rows if (r["QLD_1y"] or 0) > 0)
+    n1 = sum(1 for r in rows if r["QLD_1y"] is not None)
+    big = (f'<div id="ybig" class="abs" style="left:1330px;top:380px;opacity:0;{SH}">'
+           f'<div style="{M};font-size:34px;color:rgba(255,255,255,.85)">1년 뒤 플러스</div>'
+           f'<div class="w59" style="font-size:104px;color:{GRN}">{n1}번 중 {plus}번</div></div>')
+    js += _fade("ybig", _T(v, "big", 5.0), Tp - .2, .4)
+    # 네 사람
+    ppl = "".join(_person(560 + k * 270, 560, lab=l) for k, l in enumerate(("① 폭락일마다", "② 매달", "③ 첫날 한 번에", "④ QQQ")))
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.55)"></div>'
+            f'<div id="ych" class="abs" style="inset:0"><svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>{big}</div>'
+            f'<div id="ypp" class="abs" style="inset:0;opacity:0"><svg class="abs" style="left:0;top:0" width="1920" height="1080">{ppl}</svg>'
+            f'<div class="abs w59" style="left:0;right:0;top:250px;text-align:center;font-size:64px;color:#fff;{SH}">같은 1천만 원, 네 사람</div></div>')
+    js += (f'tl.to("#ych",{{opacity:.06,duration:.5}},{Tp:.3f});\n'
+           f'tl.to("#ypp",{{opacity:1,duration:.5}},{Tp + .2:.3f});\n')
+    return _wrap(v, body, js)
+
+
+def _tx(d, X0, X1, d0="2010-07-09", d1="2026-12-31"):
+    return X0 + (X1 - X0) * (_yr(d) - _yr(d0)) / (_yr(d1) - _yr(d0))
+
+
+def _axis(X0, X1, y, years=(2011, 2014, 2017, 2020, 2023, 2026)):
+    out = f'<line x1="{X0}" x2="{X1}" y1="{y}" y2="{y}" stroke="rgba(238,243,240,.45)" stroke-width="2"/>'
+    for yy in years:
+        x = _tx(f"{yy}-01-01", X0, X1)
+        out += (f'<line x1="{x:.0f}" x2="{x:.0f}" y1="{y}" y2="{y + 10}" stroke="rgba(238,243,240,.45)" stroke-width="2"/>'
+                f'<text x="{x:.0f}" y="{y + 42}" fill="rgba(238,243,240,.75)" font-size="26" font-family="Q59M" text-anchor="middle">{yy}</text>')
+    return out
+
+
+def _wallet(x, y, lab):
+    return (f'<g transform="translate({x},{y})" fill="none" stroke="{AMB}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="-70" y="-46" width="140" height="92" rx="14"/><path d="M30,-14 h40 v28 h-40 a14,14 0 0 1 0,-28z"/>'
+            f'<circle cx="42" cy="0" r="5" fill="{AMB}"/></g>'
+            f'<text x="{x + 100}" y="{y + 18}" fill="#fff" font-size="52" font-family="Q59D">{_esc(lab)}</text>')
+
+
+def t_qdplan(v, th, dur):
+    """07 실험 설계 — 2010→2026 타임라인 4줄 · 네 사람의 매수 시점(① 폭락일 11점 · ② 매달 198틱 · ③ 첫날 한 점 · ④ QQQ 같은 날) · 1천만 원 지갑이 나뉨"""
+    res = _res()
+    crash = [e[0] for e in res["dca"]["each"]]
+    import csv as _csv
+    q = [r["date"] for r in _csv.DictReader(open(ROOT / "episodes/ep059_qld_crash_day/data/QLD.csv"))]
+    months, seen = [], set()
+    for d in q:
+        if d[:7] not in seen:
+            seen.add(d[:7])
+            months.append(d)
+    X0, X1 = 640, 1760
+    rows = [("① 폭락일마다", "÷11", [(d, 14) for d in crash], RED),
+            ("② 매달", f"÷{len(months)}", [(d, 0) for d in months], TXT),
+            ("③ 첫날 한 번에", "한 번에", [(q[0], 20)], AMB),
+            ("④ QQQ 같은 날", "÷11", [(d, 14) for d in crash], BLU)]
+    Y = [380, 500, 620, 740]
+    svg, js = "", ""
+    svg += _wallet(230, 230, "1천만 원")
+    js_w = _T(v, "wallet", .3)
+    svg = f'<g id="pw" opacity="0">{svg}</g>'
+    js += f'tl.to("#pw",{{opacity:1,duration:.4}},{js_w:.3f});\n'
+    for k, (name, share, pts, col) in enumerate(rows):
+        y = Y[k]
+        T = _T(v, f"r{k + 1}", 1.0 + k)
+        g = (f'<text x="120" y="{y + 12}" fill="#fff" font-size="38" font-family="Q59D">{_esc(name)}</text>'
+             f'<text x="{X0 - 30}" y="{y + 12}" fill="{AMB}" font-size="32" font-family="Q59M" text-anchor="end">{share}</text>'
+             f'<line x1="{X0}" x2="{X1}" y1="{y}" y2="{y}" stroke="rgba(238,243,240,.35)" stroke-width="2"/>')
+        for d, r in pts:
+            x = _tx(d, X0, X1)
+            if r == 0:
+                g += f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y - 16}" y2="{y + 16}" stroke="{col}" stroke-width="2.4" opacity=".8"/>'
+            else:
+                g += f'<circle cx="{x:.1f}" cy="{y}" r="{r}" fill="{col}" stroke="#070B0A" stroke-width="3"/>'
+        svg += f'<g id="pr{k}" opacity="0">{g}</g>'
+        js += f'tl.to("#pr{k}",{{opacity:1,duration:.4}},{T:.3f});\n'
+    svg += (f'<text id="pcond" x="330" y="310" fill="rgba(238,243,240,.85)" font-size="30" font-family="Q59M" opacity="0">'
+            f'{_esc(v.get("cond", ""))}</text>')
+    js += _fade("pcond", _T(v, "cond_on", 9.0), None, .4)
+    svg += f'<g id="pax" opacity="0">{_axis(X0, X1, 800)}</g>'
+    js += f'tl.to("#pax",{{opacity:1,duration:.4}},{_T(v, "r1", 1.0):.3f});\n'
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>'
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>')
+    b, j = _tag(v)
+    return _wrap(v, body + b, js + j)
+
+
+def t_qdwait(v, th, dur):
+    """09 기다림 — 11조각 중 아직 안 넣은 돈(회색 계단 면적)이 폭락일마다 한 칸씩 줄어듦 · 13개월 / 8년 6개월 괄호 · 2020년 이후 10조각 강조"""
+    crash = [e[0] for e in _res()["dca"]["each"]]
+    X0, X1, BASE, TOP = 200, 1720, 760, 330
+    n = len(crash)
+    u = (BASE - TOP) / n
+    # 계단: 시작 11칸 → 각 폭락일마다 1칸 감소
+    pts = [(X0, TOP)]
+    left = n
+    for d in crash:
+        x = _tx(d, X0, X1)
+        pts += [(x, BASE - left * u), (x, BASE - (left - 1) * u)]
+        left -= 1
+    poly = f"M{X0},{BASE} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts) + f" L{_tx(crash[-1], X0, X1):.1f},{BASE} Z"
+    svg = (f'<text x="{X0}" y="190" fill="rgba(255,255,255,.8)" font-size="32" font-family="Q59M">① 폭락일마다 · 아직 못 넣고 현금으로 기다리는 돈(11조각)</text>'
+           f'<clipPath id="wc"><rect id="wcr" x="0" y="0" width="0" height="1080"/></clipPath>'
+           f'<path d="{poly}" fill="rgba(154,168,162,.42)" stroke="rgba(238,243,240,.8)" stroke-width="3" clip-path="url(#wc)"/>'
+           + _axis(X0, X1, BASE))
+    for i in range(1, n):
+        svg += f'<line x1="{X0}" x2="{X1}" y1="{BASE - i * u:.1f}" y2="{BASE - i * u:.1f}" stroke="rgba(238,243,240,.07)" stroke-width="1"/>'
+    js = f'tl.to("#wcr",{{attr:{{width:{X1 + 10}}},duration:2.6,ease:"none"}},{_T(v, "area", .4):.3f});\n'
+    body2 = ""
+    for i, d in enumerate(crash):
+        x = _tx(d, X0, X1)
+        body2 += f'<div id="wd{i}" class="abs" style="left:{x - 11:.0f}px;top:{BASE - 11}px;width:22px;height:22px;border-radius:11px;background:{RED};border:3px solid #fff;opacity:0"></div>'
+        js += f'tl.to("#wd{i}",{{opacity:1,duration:.2}},{_T(v, "area", .4) + 2.6 * (x - X0) / (X1 - X0):.3f});\n'
+    # 괄호 두 개
+    a0, a1, a2 = X0, _tx(crash[0], X0, X1), _tx(crash[1], X0, X1)
+    for k, (xa, xb, lab, T) in enumerate(((a0, a1, "13개월", _T(v, "b1", 1.0)), (a1, a2, "8년 6개월", _T(v, "b2", 2.5)))):
+        yb = TOP - 10
+        body2 += (f'<div id="wb{k}" class="abs" style="left:{xa:.0f}px;top:{yb}px;width:{xb - xa:.0f}px;height:26px;border:4px solid {AMB};border-bottom:none;opacity:0"></div>'
+                  f'<div id="wbl{k}" class="abs w59" style="left:{(xa - 20 if k == 0 else (xa + xb) / 2 - 300):.0f}px;width:600px;text-align:{"left" if k == 0 else "center"};top:{yb - 96}px;font-size:{70 if k else 54}px;color:{AMB};opacity:0;{SH}">{lab}</div>')
+        js += _fade(f"wb{k}", T, None, .3) + _fade(f"wbl{k}", T + .1, None, .3)
+    # 2020년 이후 10조각 강조
+    xs = _tx("2020-01-01", X0, X1)
+    body2 += (f'<div id="wh" class="abs" style="left:{xs:.0f}px;top:{TOP - 20}px;width:{X1 - xs:.0f}px;height:{BASE - TOP + 20}px;'
+              f'background:rgba(255,197,61,.12);border-left:4px dashed {AMB};opacity:0"></div>'
+              f'<div id="whl" class="abs" style="left:{xs + 30:.0f}px;top:{TOP + 30}px;opacity:0;{SH}">'
+              f'<div style="{M};font-size:32px;color:rgba(255,255,255,.85)">2020년 이후에 들어간 돈</div>'
+              f'<div class="w59" style="font-size:96px;color:{AMB}">11조각 중 10</div></div>')
+    js += _fade("wh", _T(v, "late", 6.0), None, .4) + _fade("whl", _T(v, "late", 6.0) + .2, None, .4)
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>'
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + body2)
+    return _wrap(v, body, js)
+
+
+def t_qdshare(v, th, dur):
+    """11 기여도 — 11번 산 돈 각각의 지금 배수(2011 하나만 거대) → 도넛 64% → 2011 막대가 사라지며 평균 9.7배 → 3.9배"""
+    dca = _res()["dca"]
+    each = dca["each"]
+    X0, X1, BASE, TOP = 160, 1060, 760, 300
+    gap = (X1 - X0) / len(each)
+    bw = 52
+    mx = max(m for *_, m in each)
+    Tb, Td, Tx = _T(v, "bars", .5), _T(v, "donut", 3.0), _T(v, "drop", 7.0)
+    svg = (f'<text x="{X0}" y="200" fill="rgba(255,255,255,.8)" font-size="32" font-family="Q59M">① 11번 산 돈 · 각각 지금 몇 배?</text>'
+           f'<line x1="{X0 - 20}" x2="{X1}" y1="{BASE}" y2="{BASE}" stroke="rgba(238,243,240,.5)" stroke-width="3"/>')
+    js = ""
+    for i, (d, _, m) in enumerate(each):
+        cx = X0 + gap * i + gap / 2
+        h = max(4, (BASE - TOP) * m / mx)
+        big = i == 0
+        col = AMB if big else "rgba(238,243,240,.6)"
+        svg += (f'<rect id="sb{i}" x="{cx - bw / 2:.0f}" y="{BASE}" width="{bw}" height="0" rx="4" fill="{col}"/>'
+                f'<text x="{cx:.0f}" y="{BASE + 40}" fill="rgba(238,243,240,.75)" font-size="24" font-family="Q59M" text-anchor="middle">{_short(d)}</text>')
+        js += f'tl.to("#sb{i}",{{attr:{{y:{BASE - h:.1f},height:{h:.1f}}},duration:.5,ease:"power2.out"}},{Tb + i * .12:.3f});\n'
+        if big:
+            svg += f'<text id="sl0" x="{cx + 40:.0f}" y="{BASE - h + 50:.0f}" fill="{AMB}" font-size="60" font-family="Q59D" opacity="0">{m:.1f}배</text>'
+            js += _fade("sl0", Tb + .5, Tx, .3)
+            js += f'tl.to("#sb0",{{attr:{{y:{BASE},height:0}},duration:.7,ease:"power2.in"}},{Tx:.3f});\n'
+        else:
+            svg += f'<text x="{cx:.0f}" y="{BASE - h - 14:.0f}" fill="rgba(238,243,240,.8)" font-size="24" font-family="Q59M" text-anchor="middle" class="sm" opacity="0">{m:.1f}</text>'
+    js += f'tl.to(".sm",{{opacity:1,duration:.3}},{Tb + 1.6:.3f});\n'
+    # 도넛(오른쪽)
+    cx, cy, R = 1470, 480, 150
+    C = 2 * 3.14159265 * R
+    sh = dca["share2011"]
+    svg += (f'<g id="dn" opacity="0"><circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="rgba(238,243,240,.25)" stroke-width="56"/>'
+            f'<circle id="dna" cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{AMB}" stroke-width="56" stroke-dasharray="{C:.1f}" stroke-dashoffset="{C:.1f}" '
+            f'transform="rotate(-90 {cx} {cy})"/>'
+            f'<text x="{cx}" y="{cy + 30}" fill="{AMB}" font-size="92" font-family="Q59D" text-anchor="middle">{sh:.0f}%</text>'
+            f'<text x="{cx}" y="{cy + R + 90}" fill="rgba(255,255,255,.85)" font-size="32" font-family="Q59M" text-anchor="middle">전체 결과 중 2011년 한 번의 몫</text></g>')
+    js += (f'tl.to("#dn",{{opacity:1,duration:.4}},{Td:.3f});\n'
+           f'tl.to("#dna",{{attr:{{"stroke-dashoffset":{C * (1 - sh / 100):.1f}}},duration:1.0,ease:"power2.out"}},{Td + .2:.3f});\n'
+           f'tl.to("#dn",{{opacity:0,duration:.4}},{Tx - .2:.3f});\n')
+    # 2011 빼면
+    body2 = (f'<div id="sx" class="abs" style="left:1230px;top:330px;width:560px;text-align:center;opacity:0;{SH}">'
+             f'<div style="{M};font-size:36px;color:rgba(255,255,255,.85)">2011년 빼면 · 평균</div>'
+             f'<div class="w59" style="font-size:60px;color:rgba(238,243,240,.55);text-decoration:line-through;margin-top:14px">{dca["mul"]:.1f}배</div>'
+             f'<div class="w59" style="font-size:150px;color:{AMB};line-height:1.05">{dca["ex2011"]:.1f}배</div></div>')
+    js += _fade("sx", Tx + .4, None, .4)
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>'
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + body2)
+    return _wrap(v, body, js)
+
+
+TEMPLATES.update({"qdyr": t_qdyr, "qdplan": t_qdplan, "qdwait": t_qdwait, "qdshare": t_qdshare})
+P59 = P59 + ("qdyr", "qdplan", "qdwait", "qdshare")
 SFX.update({k: [] for k in P59})
 
 from .hfscene import HFScene as _HF  # noqa: E402
