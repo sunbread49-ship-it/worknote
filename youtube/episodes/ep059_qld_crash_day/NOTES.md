@@ -1,4 +1,4 @@
-# ep059 QLD 하루 폭락 날 산 ○번, 1년 뒤 · 3년 뒤 — 1/5(화) 롱폼(12/28 넷플릭스와 자리 바꿈 · 초안 1/1) (썸네일 단계 · 드래프트 전)
+# ep059 QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배? — 1/5(화) 17:50 롱폼 (1/1 초안 드래프트 완료 · 사용자 OK 대기 · 전용 쇼츠 2편 비공개 업로드 · 큐 완료)
 
 - 주제 승인: COMPETITORS.md 2026-12-28 절 추천(원래 공식 '하루 −10% 날 산 ○번' + 주인공 QLD).
 - 숫자: `fetch.py`(네이버 해외 차트 API 일봉 → data/*.csv) → `calc.py` → data/result.json. data/*.csv · result.json은 다시 만들 수 있어 커밋 안 함.
@@ -17,3 +17,21 @@
 - 핵심 숫자: 하루 −10% 이하 11번(2010-07 ~ 2026-12-24) · 같은 금액씩 물탔다면 지금 ≈10.3배(달러 수익률 · 환율 · 세금 · 수수료 제외) · 2011년 한 번이 결과의 대부분(1천만 원 → 약 7.2억) → 영상 반전 · 2011 빼도 ≈4.1배
 - 제목 1등: QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배? (16년 직접 돌려봄)
 - 예비: ① QLD 물타기, 16년 동안 폭락할 때마다 샀다면 결과는? ② 무서울 때마다 QLD 샀다면, 16년 뒤 결과는? (11번 직접 돌려봄)
+
+## 1/1 초안 (12/31 미국 종가 재계산 · 음성 없음)
+- 재계산: 하루 −10% 이하 **11번 그대로**(12/24 이후 새 폭락일 없음) · 물타기 **≈10.3배 → ≈9.7배**(9.73 · QLD 12/24 77.81 → 12/31 73.58달러) · 2011 한 번 68.2배 = 63.7% · 1천만 원 → 약 6억 8천만 원 · 2011 빼면 3.9배
+  - 진짜 낙폭(그때까지 최고 종가 기준): 2020 −51.7% · 2022 −63.8% · 2025 −42.3%(12/28 메모의 −41.8%는 2025.2.18 고점 기준) · 지금 10.6 꼭대기 대비 −27.0% · QQQ −12.8%
+  - calc.py에 dca · drawdown 절 추가(result.json) · 썸네일 A/B/C 다시 생성(A 모자이크 속 값 9.7배 · C 차트 12/31까지) → worknote/morning_1206/0105_초안/
+- episode.yaml: style wisdom · wis_big · 시각 콘셉트 '응급실 심전도 모니터'(engine/hfwis_ep059.py qd*) · 가이드 길이 5:40 · 숫자 장면 4곳 · 실사 배경 원음 제외 시간의 약 94%(숫자 장면 under 빼도 약 63%)
+  - 훅 ① 0:00 썸네일 A + 2026.11 두 번 · −27% / 훅 ② 1:37~2:42 '함정' → 합성 1985~2010 58번 중 25번 · 진짜 낙폭 막대
+- 원음 클립 5개 = 자리표시(clip_slots.py · googlevideo 다운로드 불가) — 링크 · 구간 후보(받은 뒤 받아쓰기로 확정):
+  - Q1 CNBC 'Stocks halted for 15 minutes at open after S&P 500 drops 7%' https://www.youtube.com/watch?v=HPuN9RYin-M 0:00~0:18(2020.3 어느 날인지 확인) · 대안 https://www.youtube.com/watch?v=ktUpRZVIDNM
+  - Q2 Channel 10 'On this day 15th April 2000 Wall Street stockmarket crash' https://www.youtube.com/watch?v=m2_4UQcThlU 0:00~0:18
+  - Q3 CNBC 'Market sell-off: Stocks sink on hotter-than-expected CPI report'(2022.9.13) https://www.youtube.com/watch?v=c0p3VaNH8uY 0:00~0:16
+  - Q4 CBS News 'S&P head details U.S. credit rating downgrade'(2011.8) https://www.youtube.com/watch?v=_2WjdtclQJI 0:00~0:16
+  - Q5 Big Think 'Daniel Kahneman: Why We Make Bad Decisions About Money' https://www.youtube.com/watch?v=Kpev-Lb0EAg 손실 회피 구간(받은 뒤 확정)
+  - (예비) 2025.4.2 관세 발표 NBC Montana https://www.youtube.com/watch?v=TVE3HyaBqIM
+- 전용 쇼츠(shorts30/ep059_qld_crash_day.py · 예고편형 · Puck 1.12배): ① 4s44qSfud-0 '11번 물탔다면 지금 ?배' 2027-01-05 18:20 · ② 5fyGBGNMskw '닷컴 때 58번 중 ?번' 2027-01-06 21:20 (비공개 · publish_queue 등록 · 롱폼 링크는 롱폼 업로드 뒤 fix_links)
+- 고정 댓글: tools/long_pin.py ASK['ep059_qld_crash_day'](되면 vs 안 되면 + 확인할 숫자)
+- 롱폼 TTS 예상 요청 약 25건(19장면 · chunk 2 · 재녹음 여유 포함 30건 안쪽) — 사용자 OK 전 TTS · 렌더 · 업로드 금지
+- 남은 일: 사용자 OK → 원음 클립 드라이브 → 자르기 · 자막 → SEC 경고 제목 원문 대조 → TTS · 렌더 · 비공개 업로드(D-2 = 1/3)

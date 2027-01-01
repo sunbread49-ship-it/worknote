@@ -1,5 +1,5 @@
-"""ep059 QLD 하루 폭락 날 산 ○번, 1년 뒤 · 3년 뒤 (1/16(토)) — 썸네일 A · B · C (드래프트 전 · 썸네일 먼저)
-숫자 출처 = episodes/ep059_qld_crash_day/data/result.json (calc.py · 네이버 해외 차트 API 일봉 2010-07-09 ~ 2026-12-24)
+"""ep059 QLD 폭락일 (1/5(화) 롱폼 · 1/1 초안) — 썸네일 A · B · C (드래프트 전 · 썸네일 먼저)
+숫자 출처 = episodes/ep059_qld_crash_day/data/result.json (calc.py · 네이버 해외 차트 API 일봉 2010-07-09 ~ 2026-12-31 · 1/1 재계산: 11번 그대로 · ≈9.7배)
   A 증거형   : 어두운 바탕 · 표 2행 × 2열 · '1년 뒤 플러스' 칸 가림(실제 값 9번 — 1년이 지난 폭락일 9번 중) · 빨간 손그림 '?'
   B 한 방 공개: 나스닥 마켓사이트 실사 꽉 채움 · 'QLD 하루에 −24%'(2020-03-16 QLD 하루 −24.3% · 공개) + 아래 거대한 '이날 샀다면?' (12/28 수정)
   C 밝은 손그림: 흰 모눈종이 · 거대한 빨강 'QLD' · 2020.1 ~ 2020.3.16 QLD 실제 모양 손그림 + 폭락일 점 4개 · 그 뒤 1년은 빈칸 + 빨간 동그라미 '?'
@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 EPD = ROOT / "episodes/ep059_qld_crash_day"
 RES = json.loads((EPD / "data/result.json").read_text())
-OUT = Path("/home/user/worknote/morning_1206/0116_QLD_초안")
+OUT = Path("/home/user/worknote/morning_1206/0105_초안")
 SR = (200, 20, 26)
 HL = (255, 236, 60)   # 노란 형광펜
 
@@ -34,7 +34,7 @@ def mul_now():
 
 
 def A():
-    """증거형(12/28 v4): 'QLD 폭락할 때마다 물탄 사람, 지금 얼마?' · 표 '물탄 횟수 11번 | 지금 ?배'(실제 ≈10.3배 · 가림)
+    """증거형(12/28 v4): 'QLD 폭락할 때마다 물탄 사람, 지금 얼마?' · 표 '물탄 횟수 11번 | 지금 ?배'(12/31 종가 ≈9.7배 · 가림)
     사용자: 시드(1천만 원 등)는 사람마다 달라서 빼고 배수로"""
     days, mul = mul_now()
     im = Image.new("RGB", (W, H), (22, 22, 24))
@@ -148,7 +148,7 @@ def compare_sheet(paths, out):
     tiles = [Image.open(p).convert("RGB") for p in paths]
     sh = Image.new("RGB", (1280 * 3 + gap * 4, 110 + 720 + 80 + 180 + 90), (245, 245, 245))
     d = ImageDraw.Draw(sh)
-    d.text((gap, 30), "1/16 QLD 폭락일 · 썸네일 A · B · C (위 1280 원본 · 아래 휴대폰 320x180)", font=font(F_BIG, 52), fill=BLK)
+    d.text((gap, 30), "1/5 QLD 폭락일 · 썸네일 A · B · C (위 1280 원본 · 아래 휴대폰 320x180)", font=font(F_BIG, 52), fill=BLK)
     for i, t in enumerate(tiles):
         x = gap + i * (1280 + gap)
         sh.paste(t, (x, 110))

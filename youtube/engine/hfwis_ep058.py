@@ -454,3 +454,4 @@ if not getattr(_HF, "_ep058", False):
 
     _HF._vars = _vars_n58
     _HF._ep058 = True
+from . import hfwis_ep059  # noqa: E402,F401  1/1 ep059 QLD 폭락일(응급실 심전도 모니터 qd*)

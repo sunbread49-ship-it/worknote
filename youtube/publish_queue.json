@@ -3213,6 +3213,13 @@
   "done": null
  },
  {
+  "channel": "stock",
+  "id": "4s44qSfud-0",
+  "at": "2027-01-05T18:20",
+  "note": "ep059_qld_crash_day 전용쇼츠1",
+  "done": null
+ },
+ {
   "channel": "science",
   "id": "ecagKeNEWxg",
   "at": "2027-01-05T21:20",
@@ -3231,6 +3238,13 @@
   "id": "xd6v0g9bRo0",
   "at": "2027-01-06T21:20",
   "note": "sci36_networth_rank 전용쇼츠2",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "5fyGBGNMskw",
+  "at": "2027-01-06T21:20",
+  "note": "ep059_qld_crash_day 전용쇼츠2",
   "done": null
  },
  {

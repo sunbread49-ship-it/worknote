@@ -1,5 +1,5 @@
-"""ep059 QLD 하루 폭락 날 산 ○번, 1년 뒤 · 3년 뒤 (1/16(토) 롱폼 · 썸네일 단계) — 숫자는 전부 여기서 → data/result.json
-데이터: data/QLD · QQQ · TQQQ · NDX.csv = 네이버 해외 차트 API(api.stock.naver.com · fetch.py · 2010-07-09 ~ 2026-12-24 · 분할 반영 종가)
+"""ep059 QLD 하루 폭락 날 산 ○번, 1년 뒤 · 3년 뒤 (1/5(화) 롱폼 · 1/1 초안) — 숫자는 전부 여기서 → data/result.json
+데이터: data/QLD · QQQ · TQQQ · NDX.csv = 네이버 해외 차트 API(api.stock.naver.com · fetch.py · 2010-07-09 ~ 2026-12-31 · 분할 반영 종가)
   네이버 일봉은 2010-07-09부터라 그 전(1985-10 ~ 2010-07-08)은 assets/data/ndx_daily.csv(나스닥100 지수 일봉)로 QQQ · QLD · TQQQ를 합성(참고용)
 기준: QLD 종가 기준 하루 −10% 이하인 날(실제 QLD · 11번 → 5번 이상이라 기본 기준 그대로). 그날 종가에 산다.
 1년 뒤 · 3년 뒤 = 그날 + 365일 / + 1,095일 뒤 첫 거래일 종가. 중간 최대 낙폭 = 산 날 종가 대비 그 기간 가장 낮은 종가.
@@ -91,6 +91,25 @@ res["synthetic"] = dict(rule="합성 QLD(나스닥100 지수 × 2) 하루 −10%
 # 3) 전체(합성 + 실제)
 allrows = srows + rows
 res["all"] = dict(n=len(allrows), sum={t: summary(allrows, t) for t in syn})
+
+# 4) 같은 금액씩 물타기(하루 −10% 날마다 같은 금액 · 마지막 종가 기준 · 달러 수익률 · 환율 · 세금 · 수수료 제외)
+q = real["QLD"]
+now = float(q.iloc[-1])
+mul = [(str(d.date()), round(float(q[d]), 3), round(now / float(q[d]), 2)) for d in days]
+tot = sum(m for *_, m in mul)
+res["dca"] = dict(last=str(last.date()), last_close=now, each=mul, mul=round(tot / len(mul), 2),
+                  ex2011=round((tot - mul[0][2]) / (len(mul) - 1), 2), share2011=round(mul[0][2] / tot * 100, 1),
+                  won_2011_10m=round(mul[0][2] * 1000, 0))  # 1천만 원 → 만 원 단위
+# 5) 실제 QLD 고점 대비 최대 낙폭(그때까지의 최고 종가 기준)
+peak = q.cummax()
+dd = {}
+for a, b in (("2020-01-01", "2020-12-31"), ("2021-11-01", "2023-01-31"), ("2025-01-01", "2025-06-30"), ("2026-09-01", str(last.date()))):
+    x = (q[a:b] / peak[a:b] - 1)
+    lo = x.idxmin()
+    pk = q[:lo][q[:lo] == peak[lo]].index[-1]
+    dd[a[:4]] = dict(mdd=round(float(x.min()) * 100, 1), peak=str(pk.date()), low=str(lo.date()))
+dd["now"] = dict(from_peak=round((now / float(q.max()) - 1) * 100, 1), peak=str(q.idxmax().date()))
+res["drawdown"] = dd
 (H / "data/result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 
 print(res["rule"], res["data"], "폭락일", res["n"], "폭락장", len(ep))
@@ -103,3 +122,5 @@ for t in syn:
     print("합성", t, {k: v for k, v in res["synthetic"]["sum"][t].items() if k != "minus_1y"}, len(res["synthetic"]["sum"][t]["minus_1y"]))
 for t in syn:
     print("전체", t, {k: v for k, v in res["all"]["sum"][t].items() if k != "minus_1y"})
+print("물타기", {k: v for k, v in res["dca"].items() if k != "each"})
+print("낙폭", res["drawdown"])
