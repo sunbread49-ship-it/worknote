@@ -1,0 +1,17 @@
+__pycache__/
+_work/
+_render/
+img/
+img_fix/
+img_old/
+tts_cache/
+voice_test/
+voice/
+*.log
+preview/*.png
+stt_words_cache.json
+takes_small.json
+voice_map.json
+timing.json
+ref/*.png
+thumb/*.png
