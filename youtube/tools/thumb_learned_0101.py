@@ -2,8 +2,8 @@
 (THUMB_PATTERNS.md '1/1 월간 아웃라이어 패턴 10가지' · '12/28 사용자 수정' · '12/25 피드백' · '12/20 주어는 탁')
 숫자 출처 = 각 편 data/result.json 만(없는 숫자 X · 가린 칸에도 실제 값을 그린 뒤 모자이크)
   업종 A 증거형 : 어두운 바탕 · 2행×2열 '1등만 산 사람 7,655만 | 코스피만 산 사람 ?(1억 2,623만)' — 04 · 03 · 02
-  업종 B 한 방  : 크레인 실사(옅게) · '1등 업종 따라 샀더니' + 거대 '14년 손해'(2011~2024 원금 5천만 아래) — 05 · 08 · 04
-  업종 C 손그림 : 줄 공책 · 2026 업종 8개 손 막대(1등 건설 ~ 꼴찌 기계장비) + '다음 해 ?등'(지난 16번 평균 4.6등) — 01 · 03
+  업종 B 한 방  : 어두운 바탕 실제 잔액 선 vs 원금 점선 · '1등 업종주 따라 샀더니' + 거대 '14년 손해'(2011~2024 원금 5천만 아래) — 05 · 08 · 04
+  업종 C 손그림 : 줄 공책 · '건설주 2026년 1등' · 2026 업종 8개 손 막대(수익률 표기)(1등 건설 ~ 꼴찌 기계장비) + '다음 해 ?등'(지난 16번 평균 4.6등) — 01 · 03
   QLD A 증거형  : 어두운 바탕 · '매달 산 사람 15.9배 | 폭락날만 산 사람 ?배(9.7배)' — 04 · 03 · 02
   QLD B 한 방   : 나스닥 마켓사이트 실사(옅게) · 'QLD 그냥 묻어뒀으면' + 거대 '85배'(2010-07-09 한 번에) — 02 · 08
   QLD C 손그림  : 줄 공책 · 폭락날 11번 각각의 배수 손 막대(2011 한 번 68.2배 = 가림) + '?배' 동그라미 — 01 · 03
@@ -127,10 +127,26 @@ def 업종_B():
     ys = R046["years"]
     under = [y["year"] for y in ys if y["B"] < 5000]
     n = len(under)  # 2011~2024 = 14년
-    im = soft_photo("port_cranes", (0.5, 0.35), 1.15)
-    big_reveal(im, [("1등 업종", YEL), (" 따라 샀더니", WHT)], [(f"{n}년 ", YEL), ("손해", HOT)])
-    pen(im, (W - 70, 330), "원금 아래", 150, col=YEL, tilt=-5, edge=BLK, anchor="r", sw=4, edge_w=4)
-    credit(im, "사진: pixel2013, Pixabay", (W - 12, 12 + 32))
+    im = Image.new("RGB", (W, H), DARK)
+    # 배경: '1등 업종주만 산 사람' 실제 잔액 선(data/result.json · 2010 말 5천만 시작) vs 원금 5천만 점선
+    d = ImageDraw.Draw(im)
+    pts = [(2010, 5000)] + [(y["year"], y["B"]) for y in ys]
+    X0, X1, Y0, Y1 = 90, W - 90, 330, 650
+    vmax = 8000
+    sx = lambda yr: X0 + (yr - 2010) / 16 * (X1 - X0)  # noqa: E731
+    sy = lambda v: Y1 - v / vmax * (Y1 - Y0)  # noqa: E731
+    for v in (2000, 4000, 6000, 8000):
+        d.line((X0, sy(v), X1, sy(v)), fill=(48, 48, 52), width=2)
+    # 원금 아래 구간 파랑 채움
+    poly = [(sx(a), sy(b)) for a, b in pts]
+    d.polygon(poly + [(sx(2026), sy(5000)), (sx(2010), sy(5000))], fill=(40, 60, 110))
+    for i in range(int(X0), int(X1), 36):
+        d.line((i, sy(5000), i + 20, sy(5000)), fill=(235, 235, 235), width=5)
+    d.line(poly, fill=(90, 150, 255), width=12, joint="curve")
+    d.ellipse((sx(2026) - 16, sy(7655) - 16, sx(2026) + 16, sy(7655) + 16), fill=(255, 90, 80))
+    d.text((X0 + 6, sy(5000) - 12), "원금 5천만", font=font(F_CELL, 52), fill=(235, 235, 235), anchor="lb")
+    big_reveal(im, [("1등 업종주", YEL), (" 따라 샀더니", WHT)], [(f"{n}년 ", YEL), ("손해", HOT)])
+    pen(im, (W / 2, 470), "원금 아래", 120, col=YEL, tilt=-5, edge=BLK, anchor="c", sw=4, edge_w=4)
     return grain(im, 5)
 
 
@@ -140,7 +156,7 @@ def 업종_C():
     nxt = [[n for n, _ in rk[b]].index(rk[a][0][0]) + 1 for a, b in zip(yrs, yrs[1:])]
     avg = sum(nxt) / len(nxt)  # 4.6등
     im = paper_bg()
-    words(im, (170, 20), [("건설", PEN_RED), (" 올해 1등", INK)], 190)
+    words(im, (150, 20), [("건설주", PEN_RED), (" 2026년 1등", INK)], 170)
     highlight(im, (180, 250), "다음 해엔 몇 등?", 130)
     # 2026 업종 8개 손 막대(수익률 실제 값 · 선형)
     r26 = rk["2026"]
@@ -158,8 +174,11 @@ def 업종_C():
         ly = base + 12 if v >= 0 else bot + 8
         pen(im, (x + bw / 2, ly), lab, 74 if i == 0 else 60, col=INK if i == 0 else (70, 70, 76), tilt=0, anchor="c",
             sw=3 if i == 0 else 1)
+        vy = top - 62 if v >= 0 else base - 62
+        pen(im, (x + bw / 2, vy), f"{v:+.0f}%", 62 if i == 0 else 48, col=PEN_RED if v >= 0 else PEN_BLUE, tilt=0,
+            anchor="c", sw=3 if i == 0 else 1)
         x += bw + gap
-    pen(im, (200, 940), "2026년 업종 8개", 64, col=PEN_BLUE, tilt=-2)
+    pen(im, (200, 940), "2026년 업종별 주가 성적", 64, col=PEN_BLUE, tilt=-2)
     # 결말: 다음 해 ?등 (실제 값 4.6등 = 지난 16번 평균)
     cx, cy = 1640, 700
     d = ImageDraw.Draw(im)
