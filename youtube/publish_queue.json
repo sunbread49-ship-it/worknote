@@ -3102,9 +3102,9 @@
  },
  {
   "channel": "stock",
-  "id": "7aL1i5KgvY8",
+  "id": "o4yG2hKniMk",
   "at": "2027-01-02T17:50",
-  "note": "ep046_sector_first_last long · 12/20 12/28→12/26(주식 월목토)",
+  "note": "ep046_sector_first_last long · 1/1 12/30 확정 재렌더(구 7aL1i5KgvY8 비공개 보관)",
   "done": null
  },
  {
@@ -3112,13 +3112,6 @@
   "id": "6qoV4bYouKA",
   "at": "2027-01-02T17:50",
   "note": "sci38_apply_or_zero long",
-  "done": null
- },
- {
-  "channel": "stock",
-  "id": "JODuiCrg9CI",
-  "at": "2027-01-02T18:20",
-  "note": "ep046_sector_first_last 전용쇼츠1 · 12/20 12/28→12/26(주식 월목토)",
   "done": null
  },
  {
@@ -3130,16 +3123,23 @@
  },
  {
   "channel": "stock",
-  "id": "su1Wm5l8QSQ",
-  "at": "2027-01-02T21:20",
-  "note": "ep046_sector_first_last 전용쇼츠2 · 12/20 12/28→12/26(주식 월목토)",
+  "id": "bquiOxsKLak",
+  "at": "2027-01-02T18:20",
+  "note": "ep046_sector_first_last 전용쇼츠1 · 1/1 12/30 확정 재렌더(구 JODuiCrg9CI 비공개 보관)",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "4V_O8zhZdck",
+  "id": "C138cmVT89A",
+  "at": "2027-01-02T21:20",
+  "note": "ep046_sector_first_last 전용쇼츠2 · 1/1 12/30 확정 재렌더(구 su1Wm5l8QSQ 비공개 보관)",
+  "done": null
+ },
+ {
+  "channel": "stock",
+  "id": "tNbmOvay-6o",
   "at": "2027-01-03T12:20",
-  "note": "ep046_sector_first_last 전용쇼츠3 · 12/20 12/29→12/27(주식 월목토)",
+  "note": "ep046_sector_first_last 전용쇼츠3 · 1/1 12/30 확정 재렌더(구 4V_O8zhZdck 비공개 보관)",
   "done": null
  },
  {
