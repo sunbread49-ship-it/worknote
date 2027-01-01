@@ -1,9 +1,9 @@
 # 고른 take → 컷별 wav(voice/Sxx.wav). 묶음마다 rubberband로 목표 속도에 맞춤(0.95~1.08만) → voice_map.json
 import tts as T, sys, json, subprocess, numpy as np
-FORCE={1:2,54:3}   # 첫 컷 또렷함 · 54~58 자연 속도
-TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.06
+FORCE={}   # 첫 컷 또렷함 · 54~58 자연 속도
+TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.07
 def score(r,f0m):
-    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.20/r["x"]))
+    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.17/r["x"]))
     s=40*max(0,0.97-r["match"])+2.0*max(0,semi-1.0)+14*max(0,sp-0.07)+300*max(0,r["q"]-0.0055)+(0 if r["tail"] else 3)+1.2*max(0,r["extra"]-2)
     return round(float(s),2)
 def pick(f0m=93.0):
@@ -26,23 +26,29 @@ def split(x,texts):   # 빠르게 읽으면 쉼이 짧음 → 0.15초부터 차�
         try: return T.T4.split_sil(x,texts)[0],ml
         except RuntimeError as e: err=e
     raise err
+def squeeze(y,mx=0.5):   # 컷 안의 0.5초 넘는 쉼은 0.5초로
+    q=T.T4.env(y)<0.005; out=[];st=0;i=0;n=len(y)
+    e=np.flatnonzero(np.diff(np.r_[0,q.astype(int),0])); 
+    for a,b in zip(e[::2],e[1::2]):
+        if a>0 and b<n and b-a>mx*24000: h=int(mx*12000); out.append(y[st:a+h]); st=b-h
+    return np.concatenate(out+[y[st:]])
 def one(r):
     g=r["g"]; x=T.TB.read(T.CA/r["file"]); texts=[T.SH[i-1] for i in g]
     segs,ml=split(x,texts) if len(g)>1 else ([T.T4.trim(T.T4.strip_islands(x)[0])],.15); print(g[0],'take',r['take'],'x',r['x'],'점수',r['score'],'쉼기준',ml)
-    tp=float(np.clip(1.0 if 1.13<=r["x"]<=1.25 else (1.13 if r["x"]<1.13 else 1.25)/r["x"],0.93,CAP)); res={}
+    tp=float(np.clip(1.0 if 1.165<=r["x"]<=1.25 else (1.17 if r["x"]<1.165 else 1.25)/r["x"],0.93,CAP)); res={}
     for i,s in zip(g,segs):
-        a=TMPD/f"c{i:02d}.wav"; b=T.V/f"S{i:02d}.wav"; T.TB.write(a,s)
+        a=TMPD/f"c{i:03d}.wav"; b=T.V/f"S{i:03d}.wav"; T.TB.write(a,s)
         if tp==1.0: T.TB.write(b,s)
         else: subprocess.run(["ffmpeg","-v","error","-y","-i",str(a),"-af",f"aresample=48000:resampler=soxr:precision=28,rubberband=tempo={tp:.4f}:formant=preserved:pitchq=quality,aresample=24000:resampler=soxr","-ac","1",str(b)],check=True)
-        y=T.TB.read(b); v=y[np.abs(y)>0.02]; rms=float(np.sqrt((v**2).mean())) if len(v) else 0.1
-        res[f"S{i:02d}"]=dict(text=T.SH[i-1],g=g,src=r["file"],tempo=round(tp,3),rms=rms)
+        y=squeeze(T.TB.read(b)); T.TB.write(b,y); v=y[np.abs(y)>0.02]; rms=float(np.sqrt((v**2).mean())) if len(v) else 0.1
+        res[f"S{i:03d}"]=dict(text=T.SH[i-1],g=g,src=r["file"],tempo=round(tp,3),rms=rms)
     return res
 def build():
     P=pick(); vm={}
     for r in P: vm.update(one(r))
     m=float(np.median([v["rms"] for v in vm.values()]))
     for i,v in vm.items():   # 묶음마다 다른 녹음 크기 맞추기(±5dB)
-        gs=[vm[f"S{k:02d}"]["rms"] for k in v["g"]]; gain=float(np.clip(m/np.mean(gs),0.56,1.78)); v["gain"]=round(gain,3)
+        gs=[vm[f"S{k:03d}"]["rms"] for k in v["g"]]; gain=float(np.clip(m/np.mean(gs),0.56,1.78)); v["gain"]=round(gain,3)
         T.TB.write(T.V/f"{i}.wav",T.TB.read(T.V/f"{i}.wav")*gain)
     (T.D/"voice_map.json").write_text(json.dumps(vm,ensure_ascii=False,indent=1)); return P,vm
 def check():

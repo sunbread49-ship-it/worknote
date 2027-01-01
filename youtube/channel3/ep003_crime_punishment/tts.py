@@ -14,16 +14,16 @@ def say(t):
     return t
 TV.say=say
 TARGET=1.18*5.664; CALM=" 이 대목은 이야기를 마무리하는 부분이니 조금 더 차분하고 따뜻하게."
-def groups(lim=300):   # 1/1: 2~3컷씩 녹음하면 묶음마다 음높이 75~188Hz로 흔들림 → 장면 단위로 길게
-    out=[];cur=[];n=0
-    BREAK={8,19,28,34,40,45,51,56,62,68,71}   # 장면 시작 컷
-    for i,t in enumerate(SH,1):
-        if cur and (n+len(t)>lim or (i in BREAK and n>=150) or i==len(SH)): out.append(cur);cur=[];n=0
-        cur.append(i);n+=len(t)
-    return out+[cur]
+def groups(lim=270):   # 장면 하나 = 녹음 하나. 길면 가운데 가까운 컷에서 둘로
+    sc=CFG["scenes"]+[len(SH)+1]; H=lambda i:len(re.findall(r"[가-힣\d]",SH[i-1])); out=[]
+    for a,b in zip(sc,sc[1:]):
+        g=list(range(a,b)); n=sum(map(H,g))
+        if n>lim: k=min(range(1,len(g)),key=lambda k:abs(sum(map(H,g[:k]))-n/2)); out+=[g[:k],g[k:]]
+        else: out.append(g)
+    return out
 G=groups()
 def take(a):
-    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+(CALM if g[0]>=65 else "")+" {speed}"
+    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+(CALM if g[0]>=CFG["scenes"][-2] else "")+" {speed}"
     try:
         p=TV.T.gemini_synth(txt,C["voice"],"",CA,style=st,take=tk,pron=C.get("pron"))
         h=VC.stt(VC._pcm(p),{}); r,df=VC.stt_diff(txt,h); x,_,_=SM.rate(p,txt); q,hf,fl=TV.noise(TB.read(p)); f=VC._f0(VC._pcm(p)); f=f[f>0]

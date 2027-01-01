@@ -282,3 +282,174 @@ S71:
   r: ''
   cam: still
   p: A thick open old book with blank pages on a wooden table by a window at night, one page gently turning, candle burning low, deep navy sky with a crescent moon and stars. Peaceful. No people.
+N01:
+  r: RG
+  cam: in
+  p: 'Inside a small tidy pawn shop room with yellow wallpaper: RODION stands on the left holding out one silver pocket watch on his open palm; the OLD PAWNBROKER WOMAN sits behind a table on the right with arms folded, looking at it suspiciously.'
+N02:
+  r: R
+  cam: in
+  p: Close-up portrait of RODION leaning forward over a counter, pleading politely, eyes hopeful and anxious, one hand on his chest. Yellow wallpaper behind.
+N03:
+  r: R
+  cam: in
+  p: RODION at a door, one hand on the door handle about to leave, stopped and looking back over his shoulder in helpless anger, a silver pocket watch clenched in the other hand. Yellow wallpaper.
+N04:
+  r: G
+  cam: in
+  p: The OLD PAWNBROKER WOMAN behind her table, holding out one open palm and beckoning with greedy fingers, smirking, a small pile of coins guarded under her other hand.
+N05:
+  r: G
+  cam: in
+  p: The OLD PAWNBROKER WOMAN behind her table refusing with a sour face while a poor tired mother in a shawl holding a baby offers her a folded coat; shelves full of pawned clocks, boots and teapots behind.
+N06:
+  r: R
+  cam: in
+  p: RODION walking down a shabby stairwell, looking bitterly at a few small coins lying in his open palm, jaw clenched.
+N07:
+  r: ''
+  cam: in
+  p: A kind gentle grey-haired elderly mother in a modest dark dress and white cap sits at a wooden table by a window in a small country house, smiling warmly while writing with a quill pen; the paper is blank. Only one person.
+N08:
+  r: R
+  cam: in
+  p: Close-up of RODION's face, tears streaming clearly down both cheeks, as he crumples a letter in his fist against his chest, attic room, soft window light.
+N09:
+  r: R
+  cam: in
+  p: 'A cheap 1860s basement tavern: in the front RODION sits alone at a small table with a cup; at the next table behind him a lively young student with red cheeks talks excitedly, waving a glass, to a young man with a moustache who listens.'
+N10:
+  r: R
+  cam: in
+  p: Close-up of RODION in the tavern, frozen with wide staring eyes, a tea cup halfway to his lips; behind him, blurred, two young men laugh together.
+N11:
+  r: RL
+  cam: in
+  p: 'A busy evening market square with stalls at sunset: RODION in the foreground walks and notices LIZAVETA, who stands at a stall farther away with a basket.'
+N12:
+  r: L
+  cam: in
+  p: 'Evening market stall with lanterns, exactly TWO people in the foreground: a friendly bearded merchant in an apron behind the counter leans forward and talks; LIZAVETA stands in front of the counter alone, holding a basket, listening shyly. Nobody beside her.'
+  x: N11
+N13:
+  r: RL
+  cam: in
+  p: 'Medium close-up, face clearly lit by a warm lantern: RODION standing half hidden beside a market stall at dusk, his eyes wide with shock as if he just overheard something, one hand gripping the wooden post. Blurred market behind him. He is the only person in focus.'
+N14:
+  r: L
+  cam: in
+  p: Medium close-up of LIZAVETA standing by a doorway in a dim room, frightened like a child, one open hand slowly raised in front of her, silent, eyes wide. She is alone, unharmed.
+N15:
+  r: ''
+  cam: in
+  p: 'Close-up of the inside of an old dark wooden apartment door in dim warm evening light: one simple iron hook latch fastened into its ring, a round brass door handle below it, dust shaken loose. Plain natural light only, no glowing lines, no people.'
+N16:
+  r: R
+  cam: in
+  p: 'Morning in a tiny attic room: a maid in an apron stands at the open door handing a folded blank paper to RODION, who sits up pale and alarmed on his sofa. No light switches, no wall fixtures, no picture frames on the walls.'
+N17:
+  r: R
+  cam: in
+  p: 'A 19th-century police office: a bored clerk with glasses sits at a desk looking through blank papers; RODION stands in front of him nervously squeezing his own hands.'
+N18:
+  r: R
+  cam: in
+  p: In a police office corridor RODION in the foreground is leaving, one hand on his chest in relief but his eyes suddenly wide; behind him two uniformed officers talk quietly to each other.
+N19:
+  r: R
+  cam: in
+  p: 'Night street: a stopped elegant carriage with two grey horses, a worried coachman, a crowd with lanterns gathered with their backs to us; RODION pushes his way through the crowd in concern. Nobody lying on the ground is visible.'
+N20:
+  r: SR
+  cam: in
+  p: 'A poor candle-lit apartment: SONYA stands in the doorway, pale and shy, meeting RODION''s eyes for the first time; RODION seen from the side, hat-less, gentle and surprised. No light switches, no wall fixtures, no picture frames on the walls.'
+N21:
+  r: R
+  cam: in
+  p: 'A police office waiting hall: several ordinary people in period clothes wait on a long bench holding small items like a teapot and boots; RODION stands at the entrance hesitating, hand on the door.'
+N22:
+  r: ''
+  cam: in
+  p: The same dark-haired young woman from the attached image, now determined and angry, stands tall and points firmly to an open door; the same wealthy man with sideburns and expensive coat, red-faced and outraged, is leaving with his hat in his hand.
+  x: S15
+N23:
+  r: R
+  cam: in
+  p: 'The kind grey-haired elderly mother in a white cap from the second attached image wraps both her arms around RODION''s chest and presses her cheek to him, smiling. RODION does NOT hug her back: he stands stiff and upright, both of his arms hang straight down at his sides, hands empty, looking away with an empty sad face.'
+  x: N07
+N24:
+  r: ''
+  cam: in
+  p: 'Close-up: a small old worn dark leather book with a blank cover lying on a simple wooden chest of drawers, one candle beside it, poor room, night. No people.'
+N25:
+  r: SL
+  cam: in
+  p: 'A warm memory: SONYA and LIZAVETA sit close together by a small window, sharing one open old book with blank pages, both smiling softly.'
+N26:
+  r: RS
+  cam: in
+  p: 'Night: RODION standing at the open door of the poor room about to leave, turning his head back with a grave look; SONYA stands behind holding a candle, frightened and puzzled.'
+N27:
+  r: R
+  cam: in
+  p: 'Close-up of RODION in profile by a window on a warm SUMMER night, lips pressed tight together, one finger over his closed lips, torn and thoughtful. Outside: dark rooftops and stars, no snow.'
+N28:
+  r: R
+  cam: in
+  p: Close-up of RODION facing the viewer directly in a poor room, pale, desperate eyes, lips barely open as if whispering.
+N29:
+  r: S
+  cam: in
+  p: 'Portrait of ONE single person only: SONYA in her poor room, stepping back in fear like a child, one open hand raised in front of her toward the viewer, silent, eyes wide with tears. Empty dim wall behind her. No other person anywhere.'
+N30:
+  r: RS
+  cam: in
+  p: RODION turns away with lowered head, shaking it, one hand raised to refuse; SONYA sits behind him with clasped hands, looking at him sadly. Poor room, daylight.
+N31:
+  r: PR
+  cam: in
+  p: 'RODION''s tiny attic room with slanted ceiling by grey daylight: PORFIRY stands at the door with a serious unsmiling face, holding his hat; RODION sits on the sofa looking up, startled. No light switches, no wall fixtures, no picture frames on the walls.'
+N32:
+  r: P
+  cam: in
+  p: 'Close-up of PORFIRY with a stern, grave, sorrowful face: eyebrows lowered, mouth a flat straight line, NOT smiling, eyes looking straight at the viewer, grey daylight, attic wall behind.'
+N33:
+  r: R
+  cam: in
+  p: RODION slumped down on the shabby sofa in his attic room, head bowed, both hands gripping his knees, defeated, grey daylight.
+N34:
+  r: P
+  cam: in
+  p: PORFIRY standing in a doorway with his hat in his hand, looking back with a warm, earnest, fatherly expression, soft daylight behind him.
+N35:
+  r: R
+  cam: in
+  p: 'A police office: a cheerful uniformed officer with a big moustache sits at a desk smiling in a friendly way; RODION stands before him awkwardly, forcing an embarrassed smile, already half turning to leave.'
+N36:
+  r: R
+  cam: in
+  p: Close-up of RODION alone in a grey courtyard, pale and exhausted, one corner of his mouth lifted in a faint sad smile of relief, looking at the viewer. Nobody else in the picture.
+N37:
+  r: SR
+  cam: in
+  p: 'Siberian winter by a wooden prison fence: SONYA shyly holds out her hand; RODION in a grey prison coat with short-cropped hair takes her hand reluctantly, looking away with a cold sullen face.'
+N38:
+  r: R
+  cam: in
+  p: 'Early spring in Siberia, melting snow: RODION in a grey prison coat with short-cropped hair stands behind a wooden fence looking at an empty road where nobody comes.'
+N39:
+  r: R
+  cam: in
+  p: Close-up of RODION in a grey prison coat with short-cropped hair beside a small barred window with empty snowy plain and pale sky outside (no buildings), holding a tiny folded blank note, his eyes soft, moved, a little wet.
+N40:
+  r: SR
+  cam: in
+  p: 'Close view on a wild Siberian river bank in golden morning light, only an endless empty grass steppe and a wide river behind, absolutely NO buildings, NO city, NO bridge: SONYA and RODION, who wears a grey prison coat and short-cropped hair, sit side by side on logs firmly holding hands; she smiles in surprise, he looks down shyly.'
+N41:
+  r: SR
+  cam: in
+  p: 'Very wide peaceful dawn over an endless Siberian steppe and shining river: SONYA and RODION, in a grey prison coat with short-cropped hair, stand side by side as small figures seen from behind, looking at the rising sun.'
+N42:
+  r: R
+  cam: in
+  p: 'Symbolic image: RODION stands alone in cold blue light behind a large pane of clear glass, one palm pressed against it; on the other side, in warm golden light, blurred happy people share a dinner.'

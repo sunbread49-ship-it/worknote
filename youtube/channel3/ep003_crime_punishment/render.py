@@ -5,8 +5,8 @@ from PIL import Image,ImageDraw,ImageFont
 D=Path(__file__).resolve().parent; sys.path.insert(0,str(D.parents[1]/"tools")); from thumb_v3_rescue import F_CELL
 SR=24000;FPS=24;W,H=1920,1080;TMP=D/"_render";TMP.mkdir(exist_ok=True)
 OUT=Path(os.environ.get("OUT",D/"_render/죄와벌_본편_v1.mp4")); OUT.parent.mkdir(parents=True,exist_ok=True)
-SH=yaml.safe_load(open(D/"script.yaml"))["shots"]; IM=yaml.safe_load(open(D/"images.yaml")); N=len(SH)
-SCENE={5,8,19,21,28,34,40,45,51,56,62,65,68}     # 이 컷 앞에서 길게 쉼
+CFG=yaml.safe_load(open(D/"script.yaml")); SH=CFG["shots"]; N=len(SH)
+SCENE=set(CFG["scenes"][1:])     # 이 컷 앞에서 길게 쉼
 DISP=[("칠백이십팔","728"),("칠백이십구","729"),("칠백삼십","730")]
 def disp(t):
     for a,b in DISP: t=t.replace(a,b)
@@ -16,11 +16,11 @@ def rd(p):
 def vend(x):
     e=np.convolve(np.abs(x),np.ones(240)/240,"same"); nz=np.where(e>0.006)[0]; return (len(x)-(nz[-1] if len(nz) else len(x)))/SR
 def plan():
-    X=[rd(D/f"voice/S{i:02d}.wav") for i in range(1,N+1)]; t=0.4; buf=[np.zeros(int(t*SR),np.float32)]; L=[]
+    X=[rd(D/f"voice/S{i:03d}.wav") for i in range(1,N+1)]; t=0.4; buf=[np.zeros(int(t*SR),np.float32)]; L=[]
     for k,x in enumerate(X,1):
         x=x.copy(); f=int(.015*SR); x[:f]*=np.linspace(0,1,f); f=int(.02*SR); x[-f:]*=np.linspace(1,0,f); d=len(x)/SR; tl=vend(x)
-        g=3.0 if k==N else max((0.95 if k+1 in SCENE else 0.42)-tl,0.0); g=max(g,0.45-tl) if k<N else g
-        L.append(dict(id=f"S{k:02d}",t=disp(SH[k-1]),cam=IM[f"S{k:02d}"]["cam"],start=round(t,3),end=round(t+d,3),voice_end=round(t+d-tl,3)))
+        g=3.0 if k==N else max((0.85 if k+1 in SCENE else 0.38)-tl,0.0); g=max(g,0.38-tl) if k<N else g
+        L.append(dict(id=f"S{k:03d}",t=disp(SH[k-1]),img=CFG["imgs"][k-1],cam=CFG["cams"][k-1],start=round(t,3),end=round(t+d,3),voice_end=round(t+d-tl,3)))
         buf+=[x,np.zeros(int(g*SR),np.float32)]; t+=d+g
     for k,l in enumerate(L): l["t0"]=0.0 if k==0 else L[k-1]["t1"]; l["t1"]=round(L[k+1]["start"]-0.15,3) if k+1<N else round(t,3)
     return L,np.concatenate(buf),t
@@ -54,7 +54,7 @@ def load(i):
     p=D/f"img_fix/{i}.png"; im=Image.open(p if p.exists() else D/f"img_jpg/{i}.jpg").convert("RGB"); m=np.asarray(im.convert("L")).mean(); g=max(0.72,min(1,np.log(88/255)/np.log(max(m,1)/255))) if m<88 else 1; im=im.point([round(255*(v/255)**g) for v in range(256)]*3) if g<1 else im   # 어두운 컷만 밝게
     return im.resize((2880,1620),Image.LANCZOS)
 def one(l):
-    p=TMP/f"{l['id']}.mp4"; n=round(l["t1"]*FPS)-round(l["t0"]*FPS); src=load(l["id"]); ss=subs(l["t"]); tot=sum(map(len,ss)); b=np.cumsum([len(x)/tot for x in ss]); si=[subimg(x) for x in ss]
+    p=TMP/f"{l['id']}.mp4"; n=round(l["t1"]*FPS)-round(l["t0"]*FPS); src=load(l["img"]); ss=subs(l["t"]); tot=sum(map(len,ss)); b=np.cumsum([len(x)/tot for x in ss]); si=[subimg(x) for x in ss]
     ff=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-threads","1","-preset","medium","-crf","21","-pix_fmt","yuv420p",str(p)],stdin=subprocess.PIPE)
     for k in range(n):
         x,y,bw,bh=box(l["cam"],k/max(1,n-1),2880,1620); fr=src.transform((W,H),Image.EXTENT,(x,y,x+bw,y+bh),Image.BILINEAR)

@@ -31,7 +31,7 @@ def ref(k):
     return call(D/f"ref/{k}.png",STYLE+"Match the drawing style of the attached image exactly, but draw this person. Character reference: one person only, waist-up, facing the viewer, plain warm beige wall background: "+CH[k]+".",[D/"preview/p1.png"],"ref")
 def shot(i,note="first"):
     s=IM[i]; r=s.get("r",""); t=STYLE+("Characters (match the attached references exactly, in this order; keep clothes and hair the same; draw each only once): "+"; ".join(CH[c] for c in r)+". " if r else "The attached image is only a drawing-style reference; do NOT copy its objects or people. ")+"Scene: "+s["p"]
-    return call(D/f"img/{i}.png",t,[D/f"ref/{c}.png" for c in r] or [D/("img/S07.png" if (D/"img/S07.png").exists() and i!="S07" else "preview/p1.png")],note)
+    return call(D/f"img/{i}.png",t,([D/f"ref/{c}.png" for c in r]+([D/f"img/{s['x']}.png"] if s.get("x") else [])) or [D/("img/S07.png" if (D/"img/S07.png").exists() and i!="S07" else "preview/p1.png")],note)
 if __name__=="__main__":
     a=sys.argv[1:]
     if a[:1]==["ref"]:
