@@ -327,8 +327,10 @@ def t_wreasons(v, th, dur):
     for k, c in enumerate(cs):
         x = x0 + k * (CW + GAP)
         body += (f'<div id="wrs{k}" class="abs wrs" style="left:{x:.0f}px;top:{Y}px"><em>{k + 1}</em><div class="n">{_esc(c["num"])}</div>'
-                 f'<b>{_esc(c["head"])}</b><span>{_esc(c.get("text", ""))}</span></div>')
+                 f'<b>{_esc(c["head"])}</b><span id="wrt{k}">{_esc(c.get("text", ""))}</span></div>')
         js += f'tl.fromTo("#wrs{k}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{c["T"]:.3f});\n'
+        if c.get("t2"):   # 1/1: 설명 줄은 t2초 뒤에 따로 등장(긴 문장 동안 화면 멈춤 방지 · static_check)
+            js += f'tl.fromTo("#wrt{k}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.4}},{c["T"] + c["t2"]:.3f});\n'
         if k > 0:
             js += f'tl.to("#wrs{k - 1}",{{opacity:.5,duration:.4}},{c["T"]:.3f});\n'
     css = tc + f"""
