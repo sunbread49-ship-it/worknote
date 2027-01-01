@@ -10,8 +10,8 @@ voice/
 *.log
 preview/*.png
 stt_words_cache.json
-takes_small.json
-voice_map.json
-timing.json
+takes_*.json
+
+
 ref/*.png
 thumb/*.png

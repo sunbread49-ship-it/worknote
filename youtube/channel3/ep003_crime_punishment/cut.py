@@ -1,24 +1,39 @@
 # 고른 take → 컷별 wav(voice/Sxx.wav). 묶음마다 rubberband로 목표 속도에 맞춤(0.95~1.08만) → voice_map.json
 import tts as T, sys, json, subprocess, numpy as np
-TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.08
+FORCE={1:2,54:3}   # 첫 컷 또렷함 · 54~58 자연 속도
+TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.06
 def score(r,f0m):
-    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.18/r["x"]))
+    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.20/r["x"]))
     s=40*max(0,0.97-r["match"])+2.0*max(0,semi-1.0)+14*max(0,sp-0.07)+300*max(0,r["q"]-0.0055)+(0 if r["tail"] else 3)+1.2*max(0,r["extra"]-2)
     return round(float(s),2)
-def pick(f0m=100.0):
+def pick(f0m=93.0):
     R=[r for r in json.loads((T.D/"takes.json").read_text()) if "file" in r]; out=[]
     for g in T.G:
         c=sorted((dict(r,score=score(r,f0m)) for r in R if r["g"]==g),key=lambda r:r["score"])
         if not c: print("녹음 없음",g); continue
+        c=sorted(c,key=lambda r:r["take"]!=FORCE.get(g[0],c[0]["take"]))
         out.append(c[0])
     return out
+_SI=T.T4.strip_islands
+def _si(x,**k):   # 짧은 대사("누구요?" 0.33초)를 이웃 문장 자투리로 오인해 지운 일 → 0.2초 넘는 조각은 보존
+    y,c=_SI(x,**k); return (x,[]) if any(d>=0.2 for _,d in c) else (y,c)
+T.T4.strip_islands=_si
+_QR=T.T4.quiet_runs
+def split(x,texts):   # 빠르게 읽으면 쉼이 짧음 → 0.15초부터 차례로 기준 완화
+    err=None
+    for thr,ml in ((.006,.15),(.008,.11),(.01,.08),(.013,.06)):
+        T.T4.quiet_runs=lambda e,a=thr,b=ml:_QR(e,a,b)
+        try: return T.T4.split_sil(x,texts)[0],ml
+        except RuntimeError as e: err=e
+    raise err
 def one(r):
     g=r["g"]; x=T.TB.read(T.CA/r["file"]); texts=[T.SH[i-1] for i in g]
-    segs=T.T4.split_sil(x,texts)[0] if len(g)>1 else [T.T4.trim(T.T4.strip_islands(x)[0])]
-    tp=float(np.clip(1.18/r["x"],0.95,CAP)); res={}
+    segs,ml=split(x,texts) if len(g)>1 else ([T.T4.trim(T.T4.strip_islands(x)[0])],.15); print(g[0],'take',r['take'],'x',r['x'],'점수',r['score'],'쉼기준',ml)
+    tp=float(np.clip(1.0 if 1.13<=r["x"]<=1.25 else (1.13 if r["x"]<1.13 else 1.25)/r["x"],0.93,CAP)); res={}
     for i,s in zip(g,segs):
         a=TMPD/f"c{i:02d}.wav"; b=T.V/f"S{i:02d}.wav"; T.TB.write(a,s)
-        subprocess.run(["ffmpeg","-v","error","-y","-i",str(a),"-af",f"aresample=48000:resampler=soxr:precision=28,rubberband=tempo={tp:.4f}:formant=preserved:pitchq=quality,aresample=24000:resampler=soxr","-ac","1",str(b)],check=True)
+        if tp==1.0: T.TB.write(b,s)
+        else: subprocess.run(["ffmpeg","-v","error","-y","-i",str(a),"-af",f"aresample=48000:resampler=soxr:precision=28,rubberband=tempo={tp:.4f}:formant=preserved:pitchq=quality,aresample=24000:resampler=soxr","-ac","1",str(b)],check=True)
         y=T.TB.read(b); v=y[np.abs(y)>0.02]; rms=float(np.sqrt((v**2).mean())) if len(v) else 0.1
         res[f"S{i:02d}"]=dict(text=T.SH[i-1],g=g,src=r["file"],tempo=round(tp,3),rms=rms)
     return res
@@ -43,4 +58,4 @@ def check():
 if __name__=="__main__":
     if sys.argv[1:]==["check"]: check()
     else:
-        P,vm=build(); print("점수 높은(나쁜) 묶음",[(r["g"],r["take"],r["score"],r["x"],r["f0"]) for r in P if r["score"]>1.5]); print("컷",len(vm))
+        P,vm=build(); print("점수 높은(나쁜) 묶음",[(r["g"],r["take"],r["score"],r["x"],r["f0"]) for r in P]); print("컷",len(vm))

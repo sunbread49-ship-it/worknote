@@ -23,7 +23,7 @@ def groups(lim=300):   # 1/1: 2~3컷씩 녹음하면 묶음마다 음높이 75~1
     return out+[cur]
 G=groups()
 def take(a):
-    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+" 목소리 높이와 톤은 처음부터 끝까지 낮고 일정하게 유지하고, 대사도 목소리를 크게 바꾸지 말고 말투로만 살려 줘."+(CALM if g[0]>=65 else "")+" {speed}"
+    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+(CALM if g[0]>=65 else "")+" {speed}"
     try:
         p=TV.T.gemini_synth(txt,C["voice"],"",CA,style=st,take=tk,pron=C.get("pron"))
         h=VC.stt(VC._pcm(p),{}); r,df=VC.stt_diff(txt,h); x,_,_=SM.rate(p,txt); q,hf,fl=TV.noise(TB.read(p)); f=VC._f0(VC._pcm(p)); f=f[f>0]
@@ -35,7 +35,7 @@ def takes(n=2,only=None):
     have={(tuple(r["g"]),r["take"]) for r in R if "file" in r}
     todo=[(g,t) for t in (n if isinstance(n,(list,range)) else range(n)) for g in G if (tuple(g),t) not in have and (only is None or g[0] in only)]
     print("묶음",len(G),"녹음할 것",len(todo),flush=True)
-    with ProcessPoolExecutor(2) as ex:
+    with ProcessPoolExecutor(3) as ex:
         for r in ex.map(take,todo):
             R=[z for z in R if not(z["g"]==r["g"] and z["take"]==r["take"])]+[r]; rp.write_text(json.dumps(R,ensure_ascii=False,indent=1))
             if "err" in r: print("실패",r,flush=True)
