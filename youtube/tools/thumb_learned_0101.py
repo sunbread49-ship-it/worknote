@@ -140,7 +140,7 @@ def 업종_C():
     nxt = [[n for n, _ in rk[b]].index(rk[a][0][0]) + 1 for a, b in zip(yrs, yrs[1:])]
     avg = sum(nxt) / len(nxt)  # 4.6등
     im = paper_bg()
-    words(im, (170, 20), [("건설", PEN_RED), (" 올해 1등", INK)], 190)
+    words(im, (170, 20), [("건설", PEN_RED), (" 2026년 1등", INK)], 190)
     highlight(im, (180, 250), "다음 해엔 몇 등?", 130)
     # 2026 업종 8개 손 막대(수익률 실제 값 · 선형)
     r26 = rk["2026"]
