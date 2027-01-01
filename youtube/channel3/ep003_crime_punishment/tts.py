@@ -23,7 +23,7 @@ def groups(lim=270):   # 장면 하나 = 녹음 하나. 길면 가운데 가까�
     return out
 G=groups()
 def take(a):
-    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+(CALM if g[0]>=CFG["scenes"][-2] else "")+" {speed}"
+    g,tk=a; txt="\n".join(say(SH[i-1]) for i in g); st=C["style"]+(CALM if g[0]>=CFG["scenes"][-2] and tk<3 else "")+" {speed}"
     try:
         p=TV.T.gemini_synth(txt,C["voice"],"",CA,style=st,take=tk,pron=C.get("pron"))
         h=VC.stt(VC._pcm(p),{}); r,df=VC.stt_diff(txt,h); x,_,_=SM.rate(p,txt); q,hf,fl=TV.noise(TB.read(p)); f=VC._f0(VC._pcm(p)); f=f[f>0]

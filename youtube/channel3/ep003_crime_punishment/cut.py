@@ -1,6 +1,6 @@
 # 고른 take → 컷별 wav(voice/Sxx.wav). 묶음마다 rubberband로 목표 속도에 맞춤(0.95~1.08만) → voice_map.json
 import tts as T, sys, json, subprocess, numpy as np
-FORCE={}   # 첫 컷 또렷함 · 54~58 자연 속도
+FORCE={1:1,13:1,101:4}
 TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.07
 def score(r,f0m):
     semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.17/r["x"]))
