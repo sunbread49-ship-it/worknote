@@ -201,12 +201,50 @@ for Y in range(1996, 2010):
     x = sQ[f"{Y}-01-01":]
     cd = [d for d in scd if d >= x.index[0]]
     syears.append(dict(start=Y, n=len(cd), crash=sim(x, even(cd))["mul"], monthly=sim(x, even(firsts(x)))["mul"], lump=sim(x, [(x.index[0], 1)])["mul"]))
+# 1/1 v4 도식용 시계열(5거래일마다 한 점) — 실제 4방법 계좌 낙폭(물속 차트) · 닷컴 꼭대기(2000.3.1) 시작 ①②③ 계좌(원금 = 1)
+def wealth(px, buys):
+    px = px.dropna()
+    b, sh, inv, W = dict(buys), 0.0, 0.0, []
+    for d, p in px.items():
+        if d in b:
+            sh += b[d] / p
+            inv += b[d]
+        W.append(sh * p + 1.0 - inv)
+    return pd.Series(W, index=px.index)
+
+
+def thin(s, k=5, nd=4):
+    s = s.iloc[::k].combine_first(s.iloc[[-1]]) if len(s) else s
+    i = s.index.union([s.idxmin()]) if len(s) else s.index
+    return [[str(d.date()), round(float(v), nd)] for d, v in s.reindex(i).items()]
+
+
+def below1(W):
+    st, bb = None, (0, None, None)
+    for d, m in (W < 1).items():
+        if m and st is None:
+            st = d
+        if not m and st is not None:
+            bb, st = max(bb, ((d - st).days, str(st.date()), str(d.date()))), None
+    return bb if st is None else max(bb, ((W.index[-1] - st).days, str(st.date()), "회복 전"))
+
+
+series = {}
+for k, (px, bb) in {"QLD_crash": (q, even(days)), "QLD_monthly": (q, even(firsts(q))), "QLD_lump": (q, [(q.index[0], 1)]), "QQQ_crash": (qq, even(days))}.items():
+    W = wealth(px, bb)
+    series[f"dd_{k}"] = thin(W / W.cummax() - 1)
+x = sQ["2000-03-01":str(last.date())]
+cd = [d for d in scd if x.index[0] <= d <= x.index[-1]]
+for k, bb in (("crash", even(cd)), ("monthly", even(firsts(x))), ("lump", [(x.index[0], 1)])):
+    W = wealth(x, bb)
+    series[f"syn2000_{k}"] = thin(W, 5, 3)
+    series[f"syn2000_{k}_below1"] = below1(W)
 res["strategy"] = dict(rule="1천만 원=1 · 2010-07-09 시작 · 2026-12-31 평가 · 안 쓴 돈 현금(이자 0) · 폭락일 = QLD 하루 −10% 이하 11번을 11등분",
                        real=st6, sens=sens, wait_years=round(sum((d - q.index[0]).days for d in days) / len(days) / 365.25, 1),
                        start_years=years, start_best={k: sum(best(y) == k for y in years) for k in ("crash", "monthly", "lump")},
                        start_crash_gt_monthly=sum(y["crash"] > y["monthly"] for y in years),
                        synthetic=syn6, syn_start_years=syears, syn_start_best={k: sum(best(y) == k for y in syears) for k in ("crash", "monthly", "lump")},
-                       syn_crash_gt_monthly=sum(y["crash"] > y["monthly"] for y in syears))
+                       syn_crash_gt_monthly=sum(y["crash"] > y["monthly"] for y in syears), series=series)
 res["drawdown"]["now_QQQ"] = round((float(qq.iloc[-1]) / float(qq.max()) - 1) * 100, 1)
 (H / "data/result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 
