@@ -634,6 +634,178 @@ def t_qdshare(v, th, dur):
 
 TEMPLATES.update({"qdyr": t_qdyr, "qdplan": t_qdplan, "qdwait": t_qdwait, "qdshare": t_qdshare})
 P59 = P59 + ("qdyr", "qdplan", "qdwait", "qdshare")
+
+
+# ── 1/1 v4 (사용자: 장면 14 · 20 · 24도 도식으로) ─────────────────
+def _mini_cite(v, x=150, y=160, w=1620):
+    c = v.get("mini_cite")
+    if not c:
+        return "", ""
+    body = (f'<div id="mc" class="abs" style="left:{x}px;top:{y}px;width:{w}px;opacity:0;{SH}">'
+            f'<div style="{M};font-size:26px;color:{AMB}">{_esc(c["media"])}  ·  {_esc(c["date"])}</div>'
+            f'<div style="{SERIF};font-size:{c.get("en_fs", 30)}px;color:#fff;margin-top:4px;white-space:nowrap">“{_esc(c["en"])}”</div>'
+            f'<div style="{M};font-size:28px;color:rgba(255,255,255,.85);margin-top:4px">{_esc(c["ko"])}</div></div>')
+    return body, _fade("mc", c.get("T", .3), None, .4)
+
+
+def t_qdunder(v, th, dur):
+    """14 물속 차트 — 계좌 꼭대기 대비 낙폭(0선 아래로 파인 면적) · QLD ①②③(빨강 면적 + 선) vs QQQ(파랑 얕은 면적)"""
+    S = _res()["strategy"]
+    ser = S["series"]
+    X0, X1, Y0, Y1, LO = 200, 1700, 450, 810, -0.70
+
+    def xy(d, val):
+        return _tx(d, X0, X1), Y0 + (Y1 - Y0) * (val / LO)
+
+    def area(key):
+        P = [xy(d, v_) for d, v_ in ser[key]]
+        return f"M{X0},{Y0} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in P) + f" L{P[-1][0]:.1f},{Y0} Z", " ".join(f"{x:.1f},{y:.1f}" for x, y in P)
+    svg = (f'<line x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}" stroke="rgba(238,243,240,.75)" stroke-width="3"/>'
+           f'<text x="{X0 - 16}" y="{Y0 + 10}" fill="rgba(238,243,240,.8)" font-size="26" font-family="Q59M" text-anchor="end">꼭대기</text>')
+    for p_ in (-0.2, -0.4, -0.6):
+        y = xy("2010-07-09", p_)[1]
+        svg += (f'<line x1="{X0}" x2="{X1}" y1="{y:.0f}" y2="{y:.0f}" stroke="rgba(238,243,240,.12)" stroke-width="1"/>'
+                f'<text x="{X0 - 16}" y="{y + 9:.0f}" fill="rgba(238,243,240,.6)" font-size="24" font-family="Q59M" text-anchor="end">−{int(-p_ * 100)}%</text>')
+    for yy in (2011, 2014, 2017, 2020, 2023, 2026):
+        x = _tx(f"{yy}-01-01", X0, X1)
+        svg += f'<text x="{x:.0f}" y="{Y1 + 44}" fill="rgba(238,243,240,.7)" font-size="26" font-family="Q59M" text-anchor="middle">{yy}</text>'
+    js = ""
+    Tq, Tz = _T(v, "qld", 1.0), _T(v, "qqq", 3.0)
+    a1, l1 = area("dd_QLD_crash")
+    svg += f'<g id="uq" opacity="0"><path d="{a1}" fill="rgba(255,59,59,.38)"/>'
+    for k in ("dd_QLD_crash", "dd_QLD_monthly", "dd_QLD_lump"):
+        svg += f'<polyline points="{area(k)[1]}" fill="none" stroke="{RED}" stroke-width="2.4" opacity=".9"/>'
+    svg += '</g>'
+    a4, l4 = area("dd_QQQ_crash")
+    svg += f'<g id="uz" opacity="0"><path d="{a4}" fill="rgba(90,176,255,.5)"/><polyline points="{l4}" fill="none" stroke="{BLU}" stroke-width="3"/></g>'
+    js += f'tl.to("#uq",{{opacity:1,duration:.6}},{Tq:.3f});\n' + f'tl.to("#uz",{{opacity:1,duration:.6}},{Tz:.3f});\n'
+    R = S["real"]
+    lo = min(R[k]["mdd"] for k in ("QLD_crash", "QLD_monthly", "QLD_lump"))
+    hi = max(R[k]["mdd"] for k in ("QLD_crash", "QLD_monthly", "QLD_lump"))
+    xq, yq = xy(R["QLD_lump"]["mdd_at"], lo / 100)
+    xz, yz = xy(R["QQQ_crash"]["mdd_at"], R["QQQ_crash"]["mdd"] / 100)
+    f1 = lambda x_: f"{x_:.1f}".replace("-", "−")
+    body2 = (f'<div id="ul1" class="abs" style="left:260px;top:610px;opacity:0;{SH}">'
+             f'<div style="{M};font-size:30px;color:#fff">QLD ① ② ③ 모두</div>'
+             f'<div class="w59" style="font-size:72px;color:{RED}">{f1(hi)} ~ {f1(lo)}%</div></div>'
+             f'<div id="ul2" class="abs" style="left:{xz + 40:.0f}px;top:{yz - 40:.0f}px;opacity:0;{SH}">'
+             f'<div style="{M};font-size:30px;color:#fff">④ QQQ · 대신 결과 {R["QQQ_crash"]["mul"]:.1f}배</div>'
+             f'<div class="w59" style="font-size:64px;color:{BLU}">{f1(R["QQQ_crash"]["mdd"])}%</div></div>')
+    js += _fade("ul1", Tq + .5, None, .4) + _fade("ul2", Tz + .4, None, .4)
+    # 꼭대기 되찾기 괄호
+    ua, ub = R["QLD_crash"]["under"]
+    xa, xb = _tx(ua, X0, X1), _tx(ub, X0, X1)
+    yrs = R["QLD_crash"]["under_days"] / 365.25
+    body2 += (f'<div id="ubr" class="abs" style="left:{xa:.0f}px;top:{Y0 - 40}px;width:{xb - xa:.0f}px;height:22px;border:4px solid {AMB};border-bottom:none;opacity:0"></div>'
+              f'<div id="ubl" class="abs" style="left:{xa - 200:.0f}px;width:{xb - xa + 400:.0f}px;text-align:center;top:{Y0 - 92}px;{M};font-size:32px;color:{AMB};opacity:0;{SH}">'
+              f'꼭대기 되찾기까지 {R["QLD_crash"]["under_days"]}일</div>')
+    js += _fade("ubr", _T(v, "under", Tq + 2), None, .3) + _fade("ubl", _T(v, "under", Tq + 2), None, .3)
+    b, j = _mini_cite(v)
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>'
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + body2 + b)
+    return _wrap(v, body, js + j)
+
+
+def t_qdrecover(v, th, dur):
+    """20 닷컴 꼭대기(2000.3.1) 시작 계좌(원금 = 1 · 로그 눈금) — ③ 한 번에 곡선 + 원금 아래 회색 면적 + 19년 10개월 괄호 · ①② 원금 회복 점"""
+    ser = _res()["strategy"]["series"]
+    X0, X1, Y0, Y1 = 220, 1660, 300, 800
+    import math
+    lo, hi = math.log(0.015), math.log(80)
+    d0, d1 = "2000-03-01", "2026-12-31"
+
+    def xy(d, val):
+        return _tx(d, X0, X1, d0, d1), Y1 - (Y1 - Y0) * (math.log(max(val, .015)) - lo) / (hi - lo)
+    y1 = xy(d0, 1)[1]
+    svg = ""
+    for val, lab in ((0.1, "원금 10%"), (1, "원금"), (10, "10배")):
+        y = xy(d0, val)[1]
+        strong = val == 1
+        svg += (f'<line x1="{X0}" x2="{X1}" y1="{y:.0f}" y2="{y:.0f}" stroke="{"rgba(238,243,240,.8)" if strong else "rgba(238,243,240,.14)"}" stroke-width="{3 if strong else 1}"'
+                + (' stroke-dasharray="10 8"' if strong else '') + '/>'
+                +
+                f'<text x="{X0 - 16}" y="{y + 9:.0f}" fill="rgba(238,243,240,{.9 if strong else .6})" font-size="{28 if strong else 24}" font-family="Q59M" text-anchor="end">{lab}</text>')
+    for yy in (2000, 2005, 2010, 2015, 2020, 2025):
+        x = _tx(f"{yy}-01-01", X0, X1, d0, d1)
+        svg += f'<text x="{x:.0f}" y="{Y1 + 44}" fill="rgba(238,243,240,.7)" font-size="26" font-family="Q59M" text-anchor="middle">{yy}</text>'
+    P = [(d, val) for d, val in ser["syn2000_lump"]]
+    # 원금 아래 면적(③)
+    pts = [xy(d, min(val, 1)) for d, val in P]
+    svg += (f'<path id="rg" d="M{pts[0][0]:.1f},{y1:.1f} ' + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts) + f' L{pts[-1][0]:.1f},{y1:.1f} Z" '
+            f'fill="rgba(154,168,162,.45)" opacity="0"/>')
+    js = f'tl.to("#rg",{{opacity:1,duration:.6}},{_T(v, "gray", 2.0):.3f});\n'
+    for k, col, w in (("syn2000_monthly", "rgba(238,243,240,.55)", 2.4), ("syn2000_crash", RED, 2.6), ("syn2000_lump", AMB, 4.5)):
+        L = " ".join(f"{x:.1f},{y:.1f}" for x, y in (xy(d, val) for d, val in ser[k]))
+        svg += (f'<clipPath id="rc{k}"><rect id="rr{k}" x="0" y="0" width="0" height="1080"/></clipPath>'
+                f'<polyline points="{L}" fill="none" stroke="{col}" stroke-width="{w}" clip-path="url(#rc{k})"/>')
+        js += f'tl.to("#rr{k}",{{attr:{{width:{X1 + 10}}},duration:2.2,ease:"none"}},{_T(v, "lines", .3):.3f});\n'
+    body2 = ""
+    # ①② 원금 회복 점
+    for k, col, lab in (("syn2000_monthly", TXT, "②"), ("syn2000_crash", RED, "①")):
+        b1 = ser[k + "_below1"]
+        if b1[2] and b1[2] != "회복 전":
+            x, y = xy(b1[2], 1)
+            body2 += (f'<div id="rp{lab}" class="abs" style="left:{x - 13:.0f}px;top:{y - 13:.0f}px;width:26px;height:26px;border-radius:13px;background:{col};border:4px solid #070B0A;opacity:0"></div>'
+                      f'<div id="rq{lab}" class="abs" style="left:{x - 120:.0f}px;width:240px;text-align:center;top:{y + (20 if lab == "②" else -56):.0f}px;{M};font-size:26px;color:{col};opacity:0;{SH}">'
+                      f'{lab} {b1[2][:4]}.{int(b1[2][5:7])} 회복</div>')
+            js += _fade(f"rp{lab}", _T(v, "dots", 4.0), None, .3) + _fade(f"rq{lab}", _T(v, "dots", 4.0), None, .3)
+    b3 = ser["syn2000_lump_below1"]
+    xa, xb = _tx(b3[1], X0, X1, d0, d1), _tx(b3[2], X0, X1, d0, d1)
+    m = round(b3[0] / 30.44)
+    body2 += (f'<div id="rb" class="abs" style="left:{xa:.0f}px;top:{Y1 - 24}px;width:{xb - xa:.0f}px;height:22px;border:4px solid {AMB};border-top:none;opacity:0"></div>'
+              f'<div id="rbl" class="abs" style="left:{xa + 60:.0f}px;top:{Y0 + 10}px;opacity:0;{SH}">'
+              f'<div style="{M};font-size:32px;color:#fff">③ 첫날 한 번에 · 원금 아래</div>'
+              f'<div class="w59" style="font-size:96px;color:{AMB}">약 {m // 12}년 {m % 12}개월</div></div>')
+    js += _fade("rb", _T(v, "bracket", 5.0), None, .3) + _fade("rbl", _T(v, "bracket", 5.0), None, .3)
+    leg = (f'<div class="abs" style="left:{X0}px;top:200px;{M};font-size:30px;color:#fff;{SH}">닷컴 꼭대기 근처(2000.3.1)에 1천만 원 · 계좌 ÷ 원금(로그 눈금) · '
+           f'<span style="color:{AMB}">③ 한 번에</span>  <span style="color:{RED}">① 폭락일</span>  <span style="color:rgba(238,243,240,.75)">② 매달</span></div>')
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>' + leg +
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + body2)
+    return _wrap(v, body, js)
+
+
+def t_qddays(v, th, dur):
+    """24 '한 번 산 돈이 산 값 아래였던 가장 긴 기간' 가로 막대 — 달력 눈금(30일 칸) · ① 199일 vs ② 868일 강조 · ③ · ④ 흐리게"""
+    R = _res()["strategy"]["real"]
+    rows = [("① 폭락일마다", R["QLD_crash"]["buy_uw"][0], RED, True), ("② 매달", R["QLD_monthly"]["buy_uw"][0], TXT, True),
+            ("③ 첫날 한 번에", R["QLD_lump"]["buy_uw"][0], GRAY, False), ("④ QQQ 같은 날", R["QQQ_crash"]["buy_uw"][0], GRAY, False)]
+    X0, X1 = 560, 1500
+    mx = 1080
+    sc = (X1 - X0) / mx
+    top, gap, bh = 360, 120, 64
+    svg = ""
+    for dd in range(0, mx + 1, 30):
+        x = X0 + dd * sc
+        yr = dd % 360 == 0 and dd
+        svg += f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top - 30}" y2="{top + gap * 4 - 40}" stroke="rgba(238,243,240,{.35 if yr else .09})" stroke-width="{2 if yr else 1}"/>'
+        if yr:
+            svg += f'<text x="{x:.1f}" y="{top + gap * 4 + 4}" fill="rgba(238,243,240,.7)" font-size="26" font-family="Q59M" text-anchor="middle">{dd // 360}년</text>'
+    svg += f'<text x="{X0 + 180 * sc:.1f}" y="{top + gap * 4 + 4}" fill="rgba(238,243,240,.55)" font-size="24" font-family="Q59M" text-anchor="middle">6개월</text>'
+    js, body2 = "", ""
+    for i, (name, days, col, main) in enumerate(rows):
+        y = top + i * gap
+        w = days * sc
+        T = _T(v, "b1" if i == 0 else ("b2" if i == 1 else "b34"), 1.0 + i)
+        svg += (f'<rect id="db{i}" x="{X0}" y="{y}" width="0" height="{bh}" rx="4" fill="{col}" opacity="{1 if main else .5}"/>')
+        # 칸 나눔(30일마다 얇은 틈) — 달력 느낌
+        for dd in range(30, days, 30):
+            svg += f'<line class="dg{i}" x1="{X0 + dd * sc:.1f}" x2="{X0 + dd * sc:.1f}" y1="{y}" y2="{y + bh}" stroke="#070B0A" stroke-width="2" opacity="0"/>'
+        js += (f'tl.to("#db{i}",{{attr:{{width:{max(w, 6):.1f}}},duration:{.9 if main else .5},ease:"power2.out"}},{T:.3f});\n'
+               f'tl.to(".dg{i}",{{opacity:1,duration:.2}},{T + .8:.3f});\n')
+        mm = int(days / 30.44)
+        lab = f"{days}일" + (f'<span style="{M};font-size:30px;color:rgba(255,255,255,.8)">  약 {mm // 12}년 {mm % 12}개월</span>' if days >= 365 else "")
+        body2 += (f'<div id="dn{i}" class="abs w59" style="right:{1920 - X0 + 30}px;top:{y + bh / 2 - 26:.0f}px;font-size:{44 if main else 34}px;color:{"#fff" if main else GRAY};text-align:right;opacity:0;{SH}">{_esc(name)}</div>'
+                  f'<div id="dl{i}" class="abs w59" style="left:{X0 + max(w, 6) + 24:.0f}px;top:{y + bh / 2 - (36 if main else 24):.0f}px;font-size:{64 if main else 38}px;color:{col if main else GRAY};opacity:0;{SH}">{lab}</div>')
+        js += _fade(f"dn{i}", T, None, .3) + _fade(f"dl{i}", T + .6, None, .3)
+    title = (f'<div class="abs" style="left:150px;top:190px;{SH}"><div class="w59" style="font-size:54px;color:#fff">한 번 산 돈이, 산 값 아래였던 가장 긴 기간</div>'
+             f'<div style="{M};font-size:28px;color:rgba(255,255,255,.7);margin-top:8px">QLD · 2010.7 ~ 2026.12 · 그 방법으로 산 돈 중 최악</div></div>')
+    body = (f'<div class="abs" style="inset:0;background:rgba(4,8,6,.6)"></div>' + title +
+            f'<svg class="abs" style="left:0;top:0" width="1920" height="1080">{svg}</svg>' + body2)
+    return _wrap(v, body, js)
+
+
+TEMPLATES.update({"qdunder": t_qdunder, "qdrecover": t_qdrecover, "qddays": t_qddays})
+P59 = P59 + ("qdunder", "qdrecover", "qddays")
 SFX.update({k: [] for k in P59})
 
 from .hfscene import HFScene as _HF  # noqa: E402
