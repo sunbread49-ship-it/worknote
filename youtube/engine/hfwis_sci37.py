@@ -354,3 +354,5 @@ if not getattr(_HF, "_sci37", False):
 
     _HF._vars = _vars_f37
     _HF._sci37 = True
+
+from . import hfwis_sci39  # noqa: E402,F401  1/2 sci39 새해 결심 포기의 날(1월 달력 · 출석 도장판 · 영수증 qt*)

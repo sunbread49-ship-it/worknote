@@ -1,0 +1,460 @@
+# SCI39 · 새해 결심 포기의 날 — 헬스장이 말 안 해 주는 숫자 (1/2 1차 초안 · 2027-01-09(토) 17:50 공개 슬롯 · 지식 · 생활 · 은밀한 습관)
+# ※ 초안 단계: 사용자 승인 전 — 롱폼 TTS · 최종 렌더 · 업로드 없음 (render.py --draft → draft.pdf 만) · 쇼츠 2편도 대본 시트(--draft)까지만
+#
+# 사용자 지시(12/30 · 1/2): 제목 · 썸네일이 평범하면 안 됨('새해 결심, 며칠째 버티나요?' 류 금지) — 자극적으로.
+#   방향: 헬스장 비즈니스(안 오는 회원) · '이번 주에 다 그만둔다' 날짜 특정(1/9 공개 = 포기의 날 사흘 전) · 의지가 아니라 구조 문제라는 반전
+# ★ PD 구조(30년 차 방송 PD 시선 · 남녀노소): 누구나 겪은 '1월 첫 주 러닝머신 줄'로 열고 → '사흘 뒤 그 줄이 사라진다 · 헬스장 요금표는 그날을 안다'
+#   → 달력에 날짜를 박는다(2027.1.12 화) → 두 번째 훅(약 30%): 회원 7,752명 3년 추적 — 월 회원권 1번 값 17달러+ vs 10회권 10달러 · 발길 끊고도 두 달 넘게 회비
+#   → 반전: 범인은 헬스장이 아니라 '1월 1일의 나'(미래의 나를 과대평가 · 연구진 결론) → 그만두지 않는 사람 = 의지 말고 '틀'(목표 · 근력 · 고비 하나)
+#   → 위로: 결심한 사람 46% vs 안 한 사람 4% · 하루 빠져도 습관은 안 무너짐(Lally 2010) · 다시 시작할 날은 매주 온다(Dai · Milkman · Riis 2014)
+#   → 첫 장면으로: '1월 12일, 줄이 사라지는 날 — 그날 한 번만 가 보세요. 줄 설 필요도 없으니까요.'
+#   나이대별 나열 없음 · 특정 헬스장 · 회사 이름 없음(연구 속 '미국 헬스장 세 곳' · 소비자원 통계만) · 실존 인물 사진 없음
+# 큰 틀(STRATEGY 12/26 ★★★★): 비관(사흘 뒤 다 그만둔다 · 안 가도 빠지는 회비) → 팩트(스트라바 · 헬스장 연구 · 소비자원) → 위로(연구 3개 + 첫 장면 한 줄)
+# 감정 이름 붙이기 없음(12/26) · 엔딩 질문 = 경험 · 사실형('며칠째 · 종목') + 직접 확인할 행동(회원권 끝나는 날 · 해지 환급액)
+#
+# ── 사실 근거 · 출처 (1/2 웹 검색 확인 · 이 세션은 원문 사이트 직접 열람이 막혀 검색 결과의 원문 인용 요약으로 대조 — 숫자는 두 곳 이상 일치한 것만) ──
+#   [포기의 날 2027] Strava x Runna 데이터 발표(2026.12 · endurance.biz 전재 'Strava x Runna data pinpoints second Tuesday of January as Quitter's Day' · techradar · bikeradar 보도)
+#     · "Tuesday 12 January 2027" = 새해 운동 루틴을 그만둘 가능성이 가장 높은 날 · 매년 1월 둘째 화요일 · 근거 = 2026년 1월 첫 2주 업로드 빈도
+#     · 1월 초 분명한 목표를 정한 사람 → 포기의 주간(Quitter's Week)을 넘길 가능성 15% 높음
+#     · 근력 운동을 기록한 사람 → 포기의 날 이후에도 루틴 유지 가능성 11% 높음(Z세대 13%)
+#     · 포기의 날 이후에도 활동한 사람 → 6월에도 운동을 올릴 가능성 21% 높음(발표 스스로 '상관관계'라고 밝힘 → 대본 '가능성이 높았어요'로만)
+#     · 스트라바 · 런나 사용자 기준(일반 인구 대표 아님) → 화면 출처 줄에 '앱 사용자 기준'
+#   [헬스장 연구] DellaVigna, S. & Malmendier, U. (2006). Paying Not to Go to the Gym. American Economic Review, 96(3), 694–719.
+#     · 미국 헬스장 3곳 · 회원 7,752명 · 3년 출석 기록 · 월 70달러 넘는 월 회원권 회원 평균 한 달 4.3번 → 1회당 17달러 넘게 · 같은 곳 10회권이면 1회 10달러(초록 원문)
+#     · 마지막 방문 ~ 해지 사이 평균 2.29개월치 회비(NBER w10819 워킹페이퍼 'Overestimating Self-Control' 수치 · 출판본은 확인 못 함) → 대본 '평균 두 달 넘게'로만
+#     · 연구진 해석 = 미래의 자기 출석 · 자제력을 과대평가(overconfidence) → '범인은 1월 1일의 나'(헬스장 비하 없이)
+#     · '월 회원권이 1년 넘게 유지될 확률 17% 높다'(2차 요약만 · 원문 대조 실패) → 뺌
+#   [한국] 한국소비자원 2025.5.15 '헬스장 관련 피해예방주의보': 2022년 ~ 2025년 3월 헬스장 관련 피해구제 신청 1만 104건 · 약 92%가 계약해지(중도해지 위약금 · 환급) 관련
+#     · 2025년 1분기 873건(전년 동기 +17.8%) · 20 · 30대 약 80% → 영상엔 1만 104건 · '열에 아홉'만
+#     · 환급 분쟁 주원인 = 중도해지 때 할인가 · 정상가 중 무엇으로 계산하느냐(소비자원 분석) → 19 확인 행동 문구에 반영
+#   [결심 연구] Norcross, J. C., Mrykalo, M. S., & Blagys, M. D. (2002). Auld lang syne … New Year's resolvers and nonresolvers. Journal of Clinical Psychology, 58(4), 397–405.
+#     · 6개월 뒤 성공(자기 보고) 결심한 사람 46% · 같은 변화를 원했지만 결심 안 한 사람 4% (APA Monitor 2004.1 · 2차 요약 두 곳 일치 · 스스로 고른 집단이라 인과 아님 → '답했어요')
+#   [습관 연구] Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed. European Journal of Social Psychology, 40(6), 998–1009.
+#     · 96명 · 84일 · 자동화 도달 평균 66일(18 ~ 254일) · "missing one opportunity … did not materially affect the habit formation process"(UCL 2009 보도 · 인용 일치)
+#   [새 출발 효과] Dai, H., Milkman, K. L., & Riis, J. (2014). The Fresh Start Effect. Management Science, 60(10), 2563–2582.
+#     · 펜실베이니아대 학생 헬스장 방문: 새 주 · 새 달 · 새 학기 · 새해 · 생일 직후 증가(초록)
+#   ※ 확인 못 해 뺀 숫자: 스트라바 옛 분석 '1월 둘째 금요일 · 3,150만 건 · 업로드 −17.3%'(연도 · 원문 불명) · 2019 '1/17' · 2020 '1/19 · 8억 2천만 건'(쓸 필요 없음)
+#     · 미국 IHRSA '1월에 회원권 12% 판매'(2016 · 2차만) · 국내 1월 헬스장 등록 급증 비율(자료 없음)
+# ── 실사 영상 배경(assets/video/qt_*.json · Pixabay · API isAiGenerated false 확인 · CG · 만화 컷 3개는 받고 나서 뺌):
+#   qt_gym_wide_v · qt_gym_dumbbell_v · qt_gym_pull_v · qt_tread_feet_v · qt_run_snow_v · qt_bridge_run_v · qt_jog_v · qt_shoes_tie_v · qt_city_dawn_v · qt_fireworks_v · qt_phone_scroll_v
+# ── 사진: qt_gym_tread2(빈 러닝머신 줄 · tianya1223 Pixabay 4148888) · qt_gym_tread_row(lewisgoodphotos Pixabay 5030857) — 회사 로고 없음
+# 숫자 장면(7): 07 도장판 4.3번 · 08 영수증 17달러 · 11 소비자원 1만 104건 · 14 +15% · +11% · 15 달력 +21% · 16 46% vs 4% · 18 도장판 66일 — 연속 최대 2(07-08 · 15-16 · 사이에 실사 헤드라인 장면)
+# 직전 편과 달라진 연출: ① 100집 격자 · 통장(sci36) · 급여명세서 · 계단(sci37) · 문서 도장(sci38) 대신 1월 벽걸이 달력 · 출석 도장판 · 감열지 영수증
+#   ② 인트로를 숫자 카드 대신 '사진 한 장 전환'(줄 선 러닝머신 영상 → 텅 빈 러닝머신 사진)으로 열고 엔딩에서 같은 사진으로 닫음 ③ 손 체크 · 손 동그라미 · 도장 '쿵' 효과
+# ── 원음 클립: 없음(연구 · 통계 편 · 꼭 필요한 클립 없음)
+title: "새해 결심 포기의 날, 헬스장이 말 안 해 주는 숫자"
+series_tag: 은밀한 습관
+clip_theme: science
+style: wisdom
+wis_big: true
+channel:
+  name: 은밀한 상식
+  disclaimer_corner: ''
+  outro_fixed: 구독과 좋아요는 다음 지식 제작에 큰 힘이 됩니다.
+  signature: 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
+  tone: ivory
+tts:
+  rate: 1.17
+  provider: gemini
+  voice: Umbriel
+  speed: 빠르게
+  tempo: 1.0
+  voice_lock: true
+  chunk: 2
+  lock_takes: 1
+  say:
+    1월 12일: 일월 십이 일
+    7,752명: 칠천칠백오십이 명
+    4.3번: 사 점 삼 번
+    70달러: 칠십 달러
+    17달러: 십칠 달러
+    10달러: 십 달러
+    10회권: 십 회권
+    1만 104건: 만 백사 건
+    2022년: 이천이십이 년
+    2025년: 이천이십오 년
+    2026년: 이천이십육 년
+    2027년: 이천이십칠 년
+    2002년: 이천이 년
+    2010년: 이천십 년
+    2014년: 이천십사 년
+    15%: 십오 퍼센트
+    11%: 십일 퍼센트
+    21%: 이십일 퍼센트
+    46%: 사십육 퍼센트
+    4%: 사 퍼센트
+    66일: 육십육 일
+    18일: 십팔 일
+    250일: 이백오십 일
+    13%: 십삼 퍼센트
+    3년: 삼 년
+    6월: 유월
+    1월 1일: 일월 일 일
+youtube:
+  title: "새해 결심 포기의 날, 헬스장이 말 안 해 주는 숫자"
+  tags: [새해결심, 포기의날, QuittersDay, 헬스장, 헬스장회원권, 헬스장환불, 운동습관, 작심삼일, 스트라바, 습관만들기, 66일, 새해운동, 다이어트결심, 은밀한상식]
+  playlist: "💰 생활 · 은밀한 돈"
+chapter_titles:
+  인트로: 사흘 뒤, 러닝머신 줄이 사라진다
+  1부 헬스장 요금표의 비밀: 회원 7,752명 3년 추적
+  2부 끝까지 가는 사람들: 의지 말고 틀
+  엔딩: 하루 빠져도 괜찮은 이유 · 나는 며칠째?
+scenes:
+# ══════════ 인트로 (약 40초) ══════════
+# ── 01 훅(썸네일 B와 같은 상황): 1월 첫 주 러닝머신 줄 → 사흘 뒤 텅 빈 러닝머신(사진) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qt_tread_feet_v, at: 0, rate: 0.9, dark: 0.35, until: [2, 0.0], credit: '영상: RoyBuri, Pixabay'}
+  shots:
+  - {img: qt_gym_tread2_dk.jpg, 'on': 2, offset: 0.0}
+  heads:
+  - {lead: '새해 첫 주 헬스장', text: '러닝머신 앞에 줄 서 보셨죠?', hl: '줄', fs: 96, y: 330, T: 0.1, hide_at: [2, 0.0]}
+  - {lead: '사흘 뒤, 이 줄이 사라집니다', text: '헬스장은 그날을 압니다', hl: '그날', fs: 104, y: 300, 'on': 2, offset: 1.6}
+  src: '사진: 빈 러닝머신(tianya1223, Pixabay) · 영상: RoyBuri, Pixabay'
+  narration:
+  - 새해 첫 주, 헬스장 러닝머신 앞에서 줄 서 보셨죠?
+  - 그런데 사흘 뒤, 이 줄이 거짓말처럼 사라져요. 그리고 헬스장 요금표는, 처음부터 그날을 알고 있어요.
+# ── 02 날짜 박기: 2027년 1월 달력 · 체크 1~11 · 12일 빨간 동그라미(포기의 날) ──
+- type: hf
+  template: qtcal
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qt_gym_wide_v, at: 0, rate: 0.7, dark: 0.6, blur: 3, credit: '영상: blackmarketmusic, Pixabay'}
+  veil: 0.45
+  cx0: 130
+  cy0: 120
+  ch: 100
+  checks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  check_at: [1, 0.6]
+  check_gap: 0.14
+  circles:
+  - {d: 12, kick: '2027년 1월 12일 화요일', text: '포기의 날', sub: "Quitter's Day", col: red, 'on': 2, offset: 0.2, lx: 1240, ly: 330}
+  tag: {text: '운동 기록 앱 스트라바 · 런나 분석', T: 0.3, x: 1240, y: 190}
+  src: "Strava x Runna 'Quitter's Day' 발표(2026.12): 2027.1.12(화) · 매년 1월 둘째 화요일 · 2026년 1월 첫 2주 업로드 빈도 기준 · 앱 사용자 기준"
+  narration:
+  - 운동 기록 앱 스트라바가 찍은 날짜가 있어요. 2027년 1월 12일 화요일.
+  - 새해 운동 결심을 가장 많이 그만두는 날, 이른바 포기의 날이에요.
+# ── 03 비관: 매년 둘째 화요일 · 올해만이 아님 (숫자 없음 · 실사) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qt_run_snow_v, at: 0, rate: 0.8, dark: 0.4, credit: '영상: glorydays2012pro, Pixabay'}
+  heads:
+  - {lead: '올해만 그런 게 아니라', text: '매년 1월 둘째 화요일', hl: '둘째 화요일', fs: 100, y: 330, 'on': 1, offset: 0.3, hide_at: [2, 0.0]}
+  - {lead: '첫 2주가 지나면', text: '기록이 뚝 끊긴다', hl: '뚝', hl_col: red, fs: 104, y: 330, 'on': 2, offset: 0.2}
+  src: "Strava x Runna(2026.12) · 2026년 1월 첫 2주 운동 기록 업로드 빈도 분석 · 앱 사용자 기준 / 영상: glorydays2012pro, Pixabay"
+  narration:
+  - 올해만 그런 것도 아니에요. 이 분석에선 해마다 1월 둘째 화요일 즈음을 포기의 날로 봐요.
+  - 새해 첫 2주가 지나면, 운동 기록이 뚝 끊기기 시작하는 거죠.
+# ── 04 그런데 문제는 + 약속 ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 인트로
+  bgv:
+  - {file: qt_phone_scroll_v, at: 0, rate: 0.8, dark: 0.45, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  heads:
+  - {text: '그런데 문제는', fs: 100, y: 380, T: 0.1, hide_at: [2, 0.0]}
+  - {lead: '정말 의지가 약해서일까?', text: '헬스장 요금표 속 숫자', hl: '요금표', fs: 100, y: 330, 'on': 2, offset: 0.3}
+  src: ' '
+  narration:
+  - 그런데 문제는, 다들 그만둔 이유를 내 의지 탓으로 돌린다는 거예요.
+  - 정말 의지가 약해서일까요? 헬스장 요금표에 숨은 숫자와, 끝까지 가는 사람들의 공통점. 끝까지 보면 나와요.
+# ══════════ 1부 헬스장 요금표의 비밀 ══════════
+- type: hf
+  template: qtpart
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  part: {no: '1부', title: '헬스장 요금표의 비밀'}
+  bgv:
+  - {file: qt_gym_dumbbell_v, at: 0, rate: 0.8, dark: 0.3, credit: '영상: blackmarketmusic, Pixabay'}
+  narration:
+  - 그렇다면 헬스장은, 회원들이 안 온다는 걸 알까요?
+# ── 06 연구 소개: 미국 헬스장 3곳 · 7,752명 · 3년 (이름표 · 사진 없음) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_gym_pull_v, at: 0, rate: 0.8, dark: 0.45, credit: '영상: blackmarketmusic, Pixabay'}
+  tag: {text: '미국 경제학자 델라비냐 · 말멘디어 연구(2006)', T: 0.3}
+  heads:
+  - {lead: '미국 헬스장 세 곳', text: '회원 7,752명 · 3년 치 출석부', hl: '7,752명', fs: 92, y: 330, 'on': 1, offset: 0.6}
+  src: 'DellaVigna, S. & Malmendier, U. (2006). Paying Not to Go to the Gym. American Economic Review 96(3), 694–719 · 헬스장 3곳 · 회원 7,752명 · 3년'
+  narration:
+  - 미국 경제학자 두 명이 헬스장 세 곳, 회원 7,752명의 3년 치 출석 기록을 통째로 들여다봤어요.
+# ── 07 [숫자] 출석 도장판: 월 70달러+ 회원권 · 한 달 평균 4.3번 (30칸 중 4칸 + 0.3칸) ──
+- type: hf
+  template: qtstamp
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_gym_wide_v, at: 0, ss: 6, rate: 0.7, dark: 0.6, blur: 3, credit: '영상: blackmarketmusic, Pixabay'}
+  veil: 0.45
+  title: '월 회원권 · 한 달 출석'
+  sub: '월 70달러 넘게 낸 회원 평균'
+  n: 30
+  cols: 10
+  sx0: 240
+  sy0: 150
+  stamps: [1, 2, 3, 4]
+  stamp_at: [1, 1.2]
+  stamp_gap: 0.3
+  part: {i: 5, frac: 0.3, 'on': 1, offset: 2.6}
+  price: {text: '한 달 평균 4.3번', fs: 64, x: 1120, y: 720, 'on': 1, offset: 3.0}
+  src: 'DellaVigna & Malmendier(2006) AER · 월 70달러 넘는 월 회원권 회원 · 평균 한 달 4.3회 출석'
+  narration:
+  - 한 달에 70달러 넘는 월 회원권을 끊은 사람들, 실제로는 한 달 평균 4.3번 갔어요.
+# ── 08 [숫자] 두 번째 훅(약 30%): 영수증 — 1번 값 17달러+ vs 10회권 10달러 ──
+- type: hf
+  template: qtreceipt
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_tread_feet_v, at: 0, ss: 5, rate: 0.7, dark: 0.6, blur: 3, credit: '영상: RoyBuri, Pixabay'}
+  veil: 0.5
+  shop: '헬 스 장  영 수 증'
+  sub: '한 번 갈 때마다 낸 돈'
+  rx0: 560
+  ry0: 110
+  rw: 800
+  rows:
+  - {k: '월 회원권 실제', val: '17달러+', fs: 88, col: red, hi: true, 'on': 1, offset: 1.6}
+  - {k: '10회권이었다면', val: '10달러', fs: 72, 'on': 2, offset: 0.3}
+  - {k: '더 낸 돈', val: '약 70%', fs: 72, col: red, 'on': 2, offset: 3.4}
+  foot: '같은 헬스장 · 같은 횟수 기준'
+  foot_at: [2, 3.8]
+  src: 'DellaVigna & Malmendier(2006) AER: 1회당 17달러 넘게 지불 · 같은 곳 10회권이면 1회 10달러 · 17 ÷ 10 = 1.7배(약 70% 더)'
+  narration:
+  - 한 번 갈 때마다 17달러 넘게 낸 셈이죠.
+  - 같은 헬스장 10회권이었다면 한 번에 10달러. 그냥 갈 때마다 냈으면 훨씬 쌌던 거예요.
+# ── 09 반전 심화: 발길 끊고도 두 달 넘게 회비 (헤드라인 · 실사 · 숫자 카드 없음) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_city_dawn_v, at: 0, rate: 0.7, dark: 0.45, credit: '영상: Life-Of-Vids, Pixabay'}
+  shots:
+  - {img: qt_gym_tread_row_dk.jpg, 'on': 2, offset: 0.0}
+  heads:
+  - {lead: '더 놀라운 건', text: '발길 끊고도 두 달 넘게 회비', hl: '두 달 넘게', hl_col: red, fs: 92, y: 330, 'on': 1, offset: 0.4, hide_at: [2, 0.0]}
+  - {lead: '헬스장 입장에선', text: '안 오는 회원이 고마운 회원', hl: '안 오는 회원', fs: 96, y: 300, 'on': 2, offset: 0.4}
+  src: '마지막 방문 ~ 해지 사이 평균 2.29개월치 회비(DellaVigna & Malmendier, NBER w10819 워킹페이퍼) / 사진: lewisgoodphotos, Pixabay'
+  narration:
+  - 더 놀라운 건 이거예요. 발길을 끊은 뒤에도, 해지하기까지 평균 두 달 넘게 회비가 빠져나갔어요.
+  - 헬스장 입장에선, 안 오는 회원이 가장 고마운 회원인 셈이죠.
+# ── 10 변호 후 반박: 범인은 '1월 1일의 나' (연구진 결론 · 과대평가) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_fireworks_v, at: 0, ss: 6, rate: 0.8, dark: 0.1, credit: '영상: Gylfi, Pixabay'}
+  heads:
+  - {lead: '그럼 헬스장이 나쁜 걸까?', text: '연구진의 결론은 달랐다', hl: '결론', fs: 96, y: 330, 'on': 1, offset: 0.3, hide_at: [2, 0.0]}
+  - {lead: '범인은', text: "'1월 1일의 나'", hl: '1월 1일의 나', fs: 120, y: 310, 'on': 2, offset: 0.2}
+  src: 'DellaVigna & Malmendier(2006): 회원들이 앞으로의 출석 · 자제력을 과대평가(overconfidence)해 월 회원권을 고른다는 해석 / 영상: Gylfi, Pixabay'
+  narration:
+  - 그럼 헬스장이 나쁜 걸까요? 연구진의 결론은 조금 달라요.
+  - 범인은 1월 1일의 나. 한 달 뒤의 나도 지금처럼 매일 갈 거라고, 미래의 나를 너무 믿었던 거예요.
+  - 그래서 자주 갈 사람에게 맞는 요금제를, 가장 적게 갈 사람이 고른 거죠.
+# ── 11 [숫자] 한국은? 소비자원 피해구제 1만 104건 · 열에 아홉 계약해지 ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_gym_dumbbell_v, at: 0, ss: 9, rate: 0.6, dark: 0.55, blur: 2, credit: '영상: blackmarketmusic, Pixabay'}
+  tag: {text: '한국소비자원 · 2022년 ~ 2025년 3월', T: 0.2, x: 150, y: 190}
+  bigs:
+  - {kick: '헬스장 피해구제 신청', text: '1만 104건', fs: 170, align: left, x: 150, y: 270, 'on': 1, offset: 2.4}
+  heads:
+  - {lead: '그중 열에 아홉은', text: '중간에 그만두고 환불 문제', hl: '환불', fs: 84, y: 640, 'on': 2, offset: 0.4}
+  src: "한국소비자원 '헬스장 관련 피해예방주의보'(2025.5.15): 2022.1 ~ 2025.3 헬스장 관련 피해구제 신청 1만 104건 · 약 92%가 계약해지(위약금 · 환급) 관련"
+  narration:
+  - 우리나라는 어떨까요? 2022년부터 2025년 3월까지 한국소비자원에 들어온 헬스장 피해구제 신청은 1만 104건.
+  - 그중 열에 아홉은, 중간에 그만두고 돈을 돌려받는 문제였어요.
+# ── 11b 할인가의 함정(소비자원 분석 · 숫자 카드 없음) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 1부 헬스장 요금표의 비밀
+  bgv:
+  - {file: qt_gym_squat_v, at: 0, rate: 0.8, dark: 0.45, credit: '영상: blackmarketmusic, Pixabay'}
+  heads:
+  - {lead: '1년 치 한 번에 끊으면 싸다?', text: '해지할 땐 할인가냐 정가냐', hl: '정가', hl_col: red, fs: 96, y: 330, 'on': 1, offset: 0.4, hide_at: [3, 0.0]}
+  - {lead: '정가로 계산하면', text: '돌려받을 돈이 확 줄어든다', hl: '확 줄어든다', fs: 92, y: 330, 'on': 3, offset: 0.3}
+  src: "한국소비자원(2025.5.15): 헬스장 중도해지 환급 분쟁의 주된 원인 = 이미 쓴 기간을 할인가 · 정상가 중 무엇으로 계산하느냐 / 영상: blackmarketmusic, Pixabay"
+  narration:
+  - 많이 부딪히는 게 할인가예요. 1년 치를 한 번에 끊으면 한 달 값이 확 싸지죠.
+  - 그런데 중간에 해지할 때, 이미 다닌 기간을 할인가로 칠지 정가로 칠지를 두고 다툼이 가장 많아요.
+  - 정가로 계산하면, 돌려받을 돈이 생각보다 확 줄어들거든요.
+# ══════════ 2부 끝까지 가는 사람들 ══════════
+- type: hf
+  template: qtpart
+  credit: ' '
+  chapter: 2부 끝까지 가는 사람들
+  part: {no: '2부', title: '끝까지 가는 사람들'}
+  bgv:
+  - {file: qt_bridge_run_v, at: 0, rate: 0.8, dark: 0.3, credit: '영상: socialsudo, Pixabay'}
+  narration:
+  - 그렇다면 포기의 날을 넘기는 사람들은, 뭐가 다를까요?
+# ── 13 [숫자] 목표를 정한 사람 15% · 근력 운동 11% (한 장면 두 숫자) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 2부 끝까지 가는 사람들
+  bgv:
+  - {file: qt_run_snow_v, at: 0, ss: 5, rate: 0.6, dark: 0.55, blur: 2, credit: '영상: glorydays2012pro, Pixabay'}
+  tag: {text: '스트라바 · 런나 분석(2026년 1월 기록)', T: 0.2, x: 150, y: 190}
+  bigs:
+  - {kick: '1월 초 목표를 분명히 정한 사람', text: '+15%', fs: 180, align: left, x: 150, y: 290, col: mint, 'on': 1, offset: 3.0}
+  - {kick: '근력 운동을 같이 기록한 사람', text: '+11%', fs: 180, align: left, x: 1010, y: 290, col: gold, 'on': 2, offset: 0.6}
+  heads:
+  - {text: '포기의 날을 넘길 가능성', fs: 68, y: 660, 'on': 1, offset: 3.4}
+  src: "Strava x Runna(2026.12): 1월 초 분명한 목표 설정 → Quitter's Week 넘길 가능성 15% 높음 · 근력 운동 기록 → 포기의 날 이후 루틴 유지 11% 높음(Z세대 13%) · 앱 사용자 기준"
+  narration:
+  - 스트라바와 러닝 앱 런나의 분석에서, 1월 초에 목표를 분명히 정한 사람은 포기의 주간을 넘길 가능성이 15% 높았어요.
+  - 근력 운동을 같이 기록한 사람도 11% 더 오래 버텼어요. 20대 초반 Z세대만 보면 13%였고요.
+# ── 14 의지 말고 틀 (숫자 없음 · 실사) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 2부 끝까지 가는 사람들
+  bgv:
+  - {file: qt_shoes_tie_v, at: 0, rate: 0.8, dark: 0.4, credit: '영상: 21778395, Pixabay'}
+  heads:
+  - {lead: '남은 사람은', text: '더 독한 사람이 아니었다', hl: '독한', fs: 96, y: 330, 'on': 1, offset: 0.3, hide_at: [2, 0.0]}
+  - {lead: '무엇을 · 언제 · 얼마나', text: '의지 대신 틀', hl: '틀', fs: 120, y: 310, 'on': 2, offset: 1.0}
+  src: ' '
+  narration:
+  - 보이세요? 남은 사람은 더 독한 사람이 아니었어요.
+  - 무엇을, 언제, 얼마나 할지 정해 둔 사람. 월, 수, 금 저녁 7시처럼 요일과 시간을 박아 두고, 의지 대신 틀을 먼저 만든 사람이었죠.
+# ── 15 [숫자] 달력 다시: 12일을 넘긴 사람 → 6월에도 21% ──
+- type: hf
+  template: qtcal
+  credit: ' '
+  chapter: 2부 끝까지 가는 사람들
+  bgv:
+  - {file: qt_jog_v, at: 0, rate: 0.7, dark: 0.6, blur: 3, credit: '영상: maksoy, Pixabay'}
+  veil: 0.45
+  cx0: 130
+  cy0: 120
+  ch: 100
+  checks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  check_at: [1, 0.3]
+  check_gap: 0.09
+  check_col: '#1E8A5A'
+  circles:
+  - {d: 12, kick: '1월 12일을 넘긴 사람', text: '6월에도 +21%', fs: 78, sub: '운동 기록을 올릴 가능성', col: mint, 'on': 1, offset: 2.4, lx: 1240, ly: 330}
+  src: "Strava x Runna(2026.12): 포기의 날 이후에도 활동한 사람 → 6월에도 운동을 올릴 가능성 21% 높음(상관관계 · 인과 아님) · 앱 사용자 기준"
+  narration:
+  - 그리고 1월 12일을 넘긴 사람은, 6월에도 운동 기록을 올릴 가능성이 21% 높았어요.
+  - 고비 딱 하나가, 반년을 가른 셈이에요.
+# ══════════ 엔딩 (위로: 통계 · 연구 → 첫 장면) ══════════
+# ── 16 [숫자] 안도 ①: 결심한 사람 46% vs 안 한 사람 4% (Norcross 2002) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: qt_city_dawn_v, at: 0, ss: 14, rate: 0.6, dark: 0.55, blur: 2, credit: '영상: Life-Of-Vids, Pixabay'}
+  tag: {text: '노크로스 연구팀 · 2002년 · 6개월 추적', T: 0.2, x: 150, y: 190}
+  bigs:
+  - {kick: '새해 결심을 한 사람', text: '46%', fs: 190, align: left, x: 150, y: 290, col: gold, 'on': 2, offset: 0.4}
+  - {kick: '결심은 안 한 사람', text: '4%', fs: 190, align: left, x: 1010, y: 290, col: gray, 'on': 2, offset: 3.0}
+  heads:
+  - {text: '6개월 뒤 성공했다고 답한 비율', fs: 64, y: 660, 'on': 2, offset: 0.8}
+  src: "Norcross, Mrykalo & Blagys (2002). Auld lang syne. Journal of Clinical Psychology 58(4), 397–405 · 6개월 뒤 자기 보고 성공 결심자 46% · 같은 변화를 원한 비결심자 4%"
+  narration:
+  - 그러니 결심한 것 자체를 부끄러워할 필요는 없어요.
+  - 미국 심리학자 노크로스 연구팀의 2002년 연구에서, 새해 결심을 한 사람은 6개월 뒤 46%가 성공했다고 답했어요. 결심하지 않은 사람은 4%였고요.
+# ── 17 심리: 새 출발 효과(Dai · Milkman · Riis 2014) · 다시 시작할 날은 매주 ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: qt_jog_v, at: 0, ss: 3, rate: 0.7, dark: 0.4, credit: '영상: maksoy, Pixabay'}
+  heads:
+  - {lead: '새해만이 아니라', text: '새 주 · 새 달에도 헬스장 방문↑', hl: '새 주 · 새 달', fs: 88, y: 330, 'on': 1, offset: 1.6, hide_at: [2, 0.0]}
+  - {lead: '다시 시작할 날은', text: '매주 돌아온다', hl: '매주', fs: 110, y: 320, 'on': 2, offset: 0.4}
+  src: 'Dai, H., Milkman, K. L., & Riis, J. (2014). The Fresh Start Effect. Management Science 60(10), 2563–2582 · 새 주 · 새 달 · 새 학기 · 새해 · 생일 직후 헬스장 방문 증가'
+  narration:
+  - 미국 와튼스쿨 밀크먼 교수 연구팀은 2014년, 새해뿐 아니라 새 주, 새 달이 시작될 때도 헬스장 방문이 늘어난다는 걸 확인했어요.
+  - 다시 시작할 날은 1년에 한 번이 아니라, 매주 돌아와요.
+# ── 18 [숫자] 안도 ②: 하루 빠져도 괜찮다 · 평균 66일 (Lally 2010 · 도장판에 빈칸 하나) ──
+- type: hf
+  template: qtstamp
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: qt_bridge_run_v, at: 0, rate: 0.6, dark: 0.6, blur: 3, credit: '영상: socialsudo, Pixabay'}
+  veil: 0.45
+  title: '습관 도장판'
+  sub: '하루 빠져도 계속'
+  n: 20
+  cols: 10
+  sx0: 240
+  sy0: 170
+  stamps: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13]
+  stamp_at: [1, 0.4]
+  stamp_gap: 0.22
+  miss: [6]
+  miss_at: [1, 3.2]
+  price: {text: '평균 66일', fs: 72, x: 1240, y: 700, 'on': 3, offset: 0.6}
+  tag: {text: '랠리 연구팀 · 2010년 · 96명 84일 관찰', T: 0.2, x: 240, y: 700}
+  src: 'Lally, van Jaarsveld, Potts & Wardle (2010). How are habits formed. European Journal of Social Psychology 40(6), 998–1009 · 한 번 빠진 것은 습관 형성에 큰 영향 없음 · 자동화까지 평균 66일(18~254일)'
+  narration:
+  - 하루 빠지면 다 망했다 싶죠?
+  - 영국 랠리 연구팀의 2010년 연구를 보면, 한 번 빠진 건 습관이 만들어지는 데 큰 영향을 주지 않았어요.
+  - 습관이 자리 잡기까지 걸린 시간도 평균 66일. 빠른 사람은 18일, 느린 사람은 250일 넘게 걸렸어요. 2주 만에 안 되는 게 정상이에요.
+# ── 19 첫 장면 콜백: 빈 러닝머신 · 담백한 한 줄 ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: qt_tread_feet_v, at: 0, ss: 8, rate: 0.8, dark: 0.35, until: [2, 0.0], credit: '영상: RoyBuri, Pixabay'}
+  shots:
+  - {img: qt_gym_tread2_dk.jpg, 'on': 2, offset: 0.0}
+  heads:
+  - {lead: '1월 12일 화요일', text: '줄이 사라지는 날', hl: '사라지는', fs: 100, y: 330, 'on': 1, offset: 0.4, hide_at: [2, 0.0]}
+  - {lead: '그날 딱 한 번만', text: '이번엔 줄 안 서도 돼요', hl: '줄 안 서도', fs: 100, y: 300, 'on': 2, offset: 0.6}
+  src: '사진: tianya1223, Pixabay · 영상: RoyBuri, Pixabay'
+  narration:
+  - 1월 12일 화요일, 러닝머신 줄이 사라지는 날이에요.
+  - 그날 딱 한 번만 가 보세요. 이번엔 줄 설 필요도 없으니까요.
+# ── 20 직접 확인할 행동 + 댓글 질문(경험 · 사실형) ──
+- type: hf
+  template: qtdoc
+  credit: ' '
+  chapter: 엔딩
+  bgv:
+  - {file: qt_phone_scroll_v, at: 0, ss: 4, rate: 0.7, dark: 0.45, credit: '영상: Coverr-Free-Footage, Pixabay'}
+  heads:
+  - {lead: '헬스장 앱 · 계약서에서', text: '끝나는 날 · 해지 환급액', hl: '환급액', fs: 92, y: 330, 'on': 1, offset: 0.4, hide_at: [2, 0.0]}
+  - {lead: '댓글로 남겨 주세요', text: "'헬스 · 9일째'처럼", hl: '9일째', fs: 100, y: 330, 'on': 2, offset: 1.2}
+  names:
+  - {name: '종목과 날짜만', role: '결심이 끝났다면 끝난 날짜도 괜찮아요', 'on': 2, offset: 4.0}
+  src: '환급 분쟁 주원인 = 중도해지 때 할인가 · 정상가 중 어느 쪽으로 계산하느냐(한국소비자원 2025.5.15) / 영상: Coverr-Free-Footage, Pixabay'
+  narration:
+  - 오늘 헬스장 앱이나 계약서에서, 내 회원권이 언제 끝나는지, 중간에 해지하면 얼마를 돌려받는지 한 번만 확인해 보세요.
+  - 여러분의 새해 결심은 지금 며칠째인가요? 헬스 9일째처럼, 종목과 날짜만 댓글로 남겨 주세요.
+- type: outro
+  chapter: 엔딩
+  heading: '내 새해 결심, 며칠째?'
+  highlight: 며칠째
+  sub: "'헬스 · 9일째'처럼 댓글로!"
+  signature: 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
+  signature_on: 2
+  narration:
+  - 구독, 좋아요, 그리고 알림 설정까지 해 두시면 다음 이야기도 놓치지 않아요.
+  - 궁금했지만 아무도 말 안 해 준 숫자, 은밀한 상식이었습니다.
