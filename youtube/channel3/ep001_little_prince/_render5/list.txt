@@ -1,0 +1,6 @@
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v000.mp4'
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v001.mp4'
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v002.mp4'
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v003.mp4'
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v004.mp4'
+file '/home/user/worknote/youtube/channel3/ep001_little_prince/_render5/v005.mp4'
