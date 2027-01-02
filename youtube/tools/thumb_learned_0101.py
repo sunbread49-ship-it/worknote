@@ -6,7 +6,7 @@
   업종 C 손그림 : 줄 공책 · '건설주 2026년 1등' · 2026 업종 8개 손 막대(수익률 표기)(1등 건설 ~ 꼴찌 기계장비) + '다음 해 ?등'(지난 16번 평균 4.6등) — 01 · 03
   QLD A 증거형  : 어두운 바탕 · '매달 산 사람 15.9배 | 폭락날만 산 사람 ?배(9.7배)' — 04 · 03 · 02
   QLD B 한 방   : 나스닥 마켓사이트 실사(옅게) · 'QLD 그냥 묻어뒀으면' + 거대 '85배'(2010-07-09 한 번에) — 02 · 08
-  QLD C 손그림  : 줄 공책 · '폭락날만 산 사람 vs 매달 산 사람' 실제 계좌 잔액 두 줄(1/2 사용자 수정) · 2025~ 포스트잇 가림 + '?배' 둘 — 01 · 03
+  QLD C 손그림  : 줄 공책 · '폭락날만 산 사람 vs 매달 산 사람' 실제 계좌 잔액 두 줄(1/2 사용자 수정) · 2017.6~ 포스트잇 가림(1/2 사용자: 답이 보인다 → 더 가림) + '?배' 둘 — 01 · 03
   python3 tools/thumb_learned_0101.py [--out 폴더]
 """
 import json
@@ -198,8 +198,8 @@ def QLD_A():
 #    label(im, (70, 232), [("나스닥 2배", (235, 235, 235))], 48, bg=(60, 60, 64), pad=(16, 8))
     table2(im, 330, [("매달 산 사람", f"{st['QLD_monthly']['mul']:.1f}배"), ("폭락날만 산 사람", "")],
            f"{st['QLD_crash']['mul']:.1f}배")
-    # 1/2 사용자: '16년치 다 돌려봄' 너무 작다 → 한 줄 크게
-    pen(im, (W - 70, 800), "16년치 다 돌려봄", 175, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=5)
+    # 1/2 사용자: '16년치 백테스트 다 돌려봄' 크게(표 테두리 넘어가도 됨)
+    pen(im, (W / 2, 715), "16년치 백테스트 다 돌려봄", 210, col=YEL, tilt=-4, edge=BLK, anchor="c", sw=6, edge_w=6)
     return grain(im)
 
 
@@ -251,21 +251,23 @@ def QLD_C():
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     dl = ImageDraw.Draw(lay)
     for ser, col, seed in ((B_, PEN_BLUE, 5), (A_, PEN_RED, 9)):
-        pts = [xy(d, v) for d, v in ser[::4] if d < "2025-01-01"]
+        pts = [xy(d, v) for d, v in ser[::4] if d < "2017-09-01"]
         nz = _noise(seed, len(pts), 1.2, 1)
         _stroke(dl, [(x, y + nz[i]) for i, (x, y) in enumerate(pts)], 11, col + (255,), taper=False)
     im.paste(lay, (0, 0), lay)
     # 결말 가림: 2025~2026 포스트잇 · 선 이름 + '?배' 두 개(파랑 = 매달 · 빨강 = 폭락날만)
-    sx0, _ = xy("2024-12-15", 0)
-    note = (int(sx0), 360, W - 60, Y1 + 40)
+    sx0, _ = xy("2017-06-01", 0)
+    note = (int(sx0), 340, W - 60, Y1 + 50)
     d = ImageDraw.Draw(im)
     d.polygon([(note[0], note[1] + 10), (note[2], note[1]), (note[2] - 6, note[3]), (note[0] + 8, note[3] - 6)], fill=HL)
     cx = (note[0] + note[2]) / 2
-    words(im, (cx, 395), [("매달", PEN_BLUE)], 80, anchor="c")
-    words(im, (cx, 480), [("?배", PEN_BLUE)], 130, anchor="c", stroke=6, scol=HL)
-    words(im, (cx, 705), [("폭락날만", PEN_RED)], 80, anchor="c")
-    words(im, (cx, 790), [("?배", PEN_RED)], 130, anchor="c", stroke=6, scol=HL)
-    circle(im, (note[0] - 30, 380, note[2] + 20, 1000), seed=66, width=15)
+    pen(im, (cx, 355), "16년 뒤", 110, col=INK, tilt=-3, anchor="c", sw=3)
+    words(im, (cx - 250, 560), [("매달", PEN_BLUE)], 90, anchor="c")
+    words(im, (cx - 250, 680), [("?배", PEN_BLUE)], 150, anchor="c", stroke=6, scol=HL)
+    words(im, (cx + 250, 560), [("폭락날만", PEN_RED)], 90, anchor="c")
+    words(im, (cx + 250, 680), [("?배", PEN_RED)], 150, anchor="c", stroke=6, scol=HL)
+    pen(im, (cx, 860), "누가 이겼을까?", 120, col=PEN_RED, tilt=-3, anchor="c", sw=3)
+    
     return im
 
 
