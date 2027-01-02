@@ -6,7 +6,7 @@
   업종 C 손그림 : 줄 공책 · '건설주 2026년 1등' · 2026 업종 8개 손 막대(수익률 표기)(1등 건설 ~ 꼴찌 기계장비) + '다음 해 ?등'(지난 16번 평균 4.6등) — 01 · 03
   QLD A 증거형  : 어두운 바탕 · '매달 산 사람 15.9배 | 폭락날만 산 사람 ?배(9.7배)' — 04 · 03 · 02
   QLD B 한 방   : 나스닥 마켓사이트 실사(옅게) · 'QLD 그냥 묻어뒀으면' + 거대 '85배'(2010-07-09 한 번에) — 02 · 08
-  QLD C 손그림  : 줄 공책 · 폭락날 11번 각각의 배수 손 막대(2011 한 번 68.2배 = 가림) + '?배' 동그라미 — 01 · 03
+  QLD C 손그림  : 줄 공책 · '폭락날만 산 사람 vs 매달 산 사람' 실제 계좌 잔액 두 줄(1/2 사용자 수정) · 2025~ 포스트잇 가림 + '?배' 둘 — 01 · 03
   python3 tools/thumb_learned_0101.py [--out 폴더]
 """
 import json
@@ -198,8 +198,8 @@ def QLD_A():
 #    label(im, (70, 232), [("나스닥 2배", (235, 235, 235))], 48, bg=(60, 60, 64), pad=(16, 8))
     table2(im, 330, [("매달 산 사람", f"{st['QLD_monthly']['mul']:.1f}배"), ("폭락날만 산 사람", "")],
            f"{st['QLD_crash']['mul']:.1f}배")
-    bx = pen(im, (W - 60, 900), "다 돌려봄", 110, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=0, edge_w=3)
-    pen(im, (bx[0] - 10, 880), "16년치", 150, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=4)
+    # 1/2 사용자: '16년치 다 돌려봄' 너무 작다 → 한 줄 크게
+    pen(im, (W - 70, 800), "16년치 다 돌려봄", 175, col=YEL, tilt=-4, edge=BLK, anchor="r", sw=5, edge_w=5)
     return grain(im)
 
 
@@ -213,31 +213,59 @@ def QLD_B():
 
 
 def QLD_C():
-    each = R059["dca"]["each"]  # [날짜, 종가, 지금 배수] × 11
+    """1/2 사용자: '그중 딱 한 번이 ?배' 뜻이 안 읽힌다 → 폭락날만 산 사람 vs 매달 산 사람, 실제 계좌 잔액 두 줄
+    (1천만 원 · 2010-07-09 시작 · 폭락날 11등분 / 매달 198등분 · 안 쓴 돈 현금 · 2026-12-31 종가 = result.json 9.73배 / 15.90배와 일치)
+    마지막 2025~2026 구간은 포스트잇으로 가리고 끝 배수는 '?배'"""
+    import csv
+    st = R059["strategy"]["real"]
+    rows = [(r["date"], float(r["close"])) for r in csv.DictReader(open(ROOT / "episodes/ep059_qld_crash_day/data/QLD.csv"))]
+    rows = [r for r in rows if r[0] >= "2010-07-09"]
+    crash = {d for d, _, _ in R059["dca"]["each"]}
+    months, seen = set(), set()
+    for d, _ in rows:
+        if d[:7] not in seen:
+            seen.add(d[:7]); months.add(d)
+
+    def sim(buy):
+        n, cash, sh, out = len(buy), 1000.0, 0.0, []
+        for d, c in rows:
+            if d in buy:
+                sh += 1000 / n / c; cash -= 1000 / n
+            out.append((d, cash + sh * c))
+        return out
+    A_, B_ = sim(crash), sim(months)
+    assert abs(A_[-1][1] / 1000 - st["QLD_crash"]["mul"]) < 0.02 and abs(B_[-1][1] / 1000 - st["QLD_monthly"]["mul"]) < 0.02
+
     im = paper_bg()
-    words(im, (170, 0), [("QLD", PEN_RED)], 230)
-#    pen(im, (690, 120), "나스닥 2배", 70, col=PEN_BLUE, tilt=-3)
-    words(im, (980, 60), [("폭락날 11번", INK)], 130)
-    highlight(im, (180, 280), "그중 딱 한 번이 ?배", 125)
-    base, top_h = 1000, 500
-    mx = max(m for _, _, m in each)
-    x, bw, gap = 220, 78, 30
-    hand_line(im, (180, base), (x + 11 * (bw + gap) + 10, base), width=7, seed=12)
-    year_x = {}
-    for i, (dt, _, m) in enumerate(each):
-        h = max(8, m / mx * top_h)
-        hand_bar(im, (x, base - h, x + bw, base), (240, 120, 110) if i == 0 else (200, 200, 204), seed=70 + i,
-                 width=9 if i == 0 else 6)
-        year_x.setdefault(dt[:4], []).append(x + bw / 2)
-        x += bw + gap
-    for yv, xs in year_x.items():
-        pen(im, ((xs[0] + xs[-1]) / 2, base + 4), yv, 52, col=(70, 70, 76), tilt=0, anchor="c", sw=1)
-    # 결말: 2011 막대 꼭대기 옆 빨간 '?배' (실제 값 68.2배 · 모자이크 대신 숫자를 쓰지 않음)
-    cx, cy = 640, 640
-    words(im, (cx, cy - 100), [("?배", PEN_RED)], 170, anchor="c", stroke=8, scol=PAPER)
-    circle(im, (cx - 170, cy - 125, cx + 170, cy + 125), seed=66, width=17)
-    pen(im, (cx + 200, cy - 30), "2011년 한 번", 76, col=PEN_BLUE, tilt=-3)
-    pen(im, (1500, 830), "나머지 10번", 80, col=PEN_BLUE, tilt=-3, anchor="c")
+    words(im, (150, 20), [("QLD ", INK), ("폭락날만 산 사람", PEN_RED)], 140)
+    words(im, (150, 185), [("vs ", INK), ("매달 산 사람", PEN_BLUE)], 140)
+    X0, X1, Y0, Y1, VMAX = 170, 1700, 420, 1000, 16500
+    t0, t1 = 2010.52, 2027.0
+    def xy(d, v):
+        t = int(d[:4]) + (int(d[5:7]) - 1) / 12 + int(d[8:10]) / 365
+        return X0 + (t - t0) / (t1 - t0) * (X1 - X0), Y1 - v / VMAX * (Y1 - Y0)
+    hand_line(im, (X0 - 20, Y1), (X1 + 20, Y1), width=7, seed=12)
+    for yv in (2011, 2015, 2020):
+        x, _ = xy(f"{yv}-01-01", 0)
+        pen(im, (x, Y1 + 6), str(yv), 52, col=(70, 70, 76), tilt=0, anchor="c", sw=1)
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    dl = ImageDraw.Draw(lay)
+    for ser, col, seed in ((B_, PEN_BLUE, 5), (A_, PEN_RED, 9)):
+        pts = [xy(d, v) for d, v in ser[::4] if d < "2025-01-01"]
+        nz = _noise(seed, len(pts), 1.2, 1)
+        _stroke(dl, [(x, y + nz[i]) for i, (x, y) in enumerate(pts)], 11, col + (255,), taper=False)
+    im.paste(lay, (0, 0), lay)
+    # 결말 가림: 2025~2026 포스트잇 · 선 이름 + '?배' 두 개(파랑 = 매달 · 빨강 = 폭락날만)
+    sx0, _ = xy("2024-12-15", 0)
+    note = (int(sx0), 360, W - 60, Y1 + 40)
+    d = ImageDraw.Draw(im)
+    d.polygon([(note[0], note[1] + 10), (note[2], note[1]), (note[2] - 6, note[3]), (note[0] + 8, note[3] - 6)], fill=HL)
+    cx = (note[0] + note[2]) / 2
+    words(im, (cx, 395), [("매달", PEN_BLUE)], 80, anchor="c")
+    words(im, (cx, 480), [("?배", PEN_BLUE)], 130, anchor="c", stroke=6, scol=HL)
+    words(im, (cx, 705), [("폭락날만", PEN_RED)], 80, anchor="c")
+    words(im, (cx, 790), [("?배", PEN_RED)], 130, anchor="c", stroke=6, scol=HL)
+    circle(im, (note[0] - 30, 380, note[2] + 20, 1000), seed=66, width=15)
     return im
 
 
