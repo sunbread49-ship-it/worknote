@@ -57,7 +57,7 @@ OPINION = {
     "ep043_zeberg_sequence": "1929년급 폭락 경고, 지금은 귀담아들어야 한다",
     "ep044_bounce_day": "폭락장에서 +2% 반등한 날, 따라 사도 된다",
     "ep045_dividend_exday": "배당 받으려고 연말에 사는 건 손해다",
-    "ep046_sector_first_last": "내년에도 건설이 1등 업종이다",
+    "ep046_sector_first_last": "2027년에도 건설이 1등 업종이다",
     "ep047_pension_december": "연금저축은 1월에 한 번에 넣는 게 낫다",
     "ep051_netflix_minus50": "넷플릭스, 여섯 번째 반토막도 결국 꼭대기를 되찾는다",
     "ep053_bigtech7_crash": "다음 하락장에선 한 종목 몰빵보다 7개 나눠 담기가 낫다",

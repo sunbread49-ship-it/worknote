@@ -270,9 +270,9 @@ EPS = [("ep046_sector_first_last@1226", "주식", "반도체 꺾은 건설 +51%,
         {"A · 기본(1등 업종 vs 코스피 · 1등만 산 사람 7,655만 / 코스피만 산 사람 ? · 업로드 적용)": str(M / "썸네일_학습적용/업종_A.jpg"),
          "B · 테스트(1등 업종주 따라 샀더니 14년 손해 · 실제 잔액 선)": str(M / "썸네일_학습적용/업종_B.jpg"),
          "C · 테스트(건설주 2026년 1등 · 업종별 수익률 · 다음 해엔 몇 등?)": str(M / "썸네일_학습적용/업종_C.jpg")},
-        "✅ 1/1 12/30 폐장 확정 재렌더 · 교체 업로드 o4yG2hKniMk(비공개 → 1/2(토) 17:50 공개 큐) · 5:24 · "
+        "✅ 1/2 v3 연도 표기(올해→2026년 · 내년→2027년) 재녹음 · 90IYx83tZ3k 1/2(토) 19:27 공개 · 5:36 · "
         "1등 건설 +51.1% · 2등 반도체 +42.4% · 꼴찌 기계장비 −20.6% · 김 5,323만 · 박 7,655만 · 최 1억 2,623만(2.5배) · 한국 17년 2년 연속 1등 0번 · 미국은 12/9 그대로 · "
-        "쇼츠 bquiOxsKLak 1/2 18:20 · C138cmVT89A 1/2 21:20 · tNbmOvay-6o 1/3 12:20 · 옛 7aL1i5KgvY8 · JODuiCrg9CI · su1Wm5l8QSQ · 4V_O8zhZdck 는 비공개 보관(큐에서 뺌 · 삭제는 승인 필요)")] + EPS
+        "쇼츠 bquiOxsKLak 1/2 19:00 공개 · ZG5fAYE9JSQ 1/2 21:20 · kqGAQhIm8fI 1/3 12:20 · 옛 o4yG2hKniMk · C138cmVT89A · tNbmOvay-6o 는 비공개 보관(큐에서 뺌 · 삭제는 승인 필요) · 12/11판 4편은 삭제됨")] + EPS
 FINAL_ONLY = True
 if FINAL_ONLY:
     EPS = [(e, c, t, ({k: v for k, v in th.items() if k.split(" ")[0] in ("A", "B1", "C")} if e.startswith("sci33_elevator_fall@") else th),

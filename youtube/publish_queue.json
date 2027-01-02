@@ -3101,13 +3101,6 @@
   "done": "replaced 12/13 ③ 루프 엔딩 재렌더 · 삭제"
  },
  {
-  "channel": "stock",
-  "id": "o4yG2hKniMk",
-  "at": "2027-01-02T17:50",
-  "note": "ep046_sector_first_last long · 1/1 12/30 확정 재렌더(구 7aL1i5KgvY8 비공개 보관)",
-  "done": "held 1/2 01시 · 사용자: 옛 영상 공개 안 함(새 v3 롱폼으로 교체 예정)"
- },
- {
   "channel": "science",
   "id": "6qoV4bYouKA",
   "at": "2027-01-02T17:50",
@@ -3123,23 +3116,30 @@
  },
  {
   "channel": "stock",
+  "id": "90IYx83tZ3k",
+  "at": "2027-01-02T19:20",
+  "note": "ep046_sector_first_last long · 1/1 12/30 확정 재렌더(구 7aL1i5KgvY8 비공개 보관) · 1/2 v3(연도 표기 재녹음) 90IYx83tZ3k로 교체 · 17:50→19:20(렌더 지연) · 옛 o4yG2hKniMk 비공개 보관",
+  "done": "2027-01-02T19:28+09:00"
+ },
+ {
+  "channel": "stock",
   "id": "bquiOxsKLak",
-  "at": "2027-01-02T19:00",
-  "note": "ep046_sector_first_last 전용쇼츠1 · 1/1 12/30 확정 재렌더(구 JODuiCrg9CI 비공개 보관) · 1/2 롱폼 공개 지연 대비 18:20→19:00(새 롱폼 +30분 이후로 다시 맞춤)",
-  "done": null
+  "at": "2027-01-02T19:50",
+  "note": "ep046_sector_first_last 전용쇼츠1 · 1/1 12/30 확정 재렌더(구 JODuiCrg9CI 비공개 보관) · 1/2 롱폼 공개 지연 대비 18:20→19:00(새 롱폼 +30분 이후로 다시 맞춤) · 1/2 18:13 롱폼 v3 렌더 대기 → 임시 23:30(롱폼 공개 +30분 뒤로 다시 맞춤)",
+  "done": "2027-01-02T19:28+09:00 (원격 큐가 옛 19:00 기준으로 먼저 공개함 · 확인)"
  },
  {
   "channel": "stock",
-  "id": "C138cmVT89A",
+  "id": "ZG5fAYE9JSQ",
   "at": "2027-01-02T21:20",
-  "note": "ep046_sector_first_last 전용쇼츠2 · 1/1 12/30 확정 재렌더(구 su1Wm5l8QSQ 비공개 보관)",
+  "note": "ep046_sector_first_last 전용쇼츠2",
   "done": null
  },
  {
   "channel": "stock",
-  "id": "tNbmOvay-6o",
+  "id": "kqGAQhIm8fI",
   "at": "2027-01-03T12:20",
-  "note": "ep046_sector_first_last 전용쇼츠3 · 1/1 12/30 확정 재렌더(구 4V_O8zhZdck 비공개 보관)",
+  "note": "ep046_sector_first_last 전용쇼츠3",
   "done": null
  },
  {
