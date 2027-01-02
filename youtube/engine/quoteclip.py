@@ -230,9 +230,13 @@ class QuoteClip(Scene):
         we = sp.get("who_early")   # 선택(12/13): 내레이션 도중 이 초(장면 시작 기준)부터 이름표를 미리 띄움 → 긴 도입 동안 정지 화면 방지
         if sp.get("who") and (tau >= 0 or (we is not None and t >= float(we))):
             wd = float(sp.get("who_dur", 3.5))
-            o = (G.appear(tau, 0.25, 0.35) if we is None else G.appear(t, float(we), 0.35)) * (1 - G.appear(tau, 0.25 + wd, 0.4))
+            wa = float(sp.get("who_at", 0.25))   # 선택(1/2): 이름표 뜨는 시각(클립 기준 초) — 진행자가 먼저 말하는 클립에서 본인 차례에 맞춤
+            o = (G.appear(tau, wa, 0.35) if we is None else G.appear(t, float(we), 0.35)) * (1 - G.appear(tau, wa + wd, 0.4))
             if o > 0:
-                G.blit(f, _who(str(sp["who"])), (self.vx + 40 - (1 - o) * 30, self.vy + self.vh - 190), o, "lb")
+                if sp.get("who_pos") == "tl":   # 선택(1/2): 원본 아래쪽 방송 자막 띠와 겹칠 때 왼쪽 위(채널 로고 아래)로
+                    G.blit(f, _who(str(sp["who"])), (self.vx + 40 - (1 - o) * 30, self.vy + 150), o, "lt")
+                else:
+                    G.blit(f, _who(str(sp["who"])), (self.vx + 40 - (1 - o) * 30, self.vy + self.vh - 190), o, "lb")
 
 
 @lru_cache(maxsize=4)
