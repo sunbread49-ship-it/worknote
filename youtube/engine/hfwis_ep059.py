@@ -60,7 +60,11 @@ def _shots(v):
     for i, s in enumerate(v.get("shots", [])):
         pos = s.get("pos", "center")
         g = "grayscale(1) " if s.get("gray") else ""
-        if s.get("fit"):
+        if s.get("bare"):   # 1/2 사용자: 투명 PNG 그대로 얹기(흐린 배경 없음 · 상자 밖으로 삐져나와도 됨) — 예: 썸네일 펜 글씨 크게
+            bx = s["box"]
+            inner = (f'<div class="abs" style="left:{bx[0]}px;top:{bx[1]}px;width:{bx[2]}px;height:{bx[3]}px;background:url(assets/{s["img"]}) center/contain no-repeat;'
+                     f'filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))"></div>')
+        elif s.get("fit"):
             bx = s.get("box", [360, 120, 1200, 760])
             inner = (f'<div class="abs" style="inset:-60px;background:url(assets/{s["img"]}) center/cover;filter:blur(30px) brightness(.3) saturate(.4)"></div>'
                      f'<div class="abs" style="left:{bx[0]}px;top:{bx[1]}px;width:{bx[2]}px;height:{bx[3]}px;background:url(assets/{s["img"]}) {pos}/contain no-repeat;'

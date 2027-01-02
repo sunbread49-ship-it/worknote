@@ -35,7 +35,7 @@
 # ── 공포 인용(1개 · 따옴표 + 출처): SEC · FINRA 투자자 경고(2009-08-18) 제목 "Leveraged and Inverse ETFs: Specialized Products with Extra Risks for Buy-and-Hold Investors"(본 렌더 전 원문 대조)
 # ── 연구(한 문장): Kahneman & Tversky(1979) Prospect Theory · Tversky & Kahneman(1992) 손실 회피 계수 약 2.25
 # ── 원음 2개(v5 · 1/1 사용자 승인): ⓪ 워런 버핏 · 버크셔 해서웨이 주주총회 '똑똑한 사람이 곤경에 빠지는 유일한 길은 레버리지' 10.8초(assets/foreign_raw/qd_clip_buffett.mp4)
-#    · Q1 CNBC 2020.3 서킷브레이커 HPuN9RYin-M 0:00~0:12(자리표시 · clip_slots.py) — Q4 CBS 2011.8 · Q2 Channel 10 2000.4 는 v5에서 뺌
+#    · Q1 CNBC Television 2020.3.12 NYSE 사장 '설계된 대로 작동'(3u3HNxccxEg 18.45~30.0초 · 1/2 드라이브) — Q4 CBS 2011.8 · Q2 Channel 10 2000.4 는 v5에서 뺌
 # ── 고정 댓글(tools/long_pin.py ASK 갱신 제안 · NOTES.md): 되면 = 2010년 이후처럼 → 일찍 넣은 돈이 1등 / 안 되면 = 2000년처럼 → 폭락일 물타기가 앞선다(1996~2009 시작 14번 모두 매달 적립보다 위) · 확인할 숫자 QQQ −20%(지금 −12.8%) · 2027.11
 # 정책: 매수 · 매도 권유 금지 · '과거 데이터 계산 결과'로만 · 실존 인물 사진 없음 · 2026.11 폭락 원인은 확인 전이라 말하지 않음
 title: "QLD 하루 −10% 폭락 11번, 그때마다 물탔으면 지금 몇 배?"
@@ -177,9 +177,11 @@ scenes:
   chapter: 인트로
   shots:
   - {img: qd_thumbA.jpg, fit: true, box: [400, 140, 1120, 630], T: 0.0}
+  # 1/2 사용자: 장면 2도 새 썸네일 A처럼('QLD 누가 더 벌었을까? · 매달 산 사람 15.9배 | 폭락날만 산 사람 ?') · 펜 글씨는 상자 밖으로 크게(투명 PNG · tools 썸네일 pen 그대로)
+  - {img: qd_pen16.png, bare: true, box: [215, 585, 1490, 290], 'on': 1, offset: 0.3}
   narration:
   - 버핏이 경고한 건 빚을 내서 하는 투자예요. 그럼 나스닥 하루 움직임을 두 배로 따라가는 레버리지, QLD는 어떨까요?
-  - QLD가 하루에 10% 넘게 빠진 날, 16년 동안 딱 11번. 그날에만 샀다면, 지금 몇 배일까요?
+  - QLD가 하루에 10% 넘게 빠진 날, 16년 동안 딱 11번. 그날에만 산 사람과 매달 꼬박꼬박 산 사람, 16년 뒤 누가 더 벌었을까요?
 # ── 02 시청자 상황 + 실험 예고 ──
 - type: hf
   template: qddoc
@@ -237,17 +239,23 @@ scenes:
   narration:
   - 2011년 8월이 첫 번째. 그다음은 8년 반 뒤, 2020년 코로나 때 3주 사이 네 번이 한꺼번에 왔어요.
   - 가장 컸던 날은 2020년 3월 16일. 하루에 24.3%가 사라졌죠.
-# ── Q1 원음: 2020.3 서킷브레이커(자리표시 · 12초) ──
+# ── Q1 원음: 2020.3.12 서킷브레이커 · NYSE 사장 인터뷰(1/2 사용자 드라이브 '3u3HNxccxEg' · CNBC Television 공식 업로드 2020-03-12T14:20Z · 11.55초) ──
+#    원본 18.0~30.6초 잘라냄(640x360 → 1280x720) · CNBC 자막 띠('STOCKS HALTED FOR 15 MIN AFTER S&P 500 FALLS 7%')는 원 방송 그래픽이라 그대로
+#    Google STT 원문: (Bob Pisani) "What can we expect when we reopen, just like Monday?"
+#      (Stacey Cunningham) "We're giving the market 15 minutes to process the down movement, [we'll] pause for [15] and we'll reopen stocks, and it's working as it's designed to function."
 - type: quote
   era: past
   chapter: 1부 같은 돈 네 가지 방법
   file: assets/foreign_raw/qd_clip1.mp4
-  start: 0.0
+  start: 0.45
   end: 12.0
-  source: "CNBC Television · 2020년 3월(날짜 확인 중)"
-  who: "뉴욕 증시 개장 직후 거래 정지"
+  source: "CNBC Television · 2020.3.12"
+  who: "스테이시 커닝햄 · 뉴욕증권거래소(NYSE) 사장"
   width: 0.94
-  subs: []
+  subs:
+  - [0.0, 2.55, "(진행자) 월요일처럼 다시 열리면, 어떻게 되나요?"]
+  - [2.55, 6.6, "시장이 이 하락을 소화하도록 **15분**을 주는 거예요."]
+  - [6.6, 11.55, "멈췄다가 다시 거래를 열고, **설계된 대로** 작동하고 있어요."]
   narration: []
 # ── 06 [도식] 폭락일 11번 → 1년 뒤 수익률 막대(초록 9 · 1년 안 된 2개 점선) → 네 사람 아이콘 (v3) ──
 - type: hf
