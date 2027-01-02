@@ -15,3 +15,5 @@ takes_*.json
 
 ref/*.png
 thumb/*.png
+voice_v2/
+voice_v1/

@@ -1,11 +1,10 @@
 # 고른 take → 컷별 wav(voice/Sxx.wav). 묶음마다 rubberband로 목표 속도에 맞춤(0.95~1.08만) → voice_map.json
 import tts as T, sys, json, subprocess, numpy as np
-FORCE={1:1,13:1,101:4}
+FORCE={}
 TMPD=T.D/"_work"; TMPD.mkdir(exist_ok=True); CAP=1.07
-def score(r,f0m):
-    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.17/r["x"]))
-    s=40*max(0,0.97-r["match"])+2.0*max(0,semi-1.0)+14*max(0,sp-0.07)+300*max(0,r["q"]-0.0055)+(0 if r["tail"] else 3)+1.2*max(0,r["extra"]-2)
-    return round(float(s),2)
+def score(r,f0m):   # 1/2: 맑은 소리(HNR) 우선, 70Hz 미만 적게, 속도 1.16, 일치율
+    semi=abs(12*np.log2(r["f0"]/f0m)); sp=abs(np.log(1.16/r["x"]))
+    return round(float(40*max(0,0.975-r["match"])+1.2*max(0,8-r["hnr"])+0.08*max(0,r["low"]-12)+1.5*max(0,semi-1.5)+14*max(0,sp-0.06)+(0 if r["tail"] else 2)+1.2*max(0,abs(r["extra"])-2)),2)
 def pick(f0m=93.0):
     R=[r for r in json.loads((T.D/"takes.json").read_text()) if "file" in r]; out=[]
     for g in T.G:
@@ -26,7 +25,7 @@ def split(x,texts):   # 빠르게 읽으면 쉼이 짧음 → 0.15초부터 차�
         try: return T.T4.split_sil(x,texts)[0],ml
         except RuntimeError as e: err=e
     raise err
-def squeeze(y,mx=0.5):   # 컷 안의 0.5초 넘는 쉼은 0.5초로
+def squeeze(y,mx=0.9):   # 컷 안의 쉼은 0.9초까지만
     q=T.T4.env(y)<0.005; out=[];st=0;i=0;n=len(y)
     e=np.flatnonzero(np.diff(np.r_[0,q.astype(int),0])); 
     for a,b in zip(e[::2],e[1::2]):
@@ -35,7 +34,7 @@ def squeeze(y,mx=0.5):   # 컷 안의 0.5초 넘는 쉼은 0.5초로
 def one(r):
     g=r["g"]; x=T.TB.read(T.CA/r["file"]); texts=[T.SH[i-1] for i in g]
     segs,ml=split(x,texts) if len(g)>1 else ([T.T4.trim(T.T4.strip_islands(x)[0])],.15); print(g[0],'take',r['take'],'x',r['x'],'점수',r['score'],'쉼기준',ml)
-    tp=float(np.clip(1.0 if 1.165<=r["x"]<=1.25 else (1.17 if r["x"]<1.165 else 1.25)/r["x"],0.93,CAP)); res={}
+    tp=1.0; res={}
     for i,s in zip(g,segs):
         a=TMPD/f"c{i:03d}.wav"; b=T.V/f"S{i:03d}.wav"; T.TB.write(a,s)
         if tp==1.0: T.TB.write(b,s)

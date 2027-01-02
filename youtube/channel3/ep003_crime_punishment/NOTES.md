@@ -26,3 +26,4 @@
   원인: ① rubberband 1~7%도 jitter 3.5→5.1 ② "낮은 목소리" 지시 → 70~80Hz 긁는 소리 ③ cut.py squeeze(0.5초)·컷 간격 0.38초가 원래 쉼(1.3초)을 잘라냄.
   해결: style2_test.py 의 P1 지시(맑은 목소리 · 반 박자 쉼) + 문장마다 줄바꿈, **배속 가공 금지**, 쉼은 1.0초 안팎까지만 자르기. 녹음 고르는 기준 = rough.py HNR 7 이상, 70Hz 미만 15% 이하.
 - 400 오류의 정체 = 구글 받아쓰기 60초 제한(녹음은 성공). style2_test.stt() 가 나눠 받음.
+- 1/2 10시 사용자 승인: "이대로 다시 녹음해줘"(샘플3 목소리 · 약 14분). tts.py/cut.py/render.py 준비 완료, 13·33 묶음은 샘플 녹음(take 50) 그대로 사용. 나머지 19묶음은 17:12부터: `python3 tts.py 51 묶음들` → 점수 나쁜 것만 52 → cut.py → cut.py check → render.py → final_check.py. 길이가 14:30 넘으면 GAP·squeeze 로 조절(배속 금지). v2 음성 백업 voice_v2/, takes_v2.json.

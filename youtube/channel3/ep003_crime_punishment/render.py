@@ -15,11 +15,12 @@ def rd(p):
     with wave.open(str(p)) as w: return np.frombuffer(w.readframes(w.getnframes()),"<i2").astype(np.float32)/32768
 def vend(x):
     e=np.convolve(np.abs(x),np.ones(240)/240,"same"); nz=np.where(e>0.006)[0]; return (len(x)-(nz[-1] if len(nz) else len(x)))/SR
+GAP=0.62   # 1/2: 컷 사이 쉼(예전 0.38) - 반 박자 쉬어 가기
 def plan():
     X=[rd(D/f"voice/S{i:03d}.wav") for i in range(1,N+1)]; t=0.4; buf=[np.zeros(int(t*SR),np.float32)]; L=[]
     for k,x in enumerate(X,1):
         x=x.copy(); f=int(.015*SR); x[:f]*=np.linspace(0,1,f); f=int(.02*SR); x[-f:]*=np.linspace(1,0,f); d=len(x)/SR; tl=vend(x)
-        g=3.0 if k==N else max((0.85 if k+1 in SCENE else 0.38)-tl,0.0); g=max(g,0.38-tl) if k<N else g
+        g=3.0 if k==N else max((1.10 if k+1 in SCENE else GAP)-tl,0.0); g=max(g,GAP-tl) if k<N else g
         L.append(dict(id=f"S{k:03d}",t=disp(SH[k-1]),img=CFG["imgs"][k-1],cam=CFG["cams"][k-1],start=round(t,3),end=round(t+d,3),voice_end=round(t+d-tl,3)))
         buf+=[x,np.zeros(int(g*SR),np.float32)]; t+=d+g
     for k,l in enumerate(L): l["t0"]=0.0 if k==0 else L[k-1]["t1"]; l["t1"]=round(L[k+1]["start"]-0.15,3) if k+1<N else round(t,3)
