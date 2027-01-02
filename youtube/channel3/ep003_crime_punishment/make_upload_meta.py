@@ -34,5 +34,5 @@ PIN=f"""🌙 이 이야기가 좋았다면, 이 밤도 들어 보세요
 ▶ 『어린 왕자』 여섯 살 꼬마의 그림을 어른들은 아무도 알아보지 못했습니다 https://youtu.be/lcez9HJpNKE
 📚 고전 문학 모아 듣기 https://www.youtube.com/playlist?list={PL}
 매주 수요일 밤 8시, 책 속의 밤"""
-json.dump({"channel":"book","title":TITLE,"description":DESC,"tags":TAGS,"category":27,"language":"ko","file":f"{W}/죄와벌_본편_v2.mp4","thumbnail":f"{W}/썸네일_A.jpg","thumbnail_tests":[f"{W}/썸네일_B.jpg",f"{W}/썸네일_C.jpg"],"captions":"captions.srt","publish_at":"2027-01-06T19:50:00+09:00","playlist":"고전 문학","made_for_kids":False,"synthetic_media":True,"pinned_comment":PIN,"duration":round(TM["total"],1),"chapters":chap.splitlines()},open(D/"upload_meta.json","w"),ensure_ascii=False,indent=1)
+json.dump({"channel":"book","title":TITLE,"description":DESC,"tags":TAGS,"category":27,"language":"ko","file":f"{W}/죄와벌_본편_v3.mp4","thumbnail":f"{W}/썸네일_A.jpg","thumbnail_tests":[f"{W}/썸네일_B.jpg",f"{W}/썸네일_C.jpg"],"captions":"captions.srt","publish_at":"2027-01-06T19:50:00+09:00","playlist":"고전 문학","made_for_kids":False,"synthetic_media":True,"pinned_comment":PIN,"duration":round(TM["total"],1),"chapters":chap.splitlines()},open(D/"upload_meta.json","w"),ensure_ascii=False,indent=1)
 print(len(TITLE),len(DESC),len(cues));print(chap)
